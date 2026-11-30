@@ -29,6 +29,10 @@
 联合矩的可测密度已在 Lean 中构造出来。它在分离紧区域局部本质有界。所选记录还排除了碰撞集上的奇异质量。角向条件在更换几乎处处相等的密度代表后保持成立。手稿使用分离点连续代表与稠密构形上的估计，工程证明了这套条件蕴含表中较弱的插值条件。[JointMeasureDensity](NonzeroQFT/JointMeasureDensity.lean) · [ContactMeasure](NonzeroQFT/ContactMeasure.lean) · [AngularAEComparison](NonzeroQFT/AngularAEComparison.lean)
 
 
+## 角向估计的进度
+
+实际极限场的原生镜面反射正性已给出正能量测度和半平面内的法向平移延拓。当反射端点保持分离时，半平面和界对各支撑内所有单位质量光滑化函数一致。另一方面，局部竖条带的全纯延拓若具有手稿增长界，则可按真实角轨道粘合。中间仍需构造真实多点场的局部复角延拓，并验证两次中间插入的谱截止边界估计。[HankelMollification](NonzeroQFT/HankelMollification.lean) · [AngularRectangle](NonzeroQFT/AngularRectangle.lean) · [AngularStripTrace](NonzeroQFT/AngularStripTrace.lean)
+
 ## 核验
 
 从本目录运行以下命令。依赖恢复、版本和本地缓存用法见[构建说明](SETUP.md)。移植的 Hermite 源码附有[来源](vendor/gaussian-field/ORIGIN)和[许可证](vendor/gaussian-field/LICENSE)。

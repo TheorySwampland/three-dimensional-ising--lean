@@ -10,6 +10,7 @@ subDir = "lean"
 
 [[lean_lib]]
 name = "NonzeroQFT"
+globs = ["NonzeroQFT", "NonzeroQFT.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
 
