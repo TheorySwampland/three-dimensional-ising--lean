@@ -1,0 +1,14 @@
+name = "nonzero_qft"
+version = "0.1.0"
+defaultTargets = ["NonzeroQFT"]
+
+[[require]]
+name = "constructive_qft_comparator"
+git = "https://github.com/ACACIA0047/constructive-qft-comparator.git"
+rev = "3cb1ac6f220125060ea5463d13f57245c1469758"
+subDir = "lean"
+
+[[lean_lib]]
+name = "NonzeroQFT"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
