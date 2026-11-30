@@ -66,14 +66,14 @@ private theorem tendstoLocallyUniformlyOn_of_holomorphic_pointwise {ι : Type*}
       rw [dist_comm (F x), dist_comm (G i x) (G i y)]
       linarith
 
-/-- A uniformly bounded family of holomorphic functions admits a holomorphic limit
-along an ultrafilter refining `l`. At every point where the family already converges
-along `l`, the extension takes that limit value. -/
-theorem exists_holomorphic_limit_of_norm_le {ι : Type*} {U : Set ℂ} (hU : IsOpen U)
-    {l : Filter ι} [l.NeBot] {G : ι → ℂ → ℂ} {B : ℝ} (hB : 0 ≤ B)
+/-- A uniformly bounded family of holomorphic functions converges to a bounded
+holomorphic limit along some ultrafilter refining `l`. -/
+theorem exists_holomorphic_ultrafilter_limit_of_norm_le {ι : Type*} {U : Set ℂ}
+    (hU : IsOpen U) {l : Filter ι} [l.NeBot] {G : ι → ℂ → ℂ} {B : ℝ} (hB : 0 ≤ B)
     (hG : ∀ i, DifferentiableOn ℂ (G i) U) (hbound : ∀ i z, z ∈ U → ‖G i z‖ ≤ B) :
-    ∃ F : ℂ → ℂ, DifferentiableOn ℂ F U ∧ (∀ z ∈ U, ‖F z‖ ≤ B) ∧
-      ∀ z ∈ U, ∀ {w : ℂ}, Tendsto (fun i => G i z) l (𝓝 w) → F z = w := by
+    ∃ u : Ultrafilter ι, (u : Filter ι) ≤ l ∧
+      ∃ F : ℂ → ℂ, DifferentiableOn ℂ F U ∧ (∀ z ∈ U, ‖F z‖ ≤ B) ∧
+        ∀ z ∈ U, Tendsto (fun i => G i z) u (𝓝 (F z)) := by
   classical
   obtain ⟨u, hu⟩ := Ultrafilter.exists_le l
   have hex (z : ℂ) : ∃ w : ℂ, z ∈ U →
@@ -88,8 +88,19 @@ theorem exists_holomorphic_limit_of_norm_le {ι : Type*} {U : Set ℂ} (hU : IsO
   choose F hF using hex
   have hlim := tendstoLocallyUniformlyOn_of_holomorphic_pointwise hU hB hG hbound
     (fun z hz => (hF z hz).1)
-  refine ⟨F, hlim.differentiableOn (.of_forall hG) hU, fun z hz => (hF z hz).2, ?_⟩
-  exact fun z hz _ hw => tendsto_nhds_unique (hF z hz).1 (hw.mono_left hu)
+  exact ⟨u, hu, F, hlim.differentiableOn (.of_forall hG) hU,
+    fun z hz => (hF z hz).2, fun z hz => (hF z hz).1⟩
+
+/-- At every point where the family already converges along `l`, its holomorphic
+limit along a refining ultrafilter takes that limit value. -/
+theorem exists_holomorphic_limit_of_norm_le {ι : Type*} {U : Set ℂ} (hU : IsOpen U)
+    {l : Filter ι} [l.NeBot] {G : ι → ℂ → ℂ} {B : ℝ} (hB : 0 ≤ B)
+    (hG : ∀ i, DifferentiableOn ℂ (G i) U) (hbound : ∀ i z, z ∈ U → ‖G i z‖ ≤ B) :
+    ∃ F : ℂ → ℂ, DifferentiableOn ℂ F U ∧ (∀ z ∈ U, ‖F z‖ ≤ B) ∧
+      ∀ z ∈ U, ∀ {w : ℂ}, Tendsto (fun i => G i z) l (𝓝 w) → F z = w := by
+  obtain ⟨u, hu, F, hF, hnorm, hlim⟩ :=
+    exists_holomorphic_ultrafilter_limit_of_norm_le (l := l) hU hB hG hbound
+  exact ⟨F, hF, hnorm, fun z hz _ hw => tendsto_nhds_unique (hlim z hz) (hw.mono_left hu)⟩
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

@@ -22,7 +22,7 @@ def periodOneSine (x : UnitAddCircle) : ℝ := (AddCircle.toCircle x : ℂ).im
 private theorem abs_periodOneSine_le_one (x : UnitAddCircle) : |periodOneSine x| ≤ 1 :=
   (Complex.abs_im_le_norm _).trans_eq (Circle.norm_coe _)
 
-private theorem norm_sin_le_exp_im (z : ℂ) : ‖Complex.sin z‖ ≤ Real.exp |z.im| := by
+theorem norm_sin_le_exp_im (z : ℂ) : ‖Complex.sin z‖ ≤ Real.exp |z.im| := by
   rw [Complex.sin, norm_div, norm_mul, Complex.norm_I, mul_one, Complex.norm_two]
   apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr
   apply (norm_sub_le _ _).trans
