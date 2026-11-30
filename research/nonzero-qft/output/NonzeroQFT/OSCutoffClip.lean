@@ -215,19 +215,18 @@ private theorem abs_clippedMomentCovariance_cutoff_le_cross
   simpa only [U, V, wf, wg, gv, SchwartzMap.compSubConstCLM_apply, a, c] using
     (sum_family_cross ν N f g v S B).le
 
-/-- Finite families of compact smearings have small clipped product covariance at large
-spatial separation, uniformly on sufficiently fine inverse-integer meshes. -/
-theorem abs_clippedMomentCovariance_cutoff_le_of_separation
-    (ν : CriticalState) (havg : HasBoxAverageBound ν) (hIR : SelectionSlidingInfrared ν)
+private theorem abs_clippedMomentCovariance_cutoff_le_of_pointwiseDecay
+    (ν : CriticalState) {D : ℝ} (hD : 0 < D)
     {n m : ℕ} {B : ℝ} (hB : 0 ≤ B) (f : Fin n → RealTest) (g : Fin m → RealTest)
     (hf : ∀ i, HasCompactSupport (f i : Point 2 → ℝ))
     (hg : ∀ i, HasCompactSupport (g i : Point 2 → ℝ)) :
     ∀ ε > (0 : ℝ), ∃ R > (0 : ℝ), ∀ v : Point 2, v 0 = 0 →
-      R ^ 2 < ∑ i : Fin 2, v i.succ ^ 2 → ∀ N : ℕ, 32 ≤ N →
+      R ^ 2 < ∑ i : Fin 2, v i.succ ^ 2 → ∀ N : ℕ, 0 < N →
+      SelectionFarPointwiseBound ν D N →
       |clippedMomentCovariance (probeFieldLaw ν.val selectionProbe (N : ℝ)⁻¹) B f g v| ≤ ε := by
   intro ε hε
   choose C hC R hR hpair using fun i j =>
-    absoluteCrossCovariance_le_of_boxAverage ν havg hIR (hf i) (hg j)
+    absoluteCrossCovariance_le_of_pointwiseDecay ν hD (hf i) (hg j)
   let power := B ^ (n - 1) * B ^ (m - 1)
   let Ctotal := power * ∑ i, ∑ j, C i j
   let Rtotal := 1 + ∑ i, ∑ j, R i j
@@ -243,7 +242,7 @@ theorem abs_clippedMomentCovariance_cutoff_le_of_separation
       Finset.single_le_sum (fun k _ => Finset.sum_nonneg fun t _ => (hR k t).le) (Finset.mem_univ i)
     exact (hrow.trans htot).trans
       ((le_add_of_nonneg_left zero_le_one : (∑ k, ∑ t, R k t) ≤ Rtotal).trans (le_max_left _ _))
-  refine ⟨2 * K, by positivity, fun v _ hv N hN => ?_⟩
+  refine ⟨2 * K, by positivity, fun v _ hv N hN hkernel => ?_⟩
   have hnorm : K < ‖v‖ := by
     by_contra! hle
     have hsum : (∑ i : Fin 2, v i.succ ^ 2) ≤ 2 * K ^ 2 := by
@@ -258,31 +257,52 @@ theorem abs_clippedMomentCovariance_cutoff_le_of_separation
         _ = _ := by simp [two_mul]
     nlinarith [sq_nonneg K]
   have hnorm₀ : 0 < ‖v‖ := hK.trans hnorm
-  obtain ⟨S, hcross⟩ := abs_clippedMomentCovariance_cutoff_le_cross ν
-    (show 0 < N by omega) hB f g v hf hg
+  obtain ⟨S, hcross⟩ := abs_clippedMomentCovariance_cutoff_le_cross ν hN hB f g v hf hg
   calc
     _ ≤ power * ∑ i, ∑ j, absoluteCrossCovariance ν N (f i) (g j) v S S := hcross
     _ ≤ power * ∑ i, ∑ j, C i j / ‖v‖ := by
       apply mul_le_mul_of_nonneg_left _ (by dsimp [power]; positivity)
       exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
-        hpair i j N hN v ((hRij i j).trans hnorm.le) S S
+        hpair i j N hN hkernel v ((hRij i j).trans hnorm.le) S S
     _ = Ctotal / ‖v‖ := by simp [Ctotal, Finset.sum_div, mul_div_assoc]
     _ ≤ ε := by
       apply (div_le_iff₀ hnorm₀).mpr
       rw [mul_comm]
       exact (div_le_iff₀ hε).mp ((le_max_right Rtotal (Ctotal / ε)).trans hnorm.le)
 
+/-- Finite families of compact smearings have small clipped product covariance at large
+spatial separation, uniformly on sufficiently fine inverse-integer meshes. -/
+theorem abs_clippedMomentCovariance_cutoff_le_of_separation
+    (ν : CriticalState) (havg : HasBoxAverageBound ν) (hIR : SelectionSlidingInfrared ν)
+    {n m : ℕ} {B : ℝ} (hB : 0 ≤ B) (f : Fin n → RealTest) (g : Fin m → RealTest)
+    (hf : ∀ i, HasCompactSupport (f i : Point 2 → ℝ))
+    (hg : ∀ i, HasCompactSupport (g i : Point 2 → ℝ)) :
+    ∀ ε > (0 : ℝ), ∃ R > (0 : ℝ), ∀ v : Point 2, v 0 = 0 →
+      R ^ 2 < ∑ i : Fin 2, v i.succ ^ 2 → ∀ N : ℕ, 32 ≤ N →
+      |clippedMomentCovariance (probeFieldLaw ν.val selectionProbe (N : ℝ)⁻¹) B f g v| ≤ ε := by
+  obtain ⟨D, hD, hkernel⟩ := selectionProbe_pointwise_decay_of_boxAverage havg hIR
+  intro ε hε
+  obtain ⟨R, hR, h⟩ := abs_clippedMomentCovariance_cutoff_le_of_pointwiseDecay ν hD hB f g hf hg ε hε
+  exact ⟨R, hR, fun v hv hlarge N hN => h v hv hlarge N (by omega) (hkernel N hN)⟩
+
+/-- Uniform pointwise decay on the selected meshes gives clipped product clustering. -/
+theorem clippedProbeProductClustering_of_pointwiseDecay (ν : CriticalState)
+    {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) (hpoint : SelectedPointwiseDecay ν N) :
+    ClippedProbeProductClustering ν.val selectionProbe (fun j => (N j : ℝ)⁻¹) := by
+  obtain ⟨D, hD, hkernel⟩ := hpoint
+  intro n m f g hf hg B hB ε hε
+  obtain ⟨R, hR, h⟩ := abs_clippedMomentCovariance_cutoff_le_of_pointwiseDecay ν hD
+    (zero_le_one.trans hB) f g hf hg ε hε
+  refine ⟨R, hR, fun v hv hlarge => ?_⟩
+  filter_upwards [hN.eventually (eventually_gt_atTop (0 : ℕ)), hkernel] with j hj hker
+  exact h v hv hlarge (N j) hj hker
+
 /-- The clipped product estimate holds along every diverging inverse mesh sequence. -/
 theorem clippedProbeProductClustering_of_boxAverage (ν : CriticalState)
     (havg : HasBoxAverageBound ν) (hIR : SelectionSlidingInfrared ν)
     {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) :
-    ClippedProbeProductClustering ν.val selectionProbe (fun j => (N j : ℝ)⁻¹) := by
-  intro n m f g hf hg B hB ε hε
-  obtain ⟨R, hR, h⟩ := abs_clippedMomentCovariance_cutoff_le_of_separation ν havg hIR
-    (zero_le_one.trans hB) f g hf hg ε hε
-  refine ⟨R, hR, fun v hv hlarge => ?_⟩
-  filter_upwards [hN.eventually (eventually_ge_atTop (32 : ℕ))] with j hj
-  exact h v hv hlarge (N j) hj
+    ClippedProbeProductClustering ν.val selectionProbe (fun j => (N j : ℝ)⁻¹) :=
+  clippedProbeProductClustering_of_pointwiseDecay ν hN (hIR.selectedPointwiseDecay havg hN)
 
 /-- MMS comparison supplies the box-average bound in the clipped product estimate. -/
 theorem clippedProbeProductClustering_of_inverseScale (ν : CriticalState)

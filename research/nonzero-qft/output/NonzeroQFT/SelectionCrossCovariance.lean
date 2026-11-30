@@ -77,16 +77,15 @@ private theorem crossCovariance_le_of_site_bound (ν : CriticalState) (N : ℕ)
       exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card Finset.inter_subset_right))
         (mul_nonneg (Nat.cast_nonneg _) hC)
 
-/-- Uniform decay of the cross covariance of two compact smearings for every finite
-source cutoff and every sufficiently large real physical displacement. This is
-equation (2.6) of the clustering manuscript for compactly supported Schwartz tests. -/
-theorem absoluteCrossCovariance_le_of_boxAverage (ν : CriticalState) (m : HasBoxAverageBound ν)
-    (hIR : SelectionSlidingInfrared ν) {f g : RealTest}
+/-- A uniform pointwise kernel bound on the given mesh controls the cross covariance
+of two compact smearings for every finite source cutoff and large physical displacement. -/
+theorem absoluteCrossCovariance_le_of_pointwiseDecay (ν : CriticalState) {D : ℝ}
+    (hD : 0 < D) {f g : RealTest}
     (hf : HasCompactSupport (f : Point 2 → ℝ)) (hg : HasCompactSupport (g : Point 2 → ℝ)) :
-    ∃ C : ℝ, 0 < C ∧ ∃ R : ℝ, 0 < R ∧ ∀ N : ℕ, 32 ≤ N →
+    ∃ C : ℝ, 0 < C ∧ ∃ R : ℝ, 0 < R ∧ ∀ N : ℕ, 0 < N →
+      SelectionFarPointwiseBound ν D N →
       ∀ v : Point 2, R ≤ ‖v‖ → ∀ A B : Finset Site,
         absoluteCrossCovariance ν N f g v A B ≤ C / ‖v‖ := by
-  obtain ⟨D, hD, hkernel⟩ := selectionProbe_pointwise_decay_of_boxAverage m hIR
   obtain ⟨Cf, hCf, hF⟩ := exists_translated_lattice_support hf
   obtain ⟨Cg, hCg, hH⟩ := exists_translated_lattice_support hg
   obtain ⟨R, hR, hsep⟩ := exists_translated_lattice_separation hf hg
@@ -99,8 +98,7 @@ theorem absoluteCrossCovariance_le_of_boxAverage (ν : CriticalState) (m : HasBo
   have hg' (x : Point 2) : |g x| ≤ Gm :=
     (g.toBoundedContinuousFunction.norm_coe_le_norm x).trans (le_add_of_nonneg_right zero_le_one)
   refine ⟨Cf * Cg * (Fm * Gm) * (2 * D), by positivity, R, hR, ?_⟩
-  intro N hn v hv A B
-  have hN : 0 < N := by omega
+  intro N hN hkernel v hv A B
   have hnr : 0 < (N : ℝ) := Nat.cast_pos.mpr hN
   have hv₀ := hR.trans_le hv
   obtain ⟨F, hcountF, hzeroF⟩ := hF N hN 0
@@ -113,7 +111,7 @@ theorem absoluteCrossCovariance_le_of_boxAverage (ν : CriticalState) (m : HasBo
   refine (hs ?_).trans ?_
   · intro x _ y _ hx hy
     obtain ⟨hr, hfar⟩ := hsep N hN v hv x y hx hy
-    have hscale := hkernel N hn (y-x) hr
+    have hscale := hkernel (y-x) hr
     have hdist : 0 < (latticeRadius (y-x) : ℝ) / (N : ℝ) :=
       (half_pos hv₀).trans_le hfar
     have hdecay : D * a^6 / ((latticeRadius (y-x) : ℝ) / (N : ℝ)) ≤ 2 * D * a^6 / ‖v‖ := by
@@ -133,6 +131,18 @@ theorem absoluteCrossCovariance_le_of_boxAverage (ν : CriticalState) (m : HasBo
       _ = _ := by
         dsimp [c, a]
         field_simp [hnr.ne', hv₀.ne']
+
+/-- Uniform decay of the cross covariance of two compact smearings under the box
+average and sliding infrared bounds, as in equation (2.6) of the clustering manuscript. -/
+theorem absoluteCrossCovariance_le_of_boxAverage (ν : CriticalState) (m : HasBoxAverageBound ν)
+    (hIR : SelectionSlidingInfrared ν) {f g : RealTest}
+    (hf : HasCompactSupport (f : Point 2 → ℝ)) (hg : HasCompactSupport (g : Point 2 → ℝ)) :
+    ∃ C : ℝ, 0 < C ∧ ∃ R : ℝ, 0 < R ∧ ∀ N : ℕ, 32 ≤ N →
+      ∀ v : Point 2, R ≤ ‖v‖ → ∀ A B : Finset Site,
+        absoluteCrossCovariance ν N f g v A B ≤ C / ‖v‖ := by
+  obtain ⟨D, hD, hkernel⟩ := selectionProbe_pointwise_decay_of_boxAverage m hIR
+  obtain ⟨C, hC, R, hR, hcov⟩ := absoluteCrossCovariance_le_of_pointwiseDecay ν hD hf hg
+  exact ⟨C, hC, R, hR, fun N hn => hcov N (by omega) (hkernel N hn)⟩
 
 /-- The exact MMS comparison is one source of the required box average. -/
 theorem absoluteCrossCovariance_le_of_separation (ν : CriticalState) (m : SelectionMMS ν)

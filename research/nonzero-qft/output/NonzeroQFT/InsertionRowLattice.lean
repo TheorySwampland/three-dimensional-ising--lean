@@ -10,35 +10,36 @@ public import NonzeroQFT.SelectionTranslateSupport
 @[expose] public section
 namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 
+open Filter
+
 /-- The normalized two-site kernel, divided by the two cell volumes, is bounded by
-the sum of the inverse cube and the inverse of the physical separation. -/
-theorem CriticalState.exists_contactKernel_global_bound (ν : CriticalState)
-    (hIR : SelectionSlidingInfrared ν) :
-    ∃ A : ℝ, 0 < A ∧ ∀ N : ℕ, 32 ≤ N → ∀ x y : Site,
+the sum of the inverse cube and the inverse of the physical separation at each
+radius with the same far-distance bound. -/
+private theorem CriticalState.exists_contactKernel_global_bound_of_farPointwiseBound
+    (ν : CriticalState) {D : ℝ} (hD : 0 < D) :
+    ∃ A : ℝ, 0 < A ∧ ∀ N : ℕ, 0 < N → SelectionFarPointwiseBound ν D N → ∀ x y : Site,
       let d := dist (latticePoint (N : ℝ)⁻¹ x) (latticePoint (N : ℝ)⁻¹ y)
       0 < d → contactKernel ν N x y ≤ A * (d⁻¹ ^ 3 + d⁻¹) * ((N : ℝ)⁻¹)^6 := by
   obtain ⟨K, hK, havg⟩ := ν.boxAverageBound
   obtain ⟨B, hB, hvar⟩ := ν.exists_susceptibility_le_normalization_sq 1
-  obtain ⟨D, hD, hfar⟩ := selectionProbe_pointwise_decay_of_boxAverage ν.boxAverageBound hIR
   let A := max (K * B) D
   have hDA : D ≤ A := le_max_right _ _
   have hKBA : K * B ≤ A := le_max_left _ _
   have hA := hD.trans_le hDA
   refine ⟨A, hA, ?_⟩
-  intro N hN x y d hd
+  intro N hn_nat hfar x y d hd
   let n : ℝ := N
   let a := n⁻¹
   let z := y - x
   let r := latticeRadius z
   let c := ((normalization ν selectionProbe a)⁻¹ * a^3)^2
-  have hn_nat : 0 < N := by omega
   have hn : 0 < n := Nat.cast_pos.mpr hn_nat
   have hdist : (r : ℝ) / n = d := by
     rw [latticeRadius_div_eq_norm_sub, ← dist_eq_norm, dist_comm]
   change c * spinCorrelation ν z ≤ A * (d⁻¹ ^ 3 + d⁻¹) * a^6
   by_cases hlarge : N ≤ r
   · calc
-      _ ≤ D * a^6 / d := by simpa only [← hdist] using hfar N hN z hlarge
+      _ ≤ D * a^6 / d := by simpa only [← hdist] using hfar z hlarge
       _ = D * d⁻¹ * a^6 := by rw [div_eq_mul_inv]; ring
       _ ≤ A * (d⁻¹ ^ 3 + d⁻¹) * a^6 :=
         mul_le_mul_of_nonneg_right
@@ -71,5 +72,30 @@ theorem CriticalState.exists_contactKernel_global_bound (ν : CriticalState)
         mul_le_mul_of_nonneg_right
           (mul_le_mul hKBA (le_add_of_nonneg_right (by positivity)) (by positivity) hA.le)
           (by positivity)
+
+/-- The normalized two-site kernel, divided by the two cell volumes, is bounded by
+the sum of the inverse cube and the inverse of the physical separation. -/
+theorem CriticalState.exists_contactKernel_global_bound (ν : CriticalState)
+    (hIR : SelectionSlidingInfrared ν) :
+    ∃ A : ℝ, 0 < A ∧ ∀ N : ℕ, 32 ≤ N → ∀ x y : Site,
+      let d := dist (latticePoint (N : ℝ)⁻¹ x) (latticePoint (N : ℝ)⁻¹ y)
+      0 < d → contactKernel ν N x y ≤ A * (d⁻¹ ^ 3 + d⁻¹) * ((N : ℝ)⁻¹)^6 := by
+  obtain ⟨D, hD, hfar⟩ := selectionProbe_pointwise_decay_of_boxAverage ν.boxAverageBound hIR
+  obtain ⟨A, hA, hbound⟩ := ν.exists_contactKernel_global_bound_of_farPointwiseBound hD
+  refine ⟨A, hA, fun N hN => hbound N (by omega) ?_⟩
+  exact hfar N hN
+
+/-- The two-site kernel has the same envelope eventually along a sequence with
+uniform normalized decay beyond physical distance one. -/
+theorem CriticalState.exists_contactKernel_global_bound_of_pointwiseDecay (ν : CriticalState)
+    {N : ℕ → ℕ} (hN : Tendsto N atTop atTop) (hIR : SelectedPointwiseDecay ν N) :
+    ∃ A : ℝ, 0 < A ∧ ∀ᶠ j in atTop, ∀ x y : Site,
+      let d := dist (latticePoint (N j : ℝ)⁻¹ x) (latticePoint (N j : ℝ)⁻¹ y)
+      0 < d → contactKernel ν (N j) x y ≤ A * (d⁻¹ ^ 3 + d⁻¹) * ((N j : ℝ)⁻¹)^6 := by
+  obtain ⟨D, hD, hfar⟩ := hIR
+  obtain ⟨A, hA, hbound⟩ := ν.exists_contactKernel_global_bound_of_farPointwiseBound hD
+  refine ⟨A, hA, ?_⟩
+  filter_upwards [hN.eventually_ge_atTop 1, hfar] with j hj hfarj
+  exact hbound (N j) hj hfarj
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit

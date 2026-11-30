@@ -61,12 +61,14 @@ theorem SusceptibilityRecords.exists_jointMeasure_withDensity {ν : CriticalStat
         MeasureTheory.volume.withDensity (fun x => ENNReal.ofReal (separatedJointDensity ρ x)) = ρ :=
   hc.exists_jointMeasure_withDensity hle (isMesh_inverseScale hN hp) (hr.noDiagonalMass hN hp hle hc) n
 
-/-- With the relative infrared estimate and rotationally invariant compact real
-moments, the selected tangent satisfies every part of the pinned QFT predicate. -/
-theorem IsProbeTangent.isQFTTangent_of_rotation {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
-    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ) (hN : StrictMono N)
+/-- Cutoff clustering and rotationally invariant compact real moments suffice
+to reconstruct the QFT tangent along the same inverse mesh. -/
+theorem IsProbeTangent.isQFTTangent_of_clipped_cluster_and_rotation
+    {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
+    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ)
     (hp : ∀ j, 0 < N j) (hm : ProbeMomentsConverge ν selectionProbe (inverseScale N) μ)
-    (hpair : HasPositiveReflectedPairing μ) (hIR : SelectionSlidingInfrared ν)
+    (hpair : HasPositiveReflectedPairing μ)
+    (hclip : ClippedProbeProductClustering ν.val selectionProbe (inverseScale N))
     (hrot : ProperRotationMoments μ) : IsQFTTangent ν μ := by
   have hmag : ∀ᶠ j in atTop, IsMagnetizationAtMesh (inverseScale N j) :=
     Eventually.of_forall (fun j => isMagnetizationAtMesh (ht.1.1 j))
@@ -74,8 +76,18 @@ theorem IsProbeTangent.isQFTTangent_of_rotation {ν : CriticalState} {N : ℕ �
   refine ⟨⟨inverseScale N, z, ht.1, hz⟩, ?_, ?_, hpair⟩
   · exact hm.centered fun f => Eventually.of_forall fun j =>
       (probeFieldLaw_centered ν selectionProbe (ht.1.1 j) f).2
-  · exact ht.hasOSMoments_of_boxAverage_and_rotation hN.tendsto_atTop
+  · exact ht.hasOSMoments_of_clipped_cluster
       ((hasFreeBoxWickBound criticalBeta_nonneg).weightedCorrelationGrowth ν N hp)
-      hm ν.boxAverageBound hIR hrot
+      hm hclip hrot
+
+/-- With the relative infrared estimate and rotationally invariant compact real
+moments, the selected tangent satisfies every part of the pinned QFT predicate. -/
+theorem IsProbeTangent.isQFTTangent_of_rotation {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
+    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ) (hN : StrictMono N)
+    (hp : ∀ j, 0 < N j) (hm : ProbeMomentsConverge ν selectionProbe (inverseScale N) μ)
+    (hpair : HasPositiveReflectedPairing μ) (hIR : SelectionSlidingInfrared ν)
+    (hrot : ProperRotationMoments μ) : IsQFTTangent ν μ :=
+  ht.isQFTTangent_of_clipped_cluster_and_rotation hp hm hpair
+    (clippedProbeProductClustering_of_boxAverage ν ν.boxAverageBound hIR hN.tendsto_atTop) hrot
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit

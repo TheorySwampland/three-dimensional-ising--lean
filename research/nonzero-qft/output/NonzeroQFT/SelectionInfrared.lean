@@ -9,12 +9,24 @@ public import NonzeroQFT.SelectionVariance
 @[expose] public section
 namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 
+open Filter
+
 /-- Sliding-scale infrared bound at the fixed critical temperature, with its inverse
 temperature absorbed into the constant.
 [Aizenman–Duminil-Copin, Theorem 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6). -/
 def SelectionSlidingInfrared (ν : CriticalState) : Prop :=
   ∃ K : ℝ, 0 < K ∧ ∀ r k : ℕ, 0 < k → k ≤ r →
     boxSusceptibility ν r / (r : ℝ)^2 ≤ K * (boxSusceptibility ν k / (k : ℝ)^2)
+
+/-- The inverse-distance bound at one lattice radius in the units of the normalization probe. -/
+def SelectionFarPointwiseBound (ν : CriticalState) (D : ℝ) (N : ℕ) : Prop :=
+  ∀ z : Site, N ≤ latticeRadius z →
+    ((normalization ν.val selectionProbe ((N : ℝ)⁻¹))⁻¹ * ((N : ℝ)⁻¹)^3)^2 *
+      spinCorrelation ν z ≤ D * ((N : ℝ)⁻¹)^6 / ((latticeRadius z : ℝ) / (N : ℝ))
+
+/-- The uniform far-distance estimate eventually along the selected sequence. -/
+def SelectedPointwiseDecay (ν : CriticalState) (N : ℕ → ℕ) : Prop :=
+  ∃ D : ℝ, 0 < D ∧ ∀ᶠ j in atTop, SelectionFarPointwiseBound ν D (N j)
 
 /-- Beyond physical distance one, the normalized two-site contribution is bounded
 by the product of the cell volumes divided by the physical distance. -/
@@ -84,5 +96,14 @@ theorem selectionProbe_pointwise_decay {ν : CriticalState}
       ((normalization ν.val selectionProbe ((N : ℝ)⁻¹))⁻¹ * ((N : ℝ)⁻¹)^3)^2 *
         spinCorrelation ν z ≤ D * ((N : ℝ)⁻¹)^6 / ((latticeRadius z : ℝ) / (N : ℝ)) :=
   selectionProbe_pointwise_decay_of_boxAverage (m.boxAverage ν.spinCorrelation_nonneg) hIR
+
+/-- The sliding-scale estimate supplies the selected estimate along any diverging sequence. -/
+theorem SelectionSlidingInfrared.selectedPointwiseDecay {ν : CriticalState} {N : ℕ → ℕ}
+    (hIR : SelectionSlidingInfrared ν) (hbox : HasBoxAverageBound ν) (hN : Tendsto N atTop atTop) :
+    SelectedPointwiseDecay ν N := by
+  obtain ⟨D, hD, hdecay⟩ := selectionProbe_pointwise_decay_of_boxAverage hbox hIR
+  refine ⟨D, hD, ?_⟩
+  filter_upwards [hN.eventually (eventually_ge_atTop (32 : ℕ))] with j hj
+  exact hdecay (N j) hj
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
