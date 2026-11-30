@@ -30,9 +30,14 @@ def HasSeparatedAngularGrowth (K : CorrelationKernel) : Prop :=
 
 /-- Entire angular rigidity on a dense family extends by continuity to every separated
 configuration in the given plane. -/
-theorem HasSeparatedAngularGrowth.density_planeRotation_invariant
-    {K : CorrelationKernel} (h : HasSeparatedAngularGrowth K)
-    {n : ℕ} (hn : 0 < n) (he : Even n) (i j : Fin 3) (hij : i ≠ j)
+theorem density_planeRotation_invariant_of_orbit
+    {K : CorrelationKernel} {n : ℕ} (i j : Fin 3) (hij : i ≠ j)
+    (good : Set (Config 2 n)) (hsub : good ⊆ {x | Injective x})
+    (hdense : {x | Injective x} ⊆ closure good)
+    (hg : ∀ x ∈ good, ∃ (F : ℂ → ℂ) (C : ℝ), 0 ≤ C ∧ Differentiable ℂ F ∧
+      (∀ t : ℝ, F (t : ℂ) =
+        (K n (rotationConfigEquiv (planeRotation i j t) (planeRotation_orthogonal hij t) x) : ℂ)) ∧
+      (∀ z, ‖F z‖ ≤ C * (1 + |z.im|) * Real.exp (3 * |z.im|)))
     (hcontinuous : ContinuousOn (K n) {x | Injective x})
     (hquarter : ∀ x : Config 2 n, Injective x →
       K n (rotationConfigEquiv (planeRotation i j (Real.pi / 2))
@@ -43,7 +48,6 @@ theorem HasSeparatedAngularGrowth.density_planeRotation_invariant
   let R (t : ℝ) := rotationConfigEquiv (n := n) (planeRotation i j t) (planeRotation_orthogonal hij t)
   have hsep (t : ℝ) {y : Config 2 n} (hy : Injective y) : Injective (R t y) :=
     (rotationPointEquiv (planeRotation i j t) (planeRotation_orthogonal hij t)).injective.comp hy
-  obtain ⟨good, hsub, hdense, hg⟩ := h n hn he i j hij
   have hconst : EqOn (K n ∘ R θ) (K n) good := by
     intro y hy
     obtain ⟨F, C, hC, hF, hreal, hbound⟩ := hg y hy
@@ -68,6 +72,21 @@ theorem HasSeparatedAngularGrowth.density_planeRotation_invariant
   have hcR : ContinuousOn (K n ∘ R θ) {y | Injective y} :=
     hcontinuous.comp (R θ).continuous.continuousOn (fun y hy => hsep θ hy)
   exact (hconst.of_subset_closure hcR hcontinuous hsub hdense) hx
+
+/-- Apply the fixed-order angular rigidity theorem to a kernel having angular profiles
+at every positive even order. -/
+theorem HasSeparatedAngularGrowth.density_planeRotation_invariant
+    {K : CorrelationKernel} (h : HasSeparatedAngularGrowth K)
+    {n : ℕ} (hn : 0 < n) (he : Even n) (i j : Fin 3) (hij : i ≠ j)
+    (hcontinuous : ContinuousOn (K n) {x | Injective x})
+    (hquarter : ∀ x : Config 2 n, Injective x →
+      K n (rotationConfigEquiv (planeRotation i j (Real.pi / 2))
+        (planeRotation_orthogonal hij (Real.pi / 2)) x) = K n x)
+    (θ : ℝ) (x : Config 2 n) (hx : Injective x) :
+    K n (rotationConfigEquiv (planeRotation i j θ) (planeRotation_orthogonal hij θ) x) =
+      K n x := by
+  obtain ⟨good, hsub, hdense, hg⟩ := h n hn he i j hij
+  exact density_planeRotation_invariant_of_orbit i j hij good hsub hdense hg hcontinuous hquarter θ x hx
 
 /-- Exact lattice quarter-turn symmetry fixes the continuous density off the diagonals.
 Angular rigidity supplies all angles there, and Lebesgue change of variables transfers

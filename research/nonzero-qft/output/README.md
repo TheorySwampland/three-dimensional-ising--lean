@@ -24,7 +24,7 @@
 |---|---|
 | 临界气泡和发散 | G(x)² 在三维整数格点上不可和。文献使用易感率临界点，和题面正边界自发磁化阈值的对应依据锐性定理。[Duminil-Copin–Panis，定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
 | 跨尺度红外界 | 存在常数 C，使正整数 k ≤ r 满足 χ(r)/r² ≤ C χ(k)/k²。该估计用于空间聚类。[Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
-| 分离点的角向解析估计 | 对所选切向场律的规范矩密度、任一正偶数阶及坐标平面内的固定角 θ，几乎每个构形上的角轨道在 0、θ、全部有理角及其与 π/2 的和处，都与同一个整函数 F 一致。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[规范密度条件](NonzeroQFT/RegularityAngular.lean) · [精确插值](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
+| 分离点的角向解析估计 | 对所选切向场律的规范矩密度，从二阶开始，每当上一偶数阶在分离构形上旋转不变，下一偶数阶在泛型构形的每个实角附近就存在竖直条带内的全纯函数 F。它在实轴上等于旋转后的矩密度。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[角向归纳条件及其等价性](NonzeroQFT/AngularHigher.lean) · [精确插值](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
 
 联合矩的可测密度已在 Lean 中构造出来。它在分离紧区域局部本质有界。所选记录还排除了碰撞集上的奇异质量。角向条件在更换几乎处处相等的密度代表后保持成立。手稿使用分离点连续代表与稠密构形上的估计，工程证明了这套条件蕴含表中较弱的插值条件。[JointMeasureDensity](NonzeroQFT/JointMeasureDensity.lean) · [ContactMeasure](NonzeroQFT/ContactMeasure.lean) · [AngularAEComparison](NonzeroQFT/AngularAEComparison.lean)
 
@@ -35,7 +35,7 @@
 
 对实际切向场的紧支撑多项式，工程已构造带正确反射指标的正矩阵联合谱测度，统一表示所有正时间和横向实位移。Yukawa 正则化对应能量动量空间的正壳卷积。对角坐标的两个 Fourier 分支满足 (A9) 时，可用移线、Plancherel 和 Fourier 反演得到共同全纯楔形域；其圆盘截面跨过虚轴可排除相应低能谱质量。[SpectralPacketNativeFrame](NonzeroQFT/SpectralPacketNativeFrame.lean) · [SpectralYukawaFiberFourier](NonzeroQFT/SpectralYukawaFiberFourier.lean) · [SpectralWedge](NonzeroQFT/SpectralWedge.lean) · [SpectralJumpPolarizationTrace](NonzeroQFT/SpectralJumpPolarizationTrace.lean)
 
-两条坐标谱界一旦对实际谱测度成立，就给出管域中的联合全纯收缩。仍须完成各原生方向的 Fourier 实迹匹配，以及真实多点场的插入与截止估计，再接入已证明的矩形边界传播与角条带粘合。[SpectralTubeIntegral](NonzeroQFT/SpectralTubeIntegral.lean) · [AngularRectangle](NonzeroQFT/AngularRectangle.lean) · [AngularStripTrace](NonzeroQFT/AngularStripTrace.lean)
+实际正时间紧支撑多项式的零延迟谱已满足两条坐标谱界，因而反射关联具有 (A17) 全纯收缩估计。工程已证明所有阶在每个分离构形上的联合实解析性、同一多项式 OS 空间上平移算子的全纯性，以及真实二点密度在所有坐标平面旋转下的逐点不变性。光滑化点插入链具有定量矩上界。高阶旋转尚需在同一 OS 空间构造并识别有序簇向量、点插入及其谱截止。利用这些对象的实端点尾界，可以控制仅含两个截止算子的角向矩阵元。[实际场的谱锥](NonzeroQFT/SpectralJumpPacketCone.lean) · [分离解析性](NonzeroQFT/RegularitySeparated.lean) · [二点旋转定理](NonzeroQFT/TwoPointTubeRotation.lean) · [插入链估计](NonzeroQFT/InsertionBound.lean) · [角向矩阵元](NonzeroQFT/AngularInsertion.lean)
 
 ## 核验
 

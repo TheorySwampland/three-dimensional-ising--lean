@@ -1,6 +1,6 @@
 module
 
-public import NonzeroQFT.RegularityAngular
+public import NonzeroQFT.AngularHigher
 
 /-! Proposition A at the pinned comparator revision, conditional on three sourced estimates. -/
 
@@ -26,11 +26,11 @@ theorem selectedAngularEstimate_iff_mollified (ν : CriticalState) :
 
 /-- Some critical magnetization subsequence reconstructs a nonzero scalar QFT.
 The explicit inputs are critical bubble divergence, the sliding-scale infrared
-inequality, and angular regularity of separated even moments on the selected records. -/
+inequality, and the angular insertion induction step from order two onward. -/
 theorem exists_nonzero_qft_limit
     (hbubble : ∀ ν : CriticalState, ¬ Summable (fun x : Site => spinCorrelation ν x ^ 2))
     (hinfrared : ∀ ν : CriticalState, SelectionSlidingInfrared ν)
-    (hangular : ∀ ν : CriticalState, SelectedMollifiedAngularEstimate ν) :
+    (hangular : ∀ ν : CriticalState, SelectedHigherAngularEstimate ν) :
     ∃ (ν : CriticalState) (μ : FieldLaw), IsQFTTangent ν μ := by
   obtain ⟨ν⟩ := criticalState_nonempty
   obtain ⟨N, μ, hN, hp, ht, hm, hpair, hr⟩ := ν.exists_reflected_probeTangent (hbubble ν)
@@ -39,7 +39,7 @@ theorem exists_nonzero_qft_limit
   let : l.NeBot := hne
   have hjoint : CutoffJointConvergenceAlong ν selectionProbe (inverseScale N) M l := hc
   have hd := hjoint.hasMeasurableSeparatedDensity_orderedMollifiedDensity hle ht
-  have hg := hangular ν N hN hp hr μ ht hpair
+  have hg := (hangular ν).mollified N hN hp hr μ ht hpair
   have hsep : SeparatedRotationInvariant M :=
     hg.rotation_invariant_on_separated_tests hd hjoint ht.1.1
   have hrep := hjoint.representsFieldMoments hle
