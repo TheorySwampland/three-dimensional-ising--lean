@@ -24,18 +24,22 @@
 |---|---|
 | 临界气泡和发散 | G(x)² 在三维整数格点上不可和。文献使用易感率临界点，和题面正边界自发磁化阈值的对应依据锐性定理。[Duminil-Copin–Panis，定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
 | 跨尺度红外界 | 存在常数 C，使正整数 k ≤ r 满足 χ(r)/r² ≤ C χ(k)/k²。该估计用于空间聚类。[Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
-| 分离点的角向解析估计 | 对实际联合矩的可测密度、任一正偶数阶及坐标平面内的固定角 θ，几乎每个构形上的角轨道在 0、θ、全部有理角及其与 π/2 的和处，都与同一个整函数 F 一致。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[精确插值条件](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
+| 分离点的角向解析估计 | 对所选切向场律的规范矩密度、任一正偶数阶及坐标平面内的固定角 θ，几乎每个构形上的角轨道在 0、θ、全部有理角及其与 π/2 的和处，都与同一个整函数 F 一致。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[规范密度条件](NonzeroQFT/RegularityAngular.lean) · [精确插值](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
 
 联合矩的可测密度已在 Lean 中构造出来。它在分离紧区域局部本质有界。所选记录还排除了碰撞集上的奇异质量。角向条件在更换几乎处处相等的密度代表后保持成立。手稿使用分离点连续代表与稠密构形上的估计，工程证明了这套条件蕴含表中较弱的插值条件。[JointMeasureDensity](NonzeroQFT/JointMeasureDensity.lean) · [ContactMeasure](NonzeroQFT/ContactMeasure.lean) · [AngularAEComparison](NonzeroQFT/AngularAEComparison.lean)
 
 
 ## 角向估计的进度
 
-实际极限场的原生镜面反射正性已给出正能量测度和半平面内的法向平移延拓。当反射端点保持分离时，半平面和界对各支撑内所有单位质量光滑化函数一致。另一方面，局部竖条带的全纯延拓若具有手稿增长界，则可按真实角轨道粘合。中间仍需构造真实多点场的局部复角延拓，并验证两次中间插入的谱截止边界估计。[HankelMollification](NonzeroQFT/HankelMollification.lean) · [AngularRectangle](NonzeroQFT/AngularRectangle.lean) · [AngularStripTrace](NonzeroQFT/AngularStripTrace.lean)
+在坐标投影均无重合的开满测集上，规范密度是光滑化矩在全部正半径趋零时的极限，并且局部 Lipschitz。严格切割两簇后，整体平移一簇给出有界的半平面全纯延拓。[Regularity](NonzeroQFT/Regularity.lean)
+
+对实际切向场的紧支撑多项式，工程已构造带正确反射指标的正矩阵联合谱测度，统一表示所有正时间和横向实位移。Yukawa 正则化对应能量动量空间的正壳卷积。对角坐标的两个 Fourier 分支满足 (A9) 时，可用移线、Plancherel 和 Fourier 反演得到共同全纯楔形域；其圆盘截面跨过虚轴可排除相应低能谱质量。[SpectralPacketNativeFrame](NonzeroQFT/SpectralPacketNativeFrame.lean) · [SpectralYukawaFiberFourier](NonzeroQFT/SpectralYukawaFiberFourier.lean) · [SpectralWedge](NonzeroQFT/SpectralWedge.lean) · [SpectralJumpPolarizationTrace](NonzeroQFT/SpectralJumpPolarizationTrace.lean)
+
+两条坐标谱界一旦对实际谱测度成立，就给出管域中的联合全纯收缩。仍须完成各原生方向的 Fourier 实迹匹配，以及真实多点场的插入与截止估计，再接入已证明的矩形边界传播与角条带粘合。[SpectralTubeIntegral](NonzeroQFT/SpectralTubeIntegral.lean) · [AngularRectangle](NonzeroQFT/AngularRectangle.lean) · [AngularStripTrace](NonzeroQFT/AngularStripTrace.lean)
 
 ## 核验
 
-从本目录运行以下命令。依赖恢复、版本和本地缓存用法见[构建说明](SETUP.md)。移植的 Hermite 源码附有[来源](vendor/gaussian-field/ORIGIN)和[许可证](vendor/gaussian-field/LICENSE)。
+从本目录运行以下命令。依赖恢复、版本和本地缓存用法见[构建说明](SETUP.md)。工程保留了移植源码的版本和许可。[Hermite 源码](vendor/gaussian-field/ORIGIN) · [Bochner 定理](vendor/bochner/ORIGIN) · [OSforGFF 的标量 Laplace 积分](NonzeroQFT/SpectralYukawaLaplace.lean) · [OSforGFF 许可证](vendor/osforgff/LICENSE)
 
 ```sh
 lake build

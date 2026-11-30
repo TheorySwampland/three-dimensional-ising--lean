@@ -1,7 +1,6 @@
 module
 
-public import NonzeroQFT.AngularAEComparison
-public import NonzeroQFT.SelectedLimit
+public import NonzeroQFT.RegularityAngular
 
 /-! Proposition A at the pinned comparator revision, conditional on three sourced estimates. -/
 
@@ -21,13 +20,17 @@ def SelectedAngularEstimate (ν : CriticalState) : Prop :=
       CutoffJointConvergenceAlong ν selectionProbe (inverseScale N) M l →
       ∀ K : CorrelationKernel, HasMeasurableSeparatedDensity M K → HasAEAngularGrowth K
 
+theorem selectedAngularEstimate_iff_mollified (ν : CriticalState) :
+    SelectedAngularEstimate ν ↔ SelectedMollifiedAngularEstimate ν :=
+  (selectedMollifiedAngularEstimate_iff ν).symm
+
 /-- Some critical magnetization subsequence reconstructs a nonzero scalar QFT.
 The explicit inputs are critical bubble divergence, the sliding-scale infrared
 inequality, and angular regularity of separated even moments on the selected records. -/
 theorem exists_nonzero_qft_limit
     (hbubble : ∀ ν : CriticalState, ¬ Summable (fun x : Site => spinCorrelation ν x ^ 2))
     (hinfrared : ∀ ν : CriticalState, SelectionSlidingInfrared ν)
-    (hangular : ∀ ν : CriticalState, SelectedAngularEstimate ν) :
+    (hangular : ∀ ν : CriticalState, SelectedMollifiedAngularEstimate ν) :
     ∃ (ν : CriticalState) (μ : FieldLaw), IsQFTTangent ν μ := by
   obtain ⟨ν⟩ := criticalState_nonempty
   obtain ⟨N, μ, hN, hp, ht, hm, hpair, hr⟩ := ν.exists_reflected_probeTangent (hbubble ν)
@@ -35,8 +38,8 @@ theorem exists_nonzero_qft_limit
   obtain ⟨l, hne, hle, M, hc⟩ := exists_ultrafilter_cutoffJointConvergence ht.1.1 hw
   let : l.NeBot := hne
   have hjoint : CutoffJointConvergenceAlong ν selectionProbe (inverseScale N) M l := hc
-  obtain ⟨K, hd⟩ := hjoint.exists_measurableSeparatedDensity hle ht.1
-  have hg := hangular ν N hN hp hr μ ht hpair l M hle hjoint K hd
+  have hd := hjoint.hasMeasurableSeparatedDensity_orderedMollifiedDensity hle ht
+  have hg := hangular ν N hN hp hr μ ht hpair
   have hsep : SeparatedRotationInvariant M :=
     hg.rotation_invariant_on_separated_tests hd hjoint ht.1.1
   have hrep := hjoint.representsFieldMoments hle
