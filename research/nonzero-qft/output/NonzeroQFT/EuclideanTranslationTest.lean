@@ -60,7 +60,8 @@ private theorem shift_seminorm_bound {E : Type*} [NormedAddCommGroup E] [NormedS
   field_simp
   exact le_rfl
 
-private theorem continuous_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Translating a fixed complex Schwartz function is continuous in the translation vector. -/
+theorem continuous_schwartz_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : SchwartzMap E ℂ) : Continuous (fun h : E => f.compSubConstCLM ℝ h) := by
   have hzero : Tendsto (fun h : E => f.compSubConstCLM ℝ h) (𝓝 0) (𝓝 f) := by
     rw [(schwartz_withSeminorms ℝ E ℂ).tendsto_nhds]
@@ -86,7 +87,7 @@ private theorem continuous_shift {E : Type*} [NormedAddCommGroup E] [NormedSpace
 full Schwartz topology, including its weighted derivative seminorms. -/
 theorem continuous_translateTest {n : ℕ} (f : Test 2 n) :
     Continuous (fun u : Point 2 => translateTest u f) :=
-  (continuous_shift f).comp (continuous_pi fun _ => continuous_neg)
+  (continuous_schwartz_shift f).comp (continuous_pi fun _ => continuous_neg)
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end
