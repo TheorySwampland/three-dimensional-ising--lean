@@ -44,7 +44,7 @@ private theorem contactKernel_row_le (ν : CriticalState) (N m : ℕ) (x : Site)
     (by intro z hz; obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hz; exact hm y hy)
     (fun z _ _ => ν.spinCorrelation_nonneg z)
 
-private theorem contactKernel_susceptibility_bound {ν : CriticalState} {N m : ℕ} (hN : 0 < N)
+theorem contactKernel_susceptibility_bound {ν : CriticalState} {N m : ℕ} (hN : 0 < N)
     {C : ℝ} (h : ((N : ℝ)⁻¹)^3 * boxSusceptibility ν m ≤
       C * (normalization ν selectionProbe (N : ℝ)⁻¹)^2) :
     ((normalization ν selectionProbe (N : ℝ)⁻¹)⁻¹ * ((N : ℝ)⁻¹)^3)^2 *
