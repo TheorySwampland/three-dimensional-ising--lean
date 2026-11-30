@@ -90,7 +90,8 @@ theorem IsFreeBoundaryState.measureReal_cylinder_relabel {β : ℝ}
     ((hν sites p).congr (fun r => (boxCylinderProbability_relabel β r e (he r) (hw r) sites p).symm))
 
 
-private theorem localSpin_boxConfigEquiv {r : ℕ} (e : Site ≃ Site)
+/-- Evaluating a relabeled configuration is equivalent to relabeling the site of evaluation. -/
+theorem localSpin_boxConfigEquiv {r : ℕ} (e : Site ≃ Site)
     (he : ∀ x, e x ∈ box r ↔ x ∈ box r) (σ : BoxConfig r) (x : Site) :
     localSpin .free (boxConfigEquiv e he σ) x = localSpin .free σ (e x) := by
   by_cases hx : x ∈ box r
@@ -298,16 +299,16 @@ private theorem CriticalState.spinCorrelation_relabel_free (ν : CriticalState)
   spinCorrelation_relabel ν e h0 (ν.property.measureReal_cylinder_relabel e he hw) x
 
 /-- Exchange the zeroth and `i`th coordinates of a lattice site. -/
-private def swapSite (i : Fin 3) : Site ≃ Site where
+def swapSite (i : Fin 3) : Site ≃ Site where
   toFun x j := x (Equiv.swap 0 i j)
   invFun x j := x (Equiv.swap 0 i j)
   left_inv x := funext fun j => by simp
   right_inv x := funext fun j => by simp
 
-@[simp] private theorem swapSite_apply (i : Fin 3) (x : Site) (j : Fin 3) :
+@[simp] theorem swapSite_apply (i : Fin 3) (x : Site) (j : Fin 3) :
     swapSite i x j = x (Equiv.swap 0 i j) := rfl
 
-@[simp] private theorem swapSite_mem_box (i : Fin 3) (r : ℕ) (x : Site) :
+@[simp] theorem swapSite_mem_box (i : Fin 3) (r : ℕ) (x : Site) :
     swapSite i x ∈ box r ↔ x ∈ box r := by
   simp only [box, Fintype.mem_piFinset, swapSite_apply]
   constructor
@@ -334,7 +335,7 @@ private def swapSite (i : Fin 3) : Site ≃ Site where
   rfl
 
 /-- Negate the specified coordinate of a lattice site. -/
-private def reflectSite (i : Fin 3) : Site ≃ Site where
+def reflectSite (i : Fin 3) : Site ≃ Site where
   toFun x := Function.update x i (-x i)
   invFun x := Function.update x i (-x i)
   left_inv x := by
@@ -352,7 +353,10 @@ private def reflectSite (i : Fin 3) : Site ≃ Site where
   ext j
   by_cases h : j = i <;> simp [reflectSite, h]
 
-private theorem reflectSite_mem_box_iff (i : Fin 3) (r : ℕ) (x : Site) :
+theorem reflectSite_apply (i : Fin 3) (x : Site) :
+    reflectSite i x = Function.update x i (-x i) := rfl
+
+theorem reflectSite_mem_box_iff (i : Fin 3) (r : ℕ) (x : Site) :
     reflectSite i x ∈ box r ↔ x ∈ box r := by
   simp only [box, Fintype.mem_piFinset, Finset.mem_Icc]
   constructor <;> intro h j <;> specialize h j <;> by_cases hj : j = i
@@ -385,30 +389,36 @@ private theorem reflectSite_sub_single_self (i : Fin 3) (x : Site) :
   by_cases hk : k = i <;> simp [reflectSite, hk]
   omega
 
-/-- Exchanging the time coordinate with any coordinate preserves the critical two-point function. -/
-theorem CriticalState.spinCorrelation_swap (ν : CriticalState) (x : Site) (i : Fin 3) :
-    spinCorrelation ν (fun j => x (Equiv.swap 0 i j)) = spinCorrelation ν x := by
-  change spinCorrelation ν (swapSite i x) = spinCorrelation ν x
-  refine ν.spinCorrelation_relabel_free (swapSite i) (swapSite_zero i) (swapSite_mem_box i) ?_ x
-  intro r σ
-  exact weight_eq_of_neighborPerm (swapSite i) (Equiv.swap 0 i)
+/-- Exchanging two axes preserves the free-box Gibbs weight. -/
+theorem weight_swapSite (i : Fin 3) (r : ℕ) (β : ℝ) (σ : BoxConfig r) :
+    weight β .free (boxConfigEquiv (swapSite i) (swapSite_mem_box i r) σ) = weight β .free σ :=
+  weight_eq_of_neighborPerm (swapSite i) (Equiv.swap 0 i)
     (fun y j => Or.inl ⟨swapSite_add_single i y j, swapSite_sub_single i y j⟩)
-    (swapSite_mem_box i r) criticalBeta σ
+    (swapSite_mem_box i r) β σ
 
-/-- Negating any coordinate preserves the critical two-point function. -/
-theorem CriticalState.spinCorrelation_reflect (ν : CriticalState) (x : Site) (i : Fin 3) :
-    spinCorrelation ν (Function.update x i (-x i)) = spinCorrelation ν x := by
-  change spinCorrelation ν (reflectSite i x) = spinCorrelation ν x
-  refine ν.spinCorrelation_relabel_free (reflectSite i) (reflectSite_zero i)
-    (reflectSite_mem_box_iff i) ?_ x
-  intro r σ
+/-- Negating one coordinate preserves the free-box Gibbs weight. -/
+theorem weight_reflectSite (i : Fin 3) (r : ℕ) (β : ℝ) (σ : BoxConfig r) :
+    weight β .free (boxConfigEquiv (reflectSite i) (reflectSite_mem_box_iff i r) σ) =
+      weight β .free σ := by
   refine weight_eq_of_neighborPerm (reflectSite i) (Equiv.refl (Fin 3)) ?_
-    (reflectSite_mem_box_iff i r) criticalBeta σ
+    (reflectSite_mem_box_iff i r) β σ
   intro y j
   by_cases hji : j = i
   · subst j
     exact Or.inr ⟨reflectSite_add_single_self i y, reflectSite_sub_single_self i y⟩
   · exact Or.inl ⟨reflectSite_add_single_of_ne i j hji y, reflectSite_sub_single_of_ne i j hji y⟩
+
+/-- Exchanging the time coordinate with any coordinate preserves the critical two-point function. -/
+theorem CriticalState.spinCorrelation_swap (ν : CriticalState) (x : Site) (i : Fin 3) :
+    spinCorrelation ν (fun j => x (Equiv.swap 0 i j)) = spinCorrelation ν x :=
+  ν.spinCorrelation_relabel_free (swapSite i) (swapSite_zero i) (swapSite_mem_box i)
+    (fun r => weight_swapSite i r criticalBeta) x
+
+/-- Negating any coordinate preserves the critical two-point function. -/
+theorem CriticalState.spinCorrelation_reflect (ν : CriticalState) (x : Site) (i : Fin 3) :
+    spinCorrelation ν (Function.update x i (-x i)) = spinCorrelation ν x :=
+  ν.spinCorrelation_relabel_free (reflectSite i) (reflectSite_zero i) (reflectSite_mem_box_iff i)
+    (fun r => weight_reflectSite i r criticalBeta) x
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end
