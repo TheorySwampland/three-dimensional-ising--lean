@@ -1,8 +1,7 @@
 module
 
-public import ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Lattice
+public import NonzeroQFT.TorusBoxConditionalInjectivity
 public import NonzeroQFT.TorusZeroMode
-public import Mathlib.Data.ZMod.Basic
 
 /-! The exceptional vertices for the periodic Ising two-point bound are the
 image of a fixed lattice cube. Its cardinality is uniformly bounded even before
@@ -18,8 +17,7 @@ open scoped Topology BigOperators
 abbrev dyadicBoxTorus (k : ℕ) := Fin 3 → ZMod (2 ^ (k + 2))
 
 /-- Reduce the spatial coordinates modulo the side length of the torus. -/
-def intoDyadicBoxTorus (k : ℕ) (x : Site) : dyadicBoxTorus k :=
-  fun i => (x i : ZMod (2 ^ (k + 2)))
+abbrev intoDyadicBoxTorus (k : ℕ) (x : Site) : dyadicBoxTorus k := torusBoxMap k x
 
 theorem tendsto_dyadicBoxTorus_card :
     Tendsto (fun k => Fintype.card (dyadicBoxTorus k)) atTop atTop := by
