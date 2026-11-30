@@ -22,6 +22,14 @@
 * [InsertionActual](../output/NonzeroQFT/InsertionActual.lean)由跨尺度红外界、真实场的 Wick 界和有序插入链构造自伴点插入。其在分离实点簇上的谱截止尾界对间距、中心位置及光滑化一致。[OrderedProductActual](../output/NonzeroQFT/OrderedProductActual.lean)在完整有序复管域中构造 Hilbert 值簇向量；实轴上的值是原来的点簇。
 * [AngularMiddleActual](../output/NonzeroQFT/AngularMiddleActual.lean)从低一偶数阶的逐点旋转不变性控制两个端点的范数，接入三个复平移和两个中间谱截止的真实矩阵元，证明手稿 (A50) 的增长界。[AngularInduction](../output/NonzeroQFT/AngularInduction.lean)完成阶数归纳。[AngularAELimit](../output/NonzeroQFT/AngularAELimit.lean)利用四分之一转周期得到每个固定旋转的几乎处处不变性。[ContactMeasure](../output/NonzeroQFT/ContactMeasure.lean)与[ContactRotation](../output/NonzeroQFT/ContactRotation.lean)将结论推广到碰撞集在内的完整分布。整条角向证明已接入命题 A。
 
+## 仅需单尺度估计的另一条证明
+
+[BalancedLimit](../output/NonzeroQFT/BalancedLimit.lean)已证明，对给定临界自由态，若盒易感率在大半径至少线性增长，并在所有正整数半径至多二次增长，则该态有题面要求的非零 QFT 切向场。
+
+* 在整数半径上同时选取两种比例。已选半径 $N$ 对所有较小尺度满足 $χ(r)/χ(N)≤\sqrt{r/N}$，对所有较大尺度满足 $χ(r)/r^2≤2χ(N)/N^2$。研究小尺度时使用 $χ(r)^2/r$ 的历史最大值，研究大尺度时使用尾部 $χ(r)/r^2$ 的近似上确界。[选尺度](../output/NonzeroQFT/BalancedScale.lean)
+* 前一个界使半径减半后的盒至多承载四分之三的质量，并使碰撞邻域中的质量趋零。后一个界在所选网格上给出大距离的逆距离估计。抽取强对偶上的收敛子列后，选择性质仍成立，足以验证聚类、实点插入链的谱尾和全部阶旋转。[共同子列](../output/NonzeroQFT/BalancedContact.lean) · [大距离估计](../output/NonzeroQFT/BalancedInfrared.lean) · [旋转](../output/NonzeroQFT/BalancedRotation.lean)
+* 当前三维模型若满足 $c/r^2≤G(x)≤C/r$（$r$ 为非零位移的最大坐标绝对值），在立方壳上求和就得到所需两个单尺度界。Atlas 的 `StatMech.FrontierA.criticalIsingTwoPoint_powerBounds` 已给出该形式的估计。应用于本工程需在固定工具链上编译其依赖，并识别有限盒 Gibbs 权重、自由态二点极限及正边界临界温度。[单尺度结论](../output/NonzeroQFT/BalancedSusceptibility.lean) · [Atlas 源码](https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/Atlas/StatisticalMechanics/Code/FrontierA/IsingCriticalPowerBounds.lean)
+
 ## 尚待形式化的格点输入
 
 主定理只保留临界气泡和发散与跨尺度红外界这两个已发表输入。二者的精确量词、文献及题面临界点约定见[交付说明](../output/README.md)。

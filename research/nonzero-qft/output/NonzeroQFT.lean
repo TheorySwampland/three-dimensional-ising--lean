@@ -12,3 +12,4 @@ public import NonzeroQFT.InsertionTail
 public import NonzeroQFT.AngularEndpoint
 public import NonzeroQFT.AngularInsertionHeight
 public import NonzeroQFT.OrderedTubePropagation
+public import NonzeroQFT.BalancedLimit

@@ -27,6 +27,8 @@
 
 工程另证，Duminil-Copin–Panis 定理 1.3 的轴向下界只要在任意大的距离上成立，就推出所需气泡和发散。对红外界，Lean 已将问题归约到统一常数的次临界估计，并通过有限盒相关函数关于逆温度的单调性及连续性趋近临界自由态。[轴向下界归约](NonzeroQFT/PublishedBubble.lean) · [临界极限](NonzeroQFT/PublishedInfrared.lean)
 
+另有一条已核验的充分条件。对同一个临界自由态，只要 $cn≤χ(n)≤Cn^2$（下界允许从某个半径起成立），便可选取同时控制所有较小尺度和较大尺度的半径序列。三维点态界 $c/r^2≤G(x)≤C/r$ 通过对立方壳求和满足该条件。两条证明的结论使用相同的题面定义。[选尺度](NonzeroQFT/BalancedScale.lean) · [由单尺度界推出命题 A](NonzeroQFT/BalancedLimit.lean)
+
 ## 全部阶的旋转
 
 1. 对紧支撑测试多项式的有限立方轨道，原生镜面反射正性给出正矩阵联合谱测度。将关联乘以 Yukawa 核后，横向 Fourier 变换由正壳卷积的能量纤维表示。两条对角轴上的全纯分支延拓到共同的复楔形域；对角截面包含一个完整圆盘。跨虚轴的两侧取同一解析值，从而排除低于横向动量的谱质量。去掉正则化和时间延迟，得到 $H\ge |P_1|,H\ge |P_2|$，并在同一多项式 OS 空间上构造前向复管域内的全纯收缩半群。[谱测度](NonzeroQFT/SpectralPacketNativeFrame.lean) · [Fourier 楔形域](NonzeroQFT/SpectralWedge.lean) · [实际场的谱锥](NonzeroQFT/SpectralJumpPacketCone.lean) · [平移半群](NonzeroQFT/TranslationOperator.lean)
