@@ -8,22 +8,26 @@
 
 ## 证明
 
-* 将盒 Gibbs 权重写成自旋乘积的指数，证明有限铁磁图上的 Griffiths 不等式。盒自旋矩随体积单调，有限柱集由自旋乘积展开，因此自由盒测度有唯一热力学极限。固定时间零层后，两半盒的权重分解，反射型成为半盒期望的模方；反射正性通过自由盒弱极限传递给格点场。[GriffithsBox](NonzeroQFT/GriffithsBox.lean) · [FreeState](NonzeroQFT/FreeState.lean) · [ReflectionBox](NonzeroQFT/ReflectionBox.lean)
+* 将盒 Gibbs 权重写成自旋乘积的指数，证明有限铁磁图上的 Griffiths 不等式。盒自旋矩随体积单调，有限柱集由自旋乘积展开，因此自由盒测度有唯一热力学极限。固定时间零层后，两半盒的权重分解，反射型成为半盒期望的模方。反射正性通过自由盒弱极限传递给格点场。[GriffithsBox](NonzeroQFT/GriffithsBox.lean) · [FreeState](NonzeroQFT/FreeState.lean) · [ReflectionBox](NonzeroQFT/ReflectionBox.lean)
 * 固定一个在原点附近等于一的光滑探针，用其二阶矩的平方根给磁化场定标。平移探针平台上的小盒，再对格点求和，得到对所有整数倒数网格一致的 Schwartz 半范数二阶矩界。三维 Hermite 展开把场律实现为可分度量空间上的概率测度，经带紧次水平集的能量控制与 Prokhorov 定理抽出在强对偶上依律收敛的子列。[SelectionBlockSum](NonzeroQFT/SelectionBlockSum.lean) · [HermiteCompactness](NonzeroQFT/HermiteCompactness.lean)
 * 先选取盒易感率与半径之比创纪录的整数尺度。立方对称性迫使有正比例的二点关联质量位于一侧远离反射平面的壳层。一个固定测试函数在这些尺度上有一致的正反射矩下界。再从这些尺度抽取紧子列。Wick 上界控制所有阶的混合矩，因而该固定测试的正下界传递到同一极限场。自由盒自旋翻转给出居中性。[Selection](NonzeroQFT/Selection.lean) · [WickGrowth](NonzeroQFT/WickGrowth.lean) · [Center](NonzeroQFT/Center.lean)
 * 用加权关联界在联合 Schwartz 测试空间构造连续线性泛函，并识别其在乘积测试上的值。构造可用细于所选子列尾滤子的超滤子。场律及全部混合矩本身均沿原子列收敛。格点场的反射正性、置换对称性与其余解析估计给出题面指定的 OS 族。[OSLattice](NonzeroQFT/OSLattice.lean) · [ProbeLimit](NonzeroQFT/ProbeLimit.lean)
 
+* 双自旋展开把每条键化为有限个有标记的边副本。固定总流后，沿连接源点的路径交换颜色，得到配对递推及有限盒 Wick 上界，允许重复插入。固定镜面自旋后的 FKG 比较给出易感率所需的盒平均界。聚类由有限自旋正相关、截断、跨盒协方差的衰减与矩界推出。[CurrentStep](NonzeroQFT/CurrentStep.lean) · [SelectionSusceptibility](NonzeroQFT/SelectionSusceptibility.lean) · [OSInfrared](NonzeroQFT/OSInfrared.lean)
+* 在创纪录尺度上，对每个正阶矩，紧集内靠近任意一条碰撞对角线的质量随邻域缩小而一致趋于零。因此分离点上的旋转恒等式决定完整分布的旋转恒等式。自旋翻转已使奇数阶矩消失。对于偶数阶，格点四分之一转的周期性与下面的整函数增长界共同推出角轨道为常数。[SelectedLimit](NonzeroQFT/SelectedLimit.lean) · [ContactRotation](NonzeroQFT/ContactRotation.lean) · [Angular](NonzeroQFT/Angular.lean)
+
 ## 显式假设
 
-下表列出各项输入使用的对象和出处。手稿中的推导仍需在 Lean 中消去相应参数。
+下表列出主定理三个尚未消去的参数。G 表示原点与格点自旋的二点关联，χ(r) 表示 G 在半径 r 的格点立方体上的和。前两项为已发表的模型估计。第三项是尚待形式化的手稿论证。
 
-| 输入 | 意义与出处 |
+| 输入 | 数学内容和出处 |
 |---|---|
-| `SelectionMMS` | 临界轴向二点关联随距离非增。一般格点二点关联介于用一范数和最大范数取轴向距离的两项之间。[Messager–Miracle-Solé 不等式，脚注 1](https://arxiv.org/pdf/2404.05700v2#page=3) |
-| 临界气泡和发散 | 原点与格点自旋相关函数的平方在全格点上不可和。[Duminil-Copin–Panis，定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) 使用易感率临界点，与题面的正边界自发磁化阈值的对应依据[临界点锐性定理](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3)。 |
-| `HasFreeBoxWickBound` | 每个有限自由盒上的偶阶自旋矩以所有配对的二点矩乘积之和为上界，允许重复插入点。[Aizenman，定理 12.1](https://doi.org/10.1007/BF01205659) · [配对形式，式 (6.44)](https://arxiv.org/pdf/1912.07973#page=42) |
-| 欧氏对称缺陷 | 在所选网格上，对每个联合测试函数及其刚性运动，格点矩之差趋于零。[手稿的对称性推导](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
-| 空间聚类 | 两组联合测试函数的空间平移距离足够大时，格点联合矩与两矩之积的差在细网格上任意小。[聚类手稿](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/clustering.md) |
+| 临界气泡和发散 | G(x)² 在三维整数格点上不可和。文献使用易感率临界点，和题面正边界自发磁化阈值的对应依据锐性定理。[Duminil-Copin–Panis，定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
+| 跨尺度红外界 | 存在常数 C，使正整数 k ≤ r 满足 χ(r)/r² ≤ C χ(k)/k²。该估计用于空间聚类。[Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
+| 分离点的角向解析估计 | 对实际联合矩的可测密度、任一正偶数阶及坐标平面内的固定角 θ，几乎每个构形上的角轨道在 0、θ、全部有理角及其与 π/2 的和处，都与同一个整函数 F 一致。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[精确插值条件](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
+
+联合矩的可测密度已在 Lean 中构造出来。它在分离紧区域局部本质有界。所选记录还排除了碰撞集上的奇异质量。角向条件在更换几乎处处相等的密度代表后保持成立。手稿使用分离点连续代表与稠密构形上的估计，工程证明了这套条件蕴含表中较弱的插值条件。[JointMeasureDensity](NonzeroQFT/JointMeasureDensity.lean) · [ContactMeasure](NonzeroQFT/ContactMeasure.lean) · [AngularAEComparison](NonzeroQFT/AngularAEComparison.lean)
+
 
 ## 核验
 

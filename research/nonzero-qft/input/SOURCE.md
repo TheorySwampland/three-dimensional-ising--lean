@@ -71,3 +71,8 @@ Let $\nu$ denote an infinite-volume free-box Gibbs state at $\beta_c$. For a rea
 本工程以完整有限自旋求和证明 Griffiths–Kelly–Sherman 不等式，采用 `exp(k σ) = cosh(k) + σ sinh(k)` 展开及双份自旋变量替换。对嵌套盒，先把小盒配置解释为大盒配置的限制，约去无耦合外部自旋的分配数，再按第二不等式逐条加入铁磁键。有限柱集的一致极限给出 `criticalState_nonempty`。Lean 实现使用本工程的单项式、盒权重和配置限制证明。 [Friedli–Velenik，定理 3.49](https://unige.ch/math/folks/velenik/smbook/Ising_Model.pdf) · [有限不等式](../output/NonzeroQFT/Griffiths.lean) · [盒比较](../output/NonzeroQFT/GriffithsBox.lean) · [概率测度](../output/NonzeroQFT/FreeState.lean)
 
 有限盒的 Wick 上界使用 Aizenman 的源切换思路。对两份自旋的同一条边，`exp(k (u + v))` 在 `u,v ∈ {−1,1}` 上是 `u + v` 的二次多项式，其非负系数依次为 `1`、`cosh(k) sinh(k)`、`sinh(k)^2 / 2`。因此双份配分函数可以对有限的带标号边副本及其两种颜色求和。源的模二计数给主标号选择同分量搭档，交换颜色给出单步配对上界。对插入标号归纳得到允许重复格点的 `hasFreeBoxWickBound`。 [Aizenman 1982，定理 12.1](https://doi.org/10.1007/BF01205659) · [有限展开](../output/NonzeroQFT/CurrentExpansion.lean) · [源切换](../output/NonzeroQFT/CurrentSwitching.lean) · [盒上界](../output/NonzeroQFT/CurrentStep.lean)
+
+## 旋转与分析
+
+* Qiu 的 `IsingScaling.IsTwoPointTangent.rotation_invariant` 对易感率归一化的二点差分测度证明 O(3) 不变性，允许原点的原子。核对版本为 `d356bb2f5c5a5966d608cc900ccd372c81373389`，工具链为 Lean 4.34.0-rc2。该定理的插入阶数为二；本题的 OS 家族覆盖全部阶数。[Lean 声明](https://github.com/whyihaveyou/rp-rotation-lean/blob/d356bb2f5c5a5966d608cc900ccd372c81373389/MathlibProbe/IsingTwoPointRotation.lean#L16-L35) · [论文第 7 节](https://arxiv.org/html/2611.35889v1#S7)
+* 本工程移植的 Hermite 展开来自 `gaussian-field@1283a2721377a36e80672799fcc1f69a494c8ea0`，用以在三维 Schwartz 空间构造紧的坐标实现。[上游 Hermite 展开](https://github.com/mrdouglasny/gaussian-field/blob/1283a2721377a36e80672799fcc1f69a494c8ea0/SchwartzNuclear/HermiteTensorProduct.lean) · [移植说明](../output/vendor/gaussian-field/ORIGIN)

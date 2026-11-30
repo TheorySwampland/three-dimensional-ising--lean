@@ -5,6 +5,7 @@ public import NonzeroQFT.OSCutoffClip
 public import NonzeroQFT.OSClusterUnclip
 public import NonzeroQFT.OSProductLimit
 public import NonzeroQFT.ReflectionBox
+public import NonzeroQFT.SelectionSusceptibility
 
 /-! Reconstruction from cutoff covariance estimates and rotations of real field moments. -/
 
@@ -64,9 +65,9 @@ theorem IsProbeTangent.hasOSMoments_of_infrared_and_rotation
     (hN : Tendsto N atTop atTop)
     (hw : WeightedCorrelationGrowth ν.val selectionProbe (fun j => (N j : ℝ)⁻¹))
     (hm : ProbeMomentsConverge ν.val selectionProbe (fun j => (N j : ℝ)⁻¹) μ)
-    (hmms : SelectionMMS ν) (hIR : SelectionSlidingInfrared ν)
+    (hIR : SelectionSlidingInfrared ν)
     (hrot : ProperRotationMoments μ) : HasOSMoments μ :=
-  ht.hasOSMoments_of_boxAverage_and_rotation hN hw hm (hmms.boxAverage ν.spinCorrelation_nonneg) hIR hrot
+  ht.hasOSMoments_of_boxAverage_and_rotation hN hw hm ν.boxAverageBound hIR hrot
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end
