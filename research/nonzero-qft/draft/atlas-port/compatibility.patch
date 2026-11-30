@@ -1,0 +1,559 @@
+--- a/Code/FK/BoxCrossGraph.lean
++++ b/Code/FK/BoxCrossGraph.lean
+@@ -292,9 +292,7 @@
+         ∀ (hw : IsInnerVert d n w),
+           (wiredGraph (boxGraph d n) (boxBoundary d n) ω).Reachable x ⟨(w : Site d), hw⟩ by
+     have hyinner : IsInnerVert d n (boxVertIncl d n y) := isInnerVert_boxVertIncl d n y
+-    have := H (boxVertIncl d n y) h hyinner
+-    
+-    convert this using 2
++    exact H (boxVertIncl d n y) h hyinner
+   intro w hw hwinner
+   induction hw with
+   | refl =>
+@@ -813,8 +811,7 @@
+       Relation.ReflTransGen (crossWiredGraphAdd d n ω D).Adj (boxVertIncl d n x) w →
+         ∀ (hw : IsInnerVert d n w),
+           (innerWiredGraph d n ω).Reachable x ⟨(w : Site d), hw⟩ by
+-    have := H (boxVertIncl d n y) h (isInnerVert_boxVertIncl d n y)
+-    convert this using 2
++    exact H (boxVertIncl d n y) h (isInnerVert_boxVertIncl d n y)
+   intro w hw hwinner
+   induction hw with
+   | refl =>
+--- a/Code/FK/Comparison.lean
++++ b/Code/FK/Comparison.lean
+@@ -211,7 +211,7 @@
+       ≤ edgeProduct G p1 (a ⊓ b) * edgeProduct G p2 (a ⊔ b) := by
+   unfold edgeProduct
+   rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+-  apply Finset.prod_le_prod
++  apply Finset.prod_le_prod₀
+   · intro e _
+     have h1 : (0 : ℝ) ≤ (if a e then p1 else 1 - p1) := by split <;> linarith
+     have h2 : (0 : ℝ) ≤ (if b e then p2 else 1 - p2) := by split <;> linarith
+--- a/Code/FK/Ergodicity.lean
++++ b/Code/FK/Ergodicity.lean
+@@ -94,7 +94,8 @@
+   have hfin : IndepFun (fun (ω : ConfigSpace E) (i : s) => ω i)
+       (fun (ω : ConfigSpace E) (i : t) => ω i) (bernoulliProductMeasure (E := E) p hp) :=
+     (bernoulli_iIndepFun p hp).indepFun_finset s t hd (fun e => measurable_pi_apply e)
+-  simpa only [cylinder] using hfin.measure_inter_preimage_eq_mul S T hS hT
++  unfold cylinder
++  exact hfin.measure_inter_preimage_eq_mul S T hS hT
+ 
+ 
+ 
+@@ -196,7 +197,7 @@
+     IsSetRing (measurableCylinders (fun _ : E => Bool)) :=
+   { empty_mem := empty_mem_measurableCylinders _
+     union_mem := fun _ _ hs ht => union_mem_measurableCylinders hs ht
+-    diff_mem := fun _ _ hs ht => diff_mem_measurableCylinders hs ht }
++    sdiff_mem := fun _ _ hs ht => sdiff_mem_measurableCylinders hs ht }
+ 
+ 
+ theorem generateFrom_cylinders_eq :
+--- a/Code/FK/FKErgodicFull.lean
++++ b/Code/FK/FKErgodicFull.lean
+@@ -130,8 +130,8 @@
+     (μ : ℕ → ProbabilityMeasure (ConfigSpace E)) (ν : ProbabilityMeasure (ConfigSpace E))
+     {T : ConfigSpace E → ConfigSpace E} (hT : Continuous T)
+     (hconv : WeakConvergesTo μ ν)
+-    (hshift : WeakConvergesTo (fun n => (μ n).map hT.measurable.aemeasurable) ν) :
+-    ν.map hT.measurable.aemeasurable = ν :=
++    (hshift : WeakConvergesTo (fun n => (μ n).map T) ν) :
++    ν.map T = ν :=
+   tendsto_nhds_unique
+     (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous μ ν hconv hT) hshift
+ 
+@@ -141,10 +141,10 @@
+     (μ : ℕ → ProbabilityMeasure (ConfigSpace E)) (ν : ProbabilityMeasure (ConfigSpace E))
+     {T : ConfigSpace E → ConfigSpace E} (hT : Continuous T)
+     (hconv : WeakConvergesTo μ ν)
+-    (hshift : WeakConvergesTo (fun n => (μ n).map hT.measurable.aemeasurable) ν) :
++    (hshift : WeakConvergesTo (fun n => (μ n).map T) ν) :
+     Measure.map T (ν : Measure (ConfigSpace E)) = (ν : Measure (ConfigSpace E)) := by
+   have h := erg_map_eq_of_translated_converges μ ν hT hconv hshift
+-  have h2 : ((ν.map hT.measurable.aemeasurable : ProbabilityMeasure (ConfigSpace E))
++  have h2 : ((ν.map T : ProbabilityMeasure (ConfigSpace E))
+       : Measure (ConfigSpace E)) = (ν : Measure (ConfigSpace E)) := by rw [h]
+   rwa [ProbabilityMeasure.toMeasure_map] at h2
+ 
+@@ -163,13 +163,13 @@
+ noncomputable def erg_wiredShiftedFinite {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q)
+     (g : Multiplicative (Site d)) (n : ℕ) :
+     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
+-  (wiredFiniteMeasure d n hp hp1 hq).map (continuous_shift g).measurable.aemeasurable
++  (wiredFiniteMeasure d n hp hp1 hq).map (shift g)
+ 
+ 
+ noncomputable def erg_freeShiftedFinite {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q)
+     (g : Multiplicative (Site d)) (n : ℕ) :
+     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
+-  (freeFiniteMeasure d n hp hp1 hq).map (continuous_shift g).measurable.aemeasurable
++  (freeFiniteMeasure d n hp hp1 hq).map (shift g)
+ 
+ 
+ 
+--- a/Code/FK/FKUniquenessDensity.lean
++++ b/Code/FK/FKUniquenessDensity.lean
+@@ -323,7 +323,7 @@
+     intro x hx; rw [mem_Iio] at hx; simp [Real.norm_eq_abs, abs_of_neg hx]
+   rw [derivWithin_congr heq (by simp)]
+   have h1 : HasDerivWithinAt (fun x : ℝ => -x) (-1) (Iio 0) 0 := by
+-    simpa using (hasDerivWithinAt_id (0:ℝ) (Iio 0)).neg
++    exact (hasDerivWithinAt_id (0 : ℝ) (Iio 0)).neg
+   rw [h1.derivWithin (uniqueDiffWithinAt_Iio 0)]
+ 
+ 
+--- a/Code/FK/InducedBC.lean
++++ b/Code/FK/InducedBC.lean
+@@ -183,6 +183,7 @@
+     SimpleGraph (boxVerts d (n+1)) where
+   Adj x y := (boxGraph d (n+1)).Adj x y ∧ ψ s(x, y) = true ∧ s(x, y) ∉ Set.range (innerEdge d n)
+   symm := by
++    constructor
+     rintro x y ⟨hadj, hopen, hrange⟩
+     refine ⟨hadj.symm, ?_, ?_⟩ <;> rw [Sym2.eq_swap] <;> assumption
+   loopless := ⟨by rintro x ⟨hadj, _, _⟩; exact hadj.ne rfl⟩
+@@ -220,6 +221,7 @@
+     SimpleGraph (boxVerts d n) where
+   Adj x y := x ≠ y ∧ (outsideGraph d n ψ).Reachable (boxVertIncl d n x) (boxVertIncl d n y)
+   symm := by
++    constructor
+     rintro x y ⟨hne, hreach⟩
+     exact ⟨hne.symm, hreach.symm⟩
+   loopless := ⟨by rintro x ⟨hne, _⟩; exact hne rfl⟩
+@@ -248,6 +250,7 @@
+   Adj x y := (boxGraph d (n+1)).Adj x y ∧ psiExt d n (fun _ => false) ω s(x, y) = true
+     ∧ s(x, y) ∈ Set.range (innerEdge d n)
+   symm := by
++    constructor
+     rintro x y ⟨hadj, hopen, hrange⟩
+     refine ⟨hadj.symm, ?_, ?_⟩ <;> rw [Sym2.eq_swap] <;> assumption
+   loopless := ⟨by rintro x ⟨hadj, _, _⟩; exact hadj.ne rfl⟩
+--- a/Code/FK/InfiniteVolume.lean
++++ b/Code/FK/InfiniteVolume.lean
+@@ -203,7 +203,7 @@
+     (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
+     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
+   ⟨((fkPMF (boxGraph d n) hp hp1 hq).toMeasure).map (extendEdge d n),
+-    Measure.isProbabilityMeasure_map (measurable_extendEdge d n).aemeasurable⟩
++    (Measure.isProbabilityMeasure_map_iff (measurable_extendEdge d n).aemeasurable).2 inferInstance⟩
+ 
+ 
+ 
+@@ -213,7 +213,7 @@
+     (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
+     ProbabilityMeasure (ConfigSpace (Sym2 (Site d))) :=
+   ⟨((wiredFkPMF (boxGraph d n) (boxBoundary d n) hp hp1 hq).toMeasure).map (extendEdge d n),
+-    Measure.isProbabilityMeasure_map (measurable_extendEdge d n).aemeasurable⟩
++    (Measure.isProbabilityMeasure_map_iff (measurable_extendEdge d n).aemeasurable).2 inferInstance⟩
+ 
+ 
+ 
+--- a/Code/FK/PcNontrivial.lean
++++ b/Code/FK/PcNontrivial.lean
+@@ -546,7 +546,6 @@
+       have hstep := Finset.single_le_sum
+         (f := fun w => (extendEdge d n ⁻¹' wordEvent (fkExtWord m hd w) m).indicator (fun _ => (1 : ℝ)) ω)
+         (fun i _ => Set.indicator_nonneg (fun _ _ => zero_le_one) ω) hmem
+-      simp only [] at hstep
+       rwa [Set.indicator_of_mem hωmem] at hstep
+     · rw [Set.indicator_of_notMem hω]
+       exact Finset.sum_nonneg (fun w _ => Set.indicator_nonneg (fun _ _ => zero_le_one) ω)
+--- a/Code/FK/RandomCluster.lean
++++ b/Code/FK/RandomCluster.lean
+@@ -58,6 +58,7 @@
+ def openSub (ω : ConfigSpace (Sym2 V)) : SimpleGraph V where
+   Adj x y := G.Adj x y ∧ ω s(x, y) = true
+   symm := by
++    constructor
+     intro x y h
+     refine ⟨h.1.symm, ?_⟩
+     rw [Sym2.eq_swap]; exact h.2
+--- a/Code/FK/RussoDerivativeBeta.lean
++++ b/Code/FK/RussoDerivativeBeta.lean
+@@ -193,7 +193,7 @@
+       (if ω e₀ then (1 : ℝ) else -1) t := by
+     by_cases h : ω e₀
+     · simp only [h, if_true]; exact hasDerivAt_id t
+-    · simp only [h]; simpa using (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_id t)
++    · simp only [h]; exact (hasDerivAt_id t).const_sub 1
+   exact hfactor.const_mul (edgeProductWOff G pf e₀ ω)
+ 
+ 
+@@ -518,11 +518,10 @@
+ lemma hasDerivAt_paramOfBeta (J β : ℝ) :
+     HasDerivAt (fun b => 1 - Real.exp (-(b * J))) (J * Real.exp (-(β * J))) β := by
+   have h1 : HasDerivAt (fun b : ℝ => -(b * J)) (-J) β := by
+-    simpa using ((hasDerivAt_id β).mul_const J).neg
++    simpa only [id_eq, one_mul, mul_neg] using (hasDerivAt_id β).mul_const (-J)
+   have h2 : HasDerivAt (fun b => Real.exp (-(b * J))) (Real.exp (-(β * J)) * (-J)) β :=
+     (Real.hasDerivAt_exp _).comp β h1
+-  have h3 := (hasDerivAt_const β (1 : ℝ)).sub h2
+-  convert h3 using 1
++  convert h2.const_sub 1 using 1
+   ring
+ 
+ 
+--- a/Code/FK/TailLimit.lean
++++ b/Code/FK/TailLimit.lean
+@@ -178,7 +178,7 @@
+   have hne : μ (percolationEvent d) ≠ ∞ := measure_ne_top μ _
+   have hreal := (ENNReal.tendsto_toReal hne).comp htends
+   
+-  convert hreal using 2 with n
++  exact hreal
+ 
+ 
+ 
+--- a/Code/Foundations/CondDistribution.lean
++++ b/Code/Foundations/CondDistribution.lean
+@@ -133,10 +133,10 @@
+ 
+ 
+ 
+-theorem condDistribGiven_disintegrate :
++theorem condDistribGiven_disintegrate (hX : AEMeasurable X μ) :
+     (μ.map X) ⊗ₘ condDistribGiven μ X = μ.map fun a ↦ (X a, a) := by
+   unfold condDistribGiven
+-  exact compProd_map_condDistrib (Y := id) (X := X) (μ := μ) (mβ := mβ) aemeasurable_id
++  exact compProd_map_condDistrib (Y := id) (X := X) (μ := μ) (mβ := mβ) hX aemeasurable_id
+ 
+ 
+ 
+--- a/Code/Foundations/Ergodicity.lean
++++ b/Code/Foundations/Ergodicity.lean
+@@ -63,7 +63,7 @@
+ 
+ 
+ theorem measurable_shift (g : G) : Measurable (shift g : ConfigSpace E → ConfigSpace E) :=
+-  measurable_pi_lambda _ fun e => measurable_pi_apply (g⁻¹ • e)
++  Measurable.of_eval fun e => measurable_pi_apply (g⁻¹ • e)
+ 
+ 
+ theorem continuous_shift (g : G) : Continuous (shift g : ConfigSpace E → ConfigSpace E) :=
+--- a/Code/Foundations/MaximalErgodicGarsia.lean
++++ b/Code/Foundations/MaximalErgodicGarsia.lean
+@@ -127,7 +127,7 @@
+   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt (Nat.lt_of_lt_of_le Nat.zero_lt_one hn1)
+   
+   simp only [Nat.zero_add] at hn2 ⊢
+-  rw [birkhoffSum_succ' T f m x]
++  rw [birkhoffSum_succ_apply' T f m x]
+   
+   have key : birkhoffSum T f m (T x) ≤ max (maxPartialSum T f N hN (T x)) 0 := by
+     rcases Nat.eq_zero_or_pos m with hm0 | hmpos
+@@ -267,7 +267,7 @@
+   
+   have hMp_off : ∀ x, x ∉ E → Mp x = 0 := by
+     intro x hx
+-    simp only [hE, Set.mem_setOf_eq, not_lt] at hx
++    simp only [hE, Set.mem_ofPred_eq, not_lt] at hx
+     simp only [hMp]; exact max_eq_right hx
+   have step3 : ∫ x in E, Mp x ∂μ = ∫ x, Mp x ∂μ :=
+     setIntegral_eq_integral_of_forall_compl_eq_zero hMp_off
+--- a/Code/Foundations/StrassenFull.lean
++++ b/Code/Foundations/StrassenFull.lean
+@@ -644,7 +644,7 @@
+   rw [Measure.smul_apply, Measure.dirac_apply' _ hA, smul_eq_mul]
+   by_cases hq : (q : ConfigSpace E × ConfigSpace E) ∈ A <;> simp [hq]
+ 
+-instance (c : {p : ConfigSpace E × ConfigSpace E // p.1 ≤ p.2} → ℝ) :
++private instance (c : {p : ConfigSpace E × ConfigSpace E // p.1 ≤ p.2} → ℝ) :
+     IsFiniteMeasure (kappaOfVec c) := by
+   refine ⟨?_⟩
+   rw [kappaOfVec_apply]
+--- a/Code/FrontierA/IsingTorusGaussianDomination.lean
++++ b/Code/FrontierA/IsingTorusGaussianDomination.lean
+@@ -218,7 +218,7 @@
+         (sub_nonpos.mpr (hmax x)) (sq_nonneg x)))
+   linarith
+ 
+-private noncomputable def isingTorusShiftedPartitionLineDeriv
++noncomputable def isingTorusShiftedPartitionLineDeriv
+     (beta : Real) (h : IsingDyadicTorus d k → Real) (t : Real) : Real :=
+   ∑ sigma : ConfigSpace (IsingDyadicTorus d k),
+     Real.exp (-(beta / 2) *
+@@ -297,7 +297,10 @@
+     convert ((hasDerivAt_id 0).mul_const
+       (isingTorusDirichlet h)).const_add
+         (isingTorusDirichletBilinear (isingTorusSpinField sigma) h)
+-      |>.const_mul (-beta) using 1 <;> ring
++      |>.const_mul (-beta) using 1
++    · funext t
++      simp only [id_eq]
++    · ring
+   have hq : HasDerivAt (fun t : Real =>
+       Real.exp (-(beta / 2) *
+         isingTorusDirichlet (isingTorusSpinField sigma + t • h)))
+--- a/Code/Inequalities/OSSS.lean
++++ b/Code/Inequalities/OSSS.lean
+@@ -280,6 +280,8 @@
+   · have h0 : pt b (ω e) = 0 := by simp [pt, hb]
+     rw [h0]; ring
+ 
++variable {ν : E → Bool → ℝ}
++
+ lemma reveal_root (hν : IsProbWeight ν) (e : E) (t f : DecisionTree E) :
+     reveal ν (.node e t f) e = 1 := by
+   unfold reveal
+@@ -373,7 +375,6 @@
+   rw [← hbij]
+   apply Finset.sum_congr rfl
+   intro ω _
+-  simp only []
+   rw [weight_cond ν e b ω, weight_cond ν e (!b) (flipAt e ω), hk]
+   congr 1
+   congr 1
+--- a/Code/Inequalities/Russo.lean
++++ b/Code/Inequalities/Russo.lean
+@@ -109,7 +109,7 @@
+   · simp only [h, if_true]; exact hasDerivAt_id p
+   · simp only [h]
+     have : HasDerivAt (fun p : ℝ => 1 - p) (-1) p := by
+-      simpa using (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
++      exact (hasDerivAt_id p).const_sub 1
+     simpa using this
+ 
+ 
+--- a/Code/Ising/GibbsExtremeClose.lean
++++ b/Code/Ising/GibbsExtremeClose.lean
+@@ -362,7 +362,7 @@
+     have h := (hμ g).restrict_preimage hs
+     rwa [hinv g] at h
+   refine ⟨measurable_shift g, ?_⟩
+-  rw [ProbabilityTheory.cond, Measure.map_smul, hrestr.map_eq]
++  rw [ProbabilityTheory.cond, Measure.map_smul _ hrestr.measurable.aemeasurable, hrestr.map_eq]
+ 
+ 
+ 
+--- a/Code/Ising/GibbsSimplex.lean
++++ b/Code/Ising/GibbsSimplex.lean
+@@ -380,7 +380,10 @@
+         ((outsideSigma (box d n)).prod inferInstance) f (a • μ₁ + b • μ₂)
+       = a • (@Measure.map _ _ _ ((outsideSigma (box d n)).prod inferInstance) f μ₁)
+         + b • (@Measure.map _ _ _ ((outsideSigma (box d n)).prod inferInstance) f μ₂) := by
+-    rw [Measure.map_add _ _ hf, Measure.map_smul, Measure.map_smul]
++    let : MeasurableSpace (ConfigSpace (Site d) × ConfigSpace (Site d)) :=
++      (outsideSigma (box d n)).prod inferInstance
++    rw [Measure.map_add _ _ hf, Measure.map_smul _ hf.aemeasurable,
++      Measure.map_smul _ hf.aemeasurable]
+   rw [hLHS, hRHS, e₁, e₂]
+ 
+ 
+--- a/Code/Ising/MagNonneg.lean
++++ b/Code/Ising/MagNonneg.lean
+@@ -111,7 +111,7 @@
+   have hcoord : Continuous (fun ω : ConfigSpace (Site d) => ω x) := continuous_apply x
+   have hbool : Continuous (fun b : Bool => if b then (1 : ℝ) else -1) :=
+     continuous_of_discreteTopology
+-  simpa only [spin] using hbool.comp hcoord
++  simpa only [spin, Function.comp_apply] using hbool.comp hcoord
+ 
+ 
+ 
+--- a/Code/Ising/Peierls.lean
++++ b/Code/Ising/Peierls.lean
+@@ -182,7 +182,7 @@
+ 
+ lemma measurable_flipConfig :
+     Measurable (flipConfig : ConfigSpace (Site d) → ConfigSpace (Site d)) :=
+-  measurable_pi_lambda _ (fun y => Measurable.of_discrete.comp (measurable_pi_apply y))
++  Measurable.of_eval fun y => Measurable.of_discrete.comp (measurable_pi_apply y)
+ 
+ 
+ lemma continuous_flipConfig :
+@@ -219,7 +219,7 @@
+         (fun τ => ENNReal.ofReal (fvProb (flipConfig η) n B β (-h) τ)
+           • Measure.dirac (glue (flipConfig η) τ))]
+   refine Finset.sum_congr rfl (fun τ _ => ?_)
+-  rw [Measure.map_smul, Measure.map_dirac (glue η τ)]
++  rw [Measure.map_smul _ measurable_flipConfig.aemeasurable, Measure.map_dirac' measurable_flipConfig]
+   show ENNReal.ofReal (fvProb η n B β h τ) • Measure.dirac (flipConfig (glue η τ))
+      = ENNReal.ofReal (fvProb (flipConfig η) n B β (-h) (flipInterior τ))
+         • Measure.dirac (glue (flipConfig η) (flipInterior τ))
+--- a/Code/Ising/PeierlsFull.lean
++++ b/Code/Ising/PeierlsFull.lean
+@@ -164,7 +164,7 @@
+     rw [Real.norm_eq_abs, abs_of_nonneg (peierlsRatio_nonneg d β)]
+     exact hβ
+   rw [tendsto_congr' hev]
+-  simpa using closedForm_tendsto_zero.comp (peierlsRatio_tendsto_atTop d)
++  simpa only [Function.comp_apply] using closedForm_tendsto_zero.comp (peierlsRatio_tendsto_atTop d)
+ 
+ 
+ 
+--- a/Code/Ising/PressureSurfaceVolume.lean
++++ b/Code/Ising/PressureSurfaceVolume.lean
+@@ -86,7 +86,7 @@
+   intro j hj
+   have hzero : ∑ k ∈ Finset.univ \ {i}, f k = 0 := by
+     have hsplit : ∑ k, f k = (∑ k ∈ Finset.univ \ {i}, f k) + f i :=
+-      Finset.sum_eq_sum_diff_singleton_add (Finset.mem_univ i) f
++      Finset.sum_eq_sum_sdiff_singleton_add (Finset.mem_univ i) f
+     rw [hsum, hfi] at hsplit; omega
+   have hjmem : j ∈ Finset.univ \ {i} := by
+     rw [Finset.mem_sdiff]; exact ⟨Finset.mem_univ j, by simp [hj]⟩
+@@ -233,7 +233,7 @@
+       refine ⟨⟨?_, ?_⟩, ?_⟩
+       · rw [psv_mem_Bdry]; exact ⟨h2box, h2nn⟩
+       · rw [mem_boxFinset]; exact box_subset_succ d n h1n
+-      · exact (hypercubicLattice d).symm hadj
++      · exact (hypercubicLattice d).adj_symm hadj
+     · simp only [if_neg h1nn]
+       refine ⟨⟨?_, ?_⟩, ?_⟩
+       · rw [psv_mem_Bdry]; exact ⟨h1box, h1nn⟩
+--- a/Code/Ising/TwoReplica.lean
++++ b/Code/Ising/TwoReplica.lean
+@@ -167,8 +167,10 @@
+ 
+ lemma connP_mono {P Q : Finset (Sym2 V)} (hPQ : P ⊆ Q) {a b : V} (h : connP P a b) :
+     connP Q a b := by
+-  refine Relation.ReflTransGen.mono ?_ h
+-  rintro x y ⟨e, he, hx, hy, hne⟩; exact ⟨e, hPQ he, hx, hy, hne⟩
++  have hstep : adjP P ≤ adjP Q := by
++    rintro x y ⟨e, he, hx, hy, hne⟩
++    exact ⟨e, hPQ he, hx, hy, hne⟩
++  exact Relation.ReflTransGen.mono hstep a b h
+ 
+ 
+ 
+--- a/Code/Lattice/BoundaryConditions.lean
++++ b/Code/Lattice/BoundaryConditions.lean
+@@ -127,7 +127,7 @@
+ 
+ def openGraph (ω : Sym2 V → Bool) : SimpleGraph V where
+   Adj x y := IsOpen G ω x y
+-  symm _ _ h := isOpen_symm G h
++  symm := ⟨fun _ _ h => isOpen_symm G h⟩
+   loopless := ⟨fun x h => isOpen_irrefl G x h⟩
+ 
+ @[simp]
+--- a/Code/Lattice/Clusters.lean
++++ b/Code/Lattice/Clusters.lean
+@@ -68,7 +68,7 @@
+ 
+ def openSubgraph (d : ℕ) (ω : ConfigSpace (Sym2 (Site d))) : SimpleGraph (Site d) where
+   Adj x y := IsOpenEdge d ω x y
+-  symm _ _ h := isOpenEdge_symm h
++  symm := ⟨fun _ _ h => isOpenEdge_symm h⟩
+   loopless := ⟨fun x h => isOpenEdge_irrefl x h⟩
+ 
+ @[simp]
+--- a/Code/Lattice/HypercubicLattice.lean
++++ b/Code/Lattice/HypercubicLattice.lean
+@@ -36,8 +36,8 @@
+ def NearestNeighbour (d : ℕ) (x y : Site d) : Prop :=
+   (∑ i, (x i - y i).natAbs) = 1
+ 
+-theorem nearestNeighbour_symm (d : ℕ) : Symmetric (NearestNeighbour d) := by
+-  intro x y h
++theorem nearestNeighbour_symm (d : ℕ) {x y : Site d} (h : NearestNeighbour d x y) :
++    NearestNeighbour d y x := by
+   change (∑ i, (y i - x i).natAbs) = 1
+   rw [← h]
+   refine Finset.sum_congr rfl (fun i _ => ?_)
+@@ -52,7 +52,7 @@
+ 
+ def hypercubicLattice (d : ℕ) : SimpleGraph (Site d) where
+   Adj := NearestNeighbour d
+-  symm := nearestNeighbour_symm d
++  symm := ⟨fun _ _ h => nearestNeighbour_symm d h⟩
+   loopless := nearestNeighbour_irrefl d
+ 
+ @[simp]
+@@ -85,7 +85,7 @@
+     x ∈ vertexBoundary d n ↔ x ∈ box d n ∧ x ∉ box d (n - 1) := Iff.rfl
+ 
+ theorem vertexBoundary_finite (d n : ℕ) : (vertexBoundary d n).Finite :=
+-  (box_finite d n).subset (Set.diff_subset)
++  (box_finite d n).subset (Set.sdiff_subset)
+ 
+ 
+ 
+@@ -101,7 +101,7 @@
+ theorem edgeBoundary_symm {d : ℕ} {S : Set (Site d)} {x y : Site d}
+     (h : (x, y) ∈ edgeBoundary d S) : (y, x) ∈ edgeBoundary d S := by
+   obtain ⟨hadj, hxy⟩ := h
+-  refine ⟨(hypercubicLattice d).symm hadj, ?_⟩
++  refine ⟨(hypercubicLattice d).adj_symm hadj, ?_⟩
+   classical
+   by_cases hx : x ∈ S <;> by_cases hy : y ∈ S <;> tauto
+ 
+--- a/Code/Lattice/JordanEnclosure.lean
++++ b/Code/Lattice/JordanEnclosure.lean
+@@ -360,6 +360,7 @@
+ def faceBoundaryGraph (S : Set (Site 2)) : SimpleGraph (Site 2) where
+   Adj f g := (hypercubicLattice 2).Adj f g ∧ bdEdge S (sharedPrimalEdge f g)
+   symm := by
++    constructor
+     intro f g ⟨hadj, hbd⟩
+     refine ⟨hadj.symm, ?_⟩
+     rwa [← sharedPrimalEdge_comm_of_adj hadj]
+@@ -462,7 +463,7 @@
+     simpa only [Matrix.cons_val_zero] using this
+   have d1 : ∀ x y : ℤ, x ≠ y → (![a, x] : Site 2) ≠ ![a, y] := by
+     intro x y hxy h; apply hxy; have := congrFun h 1
+-    simpa only [Matrix.cons_val_one, Matrix.head_cons] using this
++    simpa only [Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons] using this
+   have d12 : (![a + 1, b] : Site 2) ≠ ![a - 1, b] := d0 _ _ (by omega)
+   have d13 : (![a + 1, b] : Site 2) ≠ ![a, b + 1] := by
+     intro h; have := congrFun h 0; simp only [Matrix.cons_val_zero] at this; omega
+--- a/Code/Lattice/PlanarTopology.lean
++++ b/Code/Lattice/PlanarTopology.lean
+@@ -240,10 +240,10 @@
+     rw [SimpleGraph.finsetWalkLength]
+     calc (Finset.univ.biUnion (fun (w : G.neighborSet u) =>
+             (G.finsetWalkLength n w v).map
+-              ⟨fun p => Walk.cons w.property p, fun _ _ => by simp⟩)).card
++              ⟨fun p => Walk.cons w.property p, fun _ _ h => eq_of_heq (Walk.cons.inj h).2⟩)).card
+         ≤ ∑ w : G.neighborSet u,
+             ((G.finsetWalkLength n (w : V) v).map
+-              ⟨fun p => Walk.cons w.property p, fun _ _ => by simp⟩).card :=
++              ⟨fun p => Walk.cons w.property p, fun _ _ h => eq_of_heq (Walk.cons.inj h).2⟩).card :=
+           Finset.card_biUnion_le
+       _ = ∑ w : G.neighborSet u, (G.finsetWalkLength n (w : V) v).card := by
+           apply Finset.sum_congr rfl
+--- a/Code/Percolation/SubcriticalDecayFull.lean
++++ b/Code/Percolation/SubcriticalDecayFull.lean
+@@ -142,7 +142,7 @@
+   rw [shift_eq_piCongrLeft]
+   have h := Measure.infinitePi_map_piCongrLeft (μ := fun _ : E => bernoulliMeasure p hp)
+     (MulAction.toPerm (β := E) g)
+-  simpa only [bernoulliProductMeasure] using h
++  exact h
+ 
+ end TranslationInvariance
+ 
+--- a/Code/Sharpness/MeanfieldIsing.lean
++++ b/Code/Sharpness/MeanfieldIsing.lean
+@@ -105,7 +105,7 @@
+       have h1 : HasDerivAt (fun β : ℝ => β ^ 2) (2 * β) β := by
+         simpa using (hasDerivAt_pow 2 β)
+       have h2 : HasDerivAt (fun β : ℝ => 1 - u β) (- deriv u β) β := by
+-        simpa using (hasDerivAt_const β (1 : ℝ)).sub hd.hasDerivAt
++        exact hd.hasDerivAt.const_sub 1
+       have := h1.mul h2
+       convert this using 1
+       ring
+@@ -186,7 +186,6 @@
+   have hβpos : 0 < β := lt_of_lt_of_le hβ₀ hβ
+   
+   have hgw := meanfield_one_minus_le β₀ hβ₀ (fun β => (m β) ^ 2) hdiff hineq hβ
+-  simp only at hgw
+   rw [hzero] at hgw
+   simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero,
+     mul_one] at hgw
+--- a/Code/Sharpness/TildeBc.lean
++++ b/Code/Sharpness/TildeBc.lean
+@@ -178,7 +178,7 @@
+     intro s
+     unfold spinProd
+     rw [Finset.abs_prod]
+-    apply Finset.prod_le_one
++    apply Finset.prod_le_one₀
+     · intro x _; positivity
+     · intro x _; exact abs_spin_le_one s x
+   calc |∑ s : ConfigSpace {v // v ∈ S},

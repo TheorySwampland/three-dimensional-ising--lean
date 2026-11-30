@@ -1,0 +1,45 @@
+Optional full Atlas Ising power-bound port
+
+The source pin is Deicyde/atlas-lean 035e1808ca0c8983682b74153a02628d616d77ce.
+The production susceptibility proof uses the finite periodic Fourier/Green
+slice recorded in output/vendor/atlas/ORIGIN. This draft reconstructs the
+larger archived Code import closure used by the all-distance pointwise
+two-point bounds and the original Atlas critical Simon theorem. These
+stronger or alternative endpoints still require additional porting.
+
+AtlasFreeEndpoint.lean identifies the full power-bounds target with the
+comparator two-point kernel. AtlasCriticalSharpness.lean bridges the
+thresholds. AtlasSimonFinite.lean, AtlasSimonMass.lean and AtlasSimonActual.lean
+connect the upstream Simon inequality to the comparator's boundary sum.
+These five files are in the parent draft directory. Their actual-model
+state, cube and magnetization dependencies use checked NonzeroQFT modules.
+
+The scripts leave the pinned originals under src and prepare the Lean
+v4.37.0-rc1 adaptation separately under port.
+
+Set atlas_scripts and proof_project to absolute paths to this directory and
+research/nonzero-qft/output, then run the following in an empty directory.
+
+    git init -q
+    git fetch --depth=1 --filter=blob:none https://github.com/Deicyde/atlas-lean.git 035e1808ca0c8983682b74153a02628d616d77ce
+    git ls-tree -r --name-only FETCH_HEAD > tree.paths
+    mkdir -p sample
+    curl -fsSL https://raw.githubusercontent.com/Deicyde/atlas-lean/035e1808ca0c8983682b74153a02628d616d77ce/lake-manifest.json > sample/lake-manifest.json
+    uv run --no-project python "$atlas_scripts/fetch_closure.py" Code.FrontierA.IsingCriticalPowerBounds Code.FrontierA.IsingCriticalSimonMass Code.Ising.PlusStateSpinProfileLimit Code.Ising.InfiniteVolume
+    uv run --no-project python "$atlas_scripts/build_closure.py" --prepare-only Code.FrontierA.IsingCriticalPowerBounds Code.Ising.PlusStateSpinProfileLimit
+    patch -d port -p1 < "$atlas_scripts/compatibility.patch"
+    export LEAN_PATH=$(cd "$proof_project" && lake env printenv LEAN_PATH)
+    uv run --no-project python "$atlas_scripts/build_closure.py" Code.Ising.PlusStateSpinProfileLimit
+
+The larger closure contains 901 legacy Code sources, including 900 for the
+power-bounds endpoint. The separate rooted PhyslibExt and MathlibExt modules
+contain overlapping StatMech names. Use the legacy Code family consistently.
+The compatibility patch records local API repairs beyond the initial module
+conversion. Lean checked 30 of the 33 modified modules.
+The wider archive build was suspended when the native route became viable.
+
+The remaining edited modules await a targeted build.
+
+    Code/Ising/MagNonneg.lean
+    Code/Ising/PeierlsFull.lean
+    Code/Lattice/JordanEnclosure.lean
