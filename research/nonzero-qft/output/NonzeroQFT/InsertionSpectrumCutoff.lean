@@ -133,12 +133,13 @@ theorem norm_insertionSpectralCutoff_sub_le_tail_of_mem_graph (hA : IsSelfAdjoin
     funext s
     by_cases hs : |s| ≤ S <;> simp [χ, E, e, insertionCutoffMultiplier, hs]
   obtain ⟨hu, hau⟩ := spectralPmap_apply hA u
-  obtain ⟨hdom, happly⟩ :=
-    integral_apply_pmapIntegral μ hχ Complex.measurable_ofReal ⟨u, hu⟩
+  let z : integralDomain μ e := ⟨u, hu⟩
+  have hz : pmapIntegral μ e z = A u := hau
+  obtain ⟨hdom, happly⟩ := integral_apply_pmapIntegral μ hχ Complex.measurable_ofReal z
   have hbounded := (LinearPMap.ext_iff.mp
     (pmapIntegral_of_bddMeasurable μ (hcut ▸ hbdd (hR.trans hRS)))).2
   have hlarge : μ.integral χ (A u) = insertionSpectralCutoff hA S u := by
-    rw [← hau, happly, @hbounded (u : H) hdom Submodule.mem_top]
+    rw [← hz, happly, @hbounded (u : H) hdom Submodule.mem_top]
     change μ.integral (χ * e) (u : H) = μ.integral (insertionCutoffMultiplier S) (u : H)
     rw [hcut]
   have hfix : χ * insertionCutoffMultiplier R = insertionCutoffMultiplier R := by
@@ -149,9 +150,10 @@ theorem norm_insertionSpectralCutoff_sub_le_tail_of_mem_graph (hA : IsSelfAdjoin
   have hsmall : μ.integral χ (insertionSpectralCutoff hA R u) = insertionSpectralCutoff hA R u := by
     change (μ.integral χ * μ.integral (insertionCutoffMultiplier R)) (u : H) = _
     rw [← μ.integral_mul hχ (hbdd hR), hfix]
+    rfl
   have hdiff : (insertionSpectralCutoff hA S - insertionSpectralCutoff hA R) (u : H) =
       μ.integral χ (A u - insertionSpectralCutoff hA R u) := by
-    rw [ContinuousLinearMap.sub_apply, map_sub, hlarge, hsmall]
+    rw [sub_apply, map_sub, hlarge, hsmall]
   rw [hdiff, μ.integral_indicator hE]
   exact norm_apply_le_of_isStarProjection (μ.isStarProjection_apply E) _
 
