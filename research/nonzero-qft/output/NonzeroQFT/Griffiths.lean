@@ -106,7 +106,8 @@ theorem numerator_nonneg (S : Finset E) (term : E → V → ℕ)
       (mul_nonneg (Real.sinh_nonneg_iff.mpr (hk e (Finset.mem_insert_self e S)))
         (ih hkS _))
 
-private def multiplySpins (σ τ : V → Bool) : V → Bool :=
+/-- Pointwise multiplication of the real signs represented by two spin configurations. -/
+def multiplySpins (σ τ : V → Bool) : V → Bool :=
   fun i => !(Bool.xor (σ i) (τ i))
 
 private theorem sign_multiply (a b : Bool) :
@@ -114,14 +115,14 @@ private theorem sign_multiply (a b : Bool) :
   cases a <;> cases b <;> norm_num [sign, Bool.xor]
 
 omit [Fintype V] [DecidableEq V] in
-private theorem multiplySpins_involutive (σ : V → Bool) :
+theorem multiplySpins_involutive (σ : V → Bool) :
     Function.Involutive (multiplySpins σ) := by
   intro τ
   funext i
   cases hs : σ i <;> cases ht : τ i <;> simp [multiplySpins, hs, ht, Bool.xor]
 
 omit [DecidableEq V] in
-private theorem monomial_multiply (p : V → ℕ) (σ τ : V → Bool) :
+theorem monomial_multiply (p : V → ℕ) (σ τ : V → Bool) :
     monomial p (multiplySpins σ τ) = monomial p σ * monomial p τ := by
   simp [monomial, multiplySpins, sign_multiply, mul_pow, Finset.prod_mul_distrib]
 
