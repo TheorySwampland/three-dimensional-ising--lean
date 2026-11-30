@@ -64,6 +64,16 @@ theorem exists_susceptibility_record_scale (χ : ℕ → ℝ)
   apply (div_le_div_iff₀ (hpos (N j)) hn_real).2
   exact ((div_le_div_iff₀ hm_real hn_real).1 hrec).trans_eq (mul_comm _ _)
 
+/-- The record bound at all positive inner radii bounds the half-box ratio. -/
+theorem half_susceptibility_ratio_of_record (χ : ℕ → ℝ) (n : ℕ) (hn : 2 ≤ n)
+    (h : ∀ m, 0 < m → m ≤ n → χ m / χ n ≤ (m : ℝ) / (n : ℝ)) :
+    χ (n / 2) / χ n ≤ 1 / 2 := by
+  refine (h (n/2) (by omega) (Nat.div_le_self n 2)).trans ?_
+  have hpos : 0 < (n : ℝ) := Nat.cast_pos.mpr (by omega)
+  apply (div_le_div_iff₀ hpos (by norm_num : 0 < (2 : ℝ))).2
+  rw [one_mul]
+  exact_mod_cast (show (n / 2) * 2 ≤ n by omega)
+
 /-- At a susceptibility record scale, the inner half-radius contributes at most half
 of the susceptibility. -/
 theorem exists_susceptibility_scale (χ : ℕ → ℝ)
@@ -74,14 +84,6 @@ theorem exists_susceptibility_scale (χ : ℕ → ℝ)
   obtain ⟨N, hmono, hscale, htop, hrecord⟩ :=
     exists_susceptibility_record_scale χ hpos hunbounded
   refine ⟨N, hmono, hscale, htop, fun j => ?_⟩
-  have hNj := hscale j
-  have hhalf : 0 < N j / 2 := by omega
-  have hle : N j / 2 ≤ N j := Nat.div_le_self _ _
-  refine (hrecord j (N j / 2) hhalf hle).trans ?_
-  have hn_real : 0 < (N j : ℝ) := by exact_mod_cast (show 0 < N j by omega)
-  have hcast : (N j / 2 : ℕ) * 2 ≤ N j := by omega
-  apply (div_le_div_iff₀ hn_real (by norm_num : 0 < (2 : ℝ))).2
-  rw [one_mul]
-  exact_mod_cast hcast
+  exact half_susceptibility_ratio_of_record χ (N j) (hscale j) (hrecord j)
 
 end NonzeroQFT
