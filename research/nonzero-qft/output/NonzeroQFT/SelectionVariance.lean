@@ -1,6 +1,6 @@
 module
 
-public import NonzeroQFT.SelectionInput
+public import NonzeroQFT.SelectionGibbs
 public import NonzeroQFT.SelectionMoment
 
 /-! The variance of the fixed probe at inverse integer mesh is bounded by the box susceptibility. -/
@@ -83,7 +83,7 @@ private theorem selectionProbe_sum_bounds {N : ℕ} (hN : 0 < N)
 
 /-- The origin term gives strict positivity. The total contribution is bounded by the
 number of possible base sites times the susceptibility of the displacement box. -/
-theorem SelectionInput.selectionProbe_variance {ν : CriticalState} (s : SelectionInput ν)
+theorem CriticalState.selectionProbe_variance (ν : CriticalState)
     (N : ℕ) (hN : 0 < N) (hm : IsMagnetizationAtMesh (N : ℝ)⁻¹) :
     0 < normalization ν selectionProbe (N : ℝ)⁻¹ ∧
       normalization ν selectionProbe (N : ℝ)⁻¹ ^ 2 ≤
@@ -96,9 +96,9 @@ theorem SelectionInput.selectionProbe_variance {ν : CriticalState} (s : Selecti
     fun x hx => not_ne_iff.mp fun h => hx (selectionProbe_lattice_support N hN x h)
   have he : (∫ σ, (rawMagnetization a σ selectionProbe.test)^2 ∂ν.val.toMeasure) = a^6 * E := by
     simpa only [pow_two] using
-      integral_rawMagnetization_mul_eq_sum hm (spinCorrelation ν) s.correlate B B hs hs
+      integral_rawMagnetization_mul_eq_sum hm (spinCorrelation ν) ν.correlate B B hs hs
   obtain ⟨hEpos, hEbound⟩ : 0 < E ∧ E ≤ 27 * (N : ℝ)^3 * boxSusceptibility ν N :=
-    selectionProbe_sum_bounds hN _ s.nonneg (spinCorrelation_zero ν)
+    selectionProbe_sum_bounds hN _ ν.spinCorrelation_nonneg (spinCorrelation_zero ν)
   have ha : 0 < a := inv_pos.mpr (Nat.cast_pos.mpr hN)
   have htot : 0 < a^6 * E := mul_pos (pow_pos ha _) hEpos
   change 0 < Real.sqrt _ ∧ (Real.sqrt _)^2 ≤ _

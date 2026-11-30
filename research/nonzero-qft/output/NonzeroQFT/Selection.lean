@@ -25,7 +25,7 @@ theorem exists_reflected_probe_lower_bound (ν : CriticalState) (s : SelectionIn
   obtain ⟨f, c, hfc, hft, hc, hraw⟩ := exists_reflected_plateau_lower_bound ν s
   refine ⟨f, c / 27, hfc, hft, by positivity, ?_⟩
   intro N hN hm hratio
-  obtain ⟨hz, hvar⟩ := s.selectionProbe_variance N (by omega) hm
+  obtain ⟨hz, hvar⟩ := ν.selectionProbe_variance N (by omega) hm
   rw [probeFieldLaw_product_integral ν _ hm, ← div_eq_inv_mul]
   apply (le_div_iff₀ (sq_pos_of_pos hz)).mpr
   calc
