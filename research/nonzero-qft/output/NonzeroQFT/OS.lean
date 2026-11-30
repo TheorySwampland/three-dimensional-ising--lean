@@ -75,20 +75,13 @@ theorem CutoffJointConvergence.representsFieldMoments
 
 /-- An auxiliary filter provides joint moments while the limiting field law and all its
 real mixed moments retain their ordinary sequential convergence. -/
-theorem hasOSMoments_of_compact_joint_filter
+theorem hasOSMoments_of_joint_properties
     {ν : ProbabilityMeasure SpinConfiguration} {p : NormalizationProbe}
     {a : ℕ → ℝ} {μ : FieldLaw} {M : MomentDistribution} {l : Filter ℕ} [l.NeBot]
-    (hc : CutoffJointConvergenceAlong ν p a M l) (hle : l ≤ atTop)
-    (hmag : ∀ᶠ j in atTop, IsMagnetizationAtMesh (a j))
-    (hm : ProbeMomentsConverge ν p a μ)
-    (hd : VanishingEuclideanDefect ν p a)
+    (hc : CutoffJointConvergenceAlong ν p a M l)
+    (hM : RepresentsFieldMoments μ M) (hi : IsEuclideanInvariant M)
     (hp : ∀ᶠ j in l, OSReflectionPositive (fun n f => cutoffJointMoment ν p (a j) n f.val))
     (hcl : CompactTestClustering M) (hgrowth : FullTestGrowth M) : HasOSMoments μ := by
-  have hM := hc.representsFieldMoments hle hmag hm
-  have hi : IsEuclideanInvariant M := by
-    intro n Q v hQ f g hfg
-    exact sub_eq_zero.mp (tendsto_nhds_unique ((hc n g).sub (hc n f))
-      ((hd n Q v hQ f g hfg).mono_left hle))
   let S : OsterwalderSchraderFamily 2 := {
     S := restrictToZeroTests M
     normalized := fun f => hM.zero_point f.val
@@ -123,6 +116,22 @@ theorem hasOSMoments_of_compact_joint_filter
       exact ⟨t, ht, hsmall a ha ((pow_le_pow_left₀ hR.le (le_max_left R T) 2).trans_lt hlarge)
         t.val ht⟩ }
   exact ⟨M, S, hM, hi, fun _ _ => rfl, hgrowth.linearGrowth⟩
+
+/-- A vanishing Euclidean defect supplies the joint invariance used in reconstruction. -/
+theorem hasOSMoments_of_compact_joint_filter
+    {ν : ProbabilityMeasure SpinConfiguration} {p : NormalizationProbe}
+    {a : ℕ → ℝ} {μ : FieldLaw} {M : MomentDistribution} {l : Filter ℕ} [l.NeBot]
+    (hc : CutoffJointConvergenceAlong ν p a M l) (hle : l ≤ atTop)
+    (hmag : ∀ᶠ j in atTop, IsMagnetizationAtMesh (a j))
+    (hm : ProbeMomentsConverge ν p a μ)
+    (hd : VanishingEuclideanDefect ν p a)
+    (hp : ∀ᶠ j in l, OSReflectionPositive (fun n f => cutoffJointMoment ν p (a j) n f.val))
+    (hcl : CompactTestClustering M) (hgrowth : FullTestGrowth M) : HasOSMoments μ := by
+  have hi : IsEuclideanInvariant M := by
+    intro n Q v hQ f g hfg
+    exact sub_eq_zero.mp (tendsto_nhds_unique ((hc n g).sub (hc n f))
+      ((hd n Q v hQ f g hfg).mono_left hle))
+  exact hasOSMoments_of_joint_properties hc (hc.representsFieldMoments hle hmag hm) hi hp hcl hgrowth
 
 /-- Reconstruction when clustering holds on all joint Schwartz tests. -/
 theorem hasOSMoments_of_joint_filter
