@@ -1,8 +1,11 @@
 module
 
 public import NonzeroQFT.AngularMiddleActual
+public import NonzeroQFT.AtlasUpperCube
+public import NonzeroQFT.BalancedLowerActual
+public import NonzeroQFT.BalancedLimit
 
-/-! Proposition A at the pinned comparator revision, conditional on two published critical lattice estimates. -/
+/-! Proposition A for the critical three-dimensional nearest-neighbor Ising model. -/
 
 @[expose] public section
 namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
@@ -27,7 +30,7 @@ theorem selectedAngularEstimate_iff_mollified (ν : CriticalState) :
 /-- Some critical magnetization subsequence reconstructs a nonzero scalar QFT.
 The explicit inputs are critical bubble divergence and the sliding-scale infrared
 inequality. The angular insertion induction uses the latter estimate. -/
-theorem exists_nonzero_qft_limit
+theorem exists_nonzero_qft_limit_of_bubble_and_slidingInfrared
     (hbubble : ∀ ν : CriticalState, ¬ Summable (fun x : Site => spinCorrelation ν x ^ 2))
     (hinfrared : ∀ ν : CriticalState, SelectionSlidingInfrared ν) :
     ∃ (ν : CriticalState) (μ : FieldLaw), IsQFTTangent ν μ := by
@@ -46,5 +49,14 @@ theorem exists_nonzero_qft_limit
     (Eventually.of_forall fun j => isMagnetizationAtMesh (ht.1.1 j)) hm
   have hrot := hsep.properRotationMoments (hr.noDiagonalMass hN hp hle hjoint) hrep
   exact ⟨ν, μ, ht.isQFTTangent_of_rotation hN hp hm hpair (hinfrared ν) hrot⟩
+
+/-- A. Some critical magnetization subsequence reconstructs a nonzero scalar QFT. -/
+theorem exists_nonzero_qft_limit :
+    ∃ (ν : CriticalState) (μ : FieldLaw), IsQFTTangent ν μ := by
+  obtain ⟨ν⟩ := criticalState_nonempty
+  obtain ⟨C, _, hC⟩ := exists_boxSusceptibility_quadratic_upper ν
+  refine ⟨ν, ν.exists_qftTangent_of_boxSusceptibility_bounds ?_ ⟨C, hC⟩⟩
+  refine ⟨1 / 6, by norm_num, 0, fun n _ => ?_⟩
+  linarith [boxSusceptibility_linear_lower_critical ν n]
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
