@@ -1,7 +1,7 @@
 module
 
 public import NonzeroQFT.OSPositivity
-import NonzeroQFT.SelectionSymmetry
+public import NonzeroQFT.MirrorGeometry
 
 /-! Splitting a finite box configuration across the lattice time-zero plane. -/
 
@@ -105,124 +105,77 @@ theorem weight_free_reflectionBoxSite {r : ℕ} (β : ℝ) (σ : BoxConfig r) :
   · left
     simp [latticeTimeReflection_add, latticeTimeReflection_sub, latticeTimeReflection_single, hj]
 
+/-- The time reflection used by the pinned OS interface as a native lattice mirror. -/
+def timeMirror : LatticeMirror where
+  site := latticeTimeReflection
+  height x := x 0
+  invol := latticeTimeReflection_apply_apply
+  height_site := latticeTimeReflection_apply_zero
+  fixed := latticeTimeReflection_fixed_of_zero
+  mem_box := reflection_mem_box_iff
+  edge := (coordinateMirror 0).edge
+  weight_invariant _ β σ := weight_free_reflectionBoxSite β σ
+
 /-- Configurations on the sites of the box fixed by reflection. -/
-abbrev ZeroBoxConfig (r : ℕ) := {x : ↥(box r) // x.val 0 = 0} → Bool
+abbrev ZeroBoxConfig (r : ℕ) :=
+  timeMirror.ZeroConfig r
 
 /-- Configurations on the strictly positive-time sites of the box. -/
-abbrev PositiveBoxConfig (r : ℕ) := {x : ↥(box r) // 0 < x.val 0} → Bool
+abbrev PositiveBoxConfig (r : ℕ) :=
+  timeMirror.PositiveConfig r
 
 /-- A negative-time site represented by its positive-time reflection. -/
 def reflectedPositiveBoxSite {r : ℕ} (x : ↥(box r)) (hx : x.val 0 < 0) :
     {x : ↥(box r) // 0 < x.val 0} :=
-  ⟨reflectionBoxSite r x, by
-    simpa only [reflectionBoxSite_val, latticeTimeReflection_apply_zero] using neg_pos.mpr hx⟩
+  timeMirror.reflectedPositive x hx
 
 /-- Assemble a box configuration from its fixed layer and its two halves,
 with the negative half indexed by reflected sites. -/
 def glueBoxConfig {r : ℕ} (z : ZeroBoxConfig r) (p n : PositiveBoxConfig r) : BoxConfig r :=
-  fun x => if hzero : x.val 0 = 0 then z ⟨x, hzero⟩
-    else if hpos : 0 < x.val 0 then p ⟨x, hpos⟩
-    else n (reflectedPositiveBoxSite x (lt_of_le_of_ne (le_of_not_gt hpos) hzero))
+  timeMirror.glue z p n
 
 @[simp] theorem glueBoxConfig_zero {r : ℕ} (z : ZeroBoxConfig r) (p n : PositiveBoxConfig r)
-    (x : ↥(box r)) (hx : x.val 0 = 0) : glueBoxConfig z p n x = z ⟨x, hx⟩ := by
-  simp [glueBoxConfig, hx]
+    (x : ↥(box r)) (hx : x.val 0 = 0) : glueBoxConfig z p n x = z ⟨x, hx⟩ :=
+  timeMirror.glue_zero z p n x hx
 
 @[simp] theorem glueBoxConfig_pos {r : ℕ} (z : ZeroBoxConfig r) (p n : PositiveBoxConfig r)
-    (x : ↥(box r)) (hx : 0 < x.val 0) : glueBoxConfig z p n x = p ⟨x, hx⟩ := by
-  simp [glueBoxConfig, ne_of_gt hx, hx]
+    (x : ↥(box r)) (hx : 0 < x.val 0) : glueBoxConfig z p n x = p ⟨x, hx⟩ :=
+  timeMirror.glue_pos z p n x hx
 
 @[simp] theorem glueBoxConfig_neg {r : ℕ} (z : ZeroBoxConfig r) (p n : PositiveBoxConfig r)
     (x : ↥(box r)) (hx : x.val 0 < 0) :
-    glueBoxConfig z p n x = n (reflectedPositiveBoxSite x hx) := by
-  simp [glueBoxConfig, ne_of_lt hx, not_lt_of_ge hx.le]
+    glueBoxConfig z p n x = n (reflectedPositiveBoxSite x hx) :=
+  timeMirror.glue_neg z p n x hx
 
 /-- A nonnegative-time spin depends on the fixed layer and positive configuration. -/
 theorem localSpin_glueBoxConfig_eq_of_nonneg {r : ℕ} (z : ZeroBoxConfig r)
     (p n n' : PositiveBoxConfig r) (x : Site) (hx : 0 ≤ x 0) :
-    localSpin .free (glueBoxConfig z p n) x = localSpin .free (glueBoxConfig z p n') x := by
-  by_cases hbox : x ∈ box r
-  · let i : ↥(box r) := ⟨x, hbox⟩
-    simp only [localSpin, dite_eq_left hbox]
-    change (if glueBoxConfig z p n i then (1 : ℝ) else -1) =
-      if glueBoxConfig z p n' i then (1 : ℝ) else -1
-    rcases eq_or_lt_of_le hx with hzero | hpos
-    · rw [glueBoxConfig_zero _ _ _ _ hzero.symm, glueBoxConfig_zero _ _ _ _ hzero.symm]
-    · rw [glueBoxConfig_pos _ _ _ _ hpos, glueBoxConfig_pos _ _ _ _ hpos]
-  · simp only [localSpin, dite_eq_right hbox]
+    localSpin .free (glueBoxConfig z p n) x = localSpin .free (glueBoxConfig z p n') x :=
+  timeMirror.localSpin_glue_eq_of_nonneg z p n n' x hx
 
 /-- A nonpositive-time spin depends on the fixed layer and negative configuration. -/
 theorem localSpin_glueBoxConfig_eq_of_nonpos {r : ℕ} (z : ZeroBoxConfig r)
     (p p' n : PositiveBoxConfig r) (x : Site) (hx : x 0 ≤ 0) :
-    localSpin .free (glueBoxConfig z p n) x = localSpin .free (glueBoxConfig z p' n) x := by
-  by_cases hbox : x ∈ box r
-  · let i : ↥(box r) := ⟨x, hbox⟩
-    simp only [localSpin, dite_eq_left hbox]
-    change (if glueBoxConfig z p n i then (1 : ℝ) else -1) =
-      if glueBoxConfig z p' n i then (1 : ℝ) else -1
-    rcases lt_or_eq_of_le hx with hneg | hzero
-    · rw [glueBoxConfig_neg _ _ _ _ hneg, glueBoxConfig_neg _ _ _ _ hneg]
-    · rw [glueBoxConfig_zero _ _ _ _ hzero, glueBoxConfig_zero _ _ _ _ hzero]
-  · simp only [localSpin, dite_eq_right hbox]
+    localSpin .free (glueBoxConfig z p n) x = localSpin .free (glueBoxConfig z p' n) x :=
+  timeMirror.localSpin_glue_eq_of_nonpos z p p' n x hx
 
 /-- Reflection exchanges the two half-box configurations and fixes the middle layer. -/
 theorem glueBoxConfig_reflect {r : ℕ} (z : ZeroBoxConfig r) (p n : PositiveBoxConfig r) :
-    glueBoxConfig z p n ∘ reflectionBoxSite r = glueBoxConfig z n p := by
-  funext x
-  change glueBoxConfig z p n (reflectionBoxSite r x) = glueBoxConfig z n p x
-  rcases lt_trichotomy (x.val 0) 0 with hx | hx | hx
-  · have hpos : 0 < (reflectionBoxSite r x).val 0 := by simpa using neg_pos.mpr hx
-    rw [glueBoxConfig_pos _ _ _ _ hpos, glueBoxConfig_neg _ _ _ _ hx]
-    rfl
-  · have hfix : reflectionBoxSite r x = x :=
-      Subtype.ext (latticeTimeReflection_fixed_of_zero x.val hx)
-    rw [hfix, glueBoxConfig_zero _ _ _ _ hx, glueBoxConfig_zero _ _ _ _ hx]
-  · have hneg : (reflectionBoxSite r x).val 0 < 0 := by simpa using neg_neg_of_pos hx
-    rw [glueBoxConfig_neg _ _ _ _ hneg, glueBoxConfig_pos _ _ _ _ hx]
-    congr 1
-    exact Subtype.ext (reflectionBoxSite_apply_apply r x)
+    glueBoxConfig z p n ∘ reflectionBoxSite r = glueBoxConfig z n p :=
+  timeMirror.glue_reflect z p n
 
 /-- A configuration splits uniquely into its fixed layer, positive half,
 and reflected negative half. -/
-def reflectionSplit (r : ℕ) : BoxConfig r ≃ ZeroBoxConfig r × (PositiveBoxConfig r × PositiveBoxConfig r)
-    where
-  toFun σ := (fun x => σ x.val, fun x => σ x.val, fun x => σ (reflectionBoxSite r x.val))
-  invFun c := glueBoxConfig c.1 c.2.1 c.2.2
-  left_inv σ := by
-    funext x
-    change glueBoxConfig (fun x => σ x.val) (fun x => σ x.val)
-      (fun x => σ (reflectionBoxSite r x.val)) x = σ x
-    rcases lt_trichotomy (x.val 0) 0 with hx | hx | hx
-    · rw [glueBoxConfig_neg _ _ _ _ hx]
-      exact congrArg σ (reflectionBoxSite_apply_apply r x)
-    · exact glueBoxConfig_zero _ _ _ _ hx
-    · exact glueBoxConfig_pos _ _ _ _ hx
-  right_inv := by
-    rintro ⟨z, p, n⟩
-    refine Prod.ext ?_ (Prod.ext ?_ ?_)
-    · funext x
-      exact glueBoxConfig_zero _ _ _ _ x.property
-    · funext x
-      exact glueBoxConfig_pos _ _ _ _ x.property
-    · funext x
-      change glueBoxConfig z p n (reflectionBoxSite r x.val) = n x
-      have hx : (reflectionBoxSite r x.val).val 0 < 0 := by
-        simpa using neg_neg_of_pos x.property
-      rw [glueBoxConfig_neg _ _ _ _ hx]
-      congr 1
-      exact Subtype.ext (reflectionBoxSite_apply_apply r x.val)
+def reflectionSplit (r : ℕ) : BoxConfig r ≃ ZeroBoxConfig r × (PositiveBoxConfig r × PositiveBoxConfig r) :=
+  timeMirror.splitEquiv r
 
 /-- Reindex a sum over box configurations as three nested sums over the split configurations. -/
 theorem sum_boxConfig_eq_sum_glueBoxConfig {A : Type*} [AddCommMonoid A]
     (r : ℕ) (f : BoxConfig r → A) :
     (∑ σ : BoxConfig r, f σ) =
       ∑ z : ZeroBoxConfig r, ∑ p : PositiveBoxConfig r, ∑ n : PositiveBoxConfig r,
-        f (glueBoxConfig z p n) := by
-  let g : ZeroBoxConfig r × (PositiveBoxConfig r × PositiveBoxConfig r) → A :=
-    fun c => f (glueBoxConfig c.1 c.2.1 c.2.2)
-  calc
-    _ = ∑ c, g c := (Fintype.sum_equiv (reflectionSplit r).symm g f (fun _ => rfl)).symm
-    _ = _ := by simp only [Fintype.sum_prod_type, g]
+        f (glueBoxConfig z p n) :=
+  timeMirror.sum_boxConfig_eq_sum_glue r f
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end
