@@ -2,6 +2,7 @@ module
 
 public import NonzeroQFT.RegularityAnalytic
 public import NonzeroQFT.RegularityBasis
+public import NonzeroQFT.RegularityDirection
 public import NonzeroQFT.RegularityHolomorphicLimit
 
 /-! Local disk extensions along a basis give convergence and joint analyticity. -/
@@ -45,6 +46,18 @@ def HasLocalMomentDiskDirection {n : ℕ} (μ : FieldLaw) (x v : Config 2 n) : P
       DifferentiableOn ℂ G (ball 0 R) ∧ (∀ z ∈ ball 0 R, ‖G z‖ ≤ B) ∧
       ∀ t : ℝ, |t| < R → G t = (mollifiedMoment μ (y + t • v) ε he : ℂ)
 
+/-- Restrict a half-plane of controlled moment translations to its central disk. -/
+theorem HasLocalMomentDirection.disk {n : ℕ} {μ : FieldLaw} {x v : Config 2 n}
+    (h : HasLocalMomentDirection μ x v) : HasLocalMomentDiskDirection μ x v := by
+  obtain ⟨δ, hδ, η, hη, B, hB, H⟩ := h
+  refine ⟨η, hη, δ, hδ, B, hB, fun y hy ε he hε => ?_⟩
+  obtain ⟨G, hG, hnorm, htrace⟩ := H y hy he hε
+  have hsub : ball (0 : ℂ) δ ⊆ {z | -δ < z.re} := by
+    intro z hz
+    exact (neg_lt_neg (mem_ball_zero_iff.mp hz)).trans_le (abs_le.mp (Complex.abs_re_le_norm z)).1
+  exact ⟨G, hG.mono hsub, fun z hz => hnorm z (hsub hz),
+    fun t ht => htrace t (by linarith [neg_le_abs t])⟩
+
 private theorem HasLocalMomentDiskDirection.oscillation {n : ℕ} {μ : FieldLaw} {x v : Config 2 n}
     (h : HasLocalMomentDiskDirection μ x v) :
     ∃ η > (0 : ℝ), ∃ C : ℝ≥0, ∀ y : Config 2 n, dist y x ≤ η →
@@ -61,7 +74,9 @@ private theorem HasLocalMomentDiskDirection.oscillation {n : ℕ} {μ : FieldLaw
   change _ ≤ (2 * B / R) * |t|
   simpa only [Complex.norm_real, Real.norm_eq_abs] using h
 
-private theorem exists_uniform_localMomentDiskDirections {n : ℕ} {μ : FieldLaw} {x : Config 2 n}
+/-- A single disk radius, center neighborhood, smearing scale and bound suffice
+for a finite family of controlled directions. -/
+theorem exists_uniform_localMomentDiskDirections {n : ℕ} {μ : FieldLaw} {x : Config 2 n}
     {ι : Type*} [Fintype ι] (v : ι → Config 2 n) (h : ∀ i, HasLocalMomentDiskDirection μ x (v i)) :
     ∃ R > (0 : ℝ), ∃ B ≥ (0 : ℝ), ∀ (i : ι) (y : Config 2 n), dist y x ≤ R →
       ∀ {ε : ℝ} (he : 0 < ε), ε ≤ R → ∃ G : ℂ → ℂ,
@@ -103,22 +118,21 @@ theorem exists_unsmeared_moment_section {n : ℕ} {μ : FieldLaw} (v y : Config 
   have hc := (Complex.continuous_ofReal.tendsto _).comp ((hlim _ hy).comp hr)
   exact hc.congr fun ε => (htr ε t ht).symm
 
-/-- A basis of physical translation directions with common local disk bounds
-gives analyticity of the canonical density and convergence along all positive radii. -/
-theorem IsProbeTangent.mollifiedDensity_of_disk_direction_basis {ν : CriticalState}
-    {N : ℕ → ℕ} {μ : FieldLaw} (ht : IsProbeTangent ν selectionProbe (fun j => (N j : ℝ)⁻¹) μ)
+/-- In a neighborhood where the smeared moments converge, the density inherits
+the common disk bounds for each member of a finite family of directions. -/
+theorem exists_mollifiedDensity_coordinate_sections {μ : FieldLaw}
     {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (x : Config 2 n) (E : (ι → ℝ) ≃L[ℝ] Config 2 n)
-    (hdir : ∀ i, HasLocalMomentDiskDirection μ x (E (Pi.single i 1))) :
-    AnalyticAt ℝ (mollifiedDensity μ n) x ∧
-      Tendsto (fun r : Ioi (0 : ℝ) => mollifiedMoment μ x r r.2) atBot
-        (𝓝 (mollifiedDensity μ n x)) := by
-  obtain ⟨U, hU, hxU, S, hS, K, hK⟩ := exists_mollifiedMoment_lipschitzOnWith_of_basis μ x E
-    (fun i => (hdir i).oscillation)
-  obtain ⟨M, hM, hρs⟩ := ht.exists_separatedJointRepresentation
-  obtain ⟨ρ, hρ, hac⟩ := hρs n
-  obtain ⟨hlip, hlim⟩ := hρ.mollifiedDensity_lipschitzOnWith hM hac hU hS (fun _ => hK)
-  refine ⟨?_, hlim x hxU⟩
+    (x : Config 2 n) (E : (ι → ℝ) →L[ℝ] Config 2 n)
+    (hdir : ∀ i, HasLocalMomentDiskDirection μ x (E (Pi.single i 1)))
+    {U : Set (Config 2 n)} (hU : IsOpen U) (hxU : x ∈ U)
+    (hcont : ContinuousOn (mollifiedDensity μ n) U)
+    (hlim : ∀ a ∈ U, Tendsto (fun r : Ioi (0 : ℝ) => mollifiedMoment μ a r r.2) atBot
+      (𝓝 (mollifiedDensity μ n a))) :
+    ∃ r > (0 : ℝ), ∃ B ≥ (0 : ℝ),
+      ContinuousOn (fun u => mollifiedDensity μ n (x + E u)) (closedBall 0 r) ∧
+      ∀ i (u : ι → ℝ), ‖u‖ ≤ r → ∃ G : ℂ → ℂ,
+        DifferentiableOn ℂ G (ball 0 (2 * r)) ∧ (∀ z ∈ ball 0 (2 * r), ‖G z‖ ≤ B) ∧
+        ∀ t : ℝ, |t| ≤ r → G t = (mollifiedDensity μ n (x + E (Function.update u i t)) : ℂ) := by
   obtain ⟨R, hR, B, hB, H⟩ := exists_uniform_localMomentDiskDirections _ hdir
   let chart (u : ι → ℝ) := x + E u
   have hchart : Continuous chart := continuous_const.add E.continuous
@@ -136,37 +150,57 @@ theorem IsProbeTangent.mollifiedDensity_of_disk_direction_basis {ν : CriticalSt
     simpa only [mem_closedBall, dist_zero_right] using hu.trans (min_le_left _ _)
   have hrealDisk (t : ℝ) : (t : ℂ) ∈ ball 0 R ↔ |t| < R := by
     simp only [mem_ball_zero_iff, Complex.norm_real, Real.norm_eq_abs]
-  have hassoc : AnalyticAt ℝ (mollifiedDensity μ n ∘ chart) 0 := by
-    apply analyticAt_of_bounded_coordinate_sections hr hB
-    · exact hlip.continuousOn.comp hchart.continuousOn fun u hu =>
-        (hconfig u (by simpa only [mem_closedBall, dist_zero_right] using hu)).2
-    · intro i u hu
-      have hup (t : ℝ) (ht : |t| ≤ r) : ‖Function.update u i t‖ ≤ r := by
-        apply (pi_norm_le_iff_of_nonneg hr.le).mpr
-        intro j
-        by_cases hj : j = i
-        · simpa [hj, Real.norm_eq_abs] using ht
-        · simpa only [Function.update_of_ne hj] using (norm_le_pi_norm u j).trans hu
-      let y := chart (Function.update u i 0)
-      have hy : dist y x ≤ R := (mem_ball.mp (hconfig _ (hup 0 (by simpa using hr.le))).1).le
-      obtain ⟨G, hG, hnorm, htrace⟩ := exists_unsmeared_moment_section _ y
-        (D := ball 0 R) isOpen_ball hR hB hlim fun he hε => by
-          obtain ⟨F, hF, hbound, htr⟩ := H i y hy he hε
-          exact ⟨F, hF, hbound, fun t ht => htr t ((hrealDisk t).mp ht)⟩
-      refine ⟨G, hG.mono (ball_subset_ball hrR),
-        fun z hz => hnorm z (ball_subset_ball hrR hz), fun t ht => ?_⟩
-      have heq : chart (Function.update u i t) = y + t • E (Pi.single i 1) := by
-        have he : Function.update u i t = Function.update u i 0 + t • Pi.single i 1 := by
-          funext j
-          by_cases h : j = i <;> simp [h, Pi.single_eq_of_ne]
-        rw [he]
-        simp only [chart, y, map_add, map_smul, add_assoc]
-      have htR := (hrealDisk t).mpr (ht.trans_lt (by linarith))
-      have hyU := (hconfig _ (hup t ht)).2
-      rw [heq] at hyU
-      change G t = (mollifiedDensity μ n (chart (Function.update u i t)) : ℂ)
-      rw [heq]
-      exact htrace t htR hyU
+  refine ⟨r, hr, B, hB, ?_, fun i u hu => ?_⟩
+  · exact hcont.comp hchart.continuousOn fun u hu =>
+      (hconfig u (by simpa only [mem_closedBall, dist_zero_right] using hu)).2
+  have hup (t : ℝ) (ht : |t| ≤ r) : ‖Function.update u i t‖ ≤ r := by
+    apply (pi_norm_le_iff_of_nonneg hr.le).mpr
+    intro j
+    by_cases hj : j = i
+    · simpa [hj, Real.norm_eq_abs] using ht
+    · simpa only [Function.update_of_ne hj] using (norm_le_pi_norm u j).trans hu
+  let y := chart (Function.update u i 0)
+  have hy : dist y x ≤ R := (mem_ball.mp (hconfig _ (hup 0 (by simpa using hr.le))).1).le
+  obtain ⟨G, hG, hnorm, htrace⟩ := exists_unsmeared_moment_section _ y
+    (D := ball 0 R) isOpen_ball hR hB hlim fun he hε => by
+      obtain ⟨F, hF, hbound, htr⟩ := H i y hy he hε
+      exact ⟨F, hF, hbound, fun t ht => htr t ((hrealDisk t).mp ht)⟩
+  refine ⟨G, hG.mono (ball_subset_ball hrR),
+    fun z hz => hnorm z (ball_subset_ball hrR hz), fun t ht => ?_⟩
+  have heq : chart (Function.update u i t) = y + t • E (Pi.single i 1) := by
+    have he : Function.update u i t = Function.update u i 0 + t • Pi.single i 1 := by
+      funext j
+      by_cases h : j = i <;> simp [h, Pi.single_eq_of_ne]
+    rw [he]
+    simp only [chart, y, map_add, map_smul, add_assoc]
+  have htR := (hrealDisk t).mpr (ht.trans_lt (by linarith))
+  have hyU := (hconfig _ (hup t ht)).2
+  rw [heq] at hyU
+  change G t = (mollifiedDensity μ n (chart (Function.update u i t)) : ℂ)
+  rw [heq]
+  exact htrace t htR hyU
+
+/-- A basis of physical translation directions with common local disk bounds
+gives analyticity of the canonical density and convergence along all positive radii. -/
+theorem IsProbeTangent.mollifiedDensity_of_disk_direction_basis {ν : CriticalState}
+    {N : ℕ → ℕ} {μ : FieldLaw} (ht : IsProbeTangent ν selectionProbe (fun j => (N j : ℝ)⁻¹) μ)
+    {n : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (x : Config 2 n) (E : (ι → ℝ) ≃L[ℝ] Config 2 n)
+    (hdir : ∀ i, HasLocalMomentDiskDirection μ x (E (Pi.single i 1))) :
+    AnalyticAt ℝ (mollifiedDensity μ n) x ∧
+      Tendsto (fun r : Ioi (0 : ℝ) => mollifiedMoment μ x r r.2) atBot
+        (𝓝 (mollifiedDensity μ n x)) := by
+  obtain ⟨U, hU, hxU, S, hS, K, hK⟩ := exists_mollifiedMoment_lipschitzOnWith_of_basis μ x E
+    (fun i => (hdir i).oscillation)
+  obtain ⟨M, hM, hρs⟩ := ht.exists_separatedJointRepresentation
+  obtain ⟨ρ, hρ, hac⟩ := hρs n
+  obtain ⟨hlip, hlim⟩ := hρ.mollifiedDensity_lipschitzOnWith hM hac hU hS (fun _ => hK)
+  obtain ⟨r, hr, B, hB, hcont, hsec⟩ := exists_mollifiedDensity_coordinate_sections x
+    E.toContinuousLinearMap hdir hU hxU hlip.continuousOn hlim
+  refine ⟨?_, hlim x hxU⟩
+  let chart (u : ι → ℝ) := x + E u
+  have hassoc : AnalyticAt ℝ (mollifiedDensity μ n ∘ chart) 0 :=
+    analyticAt_of_bounded_coordinate_sections hr hB hcont hsec
   let inverse (y : Config 2 n) := E.symm (y - x)
   have hshift : AnalyticAt ℝ (fun y : Config 2 n => y - x) x :=
     (analyticAt_id (z := x)).sub (analyticAt_const (v := x) (x := x))
