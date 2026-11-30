@@ -12,3 +12,10 @@ subDir = "lean"
 name = "NonzeroQFT"
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "GaussianFieldHermite"
+srcDir = "vendor/gaussian-field"
+roots = ["Nuclear", "SchwartzNuclear"]
+globs = ["Nuclear.+", "SchwartzNuclear.+"]
+leanOptions.maxHeartbeats = 1000000

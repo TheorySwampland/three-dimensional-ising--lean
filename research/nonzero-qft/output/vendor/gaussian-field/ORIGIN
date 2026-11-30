@@ -1,0 +1,8 @@
+Source repository https://github.com/mrdouglasny/gaussian-field
+Source revision 1283a2721377a36e80672799fcc1f69a494c8ea0
+License Apache-2.0, reproduced in LICENSE
+
+This subset provides the real Schwartz Hermite expansion. The copy of
+Nuclear/NuclearTensorProduct.lean ends before the tensor product construction.
+The local port adopts the Lean module system, adjusts imports and proof visibility,
+and updates proof steps to match mathlib on Lean v4.37.0-rc1.
