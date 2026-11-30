@@ -23,3 +23,7 @@ lake build
 ```
 
 此配置仅包含本机依赖路径。恢复到另一台机器时可按可用的共享缓存重建配置，或在新目录中直接按锁文件构建。
+
+## 移植代码
+
+Hermite 展开所依赖的九个上游模块已纳入本地 Lake 库 `GaussianFieldHermite`，其源码、固定提交与 Apache-2.0 许可证随包分发。Hankel 谱表示及角条带粘合还移植或推广了 Qiu 的三段证明，对应模块内保留来源及修改说明。[Hermite 来源](vendor/gaussian-field/ORIGIN) · [Qiu 来源](vendor/rp-rotation/ORIGIN) · [CC BY 4.0](vendor/rp-rotation/LICENSE)
