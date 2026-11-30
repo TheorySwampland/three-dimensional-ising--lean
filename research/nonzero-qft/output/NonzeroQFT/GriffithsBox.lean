@@ -14,15 +14,18 @@ namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 
 open scoped BigOperators
 
-private abbrev Bond := Site × Fin 3
+/-- An oriented cubic-lattice bond specified by its lower endpoint and direction. -/
+abbrev BoxBond := Site × Fin 3
 
-private def bondTarget (b : Bond) : Site := b.1 + Pi.single b.2 1
+/-- The upper endpoint of a positively oriented bond. -/
+def boxBondTarget (b : BoxBond) : Site := b.1 + Pi.single b.2 1
 
-private def boxBonds (r : ℕ) : Finset Bond :=
-  ((box r) ×ˢ (Finset.univ : Finset (Fin 3))).filter (fun b => bondTarget b ∈ box r)
+/-- All nearest-neighbor bonds internal to a box, each counted once. -/
+def boxBonds (r : ℕ) : Finset BoxBond :=
+  ((box r) ×ˢ (Finset.univ : Finset (Fin 3))).filter (fun b => boxBondTarget b ∈ box r)
 
-private theorem mem_boxBonds {r : ℕ} {b : Bond} :
-    b ∈ boxBonds r ↔ b.1 ∈ box r ∧ bondTarget b ∈ box r := by
+theorem mem_boxBonds {r : ℕ} {b : BoxBond} :
+    b ∈ boxBonds r ↔ b.1 ∈ box r ∧ boxBondTarget b ∈ box r := by
   simp [boxBonds]
 
 private theorem box_subset_of_le {r R : ℕ} (h : r ≤ R) : box r ⊆ box R := by
@@ -31,7 +34,8 @@ private theorem box_subset_of_le {r R : ℕ} (h : r ≤ R) : box r ⊆ box R := 
   have hcast : (r : ℤ) ≤ (R : ℤ) := by exact_mod_cast h
   exact fun i => ⟨(neg_le_neg hcast).trans (hx i).1, (hx i).2.trans hcast⟩
 
-private def siteExponents (r : ℕ) (sites : Finset Site) : ↥(box r) → ℕ :=
+/-- The exponent-one monomial on a finite set of sites. -/
+def siteExponents (r : ℕ) (sites : Finset Site) : ↥(box r) → ℕ :=
   fun x => if x.val ∈ sites then 1 else 0
 
 private theorem monomial_siteExponents {r : ℕ} {sites : Finset Site}
@@ -49,12 +53,20 @@ private theorem monomial_siteExponents {r : ℕ} {sites : Finset Site}
         if x ∈ sites then localSpin .free σ x else 1),
         Finset.prod_ite_mem, Finset.inter_eq_right.mpr hs]
 
-private def bondExponents (r : ℕ) (b : Bond) : ↥(box r) → ℕ :=
-  siteExponents r {b.1} + siteExponents r {bondTarget b}
+/-- The monomial exponents for the two endpoint spins of a bond. -/
+def bondExponents (r : ℕ) (b : BoxBond) : ↥(box r) → ℕ :=
+  siteExponents r {b.1} + siteExponents r {boxBondTarget b}
 
-private theorem monomial_bondExponents {r : ℕ} {b : Bond} (hb : b ∈ boxBonds r)
+theorem bondExponents_eq_pair {r : ℕ} {b : BoxBond} (hb : b ∈ boxBonds r) :
+    bondExponents r b =
+      Pi.single (⟨b.1, (mem_boxBonds.mp hb).1⟩ : ↥(box r)) 1 +
+        Pi.single (⟨boxBondTarget b, (mem_boxBonds.mp hb).2⟩ : ↥(box r)) 1 := by
+  funext x
+  simp [bondExponents, siteExponents, Pi.single_apply, Subtype.ext_iff]
+
+private theorem monomial_bondExponents {r : ℕ} {b : BoxBond} (hb : b ∈ boxBonds r)
     (σ : BoxConfig r) : FiniteSpin.monomial (bondExponents r b) σ =
-      localSpin .free σ b.1 * localSpin .free σ (bondTarget b) := by
+      localSpin .free σ b.1 * localSpin .free σ (boxBondTarget b) := by
   obtain ⟨hx, hy⟩ := mem_boxBonds.mp hb
   rw [bondExponents, FiniteSpin.monomial_add,
     monomial_siteExponents (Finset.singleton_subset_iff.mpr hx),
@@ -63,7 +75,7 @@ private theorem monomial_bondExponents {r : ℕ} {b : Bond} (hb : b ∈ boxBonds
 
 private theorem free_weight_eq_bonds {r : ℕ} (β : ℝ) (σ : BoxConfig r) :
     weight β .free σ = Real.exp (∑ b ∈ boxBonds r,
-      β * (localSpin .free σ b.1 * localSpin .free σ (bondTarget b))) := by
+      β * (localSpin .free σ b.1 * localSpin .free σ (boxBondTarget b))) := by
   unfold weight boxBonds
   have hneg (x : ↥(box r)) (j : Fin 3) :
       (if x.val - Pi.single j (1 : ℤ) ∈ box r then 0
@@ -78,9 +90,9 @@ private theorem free_weight_eq_bonds {r : ℕ} (β : ℝ) (σ : BoxConfig r) :
   apply Finset.sum_congr rfl
   intro j _
   by_cases hx : x.val + Pi.single j (1 : ℤ) ∈ box r
-  · simp [bondTarget, hx]
+  · simp [boxBondTarget, hx]
   · rw [show localSpin .free σ (x.val + Pi.single j (1 : ℤ)) = 0 by simp [localSpin, hx]]
-    simp [bondTarget, hx]
+    simp [boxBondTarget, hx]
 
 private theorem boltzmann_boxBonds {r : ℕ} (β : ℝ) (σ : BoxConfig r) :
     FiniteSpin.boltzmann (boxBonds r) (bondExponents r) (fun _ => β) σ =
@@ -89,7 +101,8 @@ private theorem boltzmann_boxBonds {r : ℕ} (β : ℝ) (σ : BoxConfig r) :
   congr 1
   exact Finset.sum_congr rfl fun b hb => by rw [monomial_bondExponents hb]
 
-private theorem expectation_boxBonds_eq {r : ℕ} (β : ℝ) (p : ↥(box r) → ℕ)
+/-- Rewrite a box expectation of a spin monomial as the finite-model expectation. -/
+theorem expectation_boxBonds_eq {r : ℕ} (β : ℝ) (p : ↥(box r) → ℕ)
     (f : BoxConfig r → ℝ) (hf : ∀ σ, FiniteSpin.monomial p σ = f σ) :
     FiniteSpin.expectation (boxBonds r) (bondExponents r) (fun _ => β) p =
       boxExpectation r β .free f := by
@@ -124,18 +137,18 @@ theorem boxTupleMoment_nonneg (β : ℝ) (hβ : 0 ≤ β) (r : ℕ) {n : ℕ}
   exact div_nonneg (FiniteSpin.numerator_nonneg _ _ _ (fun _ _ => hβ) _)
     (FiniteSpin.partition_pos _ _ _).le
 
-private def shiftBond (d : Site) : Bond ↪ Bond :=
+private def shiftBond (d : Site) : BoxBond ↪ BoxBond :=
   (Equiv.prodCongr (Equiv.addRight d) (Equiv.refl (Fin 3))).toEmbedding
 
-private theorem shiftBond_fst (d : Site) (b : Bond) : (shiftBond d b).1 = b.1 + d := rfl
+private theorem shiftBond_fst (d : Site) (b : BoxBond) : (shiftBond d b).1 = b.1 + d := rfl
 
-private theorem shiftBond_target (d : Site) (b : Bond) :
-    bondTarget (shiftBond d b) = bondTarget b + d := by
+private theorem shiftBond_target (d : Site) (b : BoxBond) :
+    boxBondTarget (shiftBond d b) = boxBondTarget b + d := by
   change b.1 + d + Pi.single b.2 1 = b.1 + Pi.single b.2 1 + d
   ac_rfl
 
 private theorem shiftBond_mem {r R : ℕ} {d : Site}
-    (hMap : ∀ x ∈ box r, x + d ∈ box R) {b : Bond} (hb : b ∈ boxBonds r) :
+    (hMap : ∀ x ∈ box r, x + d ∈ box R) {b : BoxBond} (hb : b ∈ boxBonds r) :
     shiftBond d b ∈ boxBonds R := by
   obtain ⟨hx, hy⟩ := mem_boxBonds.mp hb
   exact mem_boxBonds.mpr ⟨hMap _ hx, by rw [shiftBond_target]; exact hMap _ hy⟩

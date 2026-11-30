@@ -11,6 +11,14 @@ namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 open MeasureTheory
 open scoped BigOperators
 
+/-- Every real observable of finitely many spins is integrable under a spin law. -/
+theorem integrable_spinCylinderObservable (ν : ProbabilityMeasure SpinConfiguration)
+    (s : Finset Site) (F : (↥s → Bool) → ℝ) :
+    Integrable (fun σ : SpinConfiguration => F (fun i => σ i.val)) ν.toMeasure := by
+  let restrict (σ : SpinConfiguration) (i : ↥s) := σ i.val
+  have hr : Measurable restrict := Measurable.of_eval fun i => measurable_pi_apply i.val
+  exact (Integrable.of_finite (f := F) (μ := ν.toMeasure.map restrict)).comp_measurable hr
+
 /-- Integrating a finite spin observable amounts to weighting each spin pattern by its
 cylinder probability. -/
 theorem integral_spinCylinderObservable (ν : ProbabilityMeasure SpinConfiguration)

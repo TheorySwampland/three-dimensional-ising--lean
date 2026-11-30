@@ -28,7 +28,8 @@ theorem monomial_add (p q : V → ℕ) (σ : V → Bool) :
     monomial (p + q) σ = monomial p σ * monomial q σ := by
   simp [monomial, pow_add, Finset.prod_mul_distrib]
 
-private theorem monomial_abs (p : V → ℕ) (σ : V → Bool) :
+/-- Every spin monomial has absolute value one. -/
+theorem monomial_abs (p : V → ℕ) (σ : V → Bool) :
     |monomial p σ| = 1 := by
   simp only [monomial, Finset.abs_prod, abs_pow]
   apply Finset.prod_eq_one
@@ -61,7 +62,7 @@ private theorem monomial_sum_nonneg (p : V → ℕ) :
   · simp [hp.neg_one_pow]
 
 omit [DecidableEq V] in
-private theorem exp_mul_monomial (c : ℝ) (p : V → ℕ) (σ : V → Bool) :
+theorem exp_mul_monomial (c : ℝ) (p : V → ℕ) (σ : V → Bool) :
     Real.exp (c * monomial p σ) =
       Real.cosh c + Real.sinh c * monomial p σ := by
   have h := monomial_abs p σ
