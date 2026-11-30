@@ -46,8 +46,10 @@ private theorem swap_partner_anchor {k : ℕ} (j : Partner k) :
     Equiv.swap (0, 1) j.val (0, 0) = (0, 0) :=
   Equiv.swap_apply_of_ne_of_ne (by simp) (Ne.symm j.property)
 
-private def tailAfter {k : ℕ} (j : Partner k) : Labels k ≃
-    {x : Labels (k + 1) // x ≠ (0, 0) ∧ x ≠ j.val} :=
+/-- The remaining labels after removing the anchor `(0, 0)` and its partner. -/
+@[no_expose] def wickTailAfter {k : ℕ}
+    (j : {j : Fin (k + 1) × Fin 2 // j ≠ (0, 0)}) :
+    (Fin k × Fin 2) ≃ {x : Fin (k + 1) × Fin 2 // x ≠ (0, 0) ∧ x ≠ j.val} :=
   (tailEquiv k).trans <| (Equiv.swap (0, 1) j.val).subtypeEquiv fun x => by
     let e := Equiv.swap (0, 1) j.val
     have ha : e x ≠ e (0, 0) ↔ x ≠ (0, 0) := e.injective.ne_iff
@@ -55,16 +57,16 @@ private def tailAfter {k : ℕ} (j : Partner k) : Labels k ≃
     simpa only [e, fst_ne_zero_iff, swap_partner_anchor, Equiv.swap_apply_left] using
       (and_congr ha hb).symm
 
-private theorem tailAfter_apply {k : ℕ} (j : Partner k) (x : Labels k) :
-    (tailAfter j x).val = Equiv.swap (0, 1) j.val (x.1.succ, x.2) := rfl
+private theorem wickTailAfter_apply {k : ℕ} (j : Partner k) (x : Labels k) :
+    (wickTailAfter j x).val = Equiv.swap (0, 1) j.val (x.1.succ, x.2) := rfl
 
-private theorem prod_tailAfter {k : ℕ} (j : Partner k) (f : Labels (k + 1) → ℝ) :
-    (∏ i : Labels k, f (tailAfter j i).val) =
+private theorem prod_wickTailAfter {k : ℕ} (j : Partner k) (f : Labels (k + 1) → ℝ) :
+    (∏ i : Labels k, f (wickTailAfter j i).val) =
       ∏ i ∈ (Finset.univ.erase (0, 0)).erase j.val, f i := by
   let s : Finset (Labels (k + 1)) := (Finset.univ.erase (0, 0)).erase j.val
   have hm (x : Labels (k + 1)) : x ≠ (0, 0) ∧ x ≠ j.val ↔ x ∈ s := by
     simp [s, and_comm]
-  let e := (tailAfter j).trans (Equiv.subtypeEquivRight hm)
+  let e := (wickTailAfter j).trans (Equiv.subtypeEquivRight hm)
   exact (e.prod_comp (fun x : s => f x.val)).trans (Finset.prod_coe_sort s f)
 
 private def fixPairEquiv (k : ℕ) : Equiv.Perm (Labels k) ≃ FixPair k := by
@@ -121,7 +123,7 @@ private theorem sum_fixed_anchor (k : ℕ) (q : Labels (k + 1) → Labels (k + 1
     (∑ π : FixAnchor k, ∏ l : Fin (k + 1), q (π.val (l, 0)) (π.val (l, 1))) =
       ∑ j : Partner k, q (0, 0) j.val *
         ∑ π : Equiv.Perm (Labels k),
-          ∏ l : Fin k, q (tailAfter j (π (l, 0))).val (tailAfter j (π (l, 1))).val := by
+          ∏ l : Fin k, q (wickTailAfter j (π (l, 0))).val (wickTailAfter j (π (l, 1))).val := by
   rw [← (anchorPermEquiv k).sum_comp, Fintype.sum_sigma]
   apply Finset.sum_congr rfl
   intro j _
@@ -133,7 +135,7 @@ private theorem sum_fixed_anchor (k : ℕ) (q : Labels (k + 1) → Labels (k + 1
       (Equiv.swap (0, 1) j.val ((fixPairEquiv k π).val (l, 1)))) = _
   rw [Fin.prod_univ_succ]
   simp only [(fixPairEquiv k π).property.1, (fixPairEquiv k π).property.2, swap_partner_anchor,
-    Equiv.swap_apply_left, fixPairEquiv_apply_tail, tailAfter_apply]
+    Equiv.swap_apply_left, fixPairEquiv_apply_tail, wickTailAfter_apply]
 
 /-- Grouping permutations according to the preimage of `(0, 0)` reduces the Wick sum
 to the permutations that fix `(0, 0)`, with a factor for the number of positions. -/
@@ -188,14 +190,17 @@ private theorem sum_wick_pair_products_eq_anchor (k : ℕ)
         _ = _ := Equiv.prod_comp swapPair (fun l => q (π.val (l, 0)) (π.val (l, 1)))
     _ = _ := by simp [I, Nat.cast_add, Nat.cast_one, mul_comm]
 
-private def wickSum (k : ℕ) (q : Labels k → Labels k → ℝ) : ℝ :=
-  ((2 : ℝ) ^ k * k.factorial)⁻¹ * ∑ π : Equiv.Perm (Labels k),
+/-- The normalized permutation sum over pairings of the Wick insertion labels. -/
+def wickSum (k : ℕ) (q : (Fin k × Fin 2) → (Fin k × Fin 2) → ℝ) : ℝ :=
+  ((2 : ℝ) ^ k * k.factorial)⁻¹ * ∑ π : Equiv.Perm (Fin k × Fin 2),
     ∏ l : Fin k, q (π (l, 0)) (π (l, 1))
 
-private theorem wickSum_succ (k : ℕ) (q : Labels (k + 1) → Labels (k + 1) → ℝ)
+/-- Separate the pair containing the anchor and reindex the remaining labels. -/
+theorem wickSum_succ (k : ℕ)
+    (q : (Fin (k + 1) × Fin 2) → (Fin (k + 1) × Fin 2) → ℝ)
     (hq : ∀ i j, q i j = q j i) :
-    wickSum (k + 1) q = ∑ j : Partner k, q (0, 0) j.val *
-      wickSum k (fun x y => q (tailAfter j x).val (tailAfter j y).val) := by
+    wickSum (k + 1) q = ∑ j : {j : Fin (k + 1) × Fin 2 // j ≠ (0, 0)}, q (0, 0) j.val *
+      wickSum k (fun x y => q (wickTailAfter j x).val (wickTailAfter j y).val) := by
   let B : ℝ := (2 : ℝ) ^ k * k.factorial
   let C : ℝ := 2 * ((k : ℝ) + 1)
   have hC : C ≠ 0 := by dsimp [C]; positivity
@@ -209,6 +214,22 @@ private theorem wickSum_succ (k : ℕ) (q : Labels (k + 1) → Labels (k + 1) �
   rw [hnorm, sum_wick_pair_products_eq_anchor k q hq, sum_fixed_anchor k q, ← mul_assoc,
     hmul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => mul_left_comm _ _ _
+
+@[simp] theorem wickSum_zero (q : (Fin 0 × Fin 2) → (Fin 0 × Fin 2) → ℝ) :
+    wickSum 0 q = 1 := by
+  simp [wickSum]
+
+/-- The same Wick sum can be evaluated in any order of the insertion labels. -/
+theorem wickSum_reindex {k : ℕ} (q : (Fin k × Fin 2) → (Fin k × Fin 2) → ℝ)
+    (e : Equiv.Perm (Fin k × Fin 2)) :
+    wickSum k (fun x y => q (e x) (e y)) = wickSum k q := by
+  let E : Equiv.Perm (Fin k × Fin 2) ≃ Equiv.Perm (Fin k × Fin 2) :=
+    { toFun := fun π => π.trans e
+      invFun := fun π => π.trans e.symm
+      left_inv := fun π => Equiv.ext fun x => by simp
+      right_inv := fun π => Equiv.ext fun x => by simp }
+  unfold wickSum
+  exact congrArg (_ * ·) (E.sum_comp (fun π => ∏ l : Fin k, q (π (l, 0)) (π (l, 1))))
 
 /-- Iterating the one-step spin inequality gives the full Wick bound. Griffiths
 nonnegativity keeps each step valid when the residual moment is bounded inductively. -/
@@ -239,11 +260,11 @@ theorem HasFreeBoxSpinPairStep.hasFreeBoxWickBound {β : ℝ} (h : HasFreeBoxSpi
       refine (h r k z hz).trans (Finset.sum_le_sum fun j _ => ?_)
       have ht (σ : BoxConfig r) :
           (∏ i ∈ (Finset.univ.erase (0, 0)).erase j.val, localSpin .free σ (z i)) =
-            ∏ i : Labels k, localSpin .free σ (z (tailAfter j i).val) :=
-        (prod_tailAfter j (fun i => localSpin .free σ (z i))).symm
+            ∏ i : Labels k, localSpin .free σ (z (wickTailAfter j i).val) :=
+        (prod_wickTailAfter j (fun i => localSpin .free σ (z i))).symm
       simp only [ht]
       exact mul_le_mul_of_nonneg_left
-        (ih (fun i => z (tailAfter j i).val) (fun i => hz (tailAfter j i).val))
+        (ih (fun i => z (wickTailAfter j i).val) (fun i => hz (wickTailAfter j i).val))
         (hnonneg (hz (0, 0)) (hz j.val))
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit

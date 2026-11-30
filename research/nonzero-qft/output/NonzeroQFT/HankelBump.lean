@@ -24,6 +24,12 @@ theorem IsUnitBumpAt.mono {f : RealTest} {x : Point 2} {r s : ℝ}
     (h : IsUnitBumpAt f x r) (hrs : r ≤ s) : IsUnitBumpAt f x s :=
   ⟨h.nonneg, h.mass, h.support.trans (Metric.closedBall_subset_closedBall hrs)⟩
 
+/-- A bump supported in a finite-radius ball has compact support. -/
+theorem IsUnitBumpAt.hasCompactSupport {f : RealTest} {x : Point 2} {r : ℝ}
+    (h : IsUnitBumpAt f x r) : HasCompactSupport (f : Point 2 → ℝ) :=
+  (isCompact_closedBall x r).of_isClosed_subset isClosed_closure
+    (closure_minimal h.support Metric.isClosed_closedBall)
+
 /-- A concrete mollifier with support radius `r` at every positive scale. -/
 def unitBumpTest (x : Point 2) (r : ℝ) (hr : 0 < r) : RealTest :=
   let b : ContDiffBump x := ⟨r / 2, r, half_pos hr, half_lt_self hr⟩
