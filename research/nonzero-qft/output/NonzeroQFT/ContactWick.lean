@@ -57,13 +57,13 @@ private theorem compactEvenContact_le (ν : CriticalState) (hw : HasSpinWickBoun
         exact sum_near_pair_products_le q hq (fun x y => contactKernel_comm ν N x.val y.val)
           near hij
 
-/-- For every fixed order, the absolute mass of the cutoff spin correlations on a
-compact set near any collision diagonal is uniformly small along susceptibility records.
-The estimate applies to every finite family of ordered tuples, including repeated sites. -/
-theorem HasFreeBoxWickBound.compactContactExclusion (hw : HasFreeBoxWickBound criticalBeta)
+/-- A common, vanishing modulus for the inner susceptibility ratio makes the
+absolute mass near any collision diagonal uniformly small on compact sets. -/
+theorem HasFreeBoxWickBound.compactContactExclusion_of_rate (hw : HasFreeBoxWickBound criticalBeta)
     (ν : CriticalState) (N : ℕ → ℕ) (hNpos : ∀ j, 0 < N j) (hNtop : Tendsto N atTop atTop)
+    (rate : ℝ → ℝ) (hmono : Monotone rate) (hzero : rate 0 = 0) (hcont : ContinuousAt rate 0)
     (hrecord : ∀ j r : ℕ, 0 < r → r ≤ N j →
-      boxSusceptibility ν r / boxSusceptibility ν (N j) ≤ (r : ℝ)/(N j))
+      boxSusceptibility ν r / boxSusceptibility ν (N j) ≤ rate ((r : ℝ)/(N j)))
     (n R : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ j in atTop, ∀ A : Finset (Fin n → Site),
       (∀ z ∈ A, (∀ i, ‖latticePoint (N j : ℝ)⁻¹ (z i)‖ ≤ (R : ℝ)) ∧
@@ -76,8 +76,13 @@ theorem HasFreeBoxWickBound.compactContactExclusion (hw : HasFreeBoxWickBound cr
     let I := Fin k × Fin 2
     let F : ℝ := ((2:ℝ)^k * k.factorial)⁻¹ * Fintype.card (Equiv.Perm I) * (Fintype.card I : ℝ)^2
     have hF : 0 ≤ F := by dsimp [F]; positivity
-    obtain ⟨D, hD, hcost⟩ := ν.exists_contactWick_cost R k
-    obtain ⟨δ, hδ, _, hm⟩ := eventually_contactRadius_bound hNtop (mul_nonneg hF hD) hε
+    obtain ⟨D, _, hcost⟩ := ν.exists_contactWick_cost_of_rate R k rate hmono (hzero.symm.le)
+    have hsmall : ∀ᶠ t : ℝ in 𝓝 0, (F * D) * max t (rate t) < ε := by
+      have hc : ContinuousAt (fun t : ℝ => (F * D) * max t (rate t)) 0 :=
+        continuousAt_const.mul (continuousAt_id.max hcont)
+      exact hc.eventually_lt continuousAt_const (by simpa [hzero] using hε)
+    obtain ⟨r, hr, hnear0⟩ := Metric.eventually_nhds_iff_ball.mp hsmall
+    obtain ⟨δ, hδ, _, hm⟩ := eventually_contactRadius_bound hNtop zero_le_one hr
     refine ⟨δ, hδ, ?_⟩
     filter_upwards [hm] with j hj
     intro A hA
@@ -91,10 +96,28 @@ theorem HasFreeBoxWickBound.compactContactExclusion (hw : HasFreeBoxWickBound cr
       (fun z hz => ⟨hbox z hz, hnear z hz⟩)
     apply lt_of_le_of_lt (hmass.trans (mul_le_mul_of_nonneg_left
       (hcost (N j) (hNpos j) m hj.1 (hrecord j)) hF))
-    simpa only [F, I, m, mul_assoc] using hj.2
+    have ht : ((m : ℝ) + 1) / (N j : ℝ) ∈ Metric.ball 0 r := by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)]
+      simpa only [one_mul, m] using hj.2
+    simpa only [F, I, m, mul_assoc] using hnear0 _ ht
   · refine ⟨1, one_pos, Eventually.of_forall fun j A _ => ?_⟩
     simpa only [cutoffSpinCorrelation, spinTupleMoment_eq_zero_of_odd ν hodd, mul_zero, norm_zero,
       Finset.sum_const_zero] using hε
+
+/-- For every fixed order, the absolute mass of the cutoff spin correlations on a
+compact set near any collision diagonal is uniformly small along susceptibility records.
+The estimate applies to every finite family of ordered tuples, including repeated sites. -/
+theorem HasFreeBoxWickBound.compactContactExclusion (hw : HasFreeBoxWickBound criticalBeta)
+    (ν : CriticalState) (N : ℕ → ℕ) (hNpos : ∀ j, 0 < N j) (hNtop : Tendsto N atTop atTop)
+    (hrecord : ∀ j r : ℕ, 0 < r → r ≤ N j →
+      boxSusceptibility ν r / boxSusceptibility ν (N j) ≤ (r : ℝ)/(N j))
+    (n R : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ j in atTop, ∀ A : Finset (Fin n → Site),
+      (∀ z ∈ A, (∀ i, ‖latticePoint (N j : ℝ)⁻¹ (z i)‖ ≤ (R : ℝ)) ∧
+        ∃ i l, i ≠ l ∧ dist (latticePoint (N j : ℝ)⁻¹ (z i))
+          (latticePoint (N j : ℝ)⁻¹ (z l)) ≤ δ) →
+      (∑ z ∈ A, ‖cutoffSpinCorrelation ν.val selectionProbe (N j : ℝ)⁻¹ z‖) < ε :=
+  hw.compactContactExclusion_of_rate ν N hNpos hNtop id monotone_id rfl continuousAt_id hrecord n R hε
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

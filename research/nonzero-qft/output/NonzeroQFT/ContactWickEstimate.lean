@@ -20,16 +20,18 @@ private theorem sum_box_pair (S : Finset Site) (f : Site → Site → ℝ) :
     _ = ∑ x : S, ∑ y ∈ S, f x.val y := Finset.sum_congr rfl (fun x _ => hs (f x.val))
     _ = _ := hs (fun x => ∑ y ∈ S, f x y)
 
-/-- Both Wick collision costs are bounded by a mesh-independent constant times
-the physical thickness, with one additional lattice spacing at the discrete cutoff. -/
-theorem CriticalState.exists_contactWick_cost (ν : CriticalState) (R k : ℕ) :
+/-- The two Wick collision costs are controlled by the physical thickness and
+the susceptibility rate at that thickness. -/
+theorem CriticalState.exists_contactWick_cost_of_rate (ν : CriticalState) (R k : ℕ)
+    (rate : ℝ → ℝ) (hmono : Monotone rate) (hzero : 0 ≤ rate 0) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ N : ℕ, 0 < N → ∀ m : ℕ, m ≤ N →
-      (∀ r : ℕ, 0 < r → r ≤ N → boxSusceptibility ν r / boxSusceptibility ν N ≤ (r : ℝ)/N) →
+      (∀ r : ℕ, 0 < r → r ≤ N →
+        boxSusceptibility ν r / boxSusceptibility ν N ≤ rate ((r : ℝ)/N)) →
       let q := fun x y : ↥(box (R*N)) => contactKernel ν N x.val y.val
       let near := fun x y : ↥(box (R*N)) => y.val - x.val ∈ box m
-      max (samePairMass q near) (crossPairMass q near) * (max 1 (pairMass q))^k ≤
-        D * (((m : ℝ)+1)/N) := by
-  obtain ⟨C, hC, hker⟩ := ν.exists_contactKernel_bounds R
+      let t := ((m : ℝ)+1)/N
+      max (samePairMass q near) (crossPairMass q near) * (max 1 (pairMass q))^k ≤ D * max t (rate t) := by
+  obtain ⟨C, hC, hker⟩ := ν.exists_contactKernel_bounds_of_rate R rate hmono hzero
   let S := 8 * (2*(R:ℝ)+1)^3 * C^2
   have hS : 0 ≤ S := by dsimp [S]; positivity
   refine ⟨max C (4*S) * (max 1 C)^k, by positivity, ?_⟩
@@ -55,11 +57,11 @@ theorem CriticalState.exists_contactWick_cost (ν : CriticalState) (R k : ℕ) :
     simpa only [q, V, Finset.univ_eq_attach, Finset.sum_attach] using hrow x.val x.property
   have hP : pairMass q ≤ C := by
     exact (sum_box_pair _ (contactKernel ν N)).trans_le htotal
-  have hA : samePairMass q near ≤ C*t := by
+  have hA : samePairMass q near ≤ C * rate t := by
     unfold samePairMass
     dsimp only [near, q, V]
     let f (x y : Site) := if y-x ∈ box m then contactKernel ν N x y else 0
-    have hadd : (∑ x : ↥(box (R*N)), ∑ y : ↥(box (R*N)), f x.val y.val) ≤ C * t :=
+    have hadd : (∑ x : ↥(box (R*N)), ∑ y : ↥(box (R*N)), f x.val y.val) ≤ C * rate t :=
       (sum_box_pair _ f).trans_le (by simpa only [f, Finset.sum_filter] using hclose m hm hrec)
     convert hadd using 3
     dsimp only [f]
@@ -67,18 +69,32 @@ theorem CriticalState.exists_contactWick_cost (ν : CriticalState) (R k : ℕ) :
   have hB : crossPairMass q near ≤ S*t^3 :=
     (box_pairMass_crossPairMass_le (m := m) hN hC.le
       (q := q) (fun x y => contactKernel_nonneg ν N x.val y.val) hr).2
-  have hmax : max (samePairMass q near) (crossPairMass q near) ≤ max C (4*S) * t := by
+  have hu : 0 ≤ max t (rate t) := ht₀.trans (le_max_left _ _)
+  have hmax : max (samePairMass q near) (crossPairMass q near) ≤ max C (4*S) * max t (rate t) := by
     apply max_le
-    · exact hA.trans (mul_le_mul_of_nonneg_right (le_max_left ..) ht₀)
+    · exact hA.trans ((mul_le_mul_of_nonneg_left (le_max_right _ _) hC.le).trans
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) hu))
     · calc
         _ ≤ S * (4*t) := hB.trans (mul_le_mul_of_nonneg_left hcube hS)
         _ = (4*S) * t := by ring
-        _ ≤ max C (4*S) * t := mul_le_mul_of_nonneg_right (le_max_right ..) ht₀
+        _ ≤ max C (4*S) * max t (rate t) :=
+          (mul_le_mul_of_nonneg_left (le_max_left _ _) (by positivity)).trans
+            (mul_le_mul_of_nonneg_right (le_max_right _ _) hu)
   calc
-    _ ≤ (max C (4*S) * t) * (max 1 C)^k :=
+    _ ≤ (max C (4*S) * max t (rate t)) * (max 1 C)^k :=
       mul_le_mul hmax (pow_le_pow_left₀ (le_max_left 1 _ |>.trans' zero_le_one)
-        (max_le_max_left 1 hP) k) (by positivity) (by positivity)
+        (max_le_max_left 1 hP) k) (by positivity) (mul_nonneg (by positivity) hu)
     _ = _ := by ring
+
+/-- On linear record scales both collision costs are linear in the thickness. -/
+theorem CriticalState.exists_contactWick_cost (ν : CriticalState) (R k : ℕ) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ N : ℕ, 0 < N → ∀ m : ℕ, m ≤ N →
+      (∀ r : ℕ, 0 < r → r ≤ N → boxSusceptibility ν r / boxSusceptibility ν N ≤ (r : ℝ)/N) →
+      let q := fun x y : ↥(box (R*N)) => contactKernel ν N x.val y.val
+      let near := fun x y : ↥(box (R*N)) => y.val - x.val ∈ box m
+      max (samePairMass q near) (crossPairMass q near) * (max 1 (pairMass q))^k ≤
+        D * (((m : ℝ)+1)/N) := by
+  simpa only [id_eq, max_self] using ν.exists_contactWick_cost_of_rate R k id monotone_id le_rfl
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

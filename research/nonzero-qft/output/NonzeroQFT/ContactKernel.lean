@@ -58,18 +58,20 @@ theorem contactKernel_susceptibility_bound {ν : CriticalState} {N m : ℕ} (hN 
     _ ≤ (a^3 / Z^2) * (C * Z^2) := mul_le_mul_of_nonneg_left h (by positivity)
     _ = _ := by dsimp [a]; field_simp [hz.ne', (Nat.cast_pos.mpr hN : 0 < (N : ℝ)).ne']
 
-/-- Uniform row and total masses on a compact box, and a vanishing near-diagonal
-mass along radii setting an inner susceptibility record. -/
-theorem CriticalState.exists_contactKernel_bounds (ν : CriticalState) (R : ℕ) :
+/-- Uniform row and total masses on a compact box. A monotone bound on the
+susceptibility ratio controls the mass near its diagonal. -/
+theorem CriticalState.exists_contactKernel_bounds_of_rate (ν : CriticalState) (R : ℕ)
+    (rate : ℝ → ℝ) (hmono : Monotone rate) (hzero : 0 ≤ rate 0) :
     ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N →
       (∀ x ∈ box (R*N), (∑ y ∈ box (R*N), contactKernel ν N x y) ≤ C / (N : ℝ)^3) ∧
       (∑ x ∈ box (R*N), ∑ y ∈ box (R*N), contactKernel ν N x y) ≤ C ∧
       ∀ m : ℕ, m ≤ N →
-        (∀ k : ℕ, 0 < k → k ≤ N → boxSusceptibility ν k / boxSusceptibility ν N ≤ (k : ℝ)/N) →
+        (∀ k : ℕ, 0 < k → k ≤ N →
+          boxSusceptibility ν k / boxSusceptibility ν N ≤ rate ((k : ℝ)/N)) →
         (∑ x ∈ box (R*N), ∑ y ∈ (box (R*N)).filter (fun y => y-x ∈ box m), contactKernel ν N x y)
-          ≤ C * (((m : ℝ)+1)/N) := by
+          ≤ C * rate (((m : ℝ)+1)/N) := by
   obtain ⟨B, hB, hlarge⟩ := ν.exists_susceptibility_le_normalization_sq (2*R)
-  obtain ⟨D, hD, hsmall⟩ := ν.exists_susceptibility_le_normalization_sq 1
+  obtain ⟨D, hD, hsmall⟩ := ν.exists_covariance_mass_bound_of_ratio_le
   let A := (2*(R : ℝ)+1)^3
   let C := max B (max (A*B) (A*D))
   have h₁ : B ≤ C := le_max_left ..
@@ -103,14 +105,10 @@ theorem CriticalState.exists_contactKernel_bounds (ν : CriticalState) (R : ℕ)
     have hkn : k ≤ N := max_le hm hN
     have hkpos : 0 < k := Nat.zero_lt_one.trans_le (le_max_right ..)
     have hk : (k : ℝ) ≤ (m : ℝ)+1 := by exact_mod_cast (show k ≤ m+1 by dsimp [k]; omega)
-    have hχpos : 0 < boxSusceptibility ν N := by
-      apply lt_of_lt_of_le (show 0 < spinCorrelation ν 0 by simp)
-      apply Finset.single_le_sum (fun x _ => ν.spinCorrelation_nonneg x)
-      simp [box, Fintype.mem_piFinset]
-    have hrec := (div_le_iff₀ hχpos).mp (hrecord k hkpos hkn)
+    have hrate : 0 ≤ rate ((k : ℝ) / n) := hzero.trans (hmono (by positivity))
     have hlocal : ∀ x ∈ box (R*N),
         (∑ y ∈ (box (R*N)).filter (fun y => y-x ∈ box m), contactKernel ν N x y)
-        ≤ (D/n^3)*(k/n) := by
+        ≤ (D/n^3)*rate (k/n) := by
       intro x _
       have hsub : box m ⊆ box k := by
         intro z hz
@@ -119,19 +117,33 @@ theorem CriticalState.exists_contactKernel_bounds (ν : CriticalState) (R : ℕ)
         have hmk : (m:ℤ) ≤ k := by exact_mod_cast le_max_left m 1
         exact ⟨(neg_le_neg hmk).trans (hz i).1, (hz i).2.trans hmk⟩
       refine (contactKernel_row_le ν N k x _ (fun y hy => hsub (Finset.mem_filter.mp hy).2)).trans ?_
-      let c := ((normalization ν selectionProbe n⁻¹)⁻¹ * (n⁻¹)^3)^2
-      have hmass : c * boxSusceptibility ν N ≤ D/n^3 :=
-        contactKernel_susceptibility_bound hN (by simpa using hsmall N hN)
+      let Z := normalization ν selectionProbe n⁻¹
+      have hmass : n⁻¹ ^ 3 * (Z ^ 2)⁻¹ * boxSusceptibility ν k ≤ D * rate (k/n) :=
+        hsmall N hN k _ (hrecord k hkpos hkn)
       calc
-        _ ≤ c * ((k/n) * boxSusceptibility ν N) := mul_le_mul_of_nonneg_left hrec (sq_nonneg _)
-        _ = (c * boxSusceptibility ν N) * (k/n) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right hmass (by positivity)
+        _ = (n⁻¹ ^ 3 * (Z ^ 2)⁻¹ * boxSusceptibility ν k) / n ^ 3 := by
+          dsimp only [n, Z]
+          simp only [div_eq_mul_inv, mul_pow, inv_pow]
+          ring
+        _ ≤ (D * rate (k/n)) / n^3 := div_le_div_of_nonneg_right hmass (by positivity)
+        _ = _ := by ring
     calc
-      _ ≤ ∑ _x ∈ box (R*N), (D/n^3)*(k/n) := Finset.sum_le_sum hlocal
-      _ = ((box (R*N)).card : ℝ) * ((D/n^3)*(k/n)) := by simp
-      _ ≤ (A*n^3) * ((D/n^3)*(k/n)) := mul_le_mul_of_nonneg_right hcard (by positivity)
-      _ = (A*D)*(k/n) := by field_simp
-      _ ≤ _ := mul_le_mul h₃ (div_le_div_of_nonneg_right hk hn.le) (by positivity) (hB.le.trans h₁)
+      _ ≤ ∑ _x ∈ box (R*N), (D/n^3)*rate (k/n) := Finset.sum_le_sum hlocal
+      _ = ((box (R*N)).card : ℝ) * ((D/n^3)*rate (k/n)) := by simp
+      _ ≤ (A*n^3) * ((D/n^3)*rate (k/n)) := mul_le_mul_of_nonneg_right hcard (by positivity)
+      _ = (A*D)*rate (k/n) := by field_simp
+      _ ≤ _ := mul_le_mul h₃ (hmono (div_le_div_of_nonneg_right hk hn.le)) hrate (hB.le.trans h₁)
+
+/-- A linear susceptibility record gives a near-diagonal bound linear in the radius. -/
+theorem CriticalState.exists_contactKernel_bounds (ν : CriticalState) (R : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N →
+      (∀ x ∈ box (R*N), (∑ y ∈ box (R*N), contactKernel ν N x y) ≤ C / (N : ℝ)^3) ∧
+      (∑ x ∈ box (R*N), ∑ y ∈ box (R*N), contactKernel ν N x y) ≤ C ∧
+      ∀ m : ℕ, m ≤ N →
+        (∀ k : ℕ, 0 < k → k ≤ N → boxSusceptibility ν k / boxSusceptibility ν N ≤ (k : ℝ)/N) →
+        (∑ x ∈ box (R*N), ∑ y ∈ (box (R*N)).filter (fun y => y-x ∈ box m), contactKernel ν N x y)
+          ≤ C * (((m : ℝ)+1)/N) :=
+  ν.exists_contactKernel_bounds_of_rate R id monotone_id le_rfl
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

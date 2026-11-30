@@ -38,16 +38,16 @@ theorem CriticalState.exists_susceptibility_le_normalization_sq (ν : CriticalSt
       (div_le_iff₀ (sq_pos_of_pos hZ)).mp hfield
     _ ≤ _ := by gcongr; linarith
 
-/-- At a susceptibility record, the normalized mass in a displacement box with positive
-radius is bounded by the physical radius of the box times a fixed constant. -/
-theorem CriticalState.exists_record_covariance_mass_bound (ν : CriticalState) :
-    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N → ∀ m : ℕ, 0 < m → m ≤ N →
-      boxSusceptibility ν m / boxSusceptibility ν N ≤ (m : ℝ) / N →
+/-- A bound on the susceptibility ratio controls the normalized covariance mass in
+the displacement box, with a constant independent of both radii. -/
+theorem CriticalState.exists_covariance_mass_bound_of_ratio_le (ν : CriticalState) :
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N → ∀ m : ℕ, ∀ u : ℝ,
+      boxSusceptibility ν m / boxSusceptibility ν N ≤ u →
       ((N : ℝ)⁻¹)^3 * ((normalization ν selectionProbe (N : ℝ)⁻¹)^2)⁻¹ *
-        boxSusceptibility ν m ≤ C * ((m : ℝ) / N) := by
+        boxSusceptibility ν m ≤ C * u := by
   obtain ⟨C, hC, hb⟩ := ν.exists_susceptibility_le_normalization_sq 1
   refine ⟨C, hC, ?_⟩
-  intro N hN m _ _ hrec
+  intro N hN m u hu
   have hn : 0 < (N : ℝ) := Nat.cast_pos.mpr hN
   have hZ := (ν.selectionProbe_variance N hN (isMagnetizationAtMesh (inv_pos.mpr hn))).1
   have hχpos (k : ℕ) : 0 < boxSusceptibility ν k := by
@@ -60,7 +60,19 @@ theorem CriticalState.exists_record_covariance_mass_bound (ν : CriticalState) :
         (normalization ν selectionProbe (N : ℝ)⁻¹)^2) *
         (boxSusceptibility ν m / boxSusceptibility ν N) := by
           field_simp [(hχpos N).ne', hZ.ne']
-    _ ≤ _ := mul_le_mul hbound hrec (div_nonneg (hχpos m).le (hχpos N).le) hC.le
+    _ ≤ _ := mul_le_mul hbound hu (div_nonneg (hχpos m).le (hχpos N).le) hC.le
+
+/-- At a susceptibility record, the normalized mass in a displacement box with positive
+radius is bounded by the physical radius of the box times a fixed constant. -/
+theorem CriticalState.exists_record_covariance_mass_bound (ν : CriticalState) :
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N → ∀ m : ℕ, 0 < m → m ≤ N →
+      boxSusceptibility ν m / boxSusceptibility ν N ≤ (m : ℝ) / N →
+      ((N : ℝ)⁻¹)^3 * ((normalization ν selectionProbe (N : ℝ)⁻¹)^2)⁻¹ *
+        boxSusceptibility ν m ≤ C * ((m : ℝ) / N) := by
+  obtain ⟨C, hC, hb⟩ := ν.exists_covariance_mass_bound_of_ratio_le
+  refine ⟨C, hC, ?_⟩
+  intro N hN m _ _ hrec
+  exact hb N hN m ((m : ℝ) / N) hrec
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end
