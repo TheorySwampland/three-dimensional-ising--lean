@@ -216,7 +216,8 @@ theorem tendsto_freeBoxSusceptibility_from_below (β : ℝ) (r : ℕ) :
       (𝓝 (freeBoxSusceptibility β r)) :=
   tendsto_finsetSum (box r) (fun x _ => tendsto_freeSpinCorrelation_from_below β x)
 
-private theorem freeBoxSusceptibility_beta_zero (r : ℕ) : freeBoxSusceptibility 0 r = 1 := by
+/-- At zero coupling the spins are independent, so only the origin contributes. -/
+theorem freeBoxSusceptibility_beta_zero (r : ℕ) : freeBoxSusceptibility 0 r = 1 := by
   have hzero (x : Site) : freeSpinProductMoment 0 {0, x} = 0 := by
     simp only [freeSpinProductMoment, boxSpinProductMoment_beta_zero _ (Finset.insert_nonempty _ _), ciSup_const]
   simp [freeBoxSusceptibility, freeSpinCorrelation, hzero, box, Fintype.mem_piFinset]
