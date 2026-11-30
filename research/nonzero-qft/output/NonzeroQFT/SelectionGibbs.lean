@@ -102,13 +102,19 @@ theorem CriticalState.correlate (ν : CriticalState) (x y : Site) :
     (∫ σ, spinValue σ x * spinValue σ y ∂ν.val.toMeasure) = spinCorrelation ν (y - x) := by
   simpa only [add_sub_cancel] using ν.spinCorrelation_translate x (y - x)
 
+/-- A pointwise box average and critical bubble divergence suffice for selection. -/
+theorem SelectionInput.of_boxAverage_bubble {ν : CriticalState} (havg : HasBoxAverageBound ν)
+    (hbubble : ¬ Summable (fun x : Site => spinCorrelation ν x ^ 2)) :
+    SelectionInput ν :=
+  ⟨ν.spinCorrelation_nonneg, ν.spinCorrelation_translate,
+    selectionGrowth_of_boxAverage_bubble havg ν.spinCorrelation_nonneg hbubble⟩
+
 /-- Published Messager–Miracle-Solé comparison and the Duminil-Copin–Panis
 critical bubble divergence supply all inputs to the susceptibility record argument. -/
 theorem SelectionInput.of_mms_bubble {ν : CriticalState} (m : SelectionMMS ν)
     (hbubble : ¬ Summable (fun x : Site => spinCorrelation ν x ^ 2)) :
     SelectionInput ν :=
-  ⟨ν.spinCorrelation_nonneg, ν.spinCorrelation_translate,
-    selectionGrowth_of_MMS_bubble m ν.spinCorrelation_nonneg hbubble⟩
+  .of_boxAverage_bubble (m.boxAverage ν.spinCorrelation_nonneg) hbubble
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

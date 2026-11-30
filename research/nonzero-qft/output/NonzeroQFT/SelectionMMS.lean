@@ -98,4 +98,13 @@ theorem SelectionMMS.radial_bound {ν : CriticalState} (m : SelectionMMS ν)
     _ = 27 * (((box k).card : ℝ) * spinCorrelation ν x) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left havg (by norm_num)
 
+/-- Pointwise control of the spin correlation by its average over a centered box. -/
+def HasBoxAverageBound (ν : CriticalState) : Prop :=
+  ∃ K : ℝ, 0 < K ∧ ∀ x : Site, 0 < latticeRadius x →
+    spinCorrelation ν x ≤ K * boxSusceptibility ν (latticeRadius x) / (latticeRadius x : ℝ)^3
+
+theorem SelectionMMS.boxAverage {ν : CriticalState} (m : SelectionMMS ν)
+    (hG : ∀ x, 0 ≤ spinCorrelation ν x) : HasBoxAverageBound ν :=
+  ⟨27, by norm_num, m.radial_bound hG⟩
+
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
