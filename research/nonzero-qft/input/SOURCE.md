@@ -79,3 +79,9 @@ Let $\nu$ denote an infinite-volume free-box Gibbs state at $\beta_c$. For a rea
 
 * 在证明手稿 (A5) 时使用了 Bochner 定理的有限维版本；输入为连续正定函数，输出为其正 Fourier 测度。已将上游声明的三个依赖模块移植到固定工具链。[Bochner 源码](https://github.com/mrdouglasny/bochner/blob/58405ecd328cf8383a1c0b53d37605fe61a0b3f6/Bochner/Main.lean) · [移植记录](../output/vendor/bochner/ORIGIN)
 * Yukawa 壳的 Fourier–Laplace 归一化用到 OSforGFF 的标量 Laplace 积分。实际高阶点插入的谱截止使用了 Hilbert6 的无界自伴谱定理、定义域刻画及 Borel 函数演算。[标量积分](https://github.com/mrdouglasny/OSforGFF/blob/fef84a82937dfd2bb7f672108a72da329d3ef0fd/OSforGFF/General/LaplaceIntegral.lean) · [无界谱演算](https://github.com/hilbert6/hilbert6/blob/833d80ea0ab6792a5b1ee1b013310f45c1c27d1e/Hilbert6/Spectral/Unbounded/FunctionalCalculus.lean) · [移植记录](../output/vendor/hilbert6/ORIGIN.md)
+
+## 周期格红外估计与有限盒比较
+
+采用 Atlas 提交 `035e1808ca0c8983682b74153a02628d616d77ce` 中的定量块红外估计。第一个结论把周期格块平均二点函数控制为归一化零 Fourier 模加上零模已除去的格林函数块平均乘以逆温度的倒数。第二个结论用维数、块基数、周期及动量截断半径控制格林函数的块平均。两个有限体积结果允许工程直接对题面的正边界磁化和自由边界二点函数取极限。[Atlas 定量估计](https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/Atlas/StatisticalMechanics/Code/FrontierA/IsingTorusBlockQuantitative.lean) · [所取源码和移植记录](../output/vendor/atlas/ORIGIN)
+
+有限模型比较逐一识别自旋符号、立方盒、内部最近邻键和所有跨边界键。归一化后，两边的自由 Gibbs 概率测度相等，正边界原点自旋的期望也相等。自由盒概率测度全列弱收敛，因而 Atlas 所选子列定义的自由态就是题面的自由态。[自由模型](../output/NonzeroQFT/AtlasBoxFree.lean) · [正边界磁化](../output/NonzeroQFT/AtlasBoxPlus.lean) · [自由态](../output/NonzeroQFT/AtlasFreeState.lean)

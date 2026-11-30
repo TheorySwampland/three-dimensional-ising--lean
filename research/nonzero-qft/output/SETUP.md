@@ -29,3 +29,5 @@ lake build
 Hermite 展开所依赖的九个上游模块已纳入本地 Lake 库 `GaussianFieldHermite`，其源码、固定提交与 Apache-2.0 许可证随包分发。Hankel 谱表示、积分正性与角条带粘合还移植或推广了 Qiu 的证明，对应模块内保留来源及修改说明。[Hermite 来源](vendor/gaussian-field/ORIGIN) · [Qiu 来源](vendor/rp-rotation/ORIGIN) · [CC BY 4.0](vendor/rp-rotation/LICENSE)
 
 `DouglasBochner` 包含有限维实内积空间上的 Bochner 表示定理，`Hilbert6Spectral` 包含无界自伴算子的谱表示与 Borel 函数演算。两者均随包提供固定版本的必要源码和 Apache-2.0 许可证。Yukawa 横向变换的标量 Laplace 积分移植自 OSforGFF；其作者、版本及修改记录在模块开头。[Bochner 来源](vendor/bochner/ORIGIN) · [Hilbert6 来源](vendor/hilbert6/ORIGIN.md) · [Laplace 积分](NonzeroQFT/SpectralYukawaLaplace.lean) · [OSforGFF 许可证](vendor/osforgff/LICENSE)
+
+`AtlasIsing` 是本地 Lake 库。它使用固定版本 Atlas 的有限 Ising 模型、热力学极限和周期格上定量红外估计。其源码针对本工程的 Lean 和 mathlib 移植。恢复工程时直接编译包内的 `Code.*` 模块即可。原始文件的上游路径和校验和见[Atlas 来源](vendor/atlas/ORIGIN)，原项目许可证及前言随包保存。[许可证](vendor/atlas/LICENSE)
