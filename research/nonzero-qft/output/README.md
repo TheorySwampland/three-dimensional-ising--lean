@@ -1,33 +1,37 @@
 # 三维 Ising 模型的非零 QFT 子列
 
-在临界气泡和发散与跨尺度红外界这两个已发表的格点估计下，Lean 证明了命题 A。工程给出条件定理 `ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit`。结论、模型、强 Schwartz 对偶的拓扑和 OS 公理均直接使用固定提交的题面定义。主模块仅导入题面基础定义，不调用题面中留有占位符的挑战或辅助定理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
+Lean 工程给出命题 A 的无条件证明。主定理使用固定提交的题面定义，包括临界自由 Gibbs 态、强 Schwartz 对偶上的场律及 OS 公理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
 
 ## 陈述
 
 存在一个临界自由边界 Gibbs 态、一列趋于零的正网格和正的确定性场单位，使得重标度的格点磁化场在强对偶上依律收敛到场律 μ。对同一子列，每组实 Schwartz 测试函数的混合矩都收敛。极限场居中，联合矩分布欧氏不变，其在碰撞对角线处平坦的测试函数上的限制满足标量 OS 公理与 OS II 增长界。某个支撑在正时间半空间的紧支撑实测试函数具有严格正的反射二点矩。[题面数学表述](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)
 
-## 证明
+```lean
+theorem ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit :
+    ∃ (ν : CriticalState) (μ : FieldLaw), IsQFTTangent ν μ
+```
+
+## 格点估计
+
+写 $G(x)$ 为临界自由态的二点关联，$χ(r)$ 为 $G$ 在半径 $r$ 的格点立方体上的和。Lean 对每个临界自由态证明 $r/6≤χ(r)≤Cr^2$，其中 $C>0$，$r$ 为正整数。两侧使用题面规定的同一铁磁最近邻模型和正边界自发磁化临界点。
+
+* **周期格与正边界。** 固定立方盒外的全部自旋得到题面的外边界 Gibbs 权重。任意固定边界下内点磁化的绝对值受全正边界磁化控制，因此较远的周期格点对也有此上界。在临界点以下，正边界原点磁化沿全部盒半径趋零，归一化零 Fourier 模随周期趋大而消失。反过来，对单点应用周期格红外估计，可在充分大的逆温度下给出严格正的磁化极限。[边界比较](NonzeroQFT/TorusBoundaryComparison.lean) · [条件概率](NonzeroQFT/TorusBoxConditional.lean) · [次临界零模](NonzeroQFT/TorusSubcriticalZero.lean) · [有序相](NonzeroQFT/TorusLowTemperatureActual.lean)
+* **二次上界。** 将嵌入周期格的自由盒补全铁磁键，Griffiths 不等式使每个自旋对期望单调增加。周期格 Gaussian domination 给出块平均协方差的 Fourier 上界。在非零频率上应用定量格林函数界，在零频率上取次临界大体积极限，再从下方逼近临界逆温度。把盒中位移按出现次数相加，得到 $χ(r)≤Cr^2$。[有限盒比较](NonzeroQFT/TorusBoxFreePair.lean) · [移植的 Fourier 估计](vendor/atlas/ORIGIN) · [临界上界](NonzeroQFT/AtlasUpperCube.lean)
+* **线性下界。** 在高温图展开的两份边集中，沿内源通往切面的路径交换边，移除一条穿越切面的边。由其标签可恢复原边集。权重损失给出 $\tanh β$，归一化得有限 Simon 不等式。把全正外边界写成一个幽灵自旋，比较两个嵌套盒的正磁化。有限图权重关于 $β$ 连续，将下界传到出现正磁化的温度集合的下确界。在不交的立方壳上求和，得到 $χ(r)≥r/6$。[切面不等式](NonzeroQFT/BalancedLowerSimonSwitch.lean) · [有限盒收缩](NonzeroQFT/BalancedLowerSimonPlus.lean) · [临界下界](NonzeroQFT/BalancedLowerActual.lean)
+
+## 连续极限
 
 * 将盒 Gibbs 权重写成自旋乘积的指数，证明有限铁磁图上的 Griffiths 不等式。盒自旋矩随体积单调，有限柱集由自旋乘积展开，因此自由盒测度有唯一热力学极限。固定时间零层后，两半盒的权重分解，反射型成为半盒期望的模方。反射正性通过自由盒弱极限传递给格点场。[GriffithsBox](NonzeroQFT/GriffithsBox.lean) · [FreeState](NonzeroQFT/FreeState.lean) · [ReflectionBox](NonzeroQFT/ReflectionBox.lean)
 * 固定一个在原点附近等于一的光滑探针，用其二阶矩的平方根给磁化场定标。平移探针平台上的小盒，再对格点求和，得到对所有整数倒数网格一致的 Schwartz 半范数二阶矩界。三维 Hermite 展开把场律实现为可分度量空间上的概率测度，经带紧次水平集的能量控制与 Prokhorov 定理抽出在强对偶上依律收敛的子列。[SelectionBlockSum](NonzeroQFT/SelectionBlockSum.lean) · [HermiteCompactness](NonzeroQFT/HermiteCompactness.lean)
-* 先选取盒易感率与半径之比创纪录的整数尺度。立方对称性迫使有正比例的二点关联质量位于一侧远离反射平面的壳层。一个固定测试函数在这些尺度上有一致的正反射矩下界。再从这些尺度抽取紧子列。Wick 上界控制所有阶的混合矩，因而该固定测试的正下界传递到同一极限场。自由盒自旋翻转给出居中性。[Selection](NonzeroQFT/Selection.lean) · [WickGrowth](NonzeroQFT/WickGrowth.lean) · [Center](NonzeroQFT/Center.lean)
+* 用上述双边界选出任意大的半径 $N$，使所有 $1≤r≤N$ 满足 $χ(r)/χ(N)≤\sqrt{r/N}$，同时使所有 $r≥N$ 满足 $χ(r)/r^2≤2χ(N)/N^2$。立方对称性迫使有正比例的二点关联质量位于一侧远离反射平面的壳层。一个固定测试函数在这些尺度上有一致的正反射矩下界。再从这些尺度抽取紧子列。Wick 上界控制所有阶的混合矩，因而该固定测试的正下界传递到同一极限场。自由盒自旋翻转给出居中性。[尺度选择](NonzeroQFT/BalancedScale.lean) · [正的反射矩](NonzeroQFT/BalancedContact.lean) · [WickGrowth](NonzeroQFT/WickGrowth.lean) · [Center](NonzeroQFT/Center.lean)
 * 用加权关联界在联合 Schwartz 测试空间构造连续线性泛函，并识别其在乘积测试上的值。构造可用细于所选子列尾滤子的超滤子。场律及全部混合矩本身均沿原子列收敛。格点场的反射正性、置换对称性与其余解析估计给出题面指定的 OS 族。[OSLattice](NonzeroQFT/OSLattice.lean) · [ProbeLimit](NonzeroQFT/ProbeLimit.lean)
 
 * 双自旋展开把每条键化为有限个有标记的边副本。固定总流后，沿连接源点的路径交换颜色，得到配对递推及有限盒 Wick 上界，允许重复插入。固定镜面自旋后的 FKG 比较给出易感率所需的盒平均界。聚类由有限自旋正相关、截断、跨盒协方差的衰减与矩界推出。[CurrentStep](NonzeroQFT/CurrentStep.lean) · [SelectionSusceptibility](NonzeroQFT/SelectionSusceptibility.lean) · [OSInfrared](NonzeroQFT/OSInfrared.lean)
-* 在创纪录尺度上，对每个正阶矩，紧集内靠近任意一条碰撞对角线的质量随邻域缩小而一致趋于零。因此分离点上的旋转恒等式决定完整分布的旋转恒等式。自旋翻转已使奇数阶矩消失。对于偶数阶，格点四分之一转的周期性与下面的整函数增长界共同推出角轨道为常数。[SelectedLimit](NonzeroQFT/SelectedLimit.lean) · [ContactRotation](NonzeroQFT/ContactRotation.lean) · [Angular](NonzeroQFT/Angular.lean)
+* 在上述选定的尺度上，对每个正阶矩，紧集内靠近任意一条碰撞对角线的质量随邻域缩小而一致趋于零。因此分离点上的旋转恒等式决定完整分布的旋转恒等式。自旋翻转已使奇数阶矩消失。对于偶数阶，格点四分之一转的周期性与下面的整函数增长界共同推出角轨道为常数。[碰撞集质量](NonzeroQFT/BalancedContact.lean) · [ContactRotation](NonzeroQFT/ContactRotation.lean) · [Angular](NonzeroQFT/Angular.lean)
 
-## 显式假设
+## 假设与公理
 
-主定理保留两个已发表的模型估计作为参数。$G(x)$ 是临界自由态下原点和格点 $x$ 的二点关联，$\chi(r)$ 是 $G$ 在半径 $r$ 的格点立方体上的和。
-
-| 输入 | 数学内容和出处 |
-|---|---|
-| 临界气泡和发散 | $\sum_{x\in\mathbb Z^3}G(x)^2=\infty$。Duminil-Copin–Panis 以易感率发散定义临界点，将其用于题面的正边界自发磁化阈值依据 Ising 锐性定理。[定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
-| 跨尺度红外界 | 对每个临界自由态，存在 $C>0$，使所有整数 $1\le k\le r$ 满足 $\chi(r)/r^2\le C\,\chi(k)/k^2$。该界用于空间聚类与插入链的协方差估计。[Lean 定义](NonzeroQFT/SelectionInfrared.lean) · [Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
-
-工程另证，Duminil-Copin–Panis 定理 1.3 的轴向下界只要在任意大的距离上成立，就推出所需气泡和发散。对红外界，Lean 已将问题归约到统一常数的次临界估计，并通过有限盒相关函数关于逆温度的单调性及连续性趋近临界自由态。[轴向下界归约](NonzeroQFT/PublishedBubble.lean) · [临界极限](NonzeroQFT/PublishedInfrared.lean)
-
-另有一条已核验的充分条件。对同一个临界自由态，只要 $cn≤χ(n)≤Cn^2$（下界允许从某个半径起成立），便可选取同时控制所有较小尺度和较大尺度的半径序列。三维点态界 $c/r^2≤G(x)≤C/r$ 通过对立方壳求和满足该条件。两条证明的结论使用相同的题面定义。[选尺度](NonzeroQFT/BalancedScale.lean) · [由单尺度界推出命题 A](NonzeroQFT/BalancedLimit.lean)
+主定理没有显式假设。气泡和发散与跨尺度红外界还给出另一条充分条件，保存在 `exists_nonzero_qft_limit_of_bubble_and_slidingInfrared`。其文献来源分别是 Duminil-Copin–Panis 定理 1.8 与 Aizenman–Duminil-Copin 定理 5.6。无条件证明使用上面的格点估计和共同选尺度定理。[共同选尺度结论](NonzeroQFT/BalancedLimit.lean) · [定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6)
 
 ## 全部阶的旋转
 
@@ -45,6 +49,6 @@ printf '%s\n' 'import NonzeroQFT' '#print axioms ConstructiveQFT.Model.Ising3D.S
 lake comparator --config comparator.json --inadvisably-no-sandbox
 ```
 
-第三条命令是题面指定的 macOS 核验方式。主定理还有前提时，Comparator 会报告声明不匹配。Linux 可使用默认沙箱并省略最后一个选项。
+第三条命令使用题面指定的 macOS 核验方式。Linux 上可使用默认沙箱并省略最后一个选项。
 
-主定理的 `#print axioms` 实测结果为 `propext`、`Classical.choice`、`Quot.sound`。
+从版本控制源码恢复的独立工程通过完整 `lake build`（19,553 项任务）。已在同一目录运行固定版本 Comparator。默认 Lean 内核接受解答，最终判定为 `Your solution is okay!`。主定理的 `#print axioms` 实测结果为 `propext`、`Classical.choice`、`Quot.sound`。
