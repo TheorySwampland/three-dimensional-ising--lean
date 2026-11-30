@@ -13,7 +13,7 @@ public section
 noncomputable section
 namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 
-open OsterwalderSchraderAxiom
+open MeasureTheory OsterwalderSchraderAxiom
 
 local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -347,28 +347,73 @@ theorem negativeDiagonalPacketProductFrame_swap_diagonal (i j : Fin 3) (hij : i 
       (q₁ • ((Real.sqrt 2)⁻¹ • (e i + e j)) + r • e (packetComplementAxis i j hij))
   abel
 
-/-- The real frequencies in the diagonal plane use the sum and difference of the
-original time and first transverse momentum coordinates. -/
+/-- The two diagonal Fourier integrals agree at frequencies describing the same
+Euclidean momentum in their respective charts. -/
+theorem negativeDiagonalPacketProductFrame_fourier_eq_diagonal (i j : Fin 3) (hij : i ≠ j)
+    (g : Point 2 → ℂ) (q₁ q₂ r : ℝ) :
+    let p₁ : E₂ := WithLp.toLp 2 ![q₁, r]
+    let p₂ : E₂ := WithLp.toLp 2 ![q₂, r]
+    (∫ x : ℝ × E₂, Complex.exp ((-(q₁ * x.1 + inner ℝ p₂ x.2) : ℝ) * Complex.I) *
+      g ((negativeDiagonalPacketProductFrame i j hij) (WithLp.toLp 2 x)).ofLp) =
+    (∫ x : ℝ × E₂, Complex.exp ((-(q₂ * x.1 + inner ℝ p₁ x.2) : ℝ) * Complex.I) *
+      g ((diagonalPacketProductFrame i j hij) (WithLp.toLp 2 x)).ofLp) := by
+  dsimp only
+  rw [NonzeroQFT.spectralPacketFrame_fourier_point, NonzeroQFT.spectralPacketFrame_fourier_point,
+    negativeDiagonalPacketProductFrame_swap_diagonal]
+
+/-- A diagonal change of time axis sends the selected momentum and the old time
+coordinate to their normalized sum and difference. -/
+theorem negativeDiagonalPacketProductFrame_to_coordinate (j : Fin 3) (s : Fin 2) (q : ℝ) (w : E₂) :
+    let i := j.succAbove s
+    let p := w s
+    let r := w (if s = 0 then 1 else 0)
+    negativeDiagonalPacketProductFrame i j (Fin.succAbove_ne j s)
+      (WithLp.toLp 2 ((Real.sqrt 2)⁻¹ * (p + q),
+        (WithLp.toLp 2 ![(Real.sqrt 2)⁻¹ * (p - q), r] : E₂))) =
+      coordinatePacketProductFrame j (WithLp.toLp 2 (q, w)) := by
+  dsimp only
+  let i := j.succAbove s
+  let hij : i ≠ j := Fin.succAbove_ne j s
+  let k := packetComplementAxis i j hij
+  let b := if s = 0 then (1 : Fin 2) else 0
+  have hki : k ≠ i := packetComplementAxis_ne_left i j hij
+  have hkj : k ≠ j := packetComplementAxis_ne_right i j hij
+  have hk : j.succAbove b = k := by
+    obtain ⟨u, hu⟩ := Fin.exists_succAbove_eq hkj
+    have hus : u ≠ s := fun heq => hki (hu.symm.trans (congrArg j.succAbove heq))
+    have hub : u = b := by
+      fin_cases u <;> fin_cases s <;> simp_all [b]
+    exact hub ▸ hu
+  have hw : coordinatePacketTransverse j w = w s • e i + w b • e k := by
+    rw [coordinatePacketTransverse_apply, ← hk]
+    fin_cases s
+    · simp [i, b]
+    · simp [i, b, add_comm]
+  apply WithLp.ofLp_injective
+  rw [negativeDiagonalPacketProductFrame_apply, coordinatePacketProductFrame_apply,
+    negativeDiagonalPacketTransverse_apply, hw]
+  have hsq : (Real.sqrt 2)⁻¹ ^ 2 = (1 : ℝ) / 2 := by
+    rw [inv_pow, Real.sq_sqrt (by norm_num : 0 ≤ (2 : ℝ)), one_div]
+  change ((Real.sqrt 2)⁻¹ * (w s + q)) • ((Real.sqrt 2)⁻¹ • (e i + e j)) +
+      (((Real.sqrt 2)⁻¹ * (w s - q)) • ((Real.sqrt 2)⁻¹ • (e i - e j)) + w b • e k) =
+    q • e j + (w s • e i + w b • e k)
+  ext a
+  by_cases hai : a = i
+  · subst a
+    simp [hij, hki.symm]
+    linear_combination (2 * w s) * hsq
+  by_cases haj : a = j
+  · subst a
+    simp [hij.symm, hkj.symm]
+    linear_combination (2 * q) * hsq
+  simp [Pi.single_apply, hai, haj]
+
 theorem negativeDiagonalPacketProductFrame_to_coordinate_01 (q p r : ℝ) :
     negativeDiagonalPacketProductFrame 1 0 (by decide)
       (WithLp.toLp 2 ((Real.sqrt 2)⁻¹ * (p + q),
         (WithLp.toLp 2 ![(Real.sqrt 2)⁻¹ * (p - q), r] : E₂))) =
-      coordinatePacketProductFrame 0 (WithLp.toLp 2 (q, (WithLp.toLp 2 ![p, r] : E₂))) := by
-  apply WithLp.ofLp_injective
-  rw [negativeDiagonalPacketProductFrame_apply, coordinatePacketProductFrame_apply,
-    negativeDiagonalPacketTransverse_apply, coordinatePacketTransverse_apply]
-  have hsq : (Real.sqrt 2)⁻¹ ^ 2 = (1 : ℝ) / 2 := by
-    rw [inv_pow, Real.sq_sqrt (by norm_num : 0 ≤ (2 : ℝ)), one_div]
-  change ((Real.sqrt 2)⁻¹ * (p + q)) • ((Real.sqrt 2)⁻¹ • (e 1 + e 0)) +
-      (((Real.sqrt 2)⁻¹ * (p - q)) • ((Real.sqrt 2)⁻¹ • (e 1 - e 0)) + r • e 2) =
-    q • e 0 + (p • e 1 + r • e 2)
-  ext k
-  fin_cases k
-  · norm_num [Pi.single_apply]
-    linear_combination (2 * q) * hsq
-  · norm_num [Pi.single_apply]
-    linear_combination (2 * p) * hsq
-  · norm_num [Pi.single_apply]
+      coordinatePacketProductFrame 0 (WithLp.toLp 2 (q, (WithLp.toLp 2 ![p, r] : E₂))) :=
+  negativeDiagonalPacketProductFrame_to_coordinate 0 0 q (WithLp.toLp 2 ![p, r])
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit
 end

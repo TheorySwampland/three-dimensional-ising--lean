@@ -92,6 +92,13 @@ theorem spectralPacketFrame_fourier (e : WithLp 2 (ℝ × Y) ≃ₗᵢ[ℝ] E)
 
 end
 
+/-- A Euclidean orthonormal frame preserves volume also in the raw coordinate type. -/
+theorem measurePreserving_spectralPacketFrame_point {Y : Type*} [NormedAddCommGroup Y]
+    [InnerProductSpace ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y]
+    (e : WithLp 2 (ℝ × Y) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
+    MeasurePreserving (fun x : ℝ × Y => (e (WithLp.toLp 2 x)).ofLp) volume volume :=
+  (PiLp.volume_preserving_ofLp (Fin 3)).comp (measurePreserving_spectralPacketFrame e)
+
 /-- The same change of variables for a function on the coordinate realization of space. -/
 theorem spectralPacketFrame_fourier_point {Y : Type*} [NormedAddCommGroup Y]
     [InnerProductSpace ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [FiniteDimensional ℝ Y]
