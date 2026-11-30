@@ -37,7 +37,8 @@ private theorem spectralPolarization_mul {ι : Type*} [Fintype ι]
     spectralPolarization d (fun i j => a * M i j) = a * spectralPolarization d M := by
   simp only [spectralPolarization, Finset.mul_sum, mul_left_comm]
 
-private theorem differentiableOn_spectralPolarization {ι X : Type*}
+/-- Entrywise holomorphy passes to a finite quadratic form. -/
+theorem differentiableOn_spectralPolarization {ι X : Type*}
     [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℂ X]
     {T : X → ι → ι → ℂ} {U : Set X} (d : ι → ℂ)
     (hT : ∀ i j, DifferentiableOn ℂ (fun q => T q i j) U) :
