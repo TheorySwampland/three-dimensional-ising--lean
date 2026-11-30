@@ -32,3 +32,11 @@ name = "Hilbert6Spectral"
 srcDir = "vendor/hilbert6"
 roots = ["Hilbert6.Spectral"]
 globs = ["Hilbert6.Spectral.+"]
+
+[[lean_lib]]
+name = "AtlasIsing"
+srcDir = "vendor/atlas"
+roots = ["Code"]
+globs = ["Code.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

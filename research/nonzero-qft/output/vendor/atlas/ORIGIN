@@ -1,0 +1,30 @@
+Source repository https://github.com/Deicyde/atlas-lean
+Source revision 035e1808ca0c8983682b74153a02628d616d77ce
+License Apache-2.0, reproduced with the upstream preface in LICENSE
+
+This source slice provides the legacy Code.Ising.InfiniteVolume module,
+the GKS correlation inequalities, and their six local prerequisites.
+It uses the existing project mathlib. The legacy Code declarations
+already cover the relevant structures in the parallel PhyslibExt and
+MathlibExt developments.
+The local port adopts the Lean module system and adapts SimpleGraph
+symmetry instances and the adjacency lemma to Lean v4.37.0-rc1.
+
+Upstream source paths and unmodified SHA-256 digests
+
+Atlas/StatisticalMechanics/Code/Foundations/ConfigSpace.lean
+67e7b98e83046b04fe6e2b6c787fdf68e1d55404ef3ee268c01d5e04438bd439
+Atlas/StatisticalMechanics/Code/Foundations/Prokhorov.lean
+80a503d3c83e207f6d46fba40ab68e3ccc733561097dee234302cf167e6573aa
+Atlas/StatisticalMechanics/Code/Foundations/WeakConvergence.lean
+1027f75b46c0342216d930f495cdd4b9488ee792f286b65b75ce2d3045e224ce
+Atlas/StatisticalMechanics/Code/Ising/GKS.lean
+c612ac62febc9c8ec8a2f143e47b1a2684d2f2bd6bb0c6c490c0aa6cbed3b051
+Atlas/StatisticalMechanics/Code/Ising/Gibbs.lean
+ff6fb4c615200e42bfbea2a6a06574b279e5508549221fef8adb23a2cc0fc0d6
+Atlas/StatisticalMechanics/Code/Ising/InfiniteVolume.lean
+9f055506508a933811a168aad82400ae85a0b9390ebfc308927d6d5b5a7a41ba
+Atlas/StatisticalMechanics/Code/Lattice/BoundaryConditions.lean
+e99025584dae7d8f288280ecf793d044dcf46e72e9a6000715700974d2829318
+Atlas/StatisticalMechanics/Code/Lattice/HypercubicLattice.lean
+c719a4ca35a2cad1198167f78a6f8b3bb96fda3f1f23ad305eaab087ee68e630
