@@ -26,3 +26,9 @@ name = "DouglasBochner"
 srcDir = "vendor/bochner"
 roots = ["Bochner"]
 globs = ["Bochner.+"]
+
+[[lean_lib]]
+name = "Hilbert6Spectral"
+srcDir = "vendor/hilbert6"
+roots = ["Hilbert6.Spectral"]
+globs = ["Hilbert6.Spectral.+"]
