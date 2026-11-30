@@ -2,6 +2,7 @@ module
 
 public import ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Lattice
 public import Mathlib.MeasureTheory.Measure.Prokhorov
+import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
 /-! Construction of a free-boundary state from convergence of finite spin moments. -/
 
@@ -25,30 +26,48 @@ theorem eventually_subset_box (sites : Finset Site) :
   rw [← Int.natCast_natAbs]
   exact_mod_cast hr i
 
-private def extendBoxConfig {r : ℕ} (σ : BoxConfig r) (x : Site) : Bool :=
+/-- Extend a finite configuration by false spins outside the box. -/
+def extendBoxConfig {r : ℕ} (σ : BoxConfig r) (x : Site) : Bool :=
   if h : x ∈ box r then σ ⟨x, h⟩ else false
 
-private def freeBoxMass {r : ℕ} (β : ℝ) (σ : BoxConfig r) : ℝ :=
+/-- The probability assigned to a spin configuration by the free-box Gibbs law. -/
+def freeBoxMass {r : ℕ} (β : ℝ) (σ : BoxConfig r) : ℝ :=
   weight β .free σ / ∑ τ : BoxConfig r, weight β .free τ
 
 private theorem weight_pos {r : ℕ} (β : ℝ) (σ : BoxConfig r) : 0 < weight β .free σ :=
   Real.exp_pos _
 
-private theorem weight_sum_pos (β : ℝ) (r : ℕ) :
+/-- The free-box partition function is strictly positive. -/
+theorem freeBoxWeight_sum_pos (β : ℝ) (r : ℕ) :
     0 < ∑ σ : BoxConfig r, weight β .free σ :=
   Finset.sum_pos (fun σ _ => weight_pos β σ) Finset.univ_nonempty
 
-private theorem freeBoxMass_nonneg (β : ℝ) (r : ℕ) (σ : BoxConfig r) :
+theorem freeBoxMass_nonneg (β : ℝ) (r : ℕ) (σ : BoxConfig r) :
     0 ≤ freeBoxMass β σ :=
-  div_nonneg (Real.exp_pos _).le (weight_sum_pos β r).le
+  div_nonneg (Real.exp_pos _).le (freeBoxWeight_sum_pos β r).le
 
-private def freeBoxLaw (β : ℝ) (r : ℕ) : ProbabilityMeasure SpinConfiguration := by
+/-- The finite-volume free Gibbs law embedded into infinite spin configurations. -/
+def freeBoxLaw (β : ℝ) (r : ℕ) : ProbabilityMeasure SpinConfiguration := by
   let μ : Measure SpinConfiguration := Measure.sum fun σ : BoxConfig r =>
     ENNReal.ofReal (freeBoxMass β σ) • Measure.dirac (extendBoxConfig σ)
   have hsum : HasSum (fun σ : BoxConfig r => freeBoxMass β σ) 1 := by
     convert hasSum_fintype (fun σ : BoxConfig r => freeBoxMass β σ) using 1
-    simp [freeBoxMass, ← Finset.sum_div, (weight_sum_pos β r).ne']
+    simp [freeBoxMass, ← Finset.sum_div, (freeBoxWeight_sum_pos β r).ne']
   exact ⟨μ, hsum.isProbabilityMeasure_sum_dirac (freeBoxMass_nonneg β r)⟩
+
+/-- Integration against the embedded free-box law is the normalized finite Gibbs sum. -/
+theorem integral_freeBoxLaw (β : ℝ) (r : ℕ) (f : SpinConfiguration → ℂ) :
+    (∫ σ, f σ ∂(freeBoxLaw β r).toMeasure) =
+      (∑ σ : BoxConfig r, f (extendBoxConfig σ) * (weight β .free σ : ℂ)) /
+        ∑ σ : BoxConfig r, (weight β .free σ : ℂ) := by
+  change (∫ σ, f σ ∂Measure.sum (fun τ : BoxConfig r =>
+    ENNReal.ofReal (freeBoxMass β τ) • Measure.dirac (extendBoxConfig τ))) = _
+  rw [integral_sum_dirac (fun _ => ENNReal.ofReal_ne_top), tsum_fintype, Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro σ _
+  rw [ENNReal.toReal_ofReal (freeBoxMass_nonneg β r σ), Complex.real_smul,
+    freeBoxMass, Complex.ofReal_div, Complex.ofReal_sum]
+  ring
 
 private def cylinder (sites : Finset Site) (pattern : ↥sites → Bool) :
     Set SpinConfiguration :=
@@ -155,6 +174,28 @@ private theorem freeBoxLaw_cylinder {β : ℝ} {r : ℕ} {sites : Finset Site}
   · simp only [Set.indicator, ite_eq_right h, ite_eq_right (hmatch.not.mp h), mul_zero,
       ENNReal.toReal_zero, zero_mul, zero_div]
 
+private theorem tendsto_cylinderProbability_of_tendsto_freeBoxLaw
+    {β : ℝ} {ν : ProbabilityMeasure SpinConfiguration} {l : Filter ℕ}
+    (hl : l ≤ atTop) (hν : Tendsto (freeBoxLaw β) l (𝓝 ν))
+    (sites : Finset Site) (pattern : ↥sites → Bool) :
+    Tendsto (fun r => boxCylinderProbability β r sites pattern) l
+      (𝓝 ((ν.toMeasure (cylinder sites pattern)).toReal)) := by
+  let C := cylinder sites pattern
+  have hC : IsClopen C := isClopen_cylinder sites pattern
+  let f : C(SpinConfiguration, ℝ) :=
+    ⟨C.indicator 1, hC.continuous_indicator continuous_const⟩
+  have hlimit :=
+    (ProbabilityMeasure.continuous_integral_continuousMap f).continuousAt.tendsto.comp hν
+  have hexpect : ∀ η : ProbabilityMeasure SpinConfiguration,
+      (∫ σ, f σ ∂η.toMeasure) = (η.toMeasure C).toReal :=
+    fun _ => integral_indicator_one hC.2.measurableSet
+  simp only [hexpect] at hlimit
+  have heq : (fun r => boxCylinderProbability β r sites pattern) =ᶠ[atTop]
+      fun r => ((freeBoxLaw β r).toMeasure C).toReal := by
+    filter_upwards [eventually_subset_box sites] with r hr
+    exact (freeBoxLaw_cylinder pattern hr).symm
+  exact hlimit.congr' (heq.filter_mono hl).symm
+
 /-- If every free-box cylinder probability has a limit, all these limits arise from a
 single spin law. -/
 theorem exists_freeBoundaryState_of_cylinder_tendsto (β : ℝ)
@@ -165,25 +206,26 @@ theorem exists_freeBoundaryState_of_cylinder_tendsto (β : ℝ)
   obtain ⟨ν, _, hν⟩ := isCompact_univ.ultrafilter_le_nhds (u.map (freeBoxLaw β)) (by simp)
   refine ⟨ν, ?_⟩
   intro sites pattern
-  let C := cylinder sites pattern
-  have hC : IsClopen C := isClopen_cylinder sites pattern
-  let f : C(SpinConfiguration, ℝ) :=
-    ⟨C.indicator 1, hC.continuous_indicator continuous_const⟩
-  have hlimit :=
-    (ProbabilityMeasure.continuous_integral_continuousMap f).continuousAt.tendsto.comp
-      (show Tendsto (freeBoxLaw β) (u : Filter ℕ) (𝓝 ν) from hν)
-  have hexpect : ∀ η : ProbabilityMeasure SpinConfiguration,
-      (∫ σ, f σ ∂η.toMeasure) = (η.toMeasure C).toReal :=
-    fun _ => integral_indicator_one hC.2.measurableSet
-  simp only [hexpect] at hlimit
-  have heq : (fun r => boxCylinderProbability β r sites pattern) =ᶠ[atTop]
-      fun r => ((freeBoxLaw β r).toMeasure C).toReal := by
-    filter_upwards [eventually_subset_box sites] with r hr
-    exact (freeBoxLaw_cylinder pattern hr).symm
-  have hmeasure := hlimit.congr' (heq.filter_mono hu).symm
+  have hmeasure := tendsto_cylinderProbability_of_tendsto_freeBoxLaw hu hν sites pattern
   obtain ⟨q, hq⟩ := h sites pattern
   have hvalue := tendsto_nhds_unique (hq.mono_left hu) hmeasure
   rwa [hvalue] at hq
+
+/-- Convergence of the free-box cylinder probabilities to a spin law implies weak convergence
+of the embedded Gibbs laws to that law. -/
+theorem IsFreeBoundaryState.tendsto_freeBoxLaw {β : ℝ}
+    {ν : ProbabilityMeasure SpinConfiguration} (hν : IsFreeBoundaryState β ν) :
+    Tendsto (freeBoxLaw β) atTop (𝓝 ν) := by
+  apply (Filter.tendsto_iff_ultrafilter _ _ _).2
+  intro u hu
+  obtain ⟨η, _, hη⟩ := isCompact_univ.ultrafilter_le_nhds (u.map (freeBoxLaw β)) (by simp)
+  have hηfree : IsFreeBoundaryState β η := by
+    intro sites pattern
+    have h1 := (hν sites pattern).mono_left hu
+    have h2 := tendsto_cylinderProbability_of_tendsto_freeBoxLaw hu hη sites pattern
+    exact tendsto_nhds_unique h1 h2 ▸ hν sites pattern
+  change Tendsto (freeBoxLaw β) (u : Filter ℕ) (𝓝 η) at hη
+  rwa [hηfree.unique hν] at hη
 
 /-- The free-box expectation of the product of spins on a finite set of sites. -/
 def boxSpinProductMoment (β : ℝ) (r : ℕ) (sites : Finset Site) : ℝ :=
@@ -197,7 +239,7 @@ def FreeBoxMomentMonotonicity (β : ℝ) : Prop :=
 
 private theorem boxSpinProductMoment_le_one (β : ℝ) (r : ℕ) (sites : Finset Site) :
     boxSpinProductMoment β r sites ≤ 1 := by
-  apply (div_le_iff₀ (weight_sum_pos β r)).2
+  apply (div_le_iff₀ (freeBoxWeight_sum_pos β r)).2
   rw [one_mul]
   apply Finset.sum_le_sum
   intro σ _
