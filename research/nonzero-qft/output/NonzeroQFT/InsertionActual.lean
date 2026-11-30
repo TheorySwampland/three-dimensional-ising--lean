@@ -68,10 +68,10 @@ theorem CutoffJointConvergenceAlong.hasMeasurableSeparatedDensity_separatedMolli
     exact ⟨hI.congr hfun.symm, hF.trans (integral_congr_ae hfun.symm)⟩
 
 /-- The actual selected critical Ising law has the real point insertion and its
-uniform spectral cutoff, using its canonical separated density in every arity. -/
-theorem IsProbeTangent.exists_pointInsertionCutoff {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
-    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ) (hN : StrictMono N)
-    (hp : ∀ j, 0 < N j) (hIR : SelectionSlidingInfrared ν) :
+uniform spectral cutoff, using a covariance envelope of this law and its canonical density in every arity. -/
+theorem IsProbeTangent.exists_pointInsertionCutoff_of_envelope {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
+    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ) (hp : ∀ j, 0 < N j)
+    (henv : HasTwoPointEnvelope μ) :
     ∃ (M : MomentDistribution) (hM : RepresentsFieldMoments μ M)
       (hK : HasMeasurableSeparatedDensity M (separatedMollifiedDensity μ)),
       InsertionOS.PointInsertionCutoffEstimate hM hK ht.continuousOn_separatedMollifiedDensity := by
@@ -83,7 +83,20 @@ theorem IsProbeTangent.exists_pointInsertionCutoff {ν : CriticalState} {N : ℕ
   have hM := h.representsFieldMoments hle (Eventually.of_forall
     fun j => isMagnetizationAtMesh (ht.1.1 j)) hm
   have hK := h.hasMeasurableSeparatedDensity_separatedMollifiedDensity hle ht
-  exact ⟨M,hM,hK,InsertionOS.exists_pointInsertion_cutoff hm hN hp hIR hM hK _⟩
+  exact ⟨M,hM,hK,InsertionOS.exists_pointInsertion_cutoff_of_envelope hm ht.1.1 henv hM hK _⟩
+
+/-- The actual selected critical Ising law has the real point insertion and its
+uniform spectral cutoff, using its canonical separated density in every arity. -/
+theorem IsProbeTangent.exists_pointInsertionCutoff {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw}
+    (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ) (hN : StrictMono N)
+    (hp : ∀ j, 0 < N j) (hIR : SelectionSlidingInfrared ν) :
+    ∃ (M : MomentDistribution) (hM : RepresentsFieldMoments μ M)
+      (hK : HasMeasurableSeparatedDensity M (separatedMollifiedDensity μ)),
+      InsertionOS.PointInsertionCutoffEstimate hM hK ht.continuousOn_separatedMollifiedDensity := by
+  have hw := (hasFreeBoxWickBound criticalBeta_nonneg).weightedCorrelationGrowth ν N hp
+  have hm := ht.probeMomentsConverge (hw.uniformProbeMomentBounds ht.1.1)
+  exact ht.exists_pointInsertionCutoff_of_envelope hp
+    (hm.hasTwoPointEnvelope_of_slidingInfrared hN hp hIR)
 
 /-- On the selected susceptibility records, the coincidence-free field measures
 supply uniqueness on the entire OS Hilbert space. -/

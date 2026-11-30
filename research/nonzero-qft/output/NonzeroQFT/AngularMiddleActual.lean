@@ -18,14 +18,16 @@ namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 open InsertionOS NonzeroQFT OsterwalderSchraderAxiom Set Filter Complex
 
 /-- The two middle insertions give the angular growth estimate at order `2k+4`
-from plane invariance of the lower-order endpoints at order `2k+2`. The physical
-cutoffs and their constants are selected from the actual field and infrared estimate. -/
-theorem IsProbeTangent.sortedAngularStripsAt_of_lower {ν : CriticalState}
+from plane invariance of the lower-order endpoints at order `2k+2`, using the
+point-insertion cutoff of the same represented field law. -/
+theorem IsProbeTangent.sortedAngularStripsAt_of_pointInsertionCutoff {ν : CriticalState}
     {N : ℕ → ℕ} {μ : FieldLaw} (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ)
-    (hN : StrictMono N) (hp : ∀ j, 0 < N j) (hIR : SelectionSlidingInfrared ν) (k : ℕ)
+    (hp : ∀ j, 0 < N j) {M : MomentDistribution} (hM : RepresentsFieldMoments μ M)
+    (hK : HasMeasurableSeparatedDensity M (separatedMollifiedDensity μ))
+    (hcut : PointInsertionCutoffEstimate hM hK ht.continuousOn_separatedMollifiedDensity)
+    (k : ℕ)
     (hprev : SeparatedKernelPlaneInvariant (mollifiedDensity μ) (2*(k+1))) :
     SortedAngularStripsAt (mollifiedDensity μ) (2*(k+2)) := by
-  obtain ⟨M,hM,hK,hcut⟩ := ht.exists_pointInsertionCutoff hN hp hIR
   have hw := (hasFreeBoxWickBound criticalBeta_nonneg).weightedCorrelationGrowth ν N hp
   have hm := ht.probeMomentsConverge (hw.uniformProbeMomentBounds ht.1.1)
   intro i j hij x hx
@@ -59,6 +61,16 @@ theorem IsProbeTangent.sortedAngularStripsAt_of_lower {ν : CriticalState}
   exact ⟨w/2,C',F,half_pos (half_pos hr),hC',
     hF'.mono (fun _ hz => (show _ < w/2 from hz).trans_le hsmall),
     fun _ ha => htrace' _ (ha.trans_le hsmall),hbound⟩
+
+/-- The sliding infrared estimate supplies the point-insertion cutoff for the
+sorted angular induction step. -/
+theorem IsProbeTangent.sortedAngularStripsAt_of_lower {ν : CriticalState}
+    {N : ℕ → ℕ} {μ : FieldLaw} (ht : IsProbeTangent ν selectionProbe (inverseScale N) μ)
+    (hN : StrictMono N) (hp : ∀ j, 0 < N j) (hIR : SelectionSlidingInfrared ν) (k : ℕ)
+    (hprev : SeparatedKernelPlaneInvariant (mollifiedDensity μ) (2*(k+1))) :
+    SortedAngularStripsAt (mollifiedDensity μ) (2*(k+2)) := by
+  obtain ⟨_, hM, hK, hcut⟩ := ht.exists_pointInsertionCutoff hN hp hIR
+  exact ht.sortedAngularStripsAt_of_pointInsertionCutoff hp hM hK hcut k hprev
 
 /-- The higher angular estimate follows from the same sliding infrared estimate used
 to construct the real spectral insertions. -/

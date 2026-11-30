@@ -17,19 +17,22 @@ open OsterwalderSchraderAxiom MeasureTheory
 /-- All smearing radii, centers, orders and coordinate normals share the same
 spacing and separation factors in the bound on powers of the actual insertion.
 Every endpoint probe can have its own profile. The zero-length word is included. -/
-theorem exists_smear_pow_word_bound {ν : CriticalState} {scale : ℕ → ℕ} {μ : FieldLaw}
-    (hm : ProbeMomentsConverge ν.val selectionProbe (inverseScale scale) μ)
-    (hscale : StrictMono scale) (hp : ∀ j, 0 < scale j) (hIR : SelectionSlidingInfrared ν) :
-    ∃ (C : ℝ) (D : ℕ → ℝ → ℝ), 0 < C ∧ (∀ k r, 0 < D k r) ∧
-      ∀ t : ℝ, ∀ ht : 0 < t, ∃ B : ℝ, 1 ≤ B ∧ B ≤ C * (1 + t⁻¹ ^ 3) ∧
-      ∀ (i : Fin 3) (OS : Datum μ (coordinateFieldMirror i)) (u : Word (coordinateFieldMirror i))
-        (p : Fin u.length → Point 2) (r η ε : ℝ), 0 < r →
-        η ≤ r/4 → (∀ j, IsUnitBumpAt (u.get j).val (p j) η) →
-        (∀ j, r ≤ p j i) → (∀ j k, j ≠ k → r ≤ dist (p j) (p k)) →
-        ∀ (hε : 0 < ε) (hεt : ε < t/8) (N : ℕ),
-        ‖(smear OS ht hε hεt ^ N) (word OS u)‖^2 ≤
-          D u.length r * ((N : ℝ)+1)^(2*u.length) * (B * Real.log (Real.exp 1 + N))^N := by
-  obtain ⟨C,D,hC,hD,h⟩ := hm.exists_insertion_chain_bound hscale hp hIR
+abbrev SmearWordBound (μ : FieldLaw) : Prop :=
+  ∃ (C : ℝ) (D : ℕ → ℝ → ℝ), 0 < C ∧ (∀ k r, 0 < D k r) ∧
+    ∀ t : ℝ, ∀ ht : 0 < t, ∃ B : ℝ, 1 ≤ B ∧ B ≤ C * (1 + t⁻¹ ^ 3) ∧
+    ∀ (i : Fin 3) (OS : Datum μ (coordinateFieldMirror i)) (u : Word (coordinateFieldMirror i))
+      (p : Fin u.length → Point 2) (r η ε : ℝ), 0 < r →
+      η ≤ r/4 → (∀ j, IsUnitBumpAt (u.get j).val (p j) η) →
+      (∀ j, r ≤ p j i) → (∀ j k, j ≠ k → r ≤ dist (p j) (p k)) →
+      ∀ (hε : 0 < ε) (hεt : ε < t/8) (N : ℕ),
+      ‖(smear OS ht hε hεt ^ N) (word OS u)‖^2 ≤
+        D u.length r * ((N : ℝ)+1)^(2*u.length) * (B * Real.log (Real.exp 1 + N))^N
+
+/-- The two-point envelope and positive-mesh moment convergence give the word estimate (A35). -/
+theorem exists_smear_pow_word_bound_of_envelope {ν : CriticalState} {p : NormalizationProbe}
+    {a : ℕ → ℝ} {μ : FieldLaw} (hm : ProbeMomentsConverge ν.val p a μ)
+    (ha : ∀ j, 0 < a j) (henv : HasTwoPointEnvelope μ) : SmearWordBound μ := by
+  obtain ⟨C,D,hC,hD,h⟩ := hm.exists_insertion_chain_bound_of_envelope ha henv
   refine ⟨C, fun k r => D k (r/2), hC, fun k r => hD k _, ?_⟩
   intro t ht
   obtain ⟨B,hB,hBt,hchain⟩ := h t ht
@@ -56,21 +59,32 @@ theorem exists_smear_pow_word_bound {ν : CriticalState} {scale : ℕ → ℕ} {
   rw [smear_pow_word_norm_sq]
   exact (le_abs_self _).trans hbound
 
-/-- Tuple-indexed version of the OS estimate, convenient for taking point limits
-with independently chosen smoothing profiles. -/
-theorem exists_smear_pow_tuple_bound {ν : CriticalState} {scale : ℕ → ℕ} {μ : FieldLaw}
+/-- Specialization to the sliding infrared bound along a strictly increasing sequence of scales. -/
+theorem exists_smear_pow_word_bound {ν : CriticalState} {scale : ℕ → ℕ} {μ : FieldLaw}
     (hm : ProbeMomentsConverge ν.val selectionProbe (inverseScale scale) μ)
     (hscale : StrictMono scale) (hp : ∀ j, 0 < scale j) (hIR : SelectionSlidingInfrared ν) :
-    ∃ (C : ℝ) (D : ℕ → ℝ → ℝ), 0 < C ∧ (∀ k r, 0 < D k r) ∧
-      ∀ t : ℝ, ∀ ht : 0 < t, ∃ B : ℝ, 1 ≤ B ∧ B ≤ C * (1 + t⁻¹ ^ 3) ∧
-      ∀ (i : Fin 3) (OS : Datum μ (coordinateFieldMirror i)) (k : ℕ)
-        (x : Config 2 k) (r : ℝ), 0 < r → (∀ j, r ≤ x j i) →
-        (∀ j l, j ≠ l → r ≤ dist (x j) (x l)) →
-        ∀ (ε : ℝ) (hε : 0 < ε) (hεt : ε < t/8) (f : Fin k → Probe (coordinateFieldMirror i)),
-        (∀ j, IsUnitBumpAt (f j).val (x j) (r/4)) → ∀ N : ℕ,
-        ‖(smear OS ht hε hεt ^ N) (word OS (wordOfProbes f))‖^2 ≤
-          D k r * ((N : ℝ)+1)^(2*k) * (B * Real.log (Real.exp 1 + N))^N := by
-  obtain ⟨C,D,hC,hD,h⟩ := exists_smear_pow_word_bound hm hscale hp hIR
+    SmearWordBound μ :=
+  exists_smear_pow_word_bound_of_envelope hm (fun j => inv_pos.mpr (Nat.cast_pos.mpr (hp j)))
+    (hm.hasTwoPointEnvelope_of_slidingInfrared hscale hp hIR)
+
+/-- Tuple-indexed version of the OS estimate, convenient for taking point limits
+with independently chosen smoothing profiles. -/
+abbrev SmearTupleBound (μ : FieldLaw) : Prop :=
+  ∃ (C : ℝ) (D : ℕ → ℝ → ℝ), 0 < C ∧ (∀ k r, 0 < D k r) ∧
+    ∀ t : ℝ, ∀ ht : 0 < t, ∃ B : ℝ, 1 ≤ B ∧ B ≤ C * (1 + t⁻¹ ^ 3) ∧
+    ∀ (i : Fin 3) (OS : Datum μ (coordinateFieldMirror i)) (k : ℕ)
+      (x : Config 2 k) (r : ℝ), 0 < r → (∀ j, r ≤ x j i) →
+      (∀ j l, j ≠ l → r ≤ dist (x j) (x l)) →
+      ∀ (ε : ℝ) (hε : 0 < ε) (hεt : ε < t/8) (f : Fin k → Probe (coordinateFieldMirror i)),
+      (∀ j, IsUnitBumpAt (f j).val (x j) (r/4)) → ∀ N : ℕ,
+      ‖(smear OS ht hε hεt ^ N) (word OS (wordOfProbes f))‖^2 ≤
+        D k r * ((N : ℝ)+1)^(2*k) * (B * Real.log (Real.exp 1 + N))^N
+
+/-- The two-point envelope and positive-mesh moment convergence give the tuple estimate (A35). -/
+theorem exists_smear_pow_tuple_bound_of_envelope {ν : CriticalState} {p : NormalizationProbe}
+    {a : ℕ → ℝ} {μ : FieldLaw} (hm : ProbeMomentsConverge ν.val p a μ)
+    (ha : ∀ j, 0 < a j) (henv : HasTwoPointEnvelope μ) : SmearTupleBound μ := by
+  obtain ⟨C,D,hC,hD,h⟩ := exists_smear_pow_word_bound_of_envelope hm ha henv
   refine ⟨C,D,hC,hD,?_⟩
   intro t ht
   obtain ⟨B,hB,hBt,hbound⟩ := h t ht
@@ -85,6 +99,14 @@ theorem exists_smear_pow_tuple_bound {ν : CriticalState} {scale : ℕ → ℕ} 
   have hN := hbound i OS u (fun j => x (e j)) r (r/4) ε hr le_rfl hs
     (fun j => htime _) (fun j l hjl => hsep _ _ (e.injective.ne hjl)) hε hεt N
   simpa only [hu] using hN
+
+/-- Specialization to the sliding infrared bound along a strictly increasing sequence of scales. -/
+theorem exists_smear_pow_tuple_bound {ν : CriticalState} {scale : ℕ → ℕ} {μ : FieldLaw}
+    (hm : ProbeMomentsConverge ν.val selectionProbe (inverseScale scale) μ)
+    (hscale : StrictMono scale) (hp : ∀ j, 0 < scale j) (hIR : SelectionSlidingInfrared ν) :
+    SmearTupleBound μ :=
+  exists_smear_pow_tuple_bound_of_envelope hm (fun j => inv_pos.mpr (Nat.cast_pos.mpr (hp j)))
+    (hm.hasTwoPointEnvelope_of_slidingInfrared hscale hp hIR)
 
 end ConstructiveQFT.Model.Ising3D.ScalingLimit.InsertionOS
 end
