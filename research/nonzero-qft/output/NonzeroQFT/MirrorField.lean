@@ -24,6 +24,7 @@ def HasPolynomialMirrorPositivity (μ : FieldLaw) (level : Point 2 → ℝ) (ref
 /-- A native lattice mirror acting on physical positions at every positive mesh. -/
 structure FieldMirror extends LatticeMirror where
   level : Point 2 → ℝ
+  continuous_level : Continuous level
   reflect : Point 2 ≃L[ℝ] Point 2
   level_grid : ∀ a z, level (latticePoint a z) = a * (height z : ℝ)
   reflect_grid : ∀ a z, reflect (latticePoint a z) = latticePoint a (site z)
@@ -49,6 +50,7 @@ theorem HasPolynomialMirrorPositivity.reflected (m : FieldMirror) {μ : FieldLaw
 def coordinateFieldMirror (i : Fin 3) : FieldMirror where
   toLatticeMirror := coordinateMirror i
   level x := x i
+  continuous_level := continuous_apply i
   reflect := ContinuousLinearEquiv.piCongrRight fun j : Fin 3 =>
     if j = i then ContinuousLinearEquiv.neg ℝ else ContinuousLinearEquiv.refl ℝ ℝ
   level_grid _ _ := rfl
@@ -60,6 +62,7 @@ def coordinateFieldMirror (i : Fin 3) : FieldMirror where
 def diagonalFieldMirror (i j : Fin 3) (hij : i ≠ j) : FieldMirror where
   toLatticeMirror := diagonalMirror i j hij
   level x := x i - x j
+  continuous_level := (continuous_apply i).sub (continuous_apply j)
   reflect := (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin 3 => ℝ) (Equiv.swap i j)).symm
   level_grid a z := by simp [latticePoint, diagonalMirror, mul_sub]
   reflect_grid _ _ := rfl
@@ -68,6 +71,7 @@ def diagonalFieldMirror (i j : Fin 3) (hij : i ≠ j) : FieldMirror where
 def negativeDiagonalFieldMirror (i j : Fin 3) (hij : i ≠ j) : FieldMirror where
   toLatticeMirror := negativeDiagonalMirror i j hij
   level x := x i + x j
+  continuous_level := (continuous_apply i).add (continuous_apply j)
   reflect := (coordinateFieldMirror j).reflect.trans <|
     (diagonalFieldMirror i j hij).reflect.trans (coordinateFieldMirror j).reflect
   level_grid a z := by simp [latticePoint, negativeDiagonalMirror, mul_add]
@@ -80,6 +84,7 @@ def FieldMirror.opposite (m : FieldMirror) : FieldMirror where
   site := m.site
   height z := -m.height z
   level x := -m.level x
+  continuous_level := m.continuous_level.neg
   reflect := m.reflect
   invol := m.invol
   height_site z := by simp only [m.height_site]
