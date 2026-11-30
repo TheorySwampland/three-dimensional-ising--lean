@@ -19,7 +19,9 @@ private theorem latticePoint_injective {a : ℝ} (ha : 0 < a) :
   funext i
   exact Int.cast_injective (α := ℝ) (mul_left_cancel₀ ha.ne' (congrFun hxy i))
 
-private theorem summable_latticePoint_inv_pow {a : ℝ} (ha : 0 < a) :
+/-- The inverse fourth powers of the norms of the cubic lattice points are summable
+at every positive mesh. -/
+theorem summable_latticePoint_inv_pow {a : ℝ} (ha : 0 < a) :
     Summable fun x : Site => ‖latticePoint a x‖⁻¹ ^ 4 := by
   let b := (Pi.basisFun ℝ (Fin 3)).isUnitSMul (w := fun _ => a) (fun _ => ha.ne'.isUnit)
   let L := Submodule.span ℤ (Set.range b)
