@@ -10,19 +10,18 @@ public import NonzeroQFT.SelectionTranslateSupport
 @[expose] public section
 namespace ConstructiveQFT.Model.Ising3D.ScalingLimit
 
-/-- For a fixed compact box and positive physical separation, the normalized
-two-site contribution is bounded uniformly by the product of the cell volumes. -/
-theorem CriticalState.exists_contactKernel_separated_bound (ν : CriticalState) (R : ℕ)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N →
+/-- On each fixed physical box, the normalized two-site contribution has an
+inverse-cube bound in the separation, uniformly over reciprocal integer meshes. -/
+theorem CriticalState.exists_contactKernel_inverseCube_bound (ν : CriticalState) (R : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (δ : ℝ), 0 < δ → ∀ N : ℕ, 0 < N →
       ∀ x ∈ box (R*N), ∀ y ∈ box (R*N),
         δ ≤ dist (latticePoint (N : ℝ)⁻¹ x) (latticePoint (N : ℝ)⁻¹ y) →
-        contactKernel ν N x y ≤ C * ((N : ℝ)⁻¹)^6 := by
+        contactKernel ν N x y ≤ (C / δ^3) * ((N : ℝ)⁻¹)^6 := by
   classical
   obtain ⟨K, hK, havg⟩ := ν.boxAverageBound
   obtain ⟨B, hB, hvar⟩ := ν.exists_susceptibility_le_normalization_sq (2*R)
-  refine ⟨K * B / δ^3, by positivity, ?_⟩
-  intro N hN x hx y hy hsep
+  refine ⟨K * B, by positivity, ?_⟩
+  intro δ hδ N hN x hx y hy hsep
   let n : ℝ := N
   let a := n⁻¹
   let Z := normalization ν selectionProbe a
@@ -72,6 +71,17 @@ theorem CriticalState.exists_contactKernel_separated_bound (ν : CriticalState) 
     _ ≤ (Z⁻¹ * a^3)^2 * ((K * B / δ^3) * Z^2) :=
       mul_le_mul_of_nonneg_left hpoint (sq_nonneg _)
     _ = _ := by field_simp [hZ.ne', hδ.ne']
+
+/-- For a fixed compact box and positive physical separation, the normalized
+two-site contribution is bounded uniformly by the product of the cell volumes. -/
+theorem CriticalState.exists_contactKernel_separated_bound (ν : CriticalState) (R : ℕ)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 0 < N →
+      ∀ x ∈ box (R*N), ∀ y ∈ box (R*N),
+        δ ≤ dist (latticePoint (N : ℝ)⁻¹ x) (latticePoint (N : ℝ)⁻¹ y) →
+        contactKernel ν N x y ≤ C * ((N : ℝ)⁻¹)^6 := by
+  obtain ⟨C, hC, H⟩ := ν.exists_contactKernel_inverseCube_bound R
+  exact ⟨C / δ^3, by positivity, H δ hδ⟩
 
 /-- The two-site insertion coefficient is uniformly bounded on each compact region
 away from collisions, after removing the volume of the two cells. -/
