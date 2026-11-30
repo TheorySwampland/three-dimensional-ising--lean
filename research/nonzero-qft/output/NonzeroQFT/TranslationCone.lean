@@ -29,6 +29,10 @@ local notation "hctr" => norm_polynomial_translation_le ν p ha hw hm (coordinat
 def tangentRealTranslation (g : RealTranslation) : Hilbert D →L[ℂ] Hilbert D :=
   translationHilbert D vpos χ χfix hctr g.1 g.2
 
+@[simp] theorem tangentRealTranslation_zero :
+    tangentRealTranslation ν p ha hw hm j 0 = ContinuousLinearMap.id ℂ (Hilbert D) :=
+  translationHilbert_zero D vpos χ χfix hctr
+
 theorem tangentRealTranslation_add (g h : RealTranslation) :
     tangentRealTranslation ν p ha hw hm j (g + h) =
       tangentRealTranslation ν p ha hw hm j g * tangentRealTranslation ν p ha hw hm j h :=
@@ -84,8 +88,7 @@ theorem exists_tangentRealTranslation_gram_measure (P : Word (coordinateFieldMir
     tangentRealTranslation_gram_of_energy_measure ν p ha hw hm j P ρ hcone hρ g h
   refine ⟨σ, ?_, hpair⟩
   have hzero := hpair 0 0
-  simp only [tangentRealTranslation, Prod.fst_zero, Prod.snd_zero, translationHilbert_zero, ContinuousLinearMap.id_apply,
-    realTranslationSymbol_zero] at hzero
+  simp only [tangentRealTranslation_zero, ContinuousLinearMap.id_apply, realTranslationSymbol_zero] at hzero
   have he := congrArg Complex.re hzero
   simpa [inner_self_eq_norm_sq, measureReal_def, ← Complex.ofReal_pow] using he.symm
 
