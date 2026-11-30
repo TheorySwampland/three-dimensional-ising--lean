@@ -4,7 +4,7 @@
 
 ## 核验结果
 
-* 在 `output/` 运行 `lake build` 通过。对主定理运行 `#print axioms` 得到 `propext`、`Classical.choice`、`Quot.sound`。科学假设都是声明的参数。
+* 已从受版本控制的 `output/` 在独立临时目录恢复工程。用锁定版本的题面和共享 mathlib 运行 `lake build`，全部正式模块构建通过。对主定理运行 `#print axioms` 得到 `propext`、`Classical.choice`、`Quot.sound`。科学假设都是声明的参数。
 * 已用固定提交的脚本生成并保存[Comparator 配置](../output/comparator.json)。原题 Comparator 对带显式前提的声明报告 `Challenge and solution theorem statement do not match`。无条件 A 的验收尚未通过。
 
 ## 已证明
