@@ -1,6 +1,6 @@
 # 三维 Ising 模型的非零 QFT 子列
 
-本工程给出命题 A 的条件定理 `ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit`。结论、模型、强 Schwartz 对偶的拓扑和 OS 公理均直接使用固定提交的题面定义。主模块仅导入题面基础定义，不调用题面中留有占位符的挑战或辅助定理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
+在临界气泡和发散与跨尺度红外界这两个已发表的格点估计下，Lean 证明了命题 A。工程给出条件定理 `ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit`。结论、模型、强 Schwartz 对偶的拓扑和 OS 公理均直接使用固定提交的题面定义。主模块仅导入题面基础定义，不调用题面中留有占位符的挑战或辅助定理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
 
 ## 陈述
 
@@ -18,28 +18,24 @@
 
 ## 显式假设
 
-下表列出主定理三个尚未消去的参数。G 表示原点与格点自旋的二点关联，χ(r) 表示 G 在半径 r 的格点立方体上的和。前两项为已发表的模型估计。第三项是尚待形式化的手稿论证。
+主定理保留两个已发表的模型估计作为参数。$G(x)$ 是临界自由态下原点和格点 $x$ 的二点关联，$\chi(r)$ 是 $G$ 在半径 $r$ 的格点立方体上的和。
 
 | 输入 | 数学内容和出处 |
 |---|---|
-| 临界气泡和发散 | G(x)² 在三维整数格点上不可和。文献使用易感率临界点，和题面正边界自发磁化阈值的对应依据锐性定理。[Duminil-Copin–Panis，定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
-| 跨尺度红外界 | 存在常数 C，使正整数 k ≤ r 满足 χ(r)/r² ≤ C χ(k)/k²。该估计用于空间聚类。[Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
-| 分离点的角向解析估计 | 对所选切向场律的规范矩密度，从二阶开始，每当上一偶数阶在分离构形上旋转不变，下一偶数阶在泛型构形的每个实角附近就存在竖直条带内的全纯函数 F。它在实轴上等于旋转后的矩密度。该函数满足 $\lvert F(α+ib)\rvert≤C_x(1+\lvert b\rvert)e^{3\lvert b\rvert}$。常数可依赖构形。参数仅用于易感率创纪录且产生正反射范数的子列。[角向归纳条件及其等价性](NonzeroQFT/AngularHigher.lean) · [精确插值](NonzeroQFT/AngularAEOrbit.lean) · [旋转手稿，第 4–8 节及式 (A50)](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md) |
+| 临界气泡和发散 | $\sum_{x\in\mathbb Z^3}G(x)^2=\infty$。Duminil-Copin–Panis 以易感率发散定义临界点，将其用于题面的正边界自发磁化阈值依据 Ising 锐性定理。[定理 1.8](https://arxiv.org/html/2404.05700v2#S1.ThmThm8) · [Aizenman–Barsky–Fernández](https://webspace.science.uu.nl/~ferna107/papers/_87_ABF_JSP.pdf#page=3) |
+| 跨尺度红外界 | 对每个临界自由态，存在 $C>0$，使所有整数 $1\le k\le r$ 满足 $\chi(r)/r^2\le C\,\chi(k)/k^2$。该界用于空间聚类与插入链的协方差估计。[Lean 定义](NonzeroQFT/SelectionInfrared.lean) · [Aizenman–Duminil-Copin，定理 5.6](https://arxiv.org/html/1912.07973v4#S5.Thmtheorem6) |
 
-联合矩的可测密度已在 Lean 中构造出来。它在分离紧区域局部本质有界。所选记录还排除了碰撞集上的奇异质量。角向条件在更换几乎处处相等的密度代表后保持成立。手稿使用分离点连续代表与稠密构形上的估计，工程证明了这套条件蕴含表中较弱的插值条件。[JointMeasureDensity](NonzeroQFT/JointMeasureDensity.lean) · [ContactMeasure](NonzeroQFT/ContactMeasure.lean) · [AngularAEComparison](NonzeroQFT/AngularAEComparison.lean)
+工程另证，Duminil-Copin–Panis 定理 1.3 的轴向下界只要在任意大的距离上成立，就推出所需气泡和发散。对红外界，Lean 已将问题归约到统一常数的次临界估计，并通过有限盒相关函数关于逆温度的单调性及连续性趋近临界自由态。[轴向下界归约](NonzeroQFT/PublishedBubble.lean) · [临界极限](NonzeroQFT/PublishedInfrared.lean)
 
+## 全部阶的旋转
 
-## 角向估计的进度
-
-在坐标投影均无重合的开满测集上，规范密度是光滑化矩在全部正半径趋零时的极限，并且局部 Lipschitz。严格切割两簇后，整体平移一簇给出有界的半平面全纯延拓。[Regularity](NonzeroQFT/Regularity.lean)
-
-对实际切向场的紧支撑多项式，工程已构造带正确反射指标的正矩阵联合谱测度，统一表示所有正时间和横向实位移。Yukawa 正则化对应能量动量空间的正壳卷积。对角坐标的两个 Fourier 分支满足 (A9) 时，可用移线、Plancherel 和 Fourier 反演得到共同全纯楔形域；其圆盘截面跨过虚轴可排除相应低能谱质量。[SpectralPacketNativeFrame](NonzeroQFT/SpectralPacketNativeFrame.lean) · [SpectralYukawaFiberFourier](NonzeroQFT/SpectralYukawaFiberFourier.lean) · [SpectralWedge](NonzeroQFT/SpectralWedge.lean) · [SpectralJumpPolarizationTrace](NonzeroQFT/SpectralJumpPolarizationTrace.lean)
-
-实际正时间紧支撑多项式的零延迟谱已满足两条坐标谱界，因而反射关联具有 (A17) 全纯收缩估计。工程已证明所有阶在每个分离构形上的联合实解析性、同一多项式 OS 空间上平移算子的全纯性，以及真实二点密度在所有坐标平面旋转下的逐点不变性。光滑化点插入链具有定量矩上界。高阶旋转尚需在同一 OS 空间构造并识别有序簇向量、点插入及其谱截止。利用这些对象的实端点尾界，可以控制仅含两个截止算子的角向矩阵元。[实际场的谱锥](NonzeroQFT/SpectralJumpPacketCone.lean) · [分离解析性](NonzeroQFT/RegularitySeparated.lean) · [二点旋转定理](NonzeroQFT/TwoPointTubeRotation.lean) · [插入链估计](NonzeroQFT/InsertionBound.lean) · [角向矩阵元](NonzeroQFT/AngularInsertion.lean)
+1. 对紧支撑测试多项式的有限立方轨道，原生镜面反射正性给出正矩阵联合谱测度。将关联乘以 Yukawa 核后，横向 Fourier 变换由正壳卷积的能量纤维表示。两条对角轴上的全纯分支延拓到共同的复楔形域；对角截面包含一个完整圆盘。跨虚轴的两侧取同一解析值，从而排除低于横向动量的谱质量。去掉正则化和时间延迟，得到 $H\ge |P_1|,H\ge |P_2|$，并在同一多项式 OS 空间上构造前向复管域内的全纯收缩半群。[谱测度](NonzeroQFT/SpectralPacketNativeFrame.lean) · [Fourier 楔形域](NonzeroQFT/SpectralWedge.lean) · [实际场的谱锥](NonzeroQFT/SpectralJumpPacketCone.lean) · [平移半群](NonzeroQFT/TranslationOperator.lean)
+2. 在任意两两互异的构形上，各阶光滑化矩沿全部正半径趋零时收敛到同一实解析密度。这一结论包括多个点在坐标轴上投影重合的构形。复旋转后的时间余量随虚角高度按 $e^{-|b|}$ 衰减，二点短距界的指数为三。结合立方对称的四分之一转周期，得到本题定标下的二点旋转不变性。[分离解析性](NonzeroQFT/RegularitySeparated.lean) · [二点旋转](NonzeroQFT/TwoPointTubeRotation.lean)
+3. 对更高偶数阶，等间距插入链的 Wick 界给出自伴点插入 $A_t$ 的双指数谱尾。用有界谱截止构造有序的复点簇向量，并在实轴上识别为真实场的点簇。低一偶数阶的旋转不变性控制两个端点向量的范数。两个中间插入的截止误差经矩形估计传播到虚角高度 $b$，得到 $C_x(1+|b|)e^{3|b|}$。该界的指数型为三，首个非恒定四分之一转 Fourier 模式的指数型为四，故角轨道恒定。对点数归纳，再由碰撞集零质量推到完整的联合矩分布。[点插入](NonzeroQFT/InsertionActual.lean) · [有序簇向量](NonzeroQFT/OrderedProductActual.lean) · [高度估计](NonzeroQFT/AngularPhysicalBoundsHeight.lean) · [高阶归纳](NonzeroQFT/AngularMiddleActual.lean) · [旋转手稿](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md)
 
 ## 核验
 
-从本目录运行以下命令。依赖恢复、版本和本地缓存用法见[构建说明](SETUP.md)。工程保留了移植源码的版本和许可。[Hermite 源码](vendor/gaussian-field/ORIGIN) · [Bochner 定理](vendor/bochner/ORIGIN) · [OSforGFF 的标量 Laplace 积分](NonzeroQFT/SpectralYukawaLaplace.lean) · [OSforGFF 许可证](vendor/osforgff/LICENSE)
+从本目录运行以下命令。依赖恢复、版本和本地缓存用法见[构建说明](SETUP.md)。工程保留了移植源码的版本和许可。[Hermite 源码](vendor/gaussian-field/ORIGIN) · [Bochner 定理](vendor/bochner/ORIGIN) · [OSforGFF 的标量 Laplace 积分](NonzeroQFT/SpectralYukawaLaplace.lean) · [OSforGFF 许可证](vendor/osforgff/LICENSE) · [Hilbert6 谱演算](vendor/hilbert6/ORIGIN.md)
 
 ```sh
 lake build
