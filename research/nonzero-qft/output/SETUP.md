@@ -26,4 +26,6 @@ lake build
 
 ## 移植代码
 
-Hermite 展开所依赖的九个上游模块已纳入本地 Lake 库 `GaussianFieldHermite`，其源码、固定提交与 Apache-2.0 许可证随包分发。Hankel 谱表示及角条带粘合还移植或推广了 Qiu 的三段证明，对应模块内保留来源及修改说明。[Hermite 来源](vendor/gaussian-field/ORIGIN) · [Qiu 来源](vendor/rp-rotation/ORIGIN) · [CC BY 4.0](vendor/rp-rotation/LICENSE)
+Hermite 展开所依赖的九个上游模块已纳入本地 Lake 库 `GaussianFieldHermite`，其源码、固定提交与 Apache-2.0 许可证随包分发。Hankel 谱表示、积分正性与角条带粘合还移植或推广了 Qiu 的证明，对应模块内保留来源及修改说明。[Hermite 来源](vendor/gaussian-field/ORIGIN) · [Qiu 来源](vendor/rp-rotation/ORIGIN) · [CC BY 4.0](vendor/rp-rotation/LICENSE)
+
+`DouglasBochner` 包含有限维实内积空间上的 Bochner 表示定理，`Hilbert6Spectral` 包含无界自伴算子的谱表示与 Borel 函数演算。两者均随包提供固定版本的必要源码和 Apache-2.0 许可证。Yukawa 横向变换的标量 Laplace 积分移植自 OSforGFF；其作者、版本及修改记录在模块开头。[Bochner 来源](vendor/bochner/ORIGIN) · [Hilbert6 来源](vendor/hilbert6/ORIGIN.md) · [Laplace 积分](NonzeroQFT/SpectralYukawaLaplace.lean) · [OSforGFF 许可证](vendor/osforgff/LICENSE)

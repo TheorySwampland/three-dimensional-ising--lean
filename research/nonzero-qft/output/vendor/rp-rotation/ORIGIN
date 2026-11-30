@@ -9,4 +9,6 @@ argument in MathlibProbe/IsingSiteReflection.lean. NonzeroQFT/HankelSpectrumMeas
 adapts the Hausdorff moment construction in MathlibProbe/PacketHausdorff.lean.
 NonzeroQFT/AngularStripGlue.lean generalizes the strip-overlap argument of
 MathlibProbe/AngularStrip.lean to strips with arbitrary real centers and widths.
+NonzeroQFT/SpectralPacketFourierGram.lean adapts the finite Gram quadrature
+argument in MathlibProbe/PacketQuadrature.lean to the transverse Fourier integral.
 See the individual source notices for the original declarations and modifications.
