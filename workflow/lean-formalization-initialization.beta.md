@@ -10,7 +10,7 @@
 
 2. 在 `unit_root/input/` 中整理输入，保持单元独立。
 
-3. 以 [Lean 入口模板](../template/ENTRY.lean.beta.zh-CN.md) 创建 `unit_root/ENTRY.md`，按 `## Placeholder` 填写占位符，通用章节与模板保持一致。
+3. 以 [Lean 入口模板](../template/ENTRY.lean.beta.zh.md) 创建 `unit_root/ENTRY.md`，按 `## Placeholder` 填写占位符，通用章节与模板保持一致。
 
 ## Completion
 
