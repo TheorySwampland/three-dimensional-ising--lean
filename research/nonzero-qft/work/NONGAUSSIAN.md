@@ -35,3 +35,5 @@ B 的统计含四个 [DSS 移植模块](../output/vendor/openai-math/ORIGIN)的 
 2026-12-11，初次闭合提交 `5244de2` 完成全包构建，两项 Comparator 均返回 `accepted`。随后在 `c12d68d` 中将四阶不等式和反射证明统一到 [Grid.LimitBox](../output/NonGaussianQFT/Grid/LimitBox.lean) 的自由盒图与极限接口。增量构建重编了四个模块，定理类型与公理检查结果相同。对命题 A、B、辅助声明、共同极限和两条格点主估计运行 `#print axioms`，均只列出 `propext`、`Classical.choice`、`Quot.sound`。
 
 本单元处理的 B 是子列命题。全极限唯一性、尺度协变和共形协变另属 C、D、E。本次工作保留原题的 Linux 沙箱与 macOS 无沙箱两种核验说明，实际运行平台为 macOS。
+
+对最终源码 `c12d68d` 另取 Git 归档，在独立目录仅共享锁定的软件包依赖，从空构建目录运行 `lake build`，19,921 项完成。两项 Comparator 分别返回 `accepted`，题面比对、公理表和默认内核均成功。将 B 与辅助命题一起导出后，`lake check --from-export … --inadvisably-no-sandbox --paranoid --json` 亦返回 `accepted`，其中 Lean default、Lean paranoid、lean4lean、nanoda、con-leche、con-ron 均通过。导出闭包含 68,585 个定理、15,736 个定义、2 个不透明声明和上述 3 条公理，文件 SHA-256 为 `fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc`。
