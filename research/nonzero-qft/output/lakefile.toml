@@ -1,6 +1,6 @@
 name = "nonzero_qft"
 version = "0.1.0"
-defaultTargets = ["NonzeroQFT"]
+defaultTargets = ["NonzeroQFT", "NonGaussianQFT"]
 
 [[require]]
 name = "constructive_qft_comparator"
@@ -38,5 +38,11 @@ name = "AtlasIsing"
 srcDir = "vendor/atlas"
 roots = ["Code"]
 globs = ["Code.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NonGaussianQFT"
+globs = ["NonGaussianQFT", "NonGaussianQFT.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false

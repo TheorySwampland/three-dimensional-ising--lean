@@ -1,5 +1,7 @@
 # 命题 A 的形式化状态
 
+命题 B 和非高斯边缘分布的接续工作见 [NONGAUSSIAN.md](NONGAUSSIAN.md)。
+
 本单元使用题面提交 `3cb1ac6f220125060ea5463d13f57245c1469758`。解答为 `NonzeroQFT.Challenge` 中的同名无条件定理。原题中的临界自由 Gibbs 态和非零标量 OS 切向场均由证明构造。陈述、格点估计的证明、移植来源与核验命令见[交付说明](../output/README.md)。[来源记录](../input/SOURCE.md)保留了固定版本的题面、证据和相关 Lean 仓库调研。
 
 ## 核验结果
