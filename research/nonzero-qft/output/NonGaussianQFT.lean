@@ -1,5 +1,5 @@
 module
 
-public import NonGaussianQFT.Power
+public import NonGaussianQFT.Challenge
 
 /-! Fourth-cumulant estimates and the non-Gaussian tangent problem. -/

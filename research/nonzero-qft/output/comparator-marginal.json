@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ConstructiveQFT.Model.Ising3D.ScalingLimit.Auxiliary.NonGaussianity",
+  "solution_module": "NonGaussianQFT.Challenge",
+  "theorem_names": [
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.Auxiliary.NonGaussianity.exists_nonGaussian_tangent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
