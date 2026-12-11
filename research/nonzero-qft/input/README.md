@@ -4,6 +4,8 @@
 
 [题面摘录与来源版本](SOURCE.md) 保存命题 A 的原文和实际查阅的来源，并记录上游 Lean 声明的假设与适用范围。
 
+命题 B 与非高斯边缘分布的固定声明、参考手稿和新增移植代码记录在[非高斯性来源](NONGAUSSIAN.md)。
+
 ## Statement
 
 * [Challenge.lean](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean)：命题 A `exists_nonzero_qft_limit`，以及同一题目的命题 B–E。

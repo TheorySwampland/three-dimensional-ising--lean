@@ -1,4 +1,8 @@
-# 三维 Ising 模型的非零 QFT 子列
+# 三维 Ising 模型的标度极限
+
+本工程证明命题 A、命题 B 和非高斯边缘分布辅助命题。两个库使用同一个固定版本的题面。本文介绍 A，另见 [B 的定理、证明和核验方法](NONGAUSSIAN.md)及[增量构建说明](SETUP.md)。
+
+## 命题 A
 
 Lean 工程给出命题 A 的无条件证明。主定理使用固定提交的题面定义，包括临界自由 Gibbs 态、强 Schwartz 对偶上的场律及 OS 公理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
 
@@ -51,4 +55,4 @@ lake comparator --config comparator.json --inadvisably-no-sandbox
 
 第三条命令使用题面指定的 macOS 核验方式。Linux 上可使用默认沙箱并省略最后一个选项。
 
-从版本控制源码恢复的独立工程通过完整 `lake build`（19,553 项任务）。已在同一目录运行固定版本 Comparator。默认 Lean 内核接受解答，最终判定为 `Your solution is okay!`。主定理的 `#print axioms` 实测结果为 `propext`、`Classical.choice`、`Quot.sound`。
+命题 A 初次交付时，从版本控制源码恢复的独立工程通过完整 `lake build`（19,553 项任务）。已在同一目录运行固定版本 Comparator。默认 Lean 内核接受解答，最终判定为 `Your solution is okay!`。主定理的 `#print axioms` 实测结果为 `propext`、`Classical.choice`、`Quot.sound`。

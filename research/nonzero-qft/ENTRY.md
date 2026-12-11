@@ -1,8 +1,11 @@
 # Lean Formalization
 
-本单元也承担同一题面下的命题 B 和辅助非高斯性命题。后续证明独立置于 `output/NonGaussianQFT/`，与 A 共享依赖和构建缓存。进度、剩余假设和核验见 [非高斯性](work/NONGAUSSIAN.md)。
+本单元处理 [constructive-qft-comparator 的三维 Ising 标度极限](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit)。Lean 工程固定题面提交 `3cb1ac6f220125060ea5463d13f57245c1469758`，使用相同的工具链、mathlib、定义和完整定理名。核验采用题面仓库的 [Verification](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/workflow/formalization.md#verification) 流程。
 
-在 Lean 中证明 [constructive-qft-comparator](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758) 中三维 Ising 标度极限的命题 A：[`ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit`](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean)。它断言临界磁化场沿某一网格子列收敛到非零的标量 OS 理论，数学陈述见 [A. Nonzero QFT](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)。题面以提交 `3cb1ac6` 为准，不改动题面。工程使用与题面仓库相同的工具链与 mathlib，以该提交依赖题面仓库，并以相同的完整声明名给出证明；显式假设尚未全部消去时，主结果是以它们为假设的定理。核验方式见题面仓库 Formalization 流程的 [Verification](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/workflow/formalization.md#verification)。
+* [命题 A](output/NonzeroQFT/Challenge.lean)给出非零标量 OS 场子列。见[命题 A 的说明](output/README.md)和[状态](work/STATE.md)。
+* [命题 B 和非高斯边缘分布](output/NonGaussianQFT/Challenge.lean)给出同一子列上的分离四阶累积量与任意归一化探针下的非高斯极限。见[证明说明](output/NONGAUSSIAN.md)和[状态](work/NONGAUSSIAN.md)。
+
+两个库由同一个 Lake 工程管理。日常开发只构建当前修改的模块，核验具体命题时使用对应的 Comparator 配置。保留题面和 A 的独立入口。
 
 输入见 [input/README.md](input/README.md)。
 
