@@ -6,6 +6,8 @@
 
 [主声明](output/PositiveFourth.lean) 为 `ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strict_fourth_qft_limit`。[已证结论与量词](output/README.md) · [引理与原稿对照](output/PROOF.md) · [构建与核验](output/SETUP.md) · [上游核对](input/UPSTREAM.md)
 
+本轮已完成。[核验索引](work/verification/README.md)列出证明、归档、原题比对和联合导出的版本及范围。
+
 接续工作时，先阅读 [STATE.md](work/STATE.md)，了解哪些结论已经实现、哪些仍是待满足的条件。
 
 ## Resource and Permission

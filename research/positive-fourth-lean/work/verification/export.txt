@@ -1,0 +1,7 @@
+Started 2026-12-12T03:32:08Z
+2026-12-12T03:38:33Z
+344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4  .lake/positive-fourth.ndjson
+ 14655425 793714374 .lake/positive-fourth.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
+2026-12-12T03:38:40Z
+2026-12-12T04:01:38Z

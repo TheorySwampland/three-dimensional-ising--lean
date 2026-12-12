@@ -1,0 +1,38 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc":
+     {"stdout":
+      "[anonymous]:thmDecl PiLp.sumPiLpEquivProdLpPiLp._proof_2: lean4lean took 1005\n[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 3118\nchecked 85783 declarations\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 85786 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 85786 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 2.4s (index 0.0s), check 27.4s\ncon-leche: stats: check pool: 27.482s wall, 8 workers, 85786 records, busy 219.697s (99.9%); tail 0.014s after the last start, 8 busy then, 0.039s worker-time in it (34.5%)\ncon-leche: stats: slowest checks: 0.443s theorem NormedRing.inverse_add (#73015); 0.442s theorem ContinuousWithinAt.of_dslope (#72965); 0.424s theorem _private.Mathlib.Analysis.SpecificLimits.Normed.0.tsum_geometric_le_of_norm_lt_one._proof_1_1 (#73027); 0.395s theorem continuousOn_dslope (#72980); 0.394s theorem MeasureTheory.hasFDerivAt_convolution_right_with_param (#46025)\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "check_axioms":
+  {"output":
+   {"str": {"string": "Uses axioms: propext, Classical.choice, Quot.sound"}},
+   "judgement": "success"},
+  "build_report": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "accepted"}

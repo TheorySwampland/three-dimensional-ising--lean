@@ -2,6 +2,15 @@
 
 时间均为 UTC，净新增 Lean 行数含注释与空行，不计上游。账号为共享资源，不归算账号总消耗。
 
+## 交付
+
+已完成。每个临界自由态均一次选定严格递增正整数列和一个非零、中心化 OS 场律，在该律下每个非负非零实 Schwartz 测试都有严格负四阶累积量。另证四个非负紧支撑、闭支撑两两不交的测试在同律下联合四阶累积量严格为负。换任意归一化探针时复用原列，场律只经一个正倍数推前。没有额外未核验输入。
+
+* [直接陈述](../output/PositiveFourth.lean) 与 [全探针陈述](../output/PositiveFourth/Common.lean) 位于 `ConstructiveQFT.Model.Ising3D.ScalingLimit`。证明提交 `90bf29f`，交付源码归档 `10e9b05`。见[中英文结论](../output/README.md)和[原稿映射](../output/PROOF.md)。
+* [核验索引](verification/README.md) 收录版本、原题三项 Comparator 与新声明七项联合导出。三份比较报告和六内核回放均为 `accepted`。检查的传递公理为 `propext`、`Classical.choice`、`Quot.sound`。
+* 本单元 15 个证明及投影模块共 1,090 行，两个独立 Lean 检查文件共 88 行。未把共享 A、B、库代码或其他会话消耗计入本单元。二幂选列、正下密度与全距离幂改进均不在交付范围。
+* 从单元根目录运行 `uv run --no-project work/verification/audit.py` 可只读核对版本、文件散列、声明记录与核验结果，不调用 Lean。重建与回放见[说明](../output/SETUP.md)。
+
 ## 2026-12-12 02:17–02:22
 
 初始化独立单元，核对评估、原稿和已核验 A、B。运行 `cd output && uv run --no-project share.py` 生成仅供本机使用的 Lake 覆盖。用 `./check-module --stdin` 对缓存做导入检查。已复核 `CriticalState.exists_fourthTangent_of_deficit` 的子列接口以及 `CriticalState.hasSupervolumeSusceptibility` 和 `CriticalState.hasFourthCumulantBound` 的传递公理，均只见标准三项。净新增 Lean 0 行。
@@ -61,3 +70,9 @@
 从恢复目录运行 [export-proof](../output/export-proof)，导出七条新声明的联合证明闭包，用于 `lake check --from-export`。导出 SHA-256 为 `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4`，共 793,714,374 字节。[只读索引程序](verification/closure.py)对原始 NDJSON 重新计算了相同散列，并确认七个根声明与指定的六项底层输入确实作为定理出现在导出中，包括 OpenAI DSS 的本机移植。对应记录有 68,668 条定理、15,743 条定义、2 条 opaque 和 3 条标准公理。详见[索引](verification/closure.json)。此统计是对七个根的传递依赖去重后的记录数，不代表本项新增工作量。
 
 导出件在本机 `output/.lake/recovery-10e9b05/.lake/positive-fourth.ndjson`，可按固定版本重新生成。独立回放按队列进行，最终判定另记。
+
+## 2026-12-12 03:38–04:02
+
+在恢复目录对已导出的七条新声明运行一次 `lake check --from-export .lake/positive-fourth.ndjson --paranoid --inadvisably-no-sandbox --json`。命令在 03:38 UTC 已经开始，依协调端随后指令自然完成。退出码 0，判定 [accepted](verification/check.json)。Lean default、Lean paranoid、lean4lean、nanoda、con-leche、con-ron 六项皆成功。公理核对仅见标准三项。日志的依赖解析与构建两项为 `skipped`，因为直接读取前一步的固定导出。见[导出散列与工具链标记](verification/export.txt)。
+
+本机 macOS 使用无 bubblewrap 模式，基础包与共享 mathlib 目录另设写保护。Lean 命令一直设置 `LEAN_NUM_THREADS=1`，第三方检查器有各自的并发行为，报告中 con-leche 自报 8 个 worker。没有另启整套回放。本阶段证明源码新增 0 行，无未决的证明或构建阻塞。
