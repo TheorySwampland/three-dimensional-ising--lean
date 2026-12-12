@@ -1,0 +1,14 @@
+\subsection*{Further properties on the same subsequence}
+
+The field is translation invariant, invariant under the cubic group, and reflection positive for coordinate planes and the planes obtained from $x_1=x_2$ by translations and the cubic group. Indeed approximate translations by grid translations. The error between probes tends to zero in the seminorm of \eqref{eq:seminorm}, and the moment bounds give convergence of all fixed polynomial tests. Reflection positivity for tests supported strictly on one side follows from conditional independence across the corresponding lattice site plane in symmetric free boxes and passage to the limit. In particular, for every nonzero nonnegative $h\in C_c^\infty(H)$,
+\[
+                         \E[X(h)X(\theta h)]>0 .
+\]
+Use two small cubes on which the probes are bounded below, then apply \eqref{eq:MMS}, \eqref{eq:regular} and \eqref{eq:variance}. Thus the positive norm in this reflection test survives at positive separation from the plane.
+
+Polynomial observables of the field also cluster. For two lists of spin labels $I,J$ and $\sigma_I=\prod_{i\in I}\sigma_i$, switching gives
+\[
+  0\le\Cov(\sigma_I,\sigma_J)
+       \le \sum_{i\in I,\,j\in J}G(i,j)\E[\sigma_{I\setminus i}\sigma_{J\setminus j}].
+\]
+Here indices denote individual occurrences. In the pair with all sources and no sources, the product of the separate expectations counts configurations in which each component contains an even number of labels from $J$. On its complement there must be a component containing labels from both lists. Switch a path between one such pair and use a union bound. Odd total degree gives zero directly. For compactly supported tests translated apart by $u$, every cross pairing after normalization is $O(|u|^{-1})$ for large $|u|$ by \eqref{eq:regular}. The remaining factors are bounded by the moment estimate applied to absolute values of the tests. This proves clustering for these polynomials. Spatial cutoff and translation invariance of the limiting law extend it to Schwartz tests.

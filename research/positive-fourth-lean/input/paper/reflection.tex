@@ -1,0 +1,106 @@
+\section{Folded and ordinary currents}\label{sec:reflection}
+
+Start on finite free graphs $\Gamma$. An integer current $n=(n_e)$ has weight $\prod_e J_e^{n_e}/n_e!$, where $J_e$ is the dimensionless edge coupling. Its sources $\partial n$ are the vertices of odd degree, counting multiplicities. Throughout the proof $Z_D$ is the sum of weights on $D$ with no sources. It is the spin partition function with independent fair-spin prior. The sum with sources $x,y$ is $Z_DG_D(x,y)$ by expansion. Two equal sources cancel modulo two, and a repeated endpoint remains distinguished as a vertex. Write $\Prob^{xy,0}$ for the law of two independent currents on the same graph, with sources $x,y$ in the first and no sources in the second. Use $\Prob^{0,0}$ for two independent sourceless currents. Connectivity always includes isolated vertices.
+
+The following is the usual switching principle \cite[Section 2]{DCP}. Conditional on the total edge integers, distinguish the units on each edge. Every allocation of these units to the two colors with the prescribed source sets has the same weight, by the factorials. On a path of occupied edges selected from the total, switching one prescribed unit per edge changes the source sets at the endpoints. The path and units can be fixed using only the total record, so this operation is reversible.
+
+\subsection{An elementary removal identity}
+
+Let $K$ be the component of $x$ in the union under $\Prob^{xy,0}$, so $y\in K$. For a finite set $W$, reveal all components meeting $W$ under $\Prob^{0,0}$, including the zero edges from their union $U$ to its complement. Set $D=\Gamma\setminus U$. The undisclosed currents are two independent sourceless currents in $D$. With the convention of zero extension,
+\begin{equation}\label{eq:remove}
+ L_W(x,y):=\E^{0,0} G_D(x,y)
+   =G_\Gamma(x,y)\Prob^{xy,0}(K\cap W=\varnothing).
+\end{equation}
+Indeed, in the records avoiding $x,y$, insertion of the sources in the first remaining color multiplies the weight by $G_D(x,y)$. In the sourced pair, avoidance of $W$ means exactly that the revealed components carry no sources. Switching on a path from $y$ to $z$ gives
+\begin{equation}\label{eq:visit}
+ G_\Gamma(x,y)\Prob^{xy,0}(z\in K)=G_\Gamma(x,z)G_\Gamma(z,y).
+\end{equation}
+The reverse switch is always available in the pair with sources $xz,zy$. Equivalently, deleting the component of $z$ from two sourceless currents decreases the expected $xy$ covariance by the right hand side of \eqref{eq:visit}. These identities hold also on a disconnected graph if an unnormalized weight with no admissible sources is taken to be zero.
+
+\subsection{The reflected set}
+
+From now on $\Gamma$ is a box symmetric about the site plane $\Pi$. Denote its open positive half by $H_\Gamma$. Take one sourceless current, reflect the negative half into the positive half, and superpose the edges there. Let $A\subset H_\Gamma$ consist of all vertices connected to the plane in this folded graph. The same construction makes sense after a symmetric deletion of vertices.
+
+\begin{lemma}[Reflected switching]\label{lem:fold}
+For $x,y\in H_\Gamma$,
+\begin{align}
+ \Prob(x\in A)&=G_\Gamma(x,\theta x),\label{eq:pin}\\
+ \E G_{H_\Gamma\setminus A}(x,y)&=G_\Gamma(x,y)-G_\Gamma(x,\theta y).\label{eq:fold}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The two colors in this switch are the two sides of one current. Given the folded integers and all in-plane edges, interchange the sides of one labeled unit per edge on a chosen folded path from $y$ to the plane. The parity at the final plane site is unchanged. This toggles the pair $y,\theta y$ with equal weight, as in \cite[Lemma 2.3]{DCP}. An opposite-side source pair necessarily meets the plane by nearest-neighbor geometry. This gives \eqref{eq:pin}. For sources $xy$, subtract the weight of histories whose folded source component reaches the plane, which by the same switch equals the $x,\theta y$ weight. In the remaining histories reveal everything attached to the plane. Off the revealed vertices one half has sources $xy$, the other has none. Dividing by the weight with both halves sourceless gives the free correlation in \eqref{eq:fold}. For $x=y$ this is also immediate from \eqref{eq:pin}.
+\end{proof}
+
+\subsection{Comparing the same marked components}
+
+For $W\subset H_\Gamma$ define $L_W^+(x,y)$ as in \eqref{eq:remove} with the additional indicator $\one_{\{U\subset H_\Gamma\}}$ inside the expectation. The set $U$ here is explored in the ordinary two-current model on the entire box.
+
+\begin{lemma}[Avoidance comparison]\label{lem:compare}
+For $x\in H_\Gamma$, $b=\theta x$ and every deterministic $W\subset H_\Gamma$,
+\begin{align}
+ \Prob^{0,0}(U\not\subset H_\Gamma)&\le 2\sum_{w\in W}G_\Gamma(w,\theta w),\label{eq:reach}\\
+ \Prob(x\in A,\ A\cap W=\varnothing)
+ &\le L_W^+(x,b)+2G_\Gamma(x,b)\sum_{w\in W}G_\Gamma(w,\theta w).\label{eq:compare}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In the folded current, on avoidance of $A$ by $W$, reveal the components meeting $W$. For a given possible union $U\subset H_\Gamma$, let $m_W(U)$ be the internal weight of two sourceless colors on $U$ such that every component meets $W$ and $W\subset U$. It includes isolated marked sites. All edges leaving $U$ in either color have zero current. Compare three exterior factors
+\[
+ h_U=\frac{Z_{\Gamma\setminus (U\cup\theta U)}}{Z_\Gamma},\qquad
+ v_U=\left(\frac{Z_{\Gamma\setminus U}}{Z_\Gamma}\right)^2,\qquad
+ w_U=\left(\frac{Z_{H_\Gamma\setminus U}}{Z_{H_\Gamma}}\right)^2 .
+\]
+The sums against $m_W(U)$ are, respectively, the folded probability of $W\cap A=\varnothing$, the ordinary two-current probability of $U\subset H_\Gamma$, and one. In all three sums the index runs over subsets of $H_\Gamma$, as illustrated in Figure~\ref{fig:graph}.
+\input{domain}
+
+For a fixed set $S$, $Z_{T\setminus S}/Z_T$ decreases as the induced graph $T$ containing $S$ increases. To see this, restore edges incident to $S$ from zero and integrate the edge correlations in the derivative of $\log Z$, using Griffiths monotonicity in the larger graph. Take $S=\theta U$ and compare $\theta H_\Gamma\subset\Gamma\setminus U\subset\Gamma$. Reflection symmetry then gives
+\begin{equation}\label{eq:ratio}
+                        v_U\le h_U\le\sqrt{v_U w_U}.
+\end{equation}
+For $W=\{w\}$, Cauchy--Schwarz gives $1-G_\Gamma(w,\theta w)\le\Prob^{0,0}(U\subset H_\Gamma)^{1/2}$. A union bound proves \eqref{eq:reach}.
+
+The left hand side of \eqref{eq:compare} equals
+\[
+       \sum_U m_W(U)h_U\, G_{\Gamma\setminus(U\cup\theta U)}(x,b).
+\]
+This uses \eqref{eq:pin} on the symmetric graph left after the disclosure, with the term zero if $x\in U$. In the $v_U$ part, enlarge the remaining graph to $\Gamma\setminus U$, obtaining at most $L_W^+(x,b)$. In the nonnegative $h_U-v_U$ part, enlarge it to $\Gamma$. The total excess weight is at most $1-\sum_U m_W(U)v_U$, which proves the assertion by \eqref{eq:reach}.
+\end{proof}
+
+\subsection{Passage to the full lattice}\label{sec:exhaustion}
+
+As symmetric boxes increase, take any subsequential limit of the indicators of $A$ in the product topology. Keep the notation $A$ for this random set. Equations \eqref{eq:pin} and \eqref{eq:fold} pass to this limit, by the uniform boundary approximation following Lemma~\ref{lem:deletion}. This defines the required law without any continuity assumption on connectivity to an infinite plane.
+
+The ordinary pair of sourceless currents has a translation-invariant local limit along arbitrary free exhaustions. Indeed, its joint probability generating function on finitely many edges is a product of two partition-function ratios. Each ratio is obtained by multiplying the couplings in that color by its arguments. It is the expectation of a fixed local spin function and converges, with value one at the all-ones argument. The limiting clusters of this pair are finite almost surely. For a fixed site, reaching the boundary of its cube of radius $n$ requires reaching one of its six face planes along a path in the cube. For each face separately evaluate that cylinder event by exhausting with boxes symmetric about that plane. Equation \eqref{eq:reach} bounds the limiting probability by $12q(2n)$ after summing the faces. This tends to zero by Lemma~\ref{lem:scale}. Local convergence therefore also gives tightness of the components meeting any fixed finite $W$.
+
+It follows that $L_W$ and $L_W^+$ pass to the limit, by truncating the exploration to a large finite box and using free convergence on the remaining graph. This reasoning applies also on graphs with any fixed finite set deleted, when needed on a disclosed event of positive probability. More explicitly, after a fixed finite record of complete components the conditional law of the remaining pair is the local limit of the finite-graph conditional laws. For each finite record these are two free sourceless currents on the complement. Further explored components are finite almost surely there by the preceding unconditional assertion and conditioning. All identities for finitely many successive disclosures follow by truncation. In particular \eqref{eq:remove} determines the limiting joint law of membership of finitely many sites in $K$ by inclusion-exclusion. Use this law for $\Prob^{xy,0}$ whenever only $K$ is tested. It is translation covariant. These conventions allow all subsequent arguments at a fixed $R$ before sending $R$ to infinity.
+
+\subsection{Moving the distant endpoint}
+
+\begin{lemma}\label{lem:move}
+Suppose $x_1\asymp R$, $b=\theta x$, $|z|\le x_1/4$, and $W\subset H$ is finite. Put $m(W)=\sum_{w\in W}G(w,\theta w)$. Then
+\begin{equation}\label{eq:move}
+ |L_W(x,b-z)-L_W(x,b)|\le C q(R)\left(\sqrt{|z|/R}+m(W)\right).
+\end{equation}
+The constant is uniform for $x_1/R$ in a compact subset of $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+First consider $L_W^+$ in a symmetric box. For $y$ on the negative side, it equals the unnormalized $xy,0$ weight, divided by $Z_\Gamma^2$, of the event that the union from $W$ does not touch $\Pi$. In fact $x$ already connects to $\Pi$, so the disclosed components on this event have no sources. This event is determined entirely by edges on the positive side up to the plane.
+
+Split in-plane edges into two parallel half-couplings, one per side, using the exponential series. In each of the two currents, index a half-box partition sum by the parity it contributes at each plane site. Divide the pair of half-box sums, taken together, by $Z_\Gamma$. Joining the two sides matches identical parity indices by an ordinary scalar product. If $a_u$ is the unrestricted positive-side vector for the pair with a source at $u$ in the first color, and $a_{x,W}$ the vector restricted by the event above, then
+\[
+ \pair{a_u}{a_v}=G_\Gamma(u,\theta v),\qquad
+ 0\le a_{x,W}\le a_x\ \text{entrywise},\qquad
+ L_W^+(x,y)=\pair{a_{x,W}}{a_{\theta y}} .
+\]
+Cauchy--Schwarz bounds the difference with $y=b-z,b$ by
+\[
+ G_\Gamma(x,b)^{1/2}
+ \left[G_\Gamma(b-z,\theta(b-z))+G_\Gamma(b,\theta b)
+                         -2G_\Gamma(x,b-z)\right]^{1/2}.
+\]
+In infinite volume the bracket is at most $Cq(R)|z|/R$. Indeed each term before its coefficient lies between axial values at $2x_1\pm 2\norm{z}_1$, using \eqref{eq:MMS} and restricting first to $\norm{z}_1\le x_1/4$. Convexity bounds a one-step decrement at scale $R$ by $C q(R)/R$ by comparison with a secant from half the distance. For larger shifts the trivial $Cq(R)$ bound suffices. Finally $0\le L_W(x,y)-L_W^+(x,y)\le 2G(x,y)m(W)$ by \eqref{eq:reach} and monotonicity. This proves \eqref{eq:move}.
+\end{proof}

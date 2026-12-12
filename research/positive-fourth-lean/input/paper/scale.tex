@@ -1,0 +1,125 @@
+\section{Deletion and uniform scale comparison}\label{sec:scale}
+
+\subsection{A variational inequality}
+
+For a finite zero-field ferromagnetic Ising graph let $Q$ be its spin covariance matrix. The brackets $\pair{\cdot}{\cdot}$ denote unweighted sums on the lattice and Lebesgue pairings in the continuum. All edge couplings are finite, so $Q$ is strictly positive definite.
+
+\begin{lemma}[Deletion]\label{lem:deletion}
+Let $F$ be a set of vertices. Let $Q'$ denote the covariance after removing $F$ and extending by zero. Every real $w$ satisfies
+\begin{equation}\label{eq:delete}
+ \pair{w}{Q'w}\ \ge\
+ \inf_{\supp b\subset F}\pair{w-b}{Q(w-b)}
+ \ =\ \sup_{v|_F=0}\{2\pair{w}{v}-\pair{v}{Q^{-1}v}\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restore all edges incident to $F$ from zero to their original strengths along a linear path. Keep the vertices of $F$ as independent spins at the start. For the current covariance $Q_t$, the minimizing residual $a=w-b_t$ satisfies $(Q_t a)|_F=0$. The minimizer is smooth by invertibility. Differentiation of the minimum only differentiates the matrix since the derivative of $b_t$ is supported on $F$. An edge $ij$ contributes its coupling times
+\[
+ \Cov_t(\sigma_i\sigma_j,(a\cdot\sigma)^2)
+  =2(Q_ta)_i(Q_ta)_j+\kappa_{4,t}(\sigma_i,\sigma_j,a\cdot\sigma,a\cdot\sigma).
+\]
+The product vanishes. For fixed $a$ the covariance of $\sigma_i,\sigma_j$ in the real field $sa$ attains its maximum at $s=0$ by \cite[Corollary 1.3]{DSS}. Its second derivative there is the displayed fourth cumulant. Thus the minimum decreases weakly from $\pair{w}{Q'w}$. Completing the square with $v=Qa$ at the optimum gives the dual equality.
+\end{proof}
+
+For finitely supported $w$ the first inequality passes to the infinite lattice for finite $F$, by free exhaustion and inversion of the fixed principal minor. For increasing finite $F_i\uparrow F$, the left hand side converges to the free covariance on $F^c$. Indeed, on every induced graph, the effect at a fixed site of distant arbitrary boundary spins is bounded by the difference of plus and minus boundary magnetizations on the full lattice, by monotonicity and the Griffiths inequalities. This tends to zero by \cite{ADS}. The argument also applies when local graphs stabilize on every fixed box, using the monotone coupling and a union bound over the finitely many sites tested. The infimum on the right for infinite $F$ runs over finite linear combinations on $F$. In particular, the loss of variance is bounded above by the squared norm of the orthogonal projection of $w\cdot\sigma$ onto the closed linear span of the spins of $F$.
+
+\subsection{Fourier estimates}
+
+On the torus $\T^d=[-\pi,\pi]^d$ use $\widehat v(k)=\sum_x e^{-\ii k\cdot x}v(x)$ and $\dd_*k=\dd^d k/(2\pi)^d$. Use the same convention for integrals on $\R^d$. Write $\omega(t)=2(1-\cos t)$. The following facts are recorded with their justification to specify the uniformity at criticality.
+
+\begin{lemma}\label{lem:spectral}
+The spectral measure of $G$ has density $g$ satisfying, almost everywhere,
+\begin{align}
+ &c\le g(k)\le C |k|^{-2},\qquad
+ g(k)\asymp\chi_{\max(1,1/|k|)}, \label{eq:fourier}\\
+ &\chi_t/\chi_r\le C(t/r)^2\quad(1\le r\le t),\qquad \chi_r\ge cr. \label{eq:uppergrowth}
+\end{align}
+The density $g$ can be chosen continuous where all coordinates are nonzero. For fixed $k'=(k_2,k_3)$ with nonzero coordinates, $g(t,k')$ is a Stieltjes function of $\omega(t)$ on $0<|t|<\pi$. Here a Stieltjes function has the form $a+\int_{[0,\infty)}(z+s)^{-1}\,\mu(\dd s)$ with $a,\mu\ge 0$ and finite value at $z=1$. Also,
+\begin{equation}\label{eq:MMS}
+ q(\norm{x}_1)\le G(x)\le q(\norm{x}_\infty),\qquad
+ q\text{ is nonincreasing and convex on the integer radii}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the subcritical model with $\beta_c/2\le\beta<\beta_c$. The inputs are the infrared bound, the Messager--Miracle-Sol\'e comparison, the transfer representation and momentum comparison in \cite[Section 5, especially (5.3), (5.17), (5.18), (5.22) and (5.39)]{ADC}. The position comparison and convexity pass directly to criticality by monotone convergence of the free correlations. For instance, convergence follows by first taking $\beta\uparrow\beta_c$ on each finite free box. The lower bound on $\chi_r$ follows by summing the critical $c(1+|x|)^{-2}$ lower bound. It also follows from the Simon--Lieb boundary inequality on each cube at criticality. The infrared bound dominates the subcritical densities by an integrable $C|k|^{-2}$. The spectral lower bound $c$ follows by conditioning on one parity class. The other class consists of independent spins of conditional variances at least $\operatorname{sech}^2(6\beta_c)$. Interchanging the classes bounds each finite linear variance from below by half this constant times the squared coefficient norm.
+
+Write $H_\beta(t)=g_\beta(t,0,0)$ for the subcritical density on the first axis. The transfer representation gives a Stieltjes function of $\omega(t)$ at each fixed transverse momentum, including zero. In particular $g_\beta$ is nonincreasing in each absolute coordinate and $\omega(k_i)g_\beta(k)$ is nondecreasing in $|k_i|$. Together with the infrared bound this gives local equicontinuity on open octants and also for the one-variable axis functions away from zero. Pass to a common subsequence as $\beta\uparrow\beta_c$, writing $H_0$ for the axis limit. Dominated convergence identifies $g$ by its Fourier coefficients. Stieltjes representations persist under such limits. Indeed, weight the measure by $(1+s)^{-1}$ and allow an atom at $\infty$ for the constant term. The mass equals the value at $1$, and the integrand $(1+s)/(z+s)$ extends continuously to the compactification for $z>0$.
+
+The following argument gives the small-momentum part of \cite[(5.22)]{ADC}. Before taking the subsequence, fix transverse frequencies $a,b$ and put
+\[
+       c_m=\sum_{n,z\in\Z}e^{-\ii(an+bz)}G_\beta(n+m,n-m,z),
+                     \qquad m\in\Z.
+\]
+These numbers are real and even in $m$ by lattice symmetries. Both matrices $(c_{i+j})_{i,j\ge0}$ and $(c_{i+j+1})_{i,j\ge0}$ are positive semidefinite. Indeed reflect in $x_1-x_2=0$ and $x_1-x_2=-1$, respectively. On the planes $(n+i,n-i,z)$ these reflections take $i$ to $-i$ and $-i-1$ without changing $n,z$. The positive quadratic form follows by testing on large normalized Fourier windows in $n,z$ and passing to the limit by subcritical exponential decay. Each reflecting plane consists of lattice sites, separates the graph and has the conditional independence of the two reflected halves. One can thus prove the positivity first on symmetric finite free domains by a conditional square, then take free limits.
+
+Consequently $c_m$ for $m\ge0$ is the moment sequence of a positive measure on $[0,\rho_\beta]$ for some $\rho_\beta<1$. To see this, set $L(t^m)=c_m$ on polynomials and $\norm{P}^2=L(|P|^2)$. By exponential decay $\norm{t^nP}\le C_P\rho_\beta^n$. Iteration of Cauchy--Schwarz gives
+\[
+ \norm{tP}\le \norm{t^{2^j}P}^{2^{-j}}\norm{P}^{1-2^{-j}}
+     \quad\Longrightarrow\quad \norm{tP}\le\rho_\beta\norm{P}.
+\]
+Multiplication by $t$ therefore acts on the quotient Hilbert completion and is positive by the shifted matrix inequality. Its spectral measure at the constant polynomial one gives the representation. Thus $\sum_m e^{-\ii t m}c_m$ decreases weakly with $|t|\le\pi$, by summing the geometric series at each point of the measure. For $a=p+q$ and $t=p-q$,
+\[
+ 2\sum_m e^{-\ii t m}c_m=g_\beta(p,q,b)+g_\beta(p+\pi,q+\pi,b).
+\]
+This is just restriction to $x_1+x_2$ even. For $p,q\ge0$ small compare with $(p+q,0,b)$. The shifted term on the left of the resulting comparison of sums is bounded by the infrared bound. Hence $g_\beta(p,q,b)\ge g_\beta(p+q,0,b)-C$. Applying this twice, using coordinate symmetry and the coordinate upper bound, and taking the subsequence gives, for small $k$ off the coordinate planes,
+\begin{equation}\label{eq:axiscomparison}
+               H_0(\norm{k}_1)-C\le g(k)\le H_0(\norm{k}_\infty).
+\end{equation}
+The function $H_0$ tends to infinity at zero, since otherwise the density would be bounded and the Gaussian smearing below would bound $\chi_r$ uniformly. For $0<u\le v\le1$ one has $1\le H_0(u)/H_0(v)\le (v/u)^2$ by the transfer representation. Hence $g(k)\asymp H_0(|k|)$ at small nonzero momentum. By \eqref{eq:MMS} the sum $\sum_x G(x)e^{-|x|^2/r^2}$ is comparable to $\chi_r$. Indeed the outer dyadic annuli are summable after using $r^3q(r)\le C\chi_r$. Poisson summation writes the smeared sum as the integral of $g$ against a periodized Gaussian of width $1/r$ and constant total mass. On scaling by $r$ the upper bound for its ratio to $H_0(1/r)$ uses $C(1+|k|^{-2})$ against the rescaled Gaussian. For the lower bound take $1/2\le r|k|\le 1$. Thus $\chi_r\asymp H_0(1/r)$, giving both remaining estimates.
+\end{proof}
+
+In particular, for any induced subgraph $D$ and finitely supported real $w,v$, with $v=0$ off $D$, Lemma~\ref{lem:deletion} and Fourier Cauchy--Schwarz yield
+\begin{equation}\label{eq:dual}
+ G_D(w,w)\ge 2\pair{w}{v}-\cE_{\mathrm{lat}}(v),\qquad
+ \cE_{\mathrm{lat}}(v)=\int_{\T^3}\frac{|\widehat v(k)|^2}{g(k)}\,\dd_* k.
+\end{equation}
+Here $G_D(w,w)$ denotes the bilinear form with matrix $G_D$. In fact $2\pair{w-b}{v}=2\pair{w}{v}$ for every correction $b$ on $D^c$.
+
+\subsection{Growth from a separating plane}
+
+\begin{lemma}\label{lem:scale}
+For some $\eta>0$ and all $1\le r\le t$,
+\begin{equation}\label{eq:regular}
+ \chi_r/\chi_t\le C(r/t)^{1+\eta},\qquad
+ q(r)\asymp\chi_r/r^3,\qquad
+ q(t)/q(r)\le C r/t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For dyadic $R$ set $a_R=\chi_R/R$ and $D_R=(\sum_{r\le R}a_r)/a_R$, summing over dyadic $r\ge1$. Let $P_\Pi$ be linear projection onto the plane spins. For fixed $f\in C_c^\infty(\R^3)$ write $f_R(x)=f(x/R)$. The first step is to show that any dyadic sequence with $D_R\to\infty$ satisfies
+\begin{equation}\label{eq:plane}
+ \norm{P_\Pi M_R(f)}_2^2/(R^3\chi_R)\longrightarrow0.
+\end{equation}
+In spectral variables plane coefficients are independent of the first momentum. Projecting onto all such functions gives an upper bound. Put $s_R(k)=g(k/R)/\chi_R$, $\widehat f^{\,R}(k)=R^{-3}\widehat{f_R}(k/R)$ on $R\T^3$. With $u$ tangential and $v$ normal momentum, the bound for the ratio in \eqref{eq:plane} is
+\[
+ \int_{R\T^2}
+ \frac{\left|\int_{R\T} s_R(v,u)\widehat f^{\,R}(v,u)\,\dd_*v\right|^2}
+      {\int_{R\T} s_R(v,u)\,\dd_*v}\,\dd_*u .
+\]
+The denominator is at least $c_u D_R$ at fixed $u$ for large $R$, outside a common null set for the sequence. Indeed on $v\in [R/r,2R/r]$, the radius $1\vee (R/|(v,u)|)$ is in $[r/(2+|u|),r]$. By \eqref{eq:fourier}--\eqref{eq:uppergrowth} this interval of normal momenta contributes at least $c(2+|u|)^{-2}R\chi_r/(r\chi_R)$. The bounds $s_R(k)\le C(1+|k|^{-2})$ and $|\widehat f^{\,R}(k)|\le C_N(1+|k|)^{-N}$ for each $N$ follow from \eqref{eq:fourier}--\eqref{eq:uppergrowth} and Poisson summation. Hence the numerator stays bounded for each fixed $u\ne0$ outside this null set. Cauchy--Schwarz bounds the integrand by $C(1+|u|)^{-4}(1+|u|^{-1})$, integrable on $\R^2$. This proves \eqref{eq:plane}.
+
+Choose nonzero nonnegative smooth compactly supported $f_1,f_2$ strictly on opposite sides, with all cross distances in the $\ell^1$ norm less than one. Deleting $\Pi$ makes the two sides independent. All same-side losses are nonnegative by the Griffiths inequalities. Apply Lemma~\ref{lem:deletion} to $f_1+f_2$ to obtain
+\[
+ c R^6 q(R)\le 2G(f_{1,R},f_{2,R})\le \norm{P_\Pi M_R(f_1+f_2)}_2^2 .
+\]
+Thus $D_R\to\infty$ implies $(\chi_{2R}-\chi_R)/\chi_R\to0$, by \eqref{eq:MMS}. For a sufficiently large fixed $M$, every sufficiently large dyadic $R$ with $D_R\ge M$ must satisfy $\chi_{2R}\le 3\chi_R/2$. This would imply $D_{2R}\ge4D_R/3$ and hence the same slow growth at every later step, contradicting $\chi_t\ge ct$. So $D_R$ is bounded.
+
+For $S_R=\sum_{r\le R}a_r$ this means $S_{R/2}\le(1-c)S_R$. Iteration gives the first bound of \eqref{eq:regular}, first on dyadic scales and then on all scales. Take $L$ fixed with $\chi_{Lr}\ge 2\chi_r$. The shell bound $\chi_{Lr}-\chi_r\le C_L r^3 q(r)$ gives the missing comparison with $q(r)$. The last inequality follows by \eqref{eq:uppergrowth}.
+\end{proof}
+
+\subsection{A sequence with a controlled past}
+
+Suppose Theorem~\ref{thm:power} is false. Then for each $\delta>0$, $J_r r^{-\delta}$ has infimum zero on dyadic radii, by \eqref{eq:MMS} and monotonicity of $q$. For $\delta\downarrow0$ choose successively larger dyadic running minima $R$ with $J_R R^{-\delta}\le1$. Label the chosen values by $\delta_R$. Thus
+\begin{equation}\label{eq:record}
+ \delta_R\to0,\qquad J_R\le R^{\delta_R},\qquad
+ J_r\ge J_R(r/R)^{\delta_R}\quad(1\le r\le R,\ r\ \text{dyadic}).
+\end{equation}
+By Lemma~\ref{lem:scale}, on this sequence,
+\begin{equation}\label{eq:past}
+          \chi_r/\chi_R\ge c(r/R)^{(3+\delta_R)/2}
+              \qquad(1\le r\le R).
+\end{equation}
+These are the only extra growth assumptions used in the contradiction.

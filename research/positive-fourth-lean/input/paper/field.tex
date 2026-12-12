@@ -1,0 +1,46 @@
+\section{A common limiting field and a separated witness}\label{sec:field}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+First take any nonzero $f\ge0$ in $C_c^\infty(\R^3)$. Every fixed nonzero nonnegative Schwartz test $\varphi$ satisfies
+\begin{equation}\label{eq:variance}
+                        \Var M_R(\varphi)\asymp_\varphi R^3\chi_R .
+\end{equation}
+For the lower bound use a cube on which $\varphi$ is bounded below and Lemma~\ref{lem:scale}. For the upper bound partition the lattice into translates of a cube of side $R$. Each cube sum has $L^2$ norm at most $C(R^3\chi_R)^{1/2}$. Positivity of correlations and the triangle inequality give, also for signed tests,
+\begin{equation}\label{eq:seminorm}
+  \norm{M_R(\varphi)}_2\le C (R^3\chi_R)^{1/2}
+                 \sup_u(1+|u|)^5|\varphi(u)|.
+\end{equation}
+
+\paragraph{Selecting the sequence.}
+Apply \eqref{eq:finite} first on free finite boxes and pass to the limit with $R$ fixed. Use $f_R$ as the source and $u$ the indicator of a smaller cube inside a positive region of $f_R$ with side proportional to $R$. There $G f_R\ge c_f\chi_R$ and each row sum of $G^2$ over the cube is at most $C_f B_R$ by \eqref{eq:MMS}. Thus
+\begin{equation}\label{eq:detect}
+ \frac{-\kappa_4(M_R(f))}{(\Var M_R(f))^2}
+       \ge c_f\frac{\chi_R^2}{R^3 B_R}
+       \ge c_f'\frac{B_{2R}-B_R}{B_R}.
+\end{equation}
+The second inequality uses $B_{2R}-B_R\le C R^3 q(R)^2$. Theorem~\ref{thm:power} implies $B_R\ge cR^{2\epsilon}$. The dyadic indices $n$ such that $B_{2^{n+1}}/B_{2^n}\ge2^\epsilon$ have positive lower density. Indeed the logarithms to base two of these successive ratios are bounded above by a constant $C$ by \eqref{eq:MMS}, while their sum over $0\le n<N$ is at least $2\epsilon N-O(1)$. If $m_N$ indices in that interval meet the threshold, then $\epsilon N+C m_N\ge2\epsilon N-O(1)$. On this set of scales, independent of $f$, equations \eqref{eq:variance} and \eqref{eq:detect} give
+\begin{equation}\label{eq:witness}
+                        -\kappa_4(X_R(f))\ge c_{f,\psi}>0 .
+\end{equation}
+
+\paragraph{Tightness and moments.}
+Each lattice sample defines a tempered distribution. For example the defining sum converges absolutely and continuously on $\Sc$ at any fixed mesh with positive normalizer. For even spin moments the sum of all Wick pairings bounds the moment from above. One direct proof pairs the first label of a sourced current with one of the other labels in its component in the union with an independent sourceless current. Such a label exists by parity. A union bound and switching give the recursion by removing that pair, also for repeated labels. Odd moments vanish and the even spin moments are nonnegative. Consequently
+\[
+            \E|X_R(h)|^{2n}\le(2n-1)!!\big(\E X_R(|h|)^2\big)^n .
+\]
+This holds by absolute summation for Schwartz $h$. In particular \eqref{eq:seminorm} supplies uniform integrability of every fixed product of field evaluations.
+
+For clarity, take the real Hermite basis $(e_\gamma)_{\gamma\in\mathbb N_0^3}$ of $L^2(\R^3)$. The seminorm in \eqref{eq:seminorm} grows at most polynomially on $e_\gamma$, by Sobolev embedding and the Hermite recurrences for coordinate multiplication and differentiation. Thus for some $m$ and with $R$ restricted to the selected sufficiently large radii,
+\[
+           \sup_R\E\sum_\gamma (1+|\gamma|)^{-2m}|X_R(e_\gamma)|^2<\infty .
+\]
+The unit ball for this weighted sequence norm is relatively compact in the norm with $m+1$, by truncating the coordinates. These latter sequences map continuously to the strong dual $\Sc'$ by the rapid decrease of Schwartz Hermite coefficients, uniformly on bounded sets. The usual Hermite expansion of a Schwartz function converges in its Schwartz topology, so this map recovers the original fields. Tightness and subsequence extraction in the separable Hilbert space with index $m+1$ now give convergence in law in $\Sc'$. Uniform integrability gives all mixed moments along this same subsequence. The limiting variance at $\psi$ is one and \eqref{eq:witness} persists for every such $f$ on the same subsequence. For any nonzero nonnegative Schwartz test, choose a nonzero nonnegative smooth compactly supported minorant. The negative fourth cumulant dominates that of the minorant by the pointwise switching inequality below and absolute summation. This proves the claimed simultaneous non-Gaussianity.
+
+\paragraph{Keeping the four insertions apart.}
+For any four sites and any pairing into $(i,j),(k,l)$, switching gives
+\[
+           0\le-\kappa_4(\sigma_i,\sigma_j,\sigma_k,\sigma_l)
+                              \le 2G(i,j)G(k,l).
+\]
+Let $V_\psi=\Var M_R(\psi)$. On $R$ times a fixed box containing $\supp f$, the contribution to the normalized four-point sum from $|x_1-x_2|\le \delta R$ is $O((\delta+R^{-1})^3)$, where here $x_i$ denote the four lattice positions. Indeed, use the pairing $(1,3),(2,4)$, sum the last two labels at cost $C\chi_R^2$, count at most $C R^3(1+\delta R)^3$ first pairs, and divide by $V_\psi^2$. The same bound holds for every pair. Choose $\delta>0$ sufficiently small using \eqref{eq:witness}. Split $f$ by a finite smooth nonnegative partition of unity with pieces of support diameter below $\delta/4$. Quadruples whose support sets have a pair at distance less than $\delta/2$ contribute at most the preceding near-diagonal bound summed over the six pairs. The remaining finitely many terms have separated supports and nonnegative deficits. Passing to the common limit, at least one has strictly positive deficit.
+\end{proof}

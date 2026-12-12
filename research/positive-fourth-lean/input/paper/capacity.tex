@@ -1,0 +1,57 @@
+\section{Capacity of the part away from the plane}\label{sec:capacity}
+
+For a finite nonempty subset $S\subset\Z^3$ define
+\begin{equation}\label{eq:cap}
+ \capG(S)=\left[\min_{\mu\ge0,\ \sum\mu=1,\ \supp\mu\subset S}
+                             \pair{\mu}{G\mu}\right]^{-1}.
+\end{equation}
+Give the empty set capacity zero. For a minimizer $\mu$, let $e=\capG(S)\mu$ and call it the equilibrium charge. For the empty set take $e=0$. The first variation gives $Ge\ge1$ on $S$ and $Ge=1$ on $\supp e$. Moreover
+\begin{equation}\label{eq:weakmax}
+             e(y)\le1,\qquad (Ge)(w)\le C\quad (w\in\Z^3).
+\end{equation}
+The first inequality uses $G(0)=1$. For the second choose a point $u\in\supp e$ nearest to $w$. For each $y\in\supp e$ the triangle inequality gives $|u-y|\le 2|w-y|$, so $G(w,y)\le C G(u,y)$ by \eqref{eq:MMS} and \eqref{eq:regular}. This weak maximum principle suffices. The original spin covariance need not be the Green kernel of a random walk.
+
+\begin{lemma}\label{lem:capacity}
+On the sequence \eqref{eq:record}, any fixed compact $K_0\subset H$ satisfies
+\[
+                     q(R)\E\capG(A\cap RK_0)\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use $S=A\cap RK_0$ and its charge $e$. In Lemma~\ref{lem:tail} take a depth interval containing $K_0$ in its interior, with room for a fixed small enlargement. Choose $D$ sufficiently large to keep every point within $3r_1$ of $RK_0$ in this interval scaled by $R$. All possible such points $w$ belong to a deterministic set $V_R$ with $|V_R|\le C R^3$ and $\Prob(w\in A)\le C q(R)$ by \eqref{eq:pin}. Use the same radii for the entire set. Choose a smooth function $0\le\widetilde\phi\le1$, equal to one for $3/4\le |u|\le9/4$, supported on $1/2\le |u|\le3$. Write $\widetilde W$ and $\widetilde Y$ for the corresponding weights and counts. Then
+\begin{equation}\label{eq:nest}
+    |w-x|\le3r_i,\ j<i
+       \quad\Longrightarrow\quad Y_j(A,w)\le\widetilde Y_j(A,x)
+\end{equation}
+by $3r_i\le r_j/4$. For each $i$,
+\[
+  \widetilde W_i^x(w)\le
+  C J_{r_i}^{-1}G(x,w)\one_{\{r_i/2\le |w-x|\le3r_i\}},
+\]
+since $\chi_{r_i}q(r_i)\asymp J_{r_i}$. For a fixed pair $x,w$ the indicated annuli are disjoint in $i$. It follows from \eqref{eq:weakmax} that for any nonempty index set $I\subset\{1,\ldots,N\}$,
+\begin{equation}\label{eq:charge}
+          \sum_x e(x)\sum_{i\in I}\widetilde W_i^x(w)
+                         \le C/\min_{i\in I}J_{r_i}.
+\end{equation}
+
+Fix $1\le n<N$. Split the mass $\sum_x e(x)$ into three parts. If $\sum_{j=1}^n\widetilde Y_j(A,x)\ge\alpha n$, multiply $e(x)$ by this sum divided by $\alpha n$. Interchange the nonnegative sums over $x$ and $w\in A$ and use \eqref{eq:charge} with $I=\{1,\ldots,n\}$. The charge on these $x$ is bounded by
+\[
+                     \frac{C|A\cap V_R|}{n\min_{j\le n}J_{r_j}} .
+\]
+For any other $x$ let $i>n$ be the first index with $\widetilde Y_i(A,x)\ge\alpha$, if one exists. Multiply $e(x)$ by $\widetilde Y_i(A,x)/\alpha$. Every contributing $w$ now satisfies $\sum_{j<i}Y_j(A,w)<\alpha(i-1)$ by \eqref{eq:nest}. Thus \eqref{eq:charge} with $I=\{i\}$ bounds the mass at this index by
+\[
+       \frac{C}{J_{r_i}}\sum_{w\in A\cap V_R}
+                       \one_{\{\sum_{j<i}Y_j(A,w)<\alpha(i-1)\}} .
+\]
+If there is no such $i$, the total narrow count at $x$ is less than $\alpha N$. Use $e(x)\le1$ for these sites.
+
+Take expectations, apply Lemma~\ref{lem:tail} at the site in the resulting count and multiply by $q(R)$. Since $R^3q(R)^2=J_R$, this gives
+\begin{equation}\label{eq:capend}
+ q(R)\E\capG(S)
+ \le C\left(\frac{D^{n\delta_R}}{n}
+        +\sum_{i=n+1}^N D^{i\delta_R}e^{-c(i-1)}
+        +J_R e^{-cN}\right).
+\end{equation}
+The last term vanishes because $N=\log R/\log D+O(1)$ and $J_R\le R^{\delta_R}$. In the middle term $\delta_R\log D<c/2$ eventually. First let $R\to\infty$ at fixed $n$, then $n\to\infty$. This proves the lemma, allowing the minimizing charge to depend on the entire set of attached sites.
+\end{proof}

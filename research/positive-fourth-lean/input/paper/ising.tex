@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{20354F}
+\definecolor{teal}{HTML}{006960}
+\usepackage[unicode,colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={A non-Gaussian subsequential field for the critical three-dimensional Ising model}]{hyperref}
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{
+  \newtheorem{theorem}{Theorem}[section]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Critical Ising model on $\mathbb{Z}^{3}$}
+\fancyhead[R]{\small\color{ink}Research draft\enspace/\enspace December 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .3pt}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\capG}{\operatorname{cap}_{G}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink} A non-Gaussian subsequential field for the\\[3pt]
+critical three-dimensional Ising model\par}
+\vspace{7pt}
+{\small Research draft for verification \enspace$\cdot$\enspace 11 December 2026}
+\end{center}
+\begin{abstract}
+The argument gives a strict power improvement of the lower bound on the critical two-point function of the nearest-neighbor Ising model on $\Z^{3}$. A reflected current represents an odd covariance by deleting a random set from one half-space. If correlations decay sufficiently fast along a sequence of scales, the part of this set in any compact region away from the reflecting plane has vanishing rescaled capacity along a further sequence. The main estimate compares avoidance by the folded current with avoidance by an ordinary pair of currents, then uses a sequence of annuli around a marked site. A variational deletion inequality would force the even extension of a potential to cost at least as much inverse-covariance energy as the odd extension. The transfer spectrum gives the opposite strict inequality. A finite-graph fourth cumulant bound gives a positive lower density of dyadic scales with a non-vanishing fourth cumulant deficit, yielding a variance-normalized non-Gaussian subsequential field.
+\end{abstract}
+
+\input{statement}
+\input{scale}
+\input{reflection}
+\input{annulus}
+\input{capacity}
+\input{energy}
+\input{fourth}
+\input{field}
+\input{property}
+\input{reference}
+\end{document}

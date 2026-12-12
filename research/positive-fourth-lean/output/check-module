@@ -1,0 +1,14 @@
+#!/bin/sh
+# Elaborate just the requested module against existing imports. Never run a dependency build.
+set -eu
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS=1
+mkdir -p .lake/build/lib/lean/PositiveFourth
+case "$1" in
+  PositiveFourth.lean|PositiveFourth/*.lean)
+    set -- -o ".lake/build/lib/lean/${1%.lean}.olean" "$1" ;;
+esac
+if command -v lockf >/dev/null 2>&1; then
+  exec lockf -k .lake/lean.lock lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false "$@"
+fi
+exec lake env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false "$@"

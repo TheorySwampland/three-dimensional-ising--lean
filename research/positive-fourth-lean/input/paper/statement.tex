@@ -1,0 +1,48 @@
+\section{Statement and proof strategy}\label{sec:statement}
+
+Take the zero-field, unit-coupling, nearest-neighbor ferromagnetic Ising model on $\Z^{3}$ at $\beta=\beta_{c}$. Expectations are in the infinite-volume free state. Write $G(x,y)=\E[\sigma_x\sigma_y]=G(y-x)$, $q(r)=G(re_1)$ for integer $r\ge 0$, and
+\begin{equation}\label{eq:scale}
+ Q_r=[-r,r]^3\cap\Z^3,\qquad
+ \chi_r=\sum_{x\in Q_r}G(x),\qquad
+ B_r=\sum_{x\in Q_r}G(x)^2,\qquad J_r=r^3 q(r)^2 .
+\end{equation}
+Radii used as arguments of $q$ are rounded down. Lattice boxes use the maximum norm. The notation $|\,\cdot\,|$ denotes the Euclidean norm. Constants in comparisons are independent of scale. No existence of a critical exponent is assumed.
+
+\begin{theorem}\label{thm:power}
+There exist $c,\epsilon>0$ such that $G(x)\ge c(1+|x|)^{-3/2+\epsilon}$ for all $x\in\Z^3$.
+\end{theorem}
+In particular, if $q(r)=r^{-(1+\eta_{\mathrm{Ising}})+o(1)}$, then $\eta_{\mathrm{Ising}}<1/2$. The strict inequality improves the three-dimensional exponent bound in \cite{DCP}. The proof gives no numerical value for the improvement.
+
+\begin{theorem}\label{thm:field}
+Let $\psi$ be any fixed nonzero, nonnegative real Schwartz function on $\R^3$. For all sufficiently large $R$ set
+\begin{equation}\label{eq:field}
+ M_R(f)=\sum_{x\in\Z^3} f(x/R)\sigma_x,\qquad
+ X_R(f)=\frac{M_R(f)}{\sqrt{\Var M_R(\psi)}} .
+\end{equation}
+There are dyadic $R_j\to\infty$ along which $X_{R_j}$ converges in law in $\Sc'(\R^3)$ and in all joint Schwartz moments to a field $X$ with $\E X(\psi)^2=1$. In this common limit, $\kappa_4(X(f))<0$ for every nonzero, nonnegative real Schwartz function $f$. There also exist four nonnegative smooth tests with pairwise disjoint compact supports and strictly negative joint fourth cumulant in this same limit.
+\end{theorem}
+
+Here $\kappa_4(Y)=\E Y^4-3(\E Y^2)^2$ for a centered variable. In fact, the radii on which the fourth cumulant has a fixed gap can be taken from a set of positive lower density in the dyadic index. The claims concern a subsequence with an actual standard deviation as normalization. They leave open uniqueness of the field, a fixed power normalization and conformal covariance.
+
+\newpage
+\paragraph{The key comparison.}
+Write $\Pi=\{x_1=0\}$, $H=\{x_1>0\}$ and let $\theta$ reflect the first coordinate. Use the same notation on the lattice and in the continuum. For a function $v$ on $H$, extended by zero, write $v_\pm=v\pm\theta v$. The reflected switching of Duminil-Copin and Panis \cite{DCP} gives a random set $A\subset H$ with
+\begin{equation}\label{eq:overview}
+ \E G_{H\setminus A}(x,y)=G(x,y)-G(x,\theta y).
+\end{equation}
+The subscript denotes the covariance on a free induced graph, with zeros at deleted sites. Consequently the mean variance of an even source after deleting $\Pi\cup A\cup\theta A$ is the original variance of the corresponding odd source. The estimate that drives the proof is
+\begin{equation}\label{eq:targetcap}
+ q(R)\,\E\capG(A\cap RK)\longrightarrow 0
+ \qquad(K\Subset H)
+\end{equation}
+on a sequence selected under the negation of Theorem~\ref{thm:power}. Capacity refers to the original two-point kernel. It is defined in Section~\ref{sec:capacity}.
+
+\paragraph{Why this is decisive.}
+The correlation inequality of Ding, Song and Sun \cite{DSS} gives a lower bound on the variance after deletion by testing the original inverse covariance on potentials vanishing on the deleted set. A compactly supported even potential away from $\Pi$ can be corrected to vanish on $A\cup\theta A$ at negligible cost by \eqref{eq:targetcap}. In the scaling limit, duality and \eqref{eq:overview} would give
+\[
+                  \cE(v_-)\le \cE(v_+)
+\]
+for the inverse-covariance energy. At the selected scales the transfer spectrum forces $\cE(v_-)>\cE(v_+)$ for a positive product test. This argument only uses spectral representations along lattice axes.
+
+\paragraph{Order of the proof.}
+Section~\ref{sec:scale} establishes uniform scale comparisons, then selects the hypothetical sequence. Sections~\ref{sec:reflection}--\ref{sec:capacity} prove \eqref{eq:targetcap}. Section~\ref{sec:energy} proves the energy contradiction. Sections~\ref{sec:fourth} and \ref{sec:field} give the fourth cumulant bound and the field limit. Only these last two sections use four-point detection.

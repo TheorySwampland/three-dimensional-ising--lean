@@ -1,0 +1,42 @@
+\begin{figure}[htb]
+ \centering
+ \begin{tikzpicture}[x=0.59cm,y=0.59cm,font=\small]
+  \foreach \shiftx/\first/\which in {0/-4/1,9.8/-4/2,15.5/1/3}{
+   \begin{scope}[xshift={\shiftx*0.59cm}]
+    \draw[step=1,ink!19] (\first,0) grid (4,4);
+    \foreach \i in {\first,...,4}{
+     \foreach \j in {0,...,4}{\fill[ink!60] (\i,\j) circle (1.1pt);}
+    }
+    \ifnum\which<3
+      \draw[ink,semithick] (0,-.27) -- (0,4.3) node[above] {$\Pi$};
+    \else
+      \node[above] at (2.5,4.3) {$H_\Gamma$};
+    \fi
+    \draw[teal!24,line width=7pt,line cap=round,line join=round]
+        (2,1) -- (2,2) -- (3,2) -- (3,3);
+    \foreach \i/\j in {2/1,2/2,3/2,3/3}{
+      \filldraw[draw=teal,fill=white,line width=.7pt] (\i,\j) circle (2.6pt);
+    }
+    \foreach \i/\j in {2/1,3/3}{\fill[teal] (\i,\j) circle (2.6pt);}
+    \ifnum\which=1
+       \draw[ink!22,line width=7pt,line cap=round,line join=round]
+           (-2,1) -- (-2,2) -- (-3,2) -- (-3,3);
+       \foreach \i/\j in {-2/1,-2/2,-3/2,-3/3}{
+         \filldraw[draw=ink,fill=white,line width=.7pt] (\i,\j) circle (2.6pt);
+       }
+       \node[ink] at (-2,3.25) {$\theta U$};
+       \node[teal] at (2,3.25) {$U$};
+       \node at (0,-.84) {$h_U$\quad one full graph};
+    \fi
+    \ifnum\which=2
+       \node at (0,-.84) {$v_U$\quad two full graphs};
+    \fi
+    \ifnum\which=3
+       \node at (2.5,-.84) {$w_U$\quad two halves};
+    \fi
+   \end{scope}
+  }
+ \end{tikzpicture}
+ \caption{A section of the three graphs in \eqref{eq:ratio}. The solid teal sites are the marks $W$. The highlighted sets are omitted from the exterior partition sums. The internal two-color weight on $U$ is common to the three cases.}
+ \label{fig:graph}
+\end{figure}

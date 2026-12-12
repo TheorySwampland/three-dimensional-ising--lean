@@ -1,0 +1,69 @@
+\section{A finite-graph lower bound on the fourth cumulant deficit}\label{sec:fourth}
+
+This section connects two-point growth to a fourth cumulant. The issue is to pass from visits by a source current supplemented by an independent sourceless current to connectivity in just two source currents. In the translation-invariant case the resulting bound has the form proposed in \cite[Eq.~(14.76)]{FFS}.
+
+\begin{theorem}\label{thm:finite}
+On any finite zero-field ferromagnetic Ising graph $\Gamma$, take nonzero $f\ge0$, $Y=\sum_i f_i\sigma_i$, $G=G_\Gamma$, $F=Gf$, $V=\pair{f}{Gf}$. For any nonzero $u\ge0$,
+\begin{equation}\label{eq:finite}
+             -\kappa_4(Y)\ge
+         \frac{1}{9}\frac{\left(\sum_x u_x F_x^2\right)^2}
+                              {\sum_{x,y}u_x u_y G(x,y)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A trial samples an ordered pair $i,j$ with probability $f_i f_j G(i,j)/V$, then currents of law $\Prob^{ij,0}$. Let $S$ be the component of $i$ in the first current alone and $K$ its component in the union. Both contain $j$. When $i=j$ the specified vertex is still the root. Take two independent trials, with subscripts $1,2$. Define
+\begin{align*}
+ p&=\Prob(\text{all four endpoints are connected in the sum of the two first currents}),\\
+ H_*&=\Prob(S_1\cap K_2\ne\varnothing).
+\end{align*}
+The ordinary four-point switching identity gives $-\kappa_4(Y)=2V^2p$. Indeed, in a pair with four sources and no sources, a feasible pairing within components can be switched to that source pairing on the two colors. There is one feasible pairing when the four labels occur two per component, and three when all labels are together. The excess over one counts the connected event twice. This also treats coincident labels.
+
+\paragraph{Cost of the extra current.}
+Reveal $S_1=S$ and its first current there. The rest of that color is sourceless on $E=\Gamma\setminus S$. Put $r=G_E(f,f)/V$. For $r>0$ run a fresh trial on $E$ with the restricted weights and denote its union component by $I$. Write
+\[
+          t_I=\frac{Z_{\Gamma\setminus I}Z_E}{Z_\Gamma Z_{E\setminus I}}\le1 ,
+\]
+using the partition ratio monotonicity of \eqref{eq:ratio}. Given the disclosure, the probabilities of the two complements defining $1-p$ and $1-H_*$ are respectively
+\begin{equation}\label{eq:avoidpair}
+                         r\E_E t_I,\qquad r\E_E t_I^2 .
+\end{equation}
+For the first, join the second sourced current to the undisclosed part of the first. To avoid $S$, the component of the second pair must lie in $E$ with no outgoing occupied edge. Its outside partition factors are $Z_{E\setminus I}Z_{\Gamma\setminus I}$ in place of $Z_{E\setminus I}^2$ in the reference trial. The change in the two normalizing factors gives $r Z_E/Z_\Gamma$. For the second probability, the second sourced current and its own independent sourceless current both have exterior graph $\Gamma\setminus I$, giving the square in \eqref{eq:avoidpair}. When $r=0$ both probabilities vanish. Since $0\le r\le1$, two applications of Cauchy--Schwarz give $1-H_*\ge(1-p)^2$, hence $H_*\le2p$.
+
+\paragraph{A switch at a common site.}
+The key claim is that every $x$ of positive visit probability satisfies
+\begin{equation}\label{eq:hit}
+          \Prob(S_1\cap K_2\ne\varnothing\mid x\in K_1\cap K_2)
+                        \ge 2/3 .
+\end{equation}
+By \eqref{eq:visit}, $\Prob(x\in K)=F_x^2/V$. Given this visit the endpoints have independent law $f_bG(x,b)/F_x$, and the total current has the law of two independent currents with sources $xb_1,xb_2$ given their endpoints. This follows by switching and keeps the sum fixed. To reconstruct the original colors given this total, use a uniform allocation of labeled units to the sectors with sources $b_1b_2$ and no sources.
+
+Thus start with four independent arms $xb_i$ with the common endpoint law just given. In each of arms $2,3,4$ fix a path $\gamma_i$ from $b_i$ to $x$ using that arm only. Use the singleton when $b_i=x$. For each fixed partner $j\in\{2,3,4\}$, let $T$ be the union of the other two paths among $\gamma_2,\gamma_3,\gamma_4$. Their vertices belong to the second union component for this grouping, whatever recoloring is performed within that pair.
+
+Fix all four endpoint labels, the total labeled multigraph of arms $1,j$ and the other two arms. Call color $1$ red. For each input allocation, start at $b_1$ and inspect unexamined incident lattice edges in a fixed order, retiring every inspected edge. Upon finding odd red multiplicity, traverse that edge and continue. Stop at the first visit to $T$, before inspecting any edge from the arrival vertex. In the input sector the parity defects of the remaining red edges are the current vertex and $x$, with cancellation if equal. Hence the procedure reaches $T$ since $x\in T$. Denote all inspected edges by $I_0$, including those of even multiplicity.
+
+If the total graph with $I_0$ removed still connects $x$ to $b_j$, select a path there by a fixed rule using only the total and $I_0$. Flip one deterministically chosen labeled unit on each path edge. This changes the sectors to $b_1b_j$ and no sources, keeping the red path to $T$ intact. The map is injective on these inputs. From an image one replays the inspection from $b_1$ to $T$, recovering the same $I_0$ because no inspected edge changed, and reverses the same flips. The two sectors have equal cardinality by unrestricted path switching. Thus the fraction of eligible inputs bounds from below the probability of a red hit in a uniform output allocation.
+
+It remains to count eligible partners before conditioning. Use the same edge order for all three choices. On the red walk to $x$ compare the first times of hitting $\gamma_2,\gamma_3,\gamma_4$. Except possibly for a unique strictly earliest path, the walk stopped on $T$ has initiated no inspection at a vertex of $\gamma_j$. Hence no edge of $\gamma_j$ is in $I_0$, so that $j$ is eligible. Ties and empty switching paths cause no exception. The three input indicators thus sum to at least two. For each fixed partner the output hit implies $S_1\cap K_2\ne\varnothing$, and averaging gives the same conditional trial law by exchangeability of the arms. Summing the three separate probability bounds proves \eqref{eq:hit}.
+
+\paragraph{Removing the visit bias.}
+For weights $w_x\ge0$ put $N=\sum_{x\in K_1\cap K_2}w_x$. By \eqref{eq:hit},
+\[
+             \tfrac23\E N\le \sqrt{H_*\E N^2}.
+\]
+The one-visit formula and the two-visit bound \eqref{eq:two} without marks give
+\[
+ \E N=V^{-2}\sum_x w_x F_x^4,\qquad
+ \E N^2\le 4V^{-2}\sum_{x,y}w_xw_y F_x^2F_y^2G(x,y)^2 .
+\]
+Substitute $w_x=u_x/F_x^2$ where $F_x>0$, with zero weight otherwise. Since $H_*\le2p=-\kappa_4(Y)/V^2$, this proves \eqref{eq:finite}. Dropping the sites with $F_x=0$ can only decrease its denominator. If the numerator vanishes the assertion already follows from $p\ge0$.
+\end{proof}
+
+\begin{remark}
+On a finite translation-invariant torus take $f=u=\one$ and write $\chi=\sum_j G(0,j)$, $\mathcal B=\sum_j G(0,j)^2$. Dividing \eqref{eq:finite} by the volume gives
+\[
+ -\sum_{i,j,k}\kappa_4(\sigma_0,\sigma_i,\sigma_j,\sigma_k)
+                       \ge\frac{\chi^4}{9\mathcal B}.
+\]
+The field argument below uses compact probes in the full lattice, so its volume limit does not involve a torus zero mode.
+\end{remark}

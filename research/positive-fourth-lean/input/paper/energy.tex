@@ -1,0 +1,113 @@
+\section{Odd and even inverse-covariance energies}\label{sec:energy}
+
+\subsection{Correcting a test potential}
+
+The reciprocal of a Stieltjes function controls both the lattice cutoff and the final continuum sign. The following elementary proof fixes the sign convention.
+
+\begin{lemma}\label{lem:reciprocal}
+If $h$ is a positive Stieltjes function as in Lemma~\ref{lem:spectral}, then
+\begin{equation}\label{eq:reciprocal}
+ \frac1{h(z)}=a+bz+\int_{(0,\infty)}\frac{z}{z+s}\,\nu(\dd s),
+ \quad a,b\ge0,\quad \nu\ge0,\quad
+                       \int\frac{\nu(\dd s)}{1+s}<\infty .
+\end{equation}
+Thus a non-affine reciprocal has a nonzero measure in this representation.
+\end{lemma}
+
+\begin{proof}
+Approximate the weighted measure on $[0,\infty]$ used in Lemma~\ref{lem:spectral} by positive measures of finite support, giving pointwise convergence for every $z>0$. In the rational case, after combining repeated atoms, the poles of $h$ are simple and nonpositive. There is exactly one zero between consecutive poles, and one to the left of the leftmost pole if the constant at infinity is positive. This follows by strict decrease on each intervening interval, and counts all zeros by the degree. The constant case is immediate. Each zero is strictly negative and the corresponding residue of $1/h$ is negative. Partial fractions give \eqref{eq:reciprocal}, with $a$ the value at zero by a right limit and $b$ the nonnegative slope at infinity. For passage to the limit, the reciprocal at $1$ bounds the masses of $\nu(\dd s)/(1+s)$ and the constants. The kernel $z(1+s)/(z+s)$ extends at zero and infinity with values $1,z$. Compactness gives the representation, absorbing endpoint masses in the constants.
+\end{proof}
+
+\begin{lemma}[Correction at prescribed sites]\label{lem:cutoff}
+For a finite $S\subset\Z^3$ and a fixed real $\ell\in C_c^\infty(\R^3)$ there is a finitely supported $v$ with $v=0$ on $S$, $v=0$ off $\supp\ell_R$, and
+\begin{equation}\label{eq:correct}
+              \cE_{\mathrm{lat}}(\ell_R-v)\le C_\ell\capG(S),
+                \qquad \ell_R(x)=\ell(x/R).
+\end{equation}
+The constant is independent of $S$ and $R\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the Stieltjes extension of the axis limit, $h(\omega(t))=H_0(t)$. Write $\lambda(k)=\sum_{i=1}^3\omega(k_i)$. By Lemma~\ref{lem:spectral} and its proof, $h(\lambda(k))\asymp g(k)$ almost everywhere, including momenta bounded away from zero by positivity and boundedness there. The quadratic form with multiplier $1/h(\lambda(k))$ is therefore comparable to $\cE_{\mathrm{lat}}$. It decreases under pointwise truncation to $[0,1]$. Indeed the constant and lattice Laplacian terms in \eqref{eq:reciprocal} have this property. The term with multiplier $\lambda/(\lambda+s)$ has quadratic form
+\[
+     \frac12\sum_{x,y}P_s(x,y)|u(x)-u(y)|^2,\qquad
+     P_s=s(s+\mathcal L)^{-1},
+\]
+where $\mathcal L$ is the nonnegative lattice Laplacian. The kernel $P_s$ is symmetric stochastic by the geometric series in the simple random walk transition matrix. This proves the truncation assertion on $\ell^2$ by integration.
+
+Take the equilibrium charge $e$ of $S$. Approximate $Ge$ by $\ell^2$ functions with transforms $\one_{\{|k|>1/m\}}g(k)\widehat e(k)$. They tend pointwise to $Ge$ by integrability, and their lattice energies are at most $\pair{e}{Ge}=\capG(S)$. Take twice one such real function for $m$ large enough that it is at least one on $S$, and truncate to $[0,1]$. This gives $u\in\ell^2$ equal to one on $S$ with $\cE_{\mathrm{lat}}(u)\le C\capG(S)$.
+
+Multiplication by $\ell_R$ is uniformly bounded in this energy. In the Fourier norm after conjugating by $g^{-1/2}$ the kernel is bounded by
+\begin{equation}\label{eq:mult}
+ |\widehat{\ell_R}(k-p)|\sqrt{g(p)/g(k)}
+ \le C_N R^3(1+R|k-p|)^{-N}\left(1+\frac1{R|p|}\right).
+\end{equation}
+Here distances are on the torus. Indeed the ratio after taking its square root is at most $C(1+|k-p|/|p|)$ by \eqref{eq:fourier}--\eqref{eq:uppergrowth}, and Poisson summation supplies an arbitrary extra power of decay. The part with bounded parenthesis is controlled by convolution with a kernel of bounded $L^1$ norm. On $|p|<1/R$ the remaining squared Hilbert--Schmidt norm is bounded by
+\[
+                C R^3\int_{|p|<1/R}(R|p|)^{-2}\,\dd^3p\le C .
+\]
+Take $v=\ell_R(1-u)$ to prove \eqref{eq:correct}.
+\end{proof}
+
+\subsection{The hypothetical spectrum}
+
+Along a subsequence of \eqref{eq:record}, take a locally uniform limit $s_R(k)\to s(k)$ on the open octants of $\R^3$, with $s_R(k)=g(k/R)/\chi_R$. This uses coordinate monotonicity of $g$ and the opposite monotonicity of $\omega(k_i)g(k)$ exactly as in Lemma~\ref{lem:spectral}. In particular $s$ is even in every coordinate. Equations \eqref{eq:fourier}, \eqref{eq:uppergrowth}, \eqref{eq:regular} and \eqref{eq:past} give
+\begin{align}
+ c\le s(k)\le C |k|^{-2} &\quad(0<|k|\le1),\label{eq:small}\\
+ c |k|^{-3/2}\le s(k)\le C |k|^{-1-\eta} &\quad(|k|\ge1).\label{eq:large}
+\end{align}
+In the lower bound of \eqref{eq:large} first hold $k$ fixed and apply \eqref{eq:past} at $R/|k|$, then let $\delta_R\to0$. The constants are common to all $k$.
+
+For transverse $k'$ with both coordinates nonzero, $s(t,k')$ is a Stieltjes function of $t^2$ for $t\ne0$. In fact $g(t/R,k'/R)/\chi_R$ is a Stieltjes function of $R^2\omega(t/R)$, which converges to $t^2$. The values at argument $1$ are bounded by comparison with $t=1$. The compactified representation in Lemma~\ref{lem:spectral} gives a limit along a further subsequence for this fixed $k'$, with the same values $s(t,k')$ for all $t\ne0$. No joint choice of representing measures is needed.
+
+Define the quadratic forms
+\[
+ \cQ(f)=\int_{\R^3}|\widehat f(k)|^2s(k)\,\dd_* k,\qquad
+ \cE(\ell)=\int_{\R^3}|\widehat\ell(k)|^2/s(k)\,\dd_* k .
+\]
+Use the same symbols with two arguments for their associated bilinear forms. On smooth compactly supported real tests,
+\begin{equation}\label{eq:convergence}
+ \frac{G(f_R,f_R)}{R^3\chi_R}\longrightarrow\cQ(f),\qquad
+ \frac{\chi_R}{R^3}\cE_{\mathrm{lat}}(\ell_R)\longrightarrow\cE(\ell).
+\end{equation}
+Indeed on $R\T^3$ the functions $s_R$ and $1/s_R$ are bounded by $C(1+|k|^{-2})$ and $C(1+|k|^2)$ respectively. Apply the uniform Fourier decay of the rescaled lattice tests and dominated convergence.
+
+\subsection{Contradiction}
+
+Take any real $f,\ell\in C_c^\infty(H)$, with even and odd extensions denoted by subscripts $+$ and $-$. For $D_A=\Z^3\setminus(\Pi\cup A\cup\theta A)$, the two sides are disconnected. Equation \eqref{eq:fold} implies exactly
+\begin{equation}\label{eq:oddidentity}
+           \E G_{D_A}(f_{+,R},f_{+,R})=G(f_{-,R},f_{-,R}).
+\end{equation}
+Here $f_{+,R}(x)=f_+(x/R)$ and likewise for other tests. Put $S=A\cap R\,\supp\ell$. Use Lemma~\ref{lem:cutoff} on the positive side and extend its $v$ evenly. The resulting $v_+$ vanishes off $D_A$ and
+\begin{equation}\label{eq:smallcost}
+ \frac{\chi_R}{R^3}\E\cE_{\mathrm{lat}}(\ell_{+,R}-v_+)
+       \le C_\ell q(R)\E\capG(S)\longrightarrow0
+\end{equation}
+by reflection symmetry, the energy triangle inequality and Lemma~\ref{lem:capacity}. The construction can be fixed separately for the finitely many possible $S$.
+
+In \eqref{eq:dual} take $w=f_{+,R}/\chi_R$ and the test $v_+$. Average and multiply by $\chi_R/R^3$. By \eqref{eq:smallcost}, replacing $v_+$ by $\ell_{+,R}$ gives an error tending to zero. For the pairing use
+\[
+ R^{-3}|\pair{f_{+,R}}{u}|
+ \le \left(\frac{G(f_{+,R},f_{+,R})}{R^3\chi_R}\right)^{1/2}
+       \left(\frac{\chi_R\cE_{\mathrm{lat}}(u)}{R^3}\right)^{1/2}.
+\]
+For the energy term use its Cauchy--Schwarz inequality. By \eqref{eq:oddidentity}, \eqref{eq:convergence} and the equality of the even and odd pairings, it follows that
+\[
+             \cQ(f_-)\ge 2\pair{f_-}{\ell_-}-\cE(\ell_+).
+\]
+Taking the supremum of $2\pair{f_-}{\ell_-}-\cQ(f_-)$ gives
+\begin{equation}\label{eq:wrong}
+                              \cE(\ell_-)\le\cE(\ell_+).
+\end{equation}
+To justify the supremum, the Fourier optimizer is $\widehat{\ell_-}/s$, in $L^2(s\,\dd_*k)$ and odd in the first coordinate. Fourier transforms of real odd Schwartz tests are dense in the corresponding real subspace, by density of smooth compact frequency tests and symmetrization. Remove the spatial tail and a strip about the plane with smooth even cutoffs. The errors vanish in $\cQ$ since $\cQ(h)^{1/2}\le C(\norm{h}_1+\norm{h}_2)$ by \eqref{eq:small}--\eqref{eq:large}. The resulting tests have precisely the required form.
+
+Now take $\ell(t,u)=a_0(t)d_0(u)$, with $a_0\in C_c^\infty((0,\infty))$ nonzero and nonnegative and $d_0\in C_c^\infty(\R^2)$ real and nonzero. At each eligible $k'$, apply Lemma~\ref{lem:reciprocal} to $s(t,k')$ as a function of $t^2$. Its reciprocal is unbounded and $o(t^2)$ at infinity by \eqref{eq:large}. Hence the measure $\nu$ is nonzero. The constant and quadratic terms have zero pairing between $a_0$ and its reflection, since the supports are separated. The multiplier $t^2/(t^2+\lambda)$ gives for this pairing
+\begin{equation}\label{eq:sign}
+             -\frac{\sqrt{\lambda}}2
+                \left(\int_0^\infty e^{-\sqrt{\lambda}v}a_0(v)\,\dd v\right)^2<0 .
+\end{equation}
+This follows by subtracting the one-dimensional resolvent kernel from the identity. In integrating the representation, the absolute Fourier integral is bounded using $|\widehat a_0(t)|^2/s(t,k')$, so the sign is legitimate. The resulting pairing in each fiber is strictly negative. Integrating against $|\widehat d_0(k')|^2$ gives $\cE(\ell,\theta\ell)<0$, with absolute integrability again by \eqref{eq:small}--\eqref{eq:large}. Therefore
+\[
+                 \cE(\ell_-)-\cE(\ell_+)=-4\cE(\ell,\theta\ell)>0 .
+\]
+This contradicts \eqref{eq:wrong} and proves Theorem~\ref{thm:power}.

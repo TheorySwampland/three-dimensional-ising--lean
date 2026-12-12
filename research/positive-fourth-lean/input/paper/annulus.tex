@@ -1,0 +1,112 @@
+\section{A lower tail for the mass around an attached site}\label{sec:annulus}
+
+Fix $0<c_0<C_0<\infty$. In this section $R$ is any large dyadic scale and $c_0R\le x_1\le C_0R$. Constants may depend on this interval. Choose a smooth function $0\le\phi\le1$ supported on $1\le|u|\le2$ and positive on an open ball. For a large dyadic integer $D$ and a large fixed $r_{\min}$ set $r_j=RD^{-j}$ for $j\ge1$, and let $N$ be the largest $j$ with $r_j\ge r_{\min}$. Put
+\begin{equation}\label{eq:annuli}
+ W_j^x(w)=\frac{\phi((w-x)/r_j)}{\chi_{r_j}},\qquad
+ Y_j(S,x)=\sum_{w\in S}W_j^x(w).
+\end{equation}
+Choose $D$ so that all annuli, even if enlarged to radius $4r_j$, are a distance at least $c_0R/2$ from the plane.
+
+\begin{lemma}[Conditional lower tail]\label{lem:tail}
+For $D$ sufficiently large there are $\alpha,c,C>0$ such that simultaneously for $1\le k\le N$,
+\begin{equation}\label{eq:tail}
+ \Prob\left(\sum_{j=1}^k Y_j(A,x)<\alpha k\ \middle|\ x\in A\right)
+ \le C e^{-ck}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $b=\theta x$, $g_0=G(x,b)\asymp q(R)$, and suppress $x$ in $W_j^x$ and $Y_j(S,x)$. All comparison constants up to the final choice of $D$ are uniform in $D$ above a fixed minimum. In particular, by \eqref{eq:regular} and \eqref{eq:MMS},
+\begin{equation}\label{eq:localmass}
+ c\le \sum_w W_j(w)G(x,w)\le C,\qquad
+ \sup_z\sum_w W_j(w)G(z,w)\le C.
+\end{equation}
+The lower bound uses the positive ball and a sufficiently large $r_{\min}$. The second bound follows by summing in a box about $z$ if $z$ is close to the annulus, and otherwise by the axial upper bound.
+
+\paragraph{Marks and the remaining graph.}
+Fix $k$ and set $m=\lceil k/2\rceil$. Use only $m\le j\le k$. At step $j$, put independent Poisson marks of means $W_j(w)$ on the sites, independent across steps and of all currents. Let $M_i$ be the set marked through step $i$. In one ordinary pair of sourceless currents delete the complete components hitting $M_i$, leaving $T_i$. At $m-1$ no site is marked. By \eqref{eq:regular},
+\begin{equation}\label{eq:budget}
+ q(R)\E|M_i|\le C\sum_{j=m}^i \frac{q(R)}{q(r_j)}\le C D^{-m}.
+\end{equation}
+In a separate $xb,0$ pair let $K$ be the complete source component. Put
+\begin{equation}\label{eq:prefix}
+ F_i=\exp\left(-\sum_{j=m}^i Y_j(K)\right),\qquad
+ p_i=\E^{xb,0}F_i,\qquad L_i(y)=\E^{0,0}_{M}G_{T_i}(y,b).
+\end{equation}
+The last expectation includes the marks. Equation \eqref{eq:remove} gives $L_i(x)=g_0p_i$. All steps are on the same pair for the deletion experiment, and on the same $K$ for the exponential weights.
+
+After multiplying the sourced law by $g_0 F_i$, the one-site weight at $y$ is
+\begin{equation}\label{eq:weightedvisit}
+ g_0\E^{xb,0}[F_i\one_{\{y\in K\}}]=\E^{0,0}_M[G_{T_i}(x,y)G_{T_i}(y,b)].
+\end{equation}
+The analogous two-site weight at $y,z$ is at most the expectation of
+\begin{equation}\label{eq:two}
+ G_{T_i}(x,y)G_{T_i}(y,z)G_{T_i}(z,b)
+       +G_{T_i}(x,z)G_{T_i}(z,y)G_{T_i}(y,b).
+\end{equation}
+Indeed, condition on the marks and use the component disclosure in \eqref{eq:remove} before applying \eqref{eq:visit}. For the two-site upper bound on any fixed graph $T$, subtract from the one-site weight $G_T(x,y)G_T(y,b)$ the expected product after deleting the component of $z$ under two sourceless currents on $T$. This subtraction removes exactly the histories with $z\notin K$. Bound each term of the product loss by its single-factor loss times the other original factor and use \eqref{eq:visit}. This includes $y=z$.
+
+\paragraph{Control of the long correlation.}
+The induction will establish the following bounds for some fixed $a>0$ chosen before the final $D$
+\begin{align}
+ p_i&\ge a p_{i-1} \quad(m\le i\le k),\label{eq:survive}\\
+ |L_i(x+z)-g_0p_i|&\le \tfrac12 g_0p_i
+ \quad (|z|\le 4r_{i+1},\ m-1\le i\le k).\label{eq:long}
+\end{align}
+At $m-1$ this is the axial comparison and convexity used in Lemma~\ref{lem:move}, or that lemma with $W=\varnothing$ and translation. Suppose the bounds are known through $i-1$. In \eqref{eq:weightedvisit} bound the first factor by the full correlation and use \eqref{eq:long} at $i-1$ for the second one. Thus
+\[
+ g_0\E^{xb,0}[F_{i-1}Y_i(K)]\le
+             \sum_y W_i(y)G(x,y)L_{i-1}(y)\le Cg_0p_{i-1}.
+\]
+Jensen's inequality under density $F_{i-1}/p_{i-1}$ proves \eqref{eq:survive} with $a=e^{-C}\in(0,1)$.
+
+Translate $L_i(x+z)$ back to $x$. The marks become $M_i-z$ and the distant endpoint becomes $b-z$. By Lemma~\ref{lem:move} and \eqref{eq:budget}, moving this endpoint back to $b$ costs at most
+\[
+                   Cg_0\big(\sqrt{|z|/R}+D^{-m}\big).
+\]
+This bound uses the mean number of marks and their distance from the plane. With endpoints now fixed, compare the exponential factors of the translated and original annuli. Telescope so that in the $j$th difference the earlier factors are the original $F_{j-1}$, and bound the later factors by one. The cost divided by $g_0$ for this difference is at most
+\begin{align*}
+ &\E^{xb,0}\left[F_{j-1}\sum_{w\in K}|W_j(w+z)-W_j(w)|\right]\\
+ &\quad\le
+ \frac{C|z|}{r_j\chi_{r_j}g_0}\sum_{|w-x|\le3r_j}G(x,w)L_{j-1}(w)
+ \le C p_{j-1}|z|/r_j.
+\end{align*}
+The first inequality uses the smooth profile and \eqref{eq:weightedvisit}, the last uses the induction hypothesis. Divide the total cost by $g_0p_i$. The result is at most
+\begin{equation}\label{eq:relative}
+ C a^{-(i-m+1)}\left(D^{-(i+1)/2}+D^{-m}\right)
+                  + C\sum_{j=m}^i(aD)^{-(i-j+1)} .
+\end{equation}
+Since $m\le i\le k\le2m$, the first term is at most $2C/(a^2 D)$ for $D\ge a^{-2}$ and the sum is at most $C/(aD-1)$. This is uniformly less than $1/2$ for $D$ sufficiently large. This proves \eqref{eq:long}. In particular no small absolute error is divided by an uncontrolled survival probability.
+
+\paragraph{Control of the short correlation in the same graph.}
+The next claim is that every $y$ with $r_i\le|y-x|\le2r_i$ satisfies
+\begin{equation}\label{eq:short}
+ \E^{0,0}_M[G_{T_{i-1}}(x,y)G_{T_{i-1}}(y,b)]
+                  \ge\tfrac12 G(x,y)L_{i-1}(y).
+\end{equation}
+At each step, first sample its marks, then reveal the components hit by them one at a time in a fixed lexicographic order. Stop this procedure just before step $i$. At an intermediate graph $T$ write $U=G_T(x,y)$ and $V=G_T(y,b)$. On the next disclosure let their decreases be $d_1,d_2\ge0$. The increase of $(G(x,y)-U)V$ is at most $Vd_1$. Given the previous disclosures and the next site $w$, the conditional mean of $d_1$ is $G_T(x,w)G_T(w,y)$ by \eqref{eq:visit}, including zero if the site has already been deleted. During step $j$, $V$ is bounded by its value at the start of that step. Independence of the new marks therefore bounds the expected increase in that step by
+\[
+               L_{j-1}(y)\sum_w W_j(w)G(x,w)G(w,y).
+\]
+For $j<i$ and $w$ in the support of $W_j$, $G(w,y)\le C(r_i/r_j)G(x,y)$ by \eqref{eq:regular}. By \eqref{eq:localmass} and \eqref{eq:survive}--\eqref{eq:long}, the sum of the losses divided by $G(x,y)L_{i-1}(y)$ is at most
+\[
+                    C\sum_{j=m}^{i-1}(aD)^{-(i-j)} .
+\]
+Take $D$ large enough that this is at most $1/2$. This proves \eqref{eq:short} without factorizing the two random correlations.
+
+\paragraph{Contraction.}
+Under density $F_{i-1}/p_{i-1}$ relative to $\Prob^{xb,0}$, write expectation as $\E_i$. Equations \eqref{eq:weightedvisit}, \eqref{eq:short}, \eqref{eq:long} and \eqref{eq:localmass} imply $\E_i Y_i(K)\ge c$. Also by \eqref{eq:two},
+\[
+ \E_i Y_i(K)^2
+ \le\frac{2}{g_0p_{i-1}}\sum_{y,z}W_i(y)W_i(z)G(x,y)G(y,z)L_{i-1}(z)
+ \le C .
+\]
+The second moment inequality gives a uniform positive probability of $Y_i(K)\ge c/2$. Consequently $p_i/p_{i-1}=\E_i e^{-Y_i(K)}\le\rho<1$ with $\rho$ fixed.
+
+Finally, discarding the first $m-1$ annuli increases the exponential. Average \eqref{eq:compare} over the marks of the remaining annuli and use $L_W^+\le L_W$. By \eqref{eq:budget},
+\[
+ \E\left[\exp\left(-\sum_{j=1}^k Y_j(A)\right)\ \middle|\ x\in A\right]
+     \le p_k+C D^{-m}\le \rho^{k-m+1}+C D^{-m}.
+\]
+Taking $\alpha>0$ sufficiently small in the exponential Markov bound proves \eqref{eq:tail}.
+\end{proof}
