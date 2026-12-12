@@ -18,3 +18,9 @@
 * [Selection](../output/AtlasTangent/Selection.lean) 调用 B 的 `exists_fourthTangent_of_deficit`，由同一次抽取保留泡和界与未来易感率比。借此复用 `BubbleScales.strictFourth`、`FourthTangent.changeUnit` 和 `negativeSeparatedFourth`，并从后一个尺度条件取到 `SelectedPointwiseDecay`。只有最终的 `PositiveFourthLimit` 时已经遗失该条件。
 * [ClipBound](../output/AtlasTangent/ClipBound.lean) 用 A 的二阶矩连续半范数及矩平移不变性控制每个平移因子的平均绝对值。[ClipDensity](../output/AtlasTangent/ClipDensity.lean) 同时延拓两个测试族，误差界不依赖位移。[Clustering](../output/AtlasTangent/Clustering.lean) 用 A 的一致去截断界得到 `cocompact (Point 2)` 上的多项式聚类并传递到正倍数场律。
 * 四模块单线程编译通过，新增 306 行，累计 667 行。上层 [Common](../output/AtlasTangent/Common.lean) 与两条同名定理也已增量编译，另 106 行。正在核验导入、类型、公理和原题对照。各阶段时间含源码撰写、编译和检查，时间段有重叠。
+
+## 2026-12-12 03:00–03:08 UTC
+
+[证明源码](../output/AtlasTangent/)固定在本仓 `acad7c419cf707ee0ed1cd7846e3fac5f60a3167`。12 个模块净增 773 行 Lean，含 59 行两个题目入口及其中原声明，含注释和空行。[检查文件](../output/Verify.lean)与上游源码另计。原样保存的 17 个题面输入与两份声明的全名和类型均已逐一核对。Lake 分批增量构建完成，最终 19,908 项，含依赖检查。新增模块无警告，旧库重放警告。[构建摘要](verification/build.txt)保留构建命令、实编模块、时间和任务数。
+
+首次导入检查发现检查文件中的显示选项 `pp.width` 在本版不可用，已移除。正式 `lake env lean -j1 Verify.lean` 于 03:08:03 退出 0，见[原始日志](verification/lean.txt)。解答闭包没有任何 Challenge，ResearchAtlas 只导入第 13 题 Definition。两项目标和其余 32 个声明逐条查看公理，均为三条标准公理。已启动两次串行 Comparator，验收按题面比对、允许公理和内核结果分别判断。

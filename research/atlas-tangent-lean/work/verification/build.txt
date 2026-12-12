@@ -1,0 +1,40 @@
+LEAN_NUM_THREADS=1
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+2026-12-12 03:00:45 UTC
+$ lake build +AtlasTangent.ClipBound
+✔ [6831/6832] Built AtlasTangent.ClipBound (5.3s)
+Build completed successfully (6832 jobs).
+2026-12-12 03:01:03 UTC
+$ lake build +AtlasTangent.CompactCluster
+✔ [8030/8031] Built AtlasTangent.CompactCluster (6.7s)
+Build completed successfully (8031 jobs).
+2026-12-12 03:01:29 UTC
+$ lake build +AtlasTangent.Clustering
+✔ [8035/8040] Built AtlasTangent.ClipDensity (10s)
+✔ [19882/19885] Built AtlasTangent.Selection (17s)
+✔ [19884/19885] Built AtlasTangent.Clustering (11s)
+Build completed successfully (19885 jobs).
+2026-12-12 03:03:27 UTC
+$ lake build +AtlasTangent.Selection
+Build completed successfully (19875 jobs).
+2026-12-12 03:04:37 UTC
+$ lake build +AtlasTangent.Convergence
+✔ [6423/6424] Built AtlasTangent.Convergence (2.8s)
+Build completed successfully (6424 jobs).
+2026-12-12 03:04:50 UTC
+$ lake build +AtlasTangent.Normalization
+✔ [6579/6613] Built AtlasTangent.Gaussian (2.5s)
+✔ [6804/6805] Built AtlasTangent.Normalization (23s)
+Build completed successfully (6805 jobs).
+2026-12-12 03:05:24 UTC
+$ lake build +AtlasTangent.Reflection
+✔ [6743/6744] Built AtlasTangent.Reflection (6.0s)
+Build completed successfully (6744 jobs).
+2026-12-12 03:05:41 UTC
+$ lake build
+✔ [19902/19908] Built AtlasTangent.Common (15s)
+✔ [19904/19908] Built AtlasTangent.VarianceNonGaussian (11s)
+✔ [19906/19908] Built AtlasTangent.Main (11s)
+Build completed successfully (19908 jobs).
+2026-12-12 03:07:26 UTC

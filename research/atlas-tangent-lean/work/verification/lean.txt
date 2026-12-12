@@ -1,0 +1,218 @@
+AtlasTangent modules = 12
+ResearchAtlas modules = 1
+ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.Definition
+ConstructiveQFT modules = 9
+ConstructiveQFT.OsterwalderSchraderAxiom.ScalarField
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Lattice
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Magnetization
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Limit
+ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.ContinuumField
+ConstructiveQFT.Model.Ising3D.Definition
+ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.Definition
+ConstructiveQFT.Model.Ising3D.NonGaussianConformalScalingLimit.Definition
+PositiveFourth modules = 13
+NonzeroQFT modules = 531
+NonGaussianQFT modules = 181
+SchwartzNuclear modules = 6
+Code modules = 25
+Bochner modules = 3
+Hilbert6 modules = 18
+No Challenge in the solution imports.
+ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit : ∃ ν fStar embed
+  mesh μ M S,
+  ConstructiveQFT.Model.Ising3D.IsFreeBoundaryState ConstructiveQFT.Model.Ising3D.criticalBeta ν ∧
+    ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.IsVarianceNormalized ν fStar embed ∧
+      (∀ (j : ℕ), 0 < mesh j) ∧
+        StrictAnti mesh ∧
+          Filter.Tendsto mesh Filter.atTop (nhds 0) ∧
+            ConstructiveQFT.Model.Ising3D.ConvergesInLawAlong (Filter.map mesh Filter.atTop) ν embed μ ∧
+              ConstructiveQFT.Model.Ising3D.ConvergesInMixedMomentsAlong (Filter.map mesh Filter.atTop) ν embed μ ∧
+                (∀ (f : ConstructiveQFT.Model.Ising3D.RealTest),
+                    ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ω f ∂↑μ = 0) ∧
+                  ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ω fStar ^ 2 ∂↑μ = 1 ∧
+                    ConstructiveQFT.Model.Ising3D.RepresentsFieldMoments M μ S.S ∧
+                      ConstructiveQFT.Model.Ising3D.IsEuclideanInvariant M ∧
+                        ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth S.S ∧
+                          ConstructiveQFT.Model.Ising3D.PolynomialReflectionPositive μ ∧
+                            ConstructiveQFT.Model.Ising3D.PolynomialCluster μ ∧
+                              ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.HasPositiveReflectedPairing
+                                μ S.S
+'ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.exists_variance_normalized_non_gaussian_subsequential_limit : ∃
+  mesh μ,
+  ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVanishingMesh mesh ∧
+    ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVarianceNormalizedLimit (Filter.map mesh Filter.atTop) μ ∧
+      ConstructiveQFT.Model.Ising3D.NonGaussianConformalScalingLimit.HasNonGaussianMarginal μ
+'ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.exists_variance_normalized_non_gaussian_subsequential_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVanishingMesh : (ℕ → ℝ) → Prop :=
+fun mesh => (∀ (j : ℕ), 0 < mesh j) ∧ StrictAnti mesh ∧ Filter.Tendsto mesh Filter.atTop (nhds 0)
+def ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVarianceNormalizedLimit : Filter ℝ →
+  MeasureTheory.ProbabilityMeasure ConstructiveQFT.Model.Ising3D.TemperedField → Prop :=
+fun L μ =>
+  ∃ ν fStar embed M S,
+    ConstructiveQFT.Model.Ising3D.IsFreeBoundaryState ConstructiveQFT.Model.Ising3D.criticalBeta ν ∧
+      ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.IsVarianceNormalized ν fStar embed ∧
+        ConstructiveQFT.Model.Ising3D.ConvergesInLawAlong L ν embed μ ∧
+          ConstructiveQFT.Model.Ising3D.ConvergesInMixedMomentsAlong L ν embed μ ∧
+            (∀ (f : ConstructiveQFT.Model.Ising3D.RealTest),
+                ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ω f ∂↑μ = 0) ∧
+              ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ω fStar ^ 2 ∂↑μ = 1 ∧
+                ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.HasReconstructibleMoments μ M S ∧
+                  ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.HasPositiveReflectedPairing μ S.S
+def ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.HasReconstructibleMoments : MeasureTheory.ProbabilityMeasure
+    ConstructiveQFT.Model.Ising3D.TemperedField →
+  ConstructiveQFT.Model.Ising3D.MomentDistribution →
+    ConstructiveQFT.OsterwalderSchraderAxiom.OsterwalderSchraderFamily 2 → Prop :=
+fun μ M S =>
+  ConstructiveQFT.Model.Ising3D.RepresentsFieldMoments M μ S.S ∧
+    ConstructiveQFT.Model.Ising3D.IsEuclideanInvariant M ∧
+      ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth S.S ∧
+        ConstructiveQFT.Model.Ising3D.PolynomialReflectionPositive μ ∧ ConstructiveQFT.Model.Ising3D.PolynomialCluster μ
+def ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.IsVarianceNormalized : MeasureTheory.ProbabilityMeasure
+    ConstructiveQFT.Model.Ising3D.SpinConfiguration →
+  ConstructiveQFT.Model.Ising3D.RealTest →
+    (ℝ → ConstructiveQFT.Model.Ising3D.SpinConfiguration → ConstructiveQFT.Model.Ising3D.TemperedField) → Prop :=
+fun ν fStar embed =>
+  (∀ (x : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2), fStar x = Real.exp (-∑ i, x i ^ 2)) ∧
+    ∀ (a : ℝ),
+      0 < a →
+        MeasureTheory.Integrable
+            (fun σ =>
+              (∑' (x : ConstructiveQFT.Model.Ising3D.Site),
+                  ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.cellMagnetization a σ fStar x) ^
+                2)
+            ↑ν ∧
+          0 < ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.rootSecondMoment ν a fStar ∧
+            Measurable (embed a) ∧
+              ∀ (σ : ConstructiveQFT.Model.Ising3D.SpinConfiguration) (f : ConstructiveQFT.Model.Ising3D.RealTest),
+                HasSum (ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.cellMagnetization a σ f)
+                  (ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.rootSecondMoment ν a fStar *
+                    (embed a σ) f)
+def ConstructiveQFT.Model.Ising3D.PolynomialCluster : MeasureTheory.ProbabilityMeasure
+    ConstructiveQFT.Model.Ising3D.TemperedField →
+  Prop :=
+fun μ =>
+  ∀ (n m : ℕ) (f : Fin n → ConstructiveQFT.Model.Ising3D.RealTest) (g : Fin m → ConstructiveQFT.Model.Ising3D.RealTest)
+    (h : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2 → Fin m → ConstructiveQFT.Model.Ising3D.RealTest),
+    (∀ (a : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2) (j : Fin m)
+        (x : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2), (h a j) x = (g j) (x - a)) →
+      Filter.Tendsto (fun a => ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), (∏ i, ω (f i)) * ∏ j, ω (h a j) ∂↑μ)
+        (Filter.cocompact (ConstructiveQFT.OsterwalderSchraderAxiom.Point 2))
+        (nhds
+          ((∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ∏ i, ω (f i) ∂↑μ) *
+            ∫ (ω : ConstructiveQFT.Model.Ising3D.TemperedField), ∏ j, ω (g j) ∂↑μ))
+def ConstructiveQFT.Model.Ising3D.NonGaussianConformalScalingLimit.HasNonGaussianMarginal : MeasureTheory.ProbabilityMeasure
+    ConstructiveQFT.Model.Ising3D.TemperedField →
+  Prop :=
+fun μ =>
+  ∃ f,
+    ∀ (mean : ℝ) (variance : NNReal),
+      MeasureTheory.Measure.map (fun ω => ω f) ↑μ ≠ ProbabilityTheory.gaussianReal mean variance
+exists_common : ∀ (ν : CriticalState),
+  ∃ N μ,
+    PositiveFourthLimit ν gaussianProbe N μ ∧
+      ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVanishingMesh (inverseScale N) ∧
+        ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVarianceNormalizedLimit
+          (Filter.map (inverseScale N) Filter.atTop) μ
+@atlasLimit : ∀ {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw},
+  PositiveFourthLimit ν gaussianProbe N μ →
+    ConstructiveQFT.Model.Ising3D.PolynomialCluster μ →
+      ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.IsVarianceNormalizedLimit
+        (Filter.map (inverseScale N) Filter.atTop) μ
+gaussianProbe_apply : ∀ (x : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2),
+  gaussianProbe.test x = Real.exp (-∑ i, x i ^ 2)
+gaussian_secondMoment_lower : ∀ (ν : CriticalState) {a : ℝ},
+  0 < a → a ^ 6 ≤ ∫ (σ : SpinConfiguration), (rawMagnetization a σ) gaussianProbe.test ^ 2 ∂↑↑ν
+exists_tangent_with_decay : ∀ (ν : CriticalState),
+  ∃ N μ, FourthTangent ν N μ ∧ BubbleScales ν N ∧ SelectedPointwiseDecay ν N
+@changeProbe : ∀ {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw},
+  FourthTangent ν N μ →
+    BubbleScales ν N →
+      ∀ (p : NormalizationProbe),
+        ∃ c, 0 < c ∧ PositiveFourthLimit ν p N (MeasureTheory.ProbabilityMeasure.map μ fun ω => c • ω)
+@polynomialCluster : ∀ {ν : CriticalState} {N : ℕ → ℕ} {μ : FieldLaw},
+  FourthTangent ν N μ → SelectedPointwiseDecay ν N → ConstructiveQFT.Model.Ising3D.PolynomialCluster μ
+@polynomialReflectionPositive : ∀ {ν : CriticalState} {p : NormalizationProbe} {a : ℕ → ℝ} {μ : FieldLaw},
+  (∀ (j : ℕ), 0 < a j) → ProbeMomentsConverge (↑ν) p a μ → ConstructiveQFT.Model.Ising3D.PolynomialReflectionPositive μ
+@positiveReflectedPairing : ∀ {μ : FieldLaw} {M : MomentDistribution}
+  {S : ConstructiveQFT.OsterwalderSchraderAxiom.OsterwalderSchraderFamily 2},
+  RepresentsFieldMoments μ M →
+    (∀ (n : ℕ) (t : ConstructiveQFT.OsterwalderSchraderAxiom.ZeroTest 2 n), S.S n t = (M n) ↑t) →
+      HasPositiveReflectedPairing μ →
+        ConstructiveQFT.Model.Ising3D.VarianceNormalizedSubsequentialLimit.HasPositiveReflectedPairing μ S.S
+@PositiveFourthLimit.not_gaussian : ∀ {ν : CriticalState} {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
+  PositiveFourthLimit ν p N μ →
+    ∀ (f : RealTest),
+      (∀ (x : ConstructiveQFT.OsterwalderSchraderAxiom.Point 2), 0 ≤ f x) →
+        f ≠ 0 → ∀ (m : ℝ) (v : NNReal), MeasureTheory.Measure.map (fun ω => ω f) ↑μ ≠ ProbabilityTheory.gaussianReal m v
+@FourthTangent.changeUnit : ∀ {ν : CriticalState} {μ : FieldLaw} {N : ℕ → ℕ},
+  FourthTangent ν N μ →
+    ∀ (p : NormalizationProbe),
+      ∃ c,
+        0 < c ∧
+          have η := MeasureTheory.ProbabilityMeasure.map μ fun ω => c • ω;
+          IsProbeTangent (↑ν) p (inverseScale N) η ∧
+            ProbeMomentsConverge (↑ν) p (inverseScale N) η ∧ IsVarianceNormalized p η ∧ IsQFTTangent ν η
+@BubbleScales.strictFourth : ∀ {ν : CriticalState} {μ : FieldLaw} {N : ℕ → ℕ},
+  BubbleScales ν N → FourthTangent ν N μ → StrictFourth μ
+'AtlasTangent.exists_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.atlasLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.criticalFreeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.inLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.inMixedMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.gaussianProbe_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.gaussian_secondMoment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.varianceNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.exists_tangent_with_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.changeProbe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.compactClipCluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.exists_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.clipMean_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.clipCluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.covariance_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.polynomialCluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.polynomialCluster_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.polynomialReflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasTangent.positiveReflectedPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.not_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.FourthTangent.changeUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.BubbleScales.strictFourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.FourthTangent.negativeSeparatedFourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_fourthTangent_of_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasFourthCumulantBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.FieldMirror.tangent_polynomialPositivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_uniform_clippedMomentCovariance_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.absoluteCrossCovariance_le_of_pointwiseDecay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasSupervolumeSusceptibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.criticalState_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GaussianField.schwartzHermiteBasisNd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.DSS.covariance_le_zero_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
