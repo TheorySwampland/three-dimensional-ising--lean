@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.Challenge",
+  "solution_module": "AtlasTangent.Main",
+  "theorem_names": [
+    "ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

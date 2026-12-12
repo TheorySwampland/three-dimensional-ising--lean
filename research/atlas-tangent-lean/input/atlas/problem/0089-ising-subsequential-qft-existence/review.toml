@@ -1,0 +1,17 @@
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["formalization"]
+fingerprint = "991dc53c6519dac4"
+verdict = "pass"
+note = "The parent model supplies the critical field and fixed-power normalization. Q-V uses the Gaussian-test variance at each mesh, common subsequential law and moments, growth sufficient for OS reconstruction, and strict positivity of a reflected positive-time test. Unit variance alone does not establish this reflected norm."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-29
+scope = ["Main"]
+fingerprint = "17d0f37d71fe5cee"
+verdict = "pass"
+note = "The fixed Gaussian probe determines a positive root second moment at every mesh in the critical free-boundary state. One strictly decreasing sequence gives convergence in law and in every mixed moment of the same centered field. Its moment distributions supply the OS family, cross-order growth, invariance, polynomial positivity and clustering. A separate compact positive-time test has strictly positive reflected pairing. The written proof claim awaits external verification."

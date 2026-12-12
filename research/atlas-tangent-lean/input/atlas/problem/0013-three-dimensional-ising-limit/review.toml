@@ -1,0 +1,43 @@
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["formalization"]
+verdict = "pass"
+note = "The pinned Ising challenge relates the free critical lattice state, limiting moments and separated-point conformal kernels. The Atlas existence audit also requires growth sufficient for OS reconstruction, whereas the imported scalar OS family imposes continuity at each order and its module explicitly omits the growth condition."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["formalization"]
+fingerprint = "bdfa943b9bb353de"
+verdict = "pass"
+note = "The condensed account identifies the common limiting field and the precise missing reconstruction bound for the main claim and both subsequential variants. The pinned scalar OS family requires continuity separately at each order; the Atlas audit calls for growth control sufficient to reconstruct the theory."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-29
+scope = ["Main", "SubsequentialQFT", "SubsequentialCFT"]
+fingerprint = "11e721ced33c4e16"
+verdict = "pass"
+note = "The fixed critical free-boundary state yields the power-normalized field. Both convergence predicates use the same filter, and the limiting moments supply polynomial positivity, clustering and the OS II bound across arities. Main and E-CFT require smooth kernels with the same exponent, unit two-point normalization and Möbius covariance off the poles. E-QFT requires the non-Gaussian subsequential law without the conformal clauses."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-29
+scope = ["VarianceNonGaussian", "VarianceFull"]
+fingerprint = "f9bb8b1532db6eb3"
+verdict = "pass"
+note = "At every mesh the fixed Gaussian probe sets the variance scale. A separate positive-time test has strictly positive reflected norm in the same limiting field. Q-V-NG adds a non-Gaussian marginal on a single subsequence. Q-V-full tests the full cutoff limit and permits Gaussian limits. The audit assigns neither strengthening the Q-V proof claim."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-29
+scope = ["ClassicalVanishing"]
+fingerprint = "3c85ee671621a02c"
+verdict = "pass"
+note = "Unit amplitude and exponent one half give the field with the factor a^(5/2). Its law tends to the Dirac mass at zero and all mixed moments converge along the full cutoff. The audit identifies this consequence independently of the Gaussian-or-zero manuscript, which also allows a positive amplitude."

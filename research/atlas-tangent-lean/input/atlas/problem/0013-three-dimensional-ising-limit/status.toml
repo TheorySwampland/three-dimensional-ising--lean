@@ -1,0 +1,42 @@
+formalization = { value = "Drafted" }
+
+[[statement]]
+name = "Main"
+declaration = "exists_non_gaussian_conformal_limit"
+literature = { value = "Open", note = "The Atlas records the full non-Gaussian conformal scaling limit as Supported open.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/13-three-dimensional-ising-limit.md"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }
+
+[[statement]]
+name = "SubsequentialQFT"
+declaration = "exists_non_gaussian_subsequential_limit"
+origin = { value = "Source", note = "E-QFT in Two fixed existence statements of the October 17 existence audit." }
+literature = { value = "Open", note = "The audit gives E-QFT its own Supported open assessment.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/13-ising-qft-existence-audit-2026-10-17.md#open-status-audit"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }
+
+[[statement]]
+name = "SubsequentialCFT"
+declaration = "exists_conformal_subsequential_limit"
+origin = { value = "Source", note = "E-CFT in Two fixed existence statements of the October 17 existence audit." }
+literature = { value = "Open", note = "The audit gives E-CFT its own Supported open assessment.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/13-ising-qft-existence-audit-2026-10-17.md#open-status-audit"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }
+
+[[statement]]
+name = "VarianceNonGaussian"
+declaration = "exists_variance_normalized_non_gaussian_subsequential_limit"
+origin = { value = "Source", note = "Q-V-NG in the variance-normalized follow-up of the October 17 existence audit." }
+literature = { value = "Uncertain", note = "The review of the Q-V proof claim excludes its non-Gaussian strengthening and gives the latter no separate proof-status verdict.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/13-ising-qft-existence-audit-2026-10-17.md#what-the-repository-claims-and-what-this-review-establishes"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }
+
+[[statement]]
+name = "VarianceFull"
+declaration = "exists_variance_normalized_full_limit"
+origin = { value = "Source", note = "Q-V-full in the variance-normalized follow-up of the October 17 existence audit." }
+literature = { value = "Uncertain", note = "The reviewed Q-V manuscript covers a subsequence. The audit gives the full-cutoff variance-normalized claim no separate proof-status verdict.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/13-ising-qft-existence-audit-2026-10-17.md#what-the-repository-claims-and-what-this-review-establishes"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }
+
+[[statement]]
+name = "ClassicalVanishing"
+declaration = "classical_normalization_vanishes"
+origin = { value = "Source", note = "The October 17 existence audit identifies classical-normalization vanishing as a separate subproposition of Atlas 13." }
+literature = { value = "Uncertain", note = "The audit deduces vanishing conditionally on the main claim. The cited classical-limit manuscript allows a positive covariance amplitude.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/13-ising-qft-existence-audit-2026-10-17.md#the-classical-normalization-full-limit-is-a-different-substatement"], date = 2026-11-29 }
+lean_proof = { value = "Partial upstream", note = "The Ising library proves lattice correlation inequalities and infinite-volume estimates.", ref = ["https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f"], date = 2026-11-29 }

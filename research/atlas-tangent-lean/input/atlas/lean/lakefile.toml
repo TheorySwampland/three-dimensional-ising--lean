@@ -1,0 +1,21 @@
+name = "research_atlas_comparator"
+version = "0.1.0"
+defaultTargets = ["ResearchAtlas"]
+
+# 升级 Mathlib 时，同时改 lean-toolchain、lake-manifest.json 中它的依赖，与 .lake/package-overrides.json 指向的目录；外部仓库须已使用相同的版本。
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[require]]
+name = "constructive_qft_comparator"
+git = "https://github.com/ACACIA0047/constructive-qft-comparator.git"
+rev = "e5a34e26ae0366de23e08877285e1eeea9ee1fdf"
+subDir = "lean"
+
+[[lean_lib]]
+name = "ResearchAtlas"
+globs = ["ResearchAtlas.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.Challenge",
+  "solution_module": "AtlasTangent.VarianceNonGaussian",
+  "theorem_names": [
+    "ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.exists_variance_normalized_non_gaussian_subsequential_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
