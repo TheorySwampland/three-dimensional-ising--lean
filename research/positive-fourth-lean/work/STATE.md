@@ -37,3 +37,15 @@
 证明源码锁定于 `90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45`。随后将检查文件中 `#check @PositiveFourthLimit.connected_neg` 改为 `#check PositiveFourthLimit.connected_neg`，消除打印名称的显示故障。重新检查的 25 个公理列表一致，原始输出已更新。另有 23 行独立环境检查 [Import](verification/Import.lean)。[实际导入](verification/import.txt)有本包 15、B 181、A 531 个模块，题面仓仅 4 个 Foundation 模块和 2 个 OS 模块。解答未加载任何 Challenge 或辅助占位题面。
 
 已核对 12 个原稿文件与 Git 对象，按内容去重保存许可证。用 Git 归档提取 `10e9b05e0d2055c50a832fdab11590143ddf61ec` 的独立输出目录，25 项源码和配置的校验和匹配，11 个外部包可在新位置只读复用。当前 [B 的 Comparator](verification/comparator-b.json) 已通过，另两项与增强命题导出检查待记录。
+
+## 2026-12-12 02:40–03:24
+
+从 `output/` 在 macOS 上运行锁定 Lean 的 `lake comparator --config <配置> --inadvisably-no-sandbox --json`。三项均由原始题面和本单元的 `PositiveFourth.Projection` 分别构建并导出。没有向 Comparator 提供预制导出。完整报告保留题面独立构建产生的占位警告和依赖模块重放的旧警告。解答不含题面占位模块。
+
+| 原题登记 | 配置 | 完整报告 | 题面、公理与默认内核 |
+| --- | --- | --- | --- |
+| NonzeroQFT | [A](../output/comparator-a.json) | [JSON](verification/comparator-a.json) | accepted |
+| NonGaussianQFT | [B](../output/comparator-b.json) | [JSON](verification/comparator-b.json) | accepted |
+| NonGaussianLimit | [边缘](../output/comparator-marginal.json) | [JSON](verification/comparator-marginal.json) | accepted |
+
+上述结论针对原名推论。逐测试严格性的新增定理单独导出核验。题面提交为 `3cb1ac6f220125060ea5463d13f57245c1469758`。三次执行共用既有编译缓存，报告中的 `sandboxed` 均为 `false`。目录写保护独立于 Comparator 内建沙箱。协调端调整资源后，后续重核验逐命令使用 `ising.lock` 和 `LEAN_NUM_THREADS=1`。本阶段证明源码新增 0 行。
