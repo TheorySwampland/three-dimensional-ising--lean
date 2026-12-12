@@ -1,0 +1,59 @@
+\section{Strict negativity for every nonzero nonnegative test}\label{sec:strict}
+
+For a quantitative estimate on small windows we keep more information than is recorded in Theorem~\ref{main:field}. In its proof retain the radii given by \eqref{record:past} with $\lambda=3+\delta$, including the extraction map in Lemma~\ref{field:limit}. The bound \eqref{record:budget} holds at every one of the resulting $N_j$ with the original constant $C_\delta$. Fix these $N_j$ and $\mu$ for the rest of this section. This retention of the bound lets us implement the small-window argument of \cite{MSfourth} in a single field unit.
+
+Write $\mathcal{D}_\Phi=-\kappa_\Phi$ and use $\mathcal{D}_{X_a}$ for its lattice counterpart. These are symmetric four-linear forms on real tests. We first compare them for different tests.
+
+\begin{lemma}[Positive envelopes]\label{strict:envelope}
+For $f_i,g_i\in\Sc$ with $|g_i|\le f_i$ pointwise, one has
+\begin{equation}\label{strict:comparison}
+ |\mathcal{D}_\Phi(g_1,g_2,g_3,g_4)|
+ \le \mathcal{D}_\Phi(f_1,f_2,f_3,f_4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every ordered lattice quadruple $z=(z_1,\ldots,z_4)$ put
+\begin{equation*}
+ d(z)=\sum_{\{ij,kl\}} G(z_i-z_j)G(z_k-z_l)
+     -\E_\nu[\sigma_{z_1}\sigma_{z_2}\sigma_{z_3}\sigma_{z_4}].
+\end{equation*}
+The four-point case of Lemma~\ref{base:wick} gives the Lebowitz sign $d(z)\ge0$ \cite{Lebowitz}, including when labels coincide in space. At fixed $a=1/N$,
+\begin{equation}\label{strict:expansion}
+ \mathcal{D}_{X_a}(g_1,g_2,g_3,g_4)
+ = b_N^4\sum_{z\in(\Z^3)^4} d(z)\prod_{i=1}^4 g_i(az_i).
+\end{equation}
+Expand the fourth moment and the three products of second moments separately. In each expansion the sum of absolute values is bounded by $b_N^4\prod_i\sum_x|g_i(ax)|$, which is finite for Schwartz functions. Thus the four sums can be relabeled on the same index set, with all coincidence terms intact. Taking absolute values term by term proves the comparison on the lattice. Convergence of the second and fourth mixed moments gives \eqref{strict:comparison}. We never need $|g_i|$ itself to be smooth.
+\end{proof}
+
+\begin{lemma}[Small windows]\label{strict:window}
+Let $u$ be nonzero, smooth and compactly supported, with $0\le u\le1$ and support of diameter at most one in the maximum norm. There is a constant $M>0$ independent of the position, size and choice of this window such that
+\begin{equation}\label{strict:small}
+ 0<V(u)^4\le M\,\mathcal{D}_\Phi(u^{\otimes4}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $N=N_j$, $a=1/N$, put $S=\{x:u(ax)\ne0\}$. This is finite, and $y-x\in Q_N$ for every $x,y\in S$, even if $S$ is far from the origin. If $S$ is nonempty, subtracting any one of its sites injects it into $Q_N$, and the bound $|S|\le27N^3$ holds in either case. Give site $x$ the weight $b_Nu(ax)$ in \eqref{eq:fourth}. The proof of Lemma~\ref{record:deficit} applies without locating the center on the mesh. With $K=K_1$ in Lemma~\ref{record:scale}, we have
+\begin{equation*}
+ \sum_{x\in S} b_N^2u(ax)^2\le\frac{27K}{\chi(N)},\qquad
+ \sum_{x,y\in S}G(y-x)^2\le27 C_\delta\chi(N)^2.
+\end{equation*}
+By Lemma~\ref{detection:units}, $V(u)>0$. Thus $V_j(u)=\E_\nu X_{a_j}(u)^2$ is positive for all sufficiently large $j$, and \eqref{eq:fourth} forces $\mathcal{D}_{X_{a_j}}(u^{\otimes4})>0$ there. We may therefore increase its coefficient to $M=9\cdot27 C_\delta(27K)^2$. Let $j\to\infty$ in $V_j(u)^4\le M\mathcal{D}_{X_{a_j}}(u^{\otimes4})$. This gives \eqref{strict:small} without a lower bound uniform in $u$ on the left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:strict}]
+Let $f\ge0$ be a nonzero real Schwartz function. On a small ball it exceeds a positive constant. Choose a smooth nonzero bump $u$ on this ball so that $0\le u\le f$ and the hypotheses of Lemma~\ref{strict:window} hold. Then
+\begin{equation*}
+  \mathcal{D}_\Phi(f^{\otimes4})\ge
+  |\mathcal{D}_\Phi(u^{\otimes4})|\ge V(u)^4/M>0
+\end{equation*}
+by Lemma~\ref{strict:envelope}. Only $u$ was chosen after $f$. In particular, by moment convergence, for each such $f$ there is $d_f>0$ with $\mathcal{D}_{X_{a_j}}(f^{\otimes4})>d_f$ for all sufficiently large $j$. This threshold too may depend on $f$.
+
+For the separated assertion take the tests $g_i$ of Lemma~\ref{detection:separate}. Choose disjoint open neighborhoods of their compact supports and nonnegative smooth compactly supported functions $f_i$ in these neighborhoods dominating $|g_i|$. A cutoff equal to one on the support, multiplied by $\sup|g_i|$, suffices. By \eqref{strict:comparison},
+\begin{equation*}
+ -\kappa_\Phi(f_1,f_2,f_3,f_4)
+ \ge|\kappa_\Phi(g_1,g_2,g_3,g_4)|>0 .
+\end{equation*}
+This conclusion is existential in the four separated tests. The universal quantifier in \eqref{eq:strict} concerns a single test used four times.
+
+Finally, in the units of $p$, Lemma~\ref{detection:units} gives a factor $c_j$ tending to $c=c_p>0$. Every mixed moment of order $n$ is multiplied by $c_j^n$ on the tail, so convergence holds with limit $c^n S_n$ on product tests. To exhibit a positive field multiplier on the whole mesh domain use $z_p(a)=1/s_a(p)$ when $a>0$ and $s_a(p)>0$, and $1$ otherwise. Agreement with the normalized field is only needed on the tail for this $p$. The rescaled field is centered, has unit variance at $p$, and both fourth cumulants acquire the factor $c^4$. In the OS form replace $F_n$ by $c^nF_n$ to see positivity. The cluster difference for orders $n,m$ is multiplied by $c^{n+m}$, the reflected norm squared by $c^2$, and the symmetries and reality condition are unchanged. In \eqref{eq:osgrowth} the estimate $c^n\le e^c n!$ allows $A,\gamma$ to be replaced by $e^c A,\gamma+1$ with the same $s$. This proves all the claims on the original sequence.
+\end{proof}

@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+    font=\small,
+    axis/.style={-{Stealth[length=1.5mm]},thin,muted},
+    boundarycurve/.style={dashed,ink,thin},
+    realinterval/.style={accent,line width=.9pt},
+    jump/.style={-{Stealth[length=1.3mm]},line width=.7pt,accent}]
+  \begin{scope}[x=19mm,y=19mm]
+    \fill[ink!5] (-1,0) -- (0,-1) -- (1,0) -- (0,1) -- cycle;
+    \fill[accent!17] (0,1) -- (-1,0) -- (0,0) -- cycle;
+    \fill[accent!17] (0,-1) -- (1,0) -- (0,0) -- cycle;
+    \draw[boundarycurve] (-1,0) -- (0,-1) -- (1,0) -- (0,1) -- cycle;
+    \draw[axis] (-1.2,0) -- (1.33,0) node[below right,inner sep=1pt] {$\arg q_+$};
+    \draw[axis] (0,-1.15) -- (0,1.24) node[above,inner sep=1pt] {$\arg q_-$};
+    \node[below left,inner sep=2pt] at (-1,0) {$-\pi/2$};
+    \node[above,inner sep=2pt] at (1,0) {$\pi/2$};
+    \node[above right,inner sep=2pt] at (0,1) {$\pi/2$};
+    \node[below left,inner sep=2pt] at (0,-1) {$-\pi/2$};
+    \node[accent] at (-.32,.33) {$y<0$};
+    \node[accent] at (.32,-.33) {$y>0$};
+    \fill[accent] (0,0) circle (1pt);
+  \end{scope}
+  \begin{scope}[xshift=77mm,x=19mm,y=19mm]
+    \fill[accent!9] (0,0) circle (1);
+    \draw[boundarycurve] (0,0) circle (1);
+    \draw[axis] (-1.3,0) -- (1.34,0) node[right,inner sep=1.5pt] {$\Re q$};
+    \draw[axis] (0,-1.15) -- (0,1.24) node[above,inner sep=1pt] {$\Im q$};
+    \draw[realinterval] (-1,0) -- (1,0);
+    \foreach \t in {-1,0,1} \draw[accent,fill=white] (\t,0) circle (1.2pt);
+    \node[below left,inner sep=2pt] at (-1,0) {$-b$};
+    \node[below right,inner sep=2pt] at (1,0) {$b$};
+    \node[below right,inner sep=2pt] at (0,0) {$0$};
+    \node[above right,inner sep=2pt] at (0,1) {$\ii b$};
+    \node[below left,inner sep=2pt] at (0,.43) {$\ii s$};
+    \foreach \t in {-1,1} {
+      \fill[accent] (.43*\t,.43) circle (1.3pt);
+      \draw[jump] (.43*\t,.43) -- (.045*\t,.43);
+    }
+    \node[above,inner sep=1pt] at (-.43,.43) {$-\epsilon+\ii s$};
+    \node[above,inner sep=1pt] at (.43,.43) {$\epsilon+\ii s$};
+    \node[ink] at (0,-.51) [fill=accent!9,inner sep=2pt] {$|q|<b$};
+  \end{scope}
+\end{tikzpicture}

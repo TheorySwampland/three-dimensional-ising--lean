@@ -128,7 +128,8 @@
 \newcommand{\ArticleTitle}[1]{%
   \thispagestyle{plain}
   \begin{center}
-    {\fontsize{19.5}{25.5}\selectfont\bfseries\color{ink}#1\par}
+    {\ifdefined\ChineseEdition\fontsize{19.5}{25.5}\else\fontsize{17.5}{23}\fi
+    \selectfont\bfseries\color{ink}#1\par}
   \end{center}}
 \newenvironment{Summary}{%
   \begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\rightmargin}{1.4em}}%

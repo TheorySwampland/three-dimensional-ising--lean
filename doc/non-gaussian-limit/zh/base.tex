@@ -8,11 +8,11 @@
 
 \begin{lemma}\label{base:gks}
 有限图上的两体耦合和外场均非负时，有
-\[
+\begin{equation*}
  \langle\sigma_I\rangle\ge 0,\qquad
  \langle\sigma_I\sigma_J\rangle\ge
  \langle\sigma_I\rangle\langle\sigma_J\rangle .
-\]
+\end{equation*}
 因此，自旋矩关于每个耦合常数和外场单调不减。两体耦合非负而外场符号任意时，两个单调递增的实观测量的协方差非负，且它们的期望关于外场单调不减。
 \end{lemma}
 
@@ -26,9 +26,9 @@ $(\sigma_I-\tau_I)(\sigma_J-\tau_J)$ 的期望。令 $\tau_x=\eta_x\sigma_x$，�
 \begin{lemma}\label{base:free}
 对每个 $\beta\ge0$，自由边界盒上的测度弱收敛到唯一的自由边界态 $\nu_\beta$。它在平移、坐标置换、坐标变号以及自旋整体翻转下不变。设 $\theta$ 是关于格点平面
 $x_i=k$ 或 $x_i\pm x_j=k$ 的反射，其中 $i\ne j$，$k\in\Z$。对仅依赖于一侧闭半空间内自旋的任意连续复观测量 $F$，有
-\[
+\begin{equation*}
  \E_{\nu_\beta}\big[\overline{F(\theta\sigma)}F(\sigma)\big]\ge0 .
-\]
+\end{equation*}
 \end{lemma}
 
 \begin{proof}
@@ -39,37 +39,37 @@ $x_i=k$ 或 $x_i\pm x_j=k$ 的反射，其中 $i\ne j$，$k\in\Z$。对仅依赖
 
 \begin{lemma}[Wick 上界]\label{base:wick}
 在有限零场铁磁系统和 $\nu_\beta$ 中，对任意 $2s$ 个标号都有
-\[
+\begin{equation*}
  0\le\langle\sigma_I\rangle\le
  \sum_{\pi}\prod_{\{i,j\}\in\pi}\langle\sigma_{x_i}\sigma_{x_j}\rangle ,
-\]
+\end{equation*}
 其中 $\pi$ 遍历标号集的所有完全配对。奇数阶矩为零。
 \end{lemma}
 
 \begin{proof}
 这里给出文献~\cite{Aiz} 中随机流切换论证的有限展开形式。设同一条键在两个副本中的自旋乘积为 $u,v\in\{-1,1\}$，耦合常数为 $k$，则
-\[
+\begin{equation*}
  e^{k(u+v)}
  =1+\cosh k\,\sinh k\,(u+v)+\tfrac{1}{2}\sinh^2 k\,(u+v)^2 .
-\]
+\end{equation*}
 每条边从 $\{0,1,2\}$ 中选取幂次，按展开该次幂时所选的副本给每个带标号的边副本着色。若每种颜色的奇度顶点集恰好等于相应副本中插入次数为奇数的格点集，对两份自旋构形求和便给出公共因子 $2^{2|V|}$，否则结果为零。幂次固定后，系数非负且与着色无关。
 
 先把所有标号放在第一个副本中，固定 $i\in I$。由度数的奇偶性，未着色多重图的每个连通分量都含偶数个标号。按仅依赖于未着色图和标号的规则，在 $x_i$ 所在分量内选一个配对标号 $j\ne i$，并选一条连接两格点的路径。格点重合时取空路径。沿路径交换颜色后，奇偶条件恰好变成把这两个插入项移至第二个副本时的条件。图和配对标号固定时，此映射为单射，因为再次交换即可恢复原着色。对配对标号求和，再除以配分函数的平方，得到
-\[
+\begin{equation*}
  \langle\sigma_I\rangle\le
  \sum_{j\in I\setminus\{i\}}\langle\sigma_{x_i}\sigma_{x_j}\rangle
  \langle\sigma_{I\setminus\{i,j\}}\rangle .
-\]
+\end{equation*}
 迭代后取自由边界极限即得结论。奇数阶的情形由自旋翻转对称性得到。
 \end{proof}
 
 \subsection{周期格比较与临界点}
 
 记 $m_r(\beta)=\langle\sigma_0\rangle^+_{Q_r,\beta}$。固定外部自旋后，$Q_r$ 内每个格点上的外场介于全负边界和全正边界产生的外场之间。由引理~\ref{base:gks} 和自旋翻转对称性，原点自旋期望的绝对值至多为 $m_r(\beta)$。在更大的正边界盒中取条件期望，得到
-\[
+\begin{equation*}
  0\le\langle\sigma_y\rangle^+_{\Lambda,\beta}\le m_r(\beta)
  \qquad(y+Q_r\subseteq\Lambda).
-\]
+\end{equation*}
 于是 $m_r(\beta)$ 单调下降到 $m(\beta)$，模型中的临界点为 $\beta_c=\inf\{\beta\ge0:m(\beta)>0\}$。这与文献~\cite{Atlas} 的约定一致。每条内部键计一次，正边界下每条跨界键在盒内端点贡献一项外场，棱和角上的多项贡献均须保留。自由边界下没有跨界项。因此，对每一种边界条件，统一自旋符号后，本文与文献~\cite{Atlas} 的盒内概率律相同。由于 $m_r$ 全列收敛，用任意弱收敛子列定义正边界态，原点自旋期望均相同。自由边界下的子列极限则由引理~\ref{base:free} 唯一确定。
 
 \begin{lemma}\label{base:torus}
@@ -84,31 +84,35 @@ $x_i=k$ 或 $x_i\pm x_j=k$ 的反射，其中 $i\ne j$，$k\in\Z$。对仅依赖
 
 \begin{proof}
 下面按文献~\cite{Atlas} 的块平均形式推导高斯支配估计~\cite{FSS}。记 $D_L$ 为非负的图 Laplace 算子，内积取计数测度，于是 $(v,D_Lv)$ 是所有无向键上差值的平方和。对实函数 $h$ 定义
-\[
+\begin{equation*}
  Z(h)=\sum_{\sigma}\exp\big(-\tfrac{\beta}{2}
  (\sigma+h,D_L(\sigma+h))\big).
-\]
+\end{equation*}
 当 $h=0$ 时，它与 Ising 配分函数只差一个常数因子。沿两个相对的穿键平面把周期格等分成两层。跨界权重是作用于平移后端点值的核 $e^{-\beta(u-v)^2/2}$ 的乘积。分离出两个单变量因子后，展开 $e^{\beta uv}$ 可知此核正定。反射将跨界键的端点配对，所以总和可写成两个向量的内积，每个向量由相应半边的内部键权重乘上边界核向量后对自旋求和得到。由 Cauchy--Schwarz 不等式，$Z(h)^2\le Z(h_+)Z(h_-)$，其中两个新函数分别由一侧的取值反射复制而成。
 
 在所有取值属于 $h$ 的有限值域的函数中选取使 $Z$ 最大者。两种反射复制都保持最大值。从最大化函数的一个格点出发，沿一条坐标轴将常值长方块的边长加倍，方法是紧贴其端面作切割，再复制包含该块的一半。边长达到 $L$ 之前，每次加倍前的长度都至多为 $L/2$，故能如此切割。在其余坐标轴上重复这一过程，便得到常值的最大化函数。因此 $Z(h)\le Z(0)$。沿 $th$ 在零点对 $t$ 求二阶导数，得到
-\[
+\begin{equation*}
  \beta\,\E[(\sigma,D_Lh)^2]\le(h,D_Lh).
-\]
+\end{equation*}
 采用未归一化的 Fourier 变换，对特征标的实部与虚部分别应用上式，得到
-\[
- \widehat G_L(p)\le\frac{1}{\beta\lambda(p)},\qquad
+\begin{equation*}
+ \widehat{G}_L(p)\le\frac{1}{\beta\lambda(p)},\qquad
  \lambda(p)=4\sum_i\sin^2(\pi p_i/L)
  \ge16\norm{p}_\infty^2/L^2
-\]
-其中 $p$ 为取中心代表元的非零整数动量。这里用到了平移不变性，它使协方差在特征标基底下对角化，相应特征值为 $\widehat G_L(p)$。
+\end{equation*}
+其中 $p$ 为取中心代表元的非零整数动量。这里用到了平移不变性，它使协方差在特征标基底下对角化，相应特征值为 $\widehat{G}_L(p)$。
 
-由 Fourier 反演，\eqref{base:block} 左端等于 $L^{-3}\sum_p\widehat G_L(p)w(p)$，其中
-$w(p)=|\,\sum_{x\in D}e^{2\pi\ii p\cdot x/L}|^2/|D|^2$。有 $w(0)=1$，$w\le1$，且 $\sum_p w(p)=L^3/|D|$。壳层 $\norm{p}_\infty=j$ 至多含 $Cj^2$ 个点，故从第 $1$ 层到第 $M$ 层对 $L^{-3}/\lambda(p)$ 求和至多得到 $CM/L$。其余各层用第 $M+1$ 层的下界和 $w$ 的总和估计，即得 \eqref{base:block}。
+由 Fourier 反演，\eqref{base:block} 左端的平均值可写作
+\begin{equation*}
+ L^{-3}\sum_p\widehat{G}_L(p)w(p),\qquad
+ w(p)=\frac{1}{|D|^2}\left|\sum_{x\in D}e^{2\pi\ii p\cdot x/L}\right|^2.
+\end{equation*}
+这里 $w(0)=1$，$w\le1$，且 $\sum_p w(p)=L^3/|D|$。壳层 $\norm{p}_\infty=j$ 至多含 $Cj^2$ 个点，故从第 $1$ 层到第 $M$ 层对 $L^{-3}/\lambda(p)$ 求和至多得到 $CM/L$。其余各层用第 $M+1$ 层的下界和 $w$ 的总和估计，即得 \eqref{base:block}。
 
 当 $L>2(r+1)$ 时，盒及其相邻层可单射嵌入周期格。固定盒外自旋后，内部键和跨界键与无限格上完全一致。因此对盒外的 $x$，由条件期望的绝对值上界有 $G_L(x)\le m_r(\beta)$。从而
-\[
+\begin{equation*}
  0\le z_L\le |Q_r|/L^3+m_r(\beta).
-\]
+\end{equation*}
 先令 $L$ 趋于无穷，再令 $r$ 趋于无穷。
 \end{proof}
 
@@ -122,7 +126,7 @@ $w(p)=|\,\sum_{x\in D}e^{2\pi\ii p\cdot x/L}|^2/|D|^2$。有 $w(0)=1$，$w\le1$�
  m_{r+n+1}(\beta)&\le P_n(\beta)m_r(\beta),\\
  P_n(\beta)&=\tanh\beta
  \sum_{\substack{x\in Q_n,\ y\notin Q_n\\x\sim y}}
- \langle\sigma_0\sigma_x\rangle^{\mathrm f}_{Q_n,\beta}.
+ \langle\sigma_0\sigma_x\rangle^{\mathrm{f}}_{Q_n,\beta}.
 \end{align*}
 特别地，$P_n(\beta_c)\ge1$ 且 $\beta_c>0$。
 \end{lemma}
@@ -132,16 +136,16 @@ $w(p)=|\,\sum_{x\in D}e^{2\pi\ii p\cdot x/L}|^2/|D|^2$。有 $w(0)=1$，$w\le1$�
 $\langle\sigma_a\sigma_z\rangle_T=H_T(a+z)/H_T(0)$。
 
 设 $a\in W$，$z\notin W$，记 $W$ 的全部内部边为 $S$。对 $H_T(a+z)H_S(0)$ 中的一对边集 $(A,B)$，由奇偶性，对称差 $A\triangle B$ 中存在从 $a$ 到 $z$ 的路径。按只依赖于该对称差的固定规则选取一条。设 $xy$ 为首次离开 $W$ 的边，$x\in W$，$P$ 为此前的路径部分。将这对边集映至
-\[
+\begin{equation*}
  \big(xy,\ (A\triangle P)\setminus\{xy\},\ B\triangle P\big).
-\]
+\end{equation*}
 两个新边集的边界分别为 $y+z$ 和 $a+x$。所记录的边只属于 $A$，而沿 $P$ 的操作只是把每条边从一个边集移至另一个，故原权重为新权重的 $t$ 倍。将所记录的边补回输出的对称差，就能恢复原对称差，进而恢复路径和两个输入边集。对该单射求和并除以 $H_T(0)H_S(0)$，得到
-\[
+\begin{equation*}
  \langle\sigma_a\sigma_z\rangle_T\le
  t\sum_{xy:\,x\in W,\,y\notin W}
  \langle\sigma_a\sigma_x\rangle_S
  \langle\sigma_y\sigma_z\rangle_T ,
-\]
+\end{equation*}
 其中平行边各有独立的标号。
 
 对 $Q_{r+n+1}$，把所有跨界键的外端点合并为一个幽灵顶点 $z$。由自旋翻转对称性，给定 $\sigma_z=1$ 即知，任一自旋与幽灵自旋的二点函数等于该自旋在正边界下的期望。取 $W=Q_n$，$a=0$。每个出口的外端点 $y$ 都满足 $y+Q_r\subseteq Q_{r+n+1}$，故其期望至多为 $m_r(\beta)$。这就证明了收缩不等式。当 $m(\beta)>0$ 时，令 $r\to\infty$ 并除以 $m(\beta)$。有限和 $P_n$ 连续，故在这个非空集合的下确界处仍有 $P_n\ge1$。由 $P_0=6\tanh\beta$ 知下确界严格为正。
@@ -149,19 +153,19 @@ $\langle\sigma_a\sigma_z\rangle_T=H_T(a+z)/H_T(0)$。
 
 \begin{theorem}\label{base:bounds}
 对临界自由边界态 $\nu=\nu_{\beta_c}$，存在有限常数 $C$ 使得
-\[
+\begin{equation*}
  n/6\le\chi(n)\le Cn^2 \qquad(n\ge1).
-\]
+\end{equation*}
 \end{theorem}
 
 \begin{proof}
 在 $P_j$ 中，每个内端点都位于壳层 $\norm{x}_\infty=j$ 上，且至多出现六次。自由边界盒的二点函数以 $G(x)$ 为上界，故由引理~\ref{base:simon}，每层的质量至少为 $1/6$。对 $1\le j\le n$ 求和即得下界。
 
-为证上界，固定 $R\ge4n$，记 $g_{R,\beta}(u)=\langle\sigma_0\sigma_u\rangle^{\mathrm f}_{Q_R,\beta}$。将 $Q_R$ 嵌入 $L>2(R+1)$ 的周期格并补齐所缺的键。由引理~\ref{base:gks}，对 $u\in Q_R$ 有 $g_{R,\beta}(u)\le G_L(u)$。取 $D=Q_{2n}$，$b=4n+1$，$M=\lfloor L/b\rfloor$。所有位移 $D-D$ 都在 $Q_R$ 内。由于 $|D|=b^3$，由 \eqref{base:block} 和 $L\to\infty$ 时 $z_L$ 趋于零，得到
-\[
+为证上界，固定 $R\ge4n$，记 $g_{R,\beta}(u)=\langle\sigma_0\sigma_u\rangle^{\mathrm{f}}_{Q_R,\beta}$。将 $Q_R$ 嵌入 $L>2(R+1)$ 的周期格并补齐所缺的键。由引理~\ref{base:gks}，对 $u\in Q_R$ 有 $g_{R,\beta}(u)\le G_L(u)$。取 $D=Q_{2n}$，$b=4n+1$，$M=\lfloor L/b\rfloor$。所有位移 $D-D$ 都在 $Q_R$ 内。由于 $|D|=b^3$，由 \eqref{base:block} 和 $L\to\infty$ 时 $z_L$ 趋于零，得到
+\begin{equation*}
  |D|^{-2}\sum_{x,y\in D}g_{R,\beta}(y-x)\le C/(\beta b)
  \qquad(0<\beta<\beta_c).
-\]
+\end{equation*}
 先由有限体积下的连续性令 $\beta\uparrow\beta_c$，再令 $R\to\infty$。取 $x\in Q_n$，$y=x+u$，可见每个 $u\in Q_n$ 至少出现 $|Q_n|$ 次。由非负性得 $|Q_n|\chi(n)\le C|D|^2/(\beta_c b)$，上界得证。
 \end{proof}
 
@@ -169,9 +173,9 @@ $\langle\sigma_a\sigma_z\rangle_T=H_T(a+z)/H_T(0)$。
 
 \begin{lemma}\label{base:mirror}
 设 $\theta$ 为引理~\ref{base:free} 中的格点反射，$x,y$ 在同一侧的闭半空间中，则
-\[
+\begin{equation*}
  G(\theta y-x)\le G(y-x).
-\]
+\end{equation*}
 \end{lemma}
 
 \begin{proof}
@@ -180,9 +184,9 @@ $\langle\sigma_a\sigma_z\rangle_T=H_T(a+z)/H_T(0)$。
 
 \begin{lemma}\label{base:box}
 若 $r=\norm{x}_\infty>0$，则
-\[
+\begin{equation*}
  G(x)\le 32768\,\chi(r)/r^3\lesssim 1/r .
-\]
+\end{equation*}
 \end{lemma}
 
 \begin{proof}

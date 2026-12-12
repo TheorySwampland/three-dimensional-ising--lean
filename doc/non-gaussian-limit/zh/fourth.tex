@@ -1,6 +1,6 @@
 \section{有限支撑上的四阶累积量}\label{sec:fourth}
 
-随机流方法的四阶累积量恒等式~\cite{Aiz} 用两个流的连通性表示四阶亏损。为给出下界，给每个流各添一个无源流，便可估计共同访问点数的一阶矩和二阶矩。难点在于如何由此控制原先两个流的连通性。这里沿用前稿~\cite{MSfourth} 的非对称相交事件和三选一的配对方法。前稿允许在访问点上另加一个检验函数。本文只需对有限集求和，以下用三态边变量和按距离逐层搜索的方法证明，全程避免对质量可能为零的源事件取条件分布。
+切换方法可追溯到 Griffiths、Hurst 和 Sherman~\cite{GHS}。Aizenman 的随机流恒等式~\cite{Aiz} 用两个流的连通性表示四阶亏损。为给出下界，给每个流各添一个无源流，便可估计共同访问点数的一阶矩和二阶矩。难点在于如何由此控制原先两个流的连通性。这里沿用前稿~\cite{MSfourth} 的非对称相交事件和三选一的配对方法。前稿允许在访问点上另加一个检验函数。本文只需对有限集求和，以下用三态边变量和按距离逐层搜索的方法证明，全程避免对质量可能为零的源事件取条件分布。
 
 \begin{theorem}\label{fourth:finite}
 在顶点集为 $D$ 的有限图上考虑零场铁磁 Ising 模型，允许自环和带标号的平行边。对 $S\subseteq D$ 和 $f\colon S\to[0,\infty)$，记
@@ -23,19 +23,19 @@
 \subsection{保留指定边状态的切换}
 
 对耦合常数为 $t_e\ge 0$ 的边 $e=uv$，令 $n_e$ 取值 $0,1,2$，权重依次为 $1,\sinh t_e,\cosh t_e-1$。这对应于指数级数中重数为零、为奇数和为正偶数的三类项。以 $w_D(n)$ 表示乘积权重，$\partial n$ 表示状态为 $1$ 的边所成子图中的奇度顶点集，自环计两次。记 $ab=\{a\}\triangle\{b\}$，并以标号的并置表示对称差相加，故 $aa=\varnothing$。定义
-\[
+\begin{equation*}
  Z_D(P)=\sum_{\partial n=P}w_D(n),\qquad Z_D=Z_D(\varnothing)\ge 1,
  \qquad \lambda_D^P(n)=\frac{\one_{\{\partial n=P\}}w_D(n)}{Z_D}.
-\]
+\end{equation*}
 展开自旋权重后作均匀平均，只要某一顶点的指数为奇数，该项就消失。因此自旋乘积的期望为 $Z_D(P)/Z_D$，其中 $P$ 由带有奇数个插入标号的格点组成。特别地，$\lambda_D^{ab}$ 的质量为 $G_D(a,b)$，分母统一取为使无源测度 $\lambda_D^\varnothing$ 具有单位质量的配分函数。对诱导子图 $R\subseteq D$，约定只要有一个标号不在 $R$ 中，就把 $G_R$ 延拓为零，即使两个标号重合也如此。由引理~\ref{base:gks}，$0\le G_R\le G_D$。
 
 令 $U(n)$ 为状态非零的边集，$K_x(n,m)$ 为 $x$ 在 $U=U(n)\cup U(m)$ 中的连通分量，其中包括 $x$ 本身。单流的相应分量记作 $K_x(n)$。在并图的每个分量内对度数求和可知，按重数计算，每个流在其中的源标号个数均为偶数。特别地，源为 $ab$ 的流连接 $a$ 与 $b$，路径长度可以为零。以 $[\,\cdot\,]_{P,Q}$ 表示对 $\lambda_D^P\otimes\lambda_D^Q$ 的积分，括号内的事件代表其示性函数。
 
 \begin{lemma}\label{fourth:switch}
 设已检查的边集 $I$ 和函数 $L$ 可由并集 $U$ 及 $n$ 在已检查边上的取值确定。确切地说，只要保持 $U$ 和 $n$ 在原来 $I$ 上的取值不变，就应得到相同的 $I$ 和 $L$。若 $C$ 表示 $x$ 与 $y$ 在 $U\setminus I$ 中连通，则
-\[
+\begin{equation*}
  [\one_C L]_{P,Q}=[\one_C L]_{P\triangle xy,Q\triangle xy}.
-\]
+\end{equation*}
 \end{lemma}
 
 \begin{proof}
@@ -53,10 +53,10 @@
 
 \begin{lemma}\label{fourth:two}
 在有限图内简记 $G=G_D$，则
-\[
+\begin{equation*}
  [x,y\in K_a]_{ab,\varnothing}
  \le G(a,x)G(x,y)G(y,b)+G(a,y)G(y,x)G(x,b).
-\]
+\end{equation*}
 \end{lemma}
 
 \begin{proof}
@@ -68,19 +68,19 @@
 事实上，在 \eqref{fourth:one} 中取 $L=\one_{\{y\notin K_a\}}$。所得源为 $ax,xb$ 的两个流将三个标号连在一起，故避开 $y$ 等价于三个标号都在 $K_y$ 之外。固定 $K_y=J$ 后，每条跨界边在两个流中均为空，内部两个流无源且并图中 $y$ 的分量恰为 $J$。这些内部约束与双无源情形完全相同。若三个标号均保留，外部权重之和便由 $Z_R^2$ 变为 $Z_R(ax)Z_R(xb)$，否则对避开事件的贡献为零。用总质量减去避开事件的质量即可。
 
 取 $x=a$ 并用 \eqref{fourth:one} 得
-\[
+\begin{equation*}
  G(a,b)-\E_0 G_R(a,b)=G(a,y)G(y,b),
-\]
+\end{equation*}
 这是因为即使删去了 $a$，仍有 $G_R(a,a)G_R(a,b)=G_R(a,b)$。在 $(a,x)$ 和 $(x,b)$ 两处的降幅 $G-G_R$ 均非负。展开 \eqref{fourth:deletion} 中的乘积损失，舍去两降幅之积所对应的负项，便得到上界，即各降幅的期望乘以另一因子的原值再相加。代入上式即得所述两项。
 \end{proof}
 
 \subsection{增加一个无源流的代价}
 
 取标号分别为 $(a,b)$ 与 $(c,d)$ 的两次试验 $(n,m)$ 和 $(r,s)$，赋予乘积测度 $\mathcal{T}_{ab,cd}$。记 $K_1=K_a(n,m)$，$K_2=K_c(r,s)$，定义
-\[
+\begin{equation*}
  H=\{K_a(n)\cap K_2\ne\varnothing\},\qquad
  J=\{c\in K_a(n,r)\}.
-\]
+\end{equation*}
 事件 $H$ 只用第一个流与第二次试验的整个分量判定相交，事件 $J$ 则用两个带指定源对的流判定连通。
 
 \begin{lemma}\label{fourth:cost}
@@ -98,23 +98,23 @@
 为证不等式，先揭示 $K_a(n)=A$，置 $R=D\setminus A$。限制于 $K_a(n)=A$ 的测度在外部的边缘测度为 $p_A\lambda_R^\varnothing$。若 $a,b$ 不全在 $A$ 内，则 $p_A=0$。否则，$n$ 没有占用跨界边，故 $p_A$ 等于内部所有源为 $ab$、根分量为 $A$ 的流的权重之和乘以 $Z_R/Z_D$。因此 $\sum_A p_A=G(a,b)$。
 
 对 $P,Q\in\{D,R\}$，以 $C_{P,Q}$ 表示在 $\lambda_P^{cd}\otimes\lambda_Q^\varnothing$ 下 $c$ 的联合分量完全留在 $R$ 内的质量。若 $c,d$ 不全在 $R$ 内，此事件不可能发生，质量取零。于是
-\[
- \mathcal{T}_{ab,cd}(H^{\mathrm c})=\sum_A p_A C_{D,D},
+\begin{equation*}
+ \mathcal{T}_{ab,cd}(H^{\mathrm{c}})=\sum_A p_A C_{D,D},
  \qquad
- \mathcal{T}_{ab,cd}(J^{\mathrm c})=\sum_A p_A C_{D,R}.
-\]
+ \mathcal{T}_{ab,cd}(J^{\mathrm{c}})=\sum_A p_A C_{D,R}.
+\end{equation*}
 每个求和项中的 $C_{P,Q}$ 均取相应的 $R=D\setminus A$。前一种情形要求第二次试验的分量避开 $A$。后一种情形将 $r$ 与 $n$ 的外部合并。若所得分量留在 $R$ 内，恢复 $n$ 在 $A$ 内的边不会扩大它。若分量碰到 $A$，恢复后便与 $a$ 连通。
 
 按 $c$ 所在分量的确切取值 $I$ 分类得
-\[
+\begin{equation*}
  C_{P,Q}=\sum_{\substack{I\subseteq R\\c,d\in I}}
  h_I\,\frac{Z_{P\setminus I}}{Z_P}\frac{Z_{Q\setminus I}}{Z_Q}.
-\]
+\end{equation*}
 其中 $h_I$ 为 $I$ 上两个流的乘积权重之和，要求源分别为 $cd,\varnothing$ 且根分量为 $I$。两个流的跨界边均为空，外部便分别给出两个无源配分函数。对两个比值应用 $2uv\le u^2+v^2$，得
-\[
+\begin{equation*}
  2 C_{D,R}\le C_{D,D}+C_{R,R}
  =C_{D,D}+G_R(c,d)\le C_{D,D}+G(c,d).
-\]
+\end{equation*}
 从 $2G(c,d)$ 中减去相应各项，再以 $p_A$ 加权求和，即得所需不等式。
 \end{proof}
 
@@ -136,10 +136,10 @@
 若在 $(U(n)\cup U(m))\setminus I_b$ 中 $x$ 与 $b$ 连通，就称 $b$ 可切换。置换后三个流及相应标号便得到另外两个选择的定义。对具有上述源的每个构形，至少有两个选择可切换。事实上，设不受停止规则限制的 $L_k$ 首次遇到 $K_x(m),K_x(r),K_x(s)$ 的层数分别为 $\tau_b,\tau_c,\tau_d$。三个分量均含 $x$，故层数均有限。选择 $b$ 时，因 $T_b$ 包含后两个分量，搜索至迟在 $\min(\tau_c,\tau_d)$ 层停止。除非 $\tau_b$ 严格小于另外两个层数，否则所有发起检查的层都与 $K_x(m)$ 不交。于是从 $x$ 到 $b$ 的一条 $m$ 路径上的边均未被检查，因为每条边的两端均属 $K_x(m)$。三个层数中至多一个严格最小。这个论证允许层数相同、标号重合和零长路径。
 
 下面证明选择 $b$ 时可切换的质量至多为 $h_x(a,b,c,d)$。固定 $r,s$，取观测量
-\[
+\begin{equation*}
  L=\one_{\{K_a(n)\cap T_b\ne\varnothing\}}
    \one_{\{x\in K_a(n,m)\}} .
-\]
+\end{equation*}
 在输入的源条件下，$n$ 连接 $a$ 和 $x$，故 $L=1$。第一个示性函数由搜索确定，第二个由占用边的并集确定。由引理~\ref{fourth:switch}，在可切换事件上于 $I_b$ 外切换 $xb$，使源从 $ax,xb$ 变为 $ab,\varnothing$，同时保留 $L$。切换后去掉可切换的限制，所得上界为 $[L]_{ab,\varnothing}$。最后对源为 $xc,xd$ 的 $r,s$ 积分。固定 $n,m$ 后，$L$ 对 $r,s$ 的依赖仅通过 $U(r)\cup U(s)$，故可逆用 \eqref{fourth:one}。于是源变为 $cd,\varnothing$，并增加访问条件 $x\in K_c(r,s)$，此时 $T_b=K_c(r,s)$。所得积分正是 $h_x(a,b,c,d)$。在原四流乘积测度下将三个估计相加即得结论。
 \end{proof}
 
@@ -147,26 +147,26 @@
 
 \begin{proof}[定理~\ref{fourth:finite} 的证明]
 对有序标号求和，赋予两次试验及其标号如下有限非负测度
-\[
+\begin{equation*}
  \mathcal{M}=\sum_{a,b,c,d\in S}f_af_bf_cf_d\,
  \delta_{(a,b,c,d)}\otimes\mathcal{T}_{ab,cd}.
-\]
+\end{equation*}
 引理~\ref{fourth:cost} 中的三个配对乘积各自求和均得 $V^2$，四自旋项求和得 $\E_D Y^4$，故 $\mathcal{M}(H)\le\Delta$。引理~\ref{fourth:partners} 右边三项经标号置换后具有相同的和。因此
-\[
+\begin{equation*}
  2F_x^4\le 3\mathcal{M}(H\cap V_x).
-\]
+\end{equation*}
 两次试验对共同访问 $x,y$ 贡献相同的两点访问质量。由乘积结构和引理~\ref{fourth:two}，
-\[
+\begin{equation*}
  \mathcal{M}(V_x\cap V_y)
  =\left(\sum_{a,b\in S} f_af_b[x,y\in K_a]_{ab,\varnothing}\right)^2
  \le \bigl(2F_x F_y G(x,y)\bigr)^2 .
-\]
+\end{equation*}
 当 $F_x>0$ 时取 $w_x=F_x^{-2}$，其余情形取 $w_x=0$。令 $N=\sum_{x\in S}w_x\one_{V_x}$。由 $w_xF_x^4=F_x^2$ 和 $w_xF_x^2\le1$，上述两个估计给出
-\[
+\begin{equation*}
  \frac{2}{3}\sum_{x\in S}F_x^2\le\int\one_H N\,\dd\mathcal{M},
  \qquad
  \int N^2\,\dd\mathcal{M}\le 4B_S .
-\]
+\end{equation*}
 由 Cauchy--Schwarz 不等式，第一个积分的平方至多为 $\mathcal{M}(H)\int N^2\,\dd\mathcal{M}\le4\Delta B_S$，由此得到因子 $9$。再对 $V=\sum_{a\in S} f_aF_a$ 应用一次 Cauchy--Schwarz 不等式，即得 \eqref{fourth:bound} 的第二个不等式。两步均无须假设 $V>0$。
 \end{proof}
 

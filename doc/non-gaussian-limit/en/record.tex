@@ -1,0 +1,111 @@
+\section{One sequence for both estimates}\label{sec:record}
+
+A large value of $\chi(N)$ is useful only in comparison with other radii. We need inner boxes to account for a small fraction of the susceptibility, and larger boxes to satisfy a quadratic upper bound in the units of $Q_N$. A fourth-moment estimate imposes a further requirement on the inner boxes. We arrange all three before applying compactness.
+
+\subsection{Compatible records}
+
+Call an integer $N\ge2$ balanced if
+\begin{equation}\label{eq:balance}
+ \frac{\chi(r)}{\chi(N)}\le\sqrt{r/N}\quad(1\le r\le N),\qquad
+ \frac{\chi(r)}{r^2}\le 2\,\frac{\chi(N)}{N^2}\quad(r\ge N).
+\end{equation}
+
+\begin{lemma}\label{record:select}
+Suppose $\chi(r)>0$ and $\chi(r)\le Cr^2$ for $r\ge1$. If $1\le \lambda\le4$ and $F_{\lambda}(r)=\chi(r)^2/r^\lambda$ is unbounded, there are arbitrarily large balanced $N$ satisfying
+\begin{equation}\label{record:past}
+ F_{\lambda}(r)\le F_{\lambda}(N)\quad(1\le r\le N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a threshold $b\ge1$. Take $M$ to be the first positive integer where $F_{\lambda}$ exceeds its maximum through $b$. Write $g(r)=\chi(r)/r^2$ and choose $s\ge M$ with $2g(s)>\sup_{r\ge M}g(r)$. This supremum is finite and positive. Maximize $F_{\lambda}$ over $1,\ldots,s$ and call a maximizer $N$. Then $b<M\le N\le s$ and \eqref{record:past} holds. The identity
+\begin{equation*}
+ g(s)^2=F_{\lambda}(s)s^{\lambda-4}\le F_{\lambda}(N)N^{\lambda-4}=g(N)^2
+\end{equation*}
+gives the second inequality in \eqref{eq:balance}. For the first use $\chi(r)/\chi(N)\le(r/N)^{\lambda/2}$.
+\end{proof}
+
+The bound $\chi(r)\ge r/6$ from Theorem~\ref{base:bounds} makes $\lambda=1$ admissible. This already gives a strictly increasing sequence satisfying \eqref{eq:balance} and suffices for the nonzero field. For the rest of the proof we may take $\lambda=3+\delta$ by Theorem~\ref{energy:growth}. In either case every subsequence retains these inequalities at every selected radius. We do not require the assertion that an arbitrary sequence of radii contains such records.
+
+\begin{lemma}\label{record:bubble}
+At a record \eqref{record:past} for $\lambda=3+\delta$, $\delta>0$, we have
+\begin{equation}\label{record:budget}
+ B(N)\le C_\delta\,\frac{\chi(N)^2}{N^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $A=F_{3+\delta}(N)$. If $2\le r\le N$, then Lemma~\ref{base:box}, with constant $K_0$, bounds one factor of $G$ off $Q_{\lfloor r/2\rfloor}$ inside $Q_r$ by $8K_0\chi(r)/r^3$. Sum the other factor to obtain
+\begin{equation*}
+ B(r)-B(\lfloor r/2\rfloor)
+ \le 8K_0\chi(r)^2/r^3\le 8K_0 A r^\delta .
+\end{equation*}
+At radius one, $B(1)\le\chi(1)^2\le A$. Sum over successive integer halvings starting at $N$. The sum is at most $(8K_0+1)AN^\delta/(1-2^{-\delta})$, which proves \eqref{record:budget}.
+\end{proof}
+
+This is where strict improvement over the power $3$ matters. At $\delta=0$ the same calculation would charge a constant for each halving, with a possible logarithmic loss in the normalized fourth cumulant.
+
+\subsection{The size of the reference unit}
+
+\begin{lemma}\label{record:scale}
+For all positive integers $N$,
+\begin{equation}\label{record:variance}
+ s_{1/N}(\psi)^2\asymp N^{-3}\chi(N).
+\end{equation}
+Moreover $N^{-3}\chi(LN)\le K_L s_{1/N}(\psi)^2$ for each fixed positive integer $L$.
+\end{lemma}
+\begin{proof}
+Put $a=1/N$. The contributing sites lie in $Q_{\lfloor N/2\rfloor}$, so every displacement lies in $Q_N$. Summing over displacements and then base points gives
+\begin{equation*}
+ s_a(\psi)^2\le a^6 |Q_{\lfloor N/2\rfloor}|\chi(N)
+              \le 27 N^{-3}\chi(N).
+\end{equation*}
+For the other direction let $Z=\sum_{x\in Q_{(L+1)N}}\sigma_x$. By positivity, keeping $x\in Q_N$ and $y=x+z$ with $z\in Q_{LN}$ gives $\E_\nu Z^2\ge |Q_N|\chi(LN)$. Partition $Q_{(L+1)N}$ into at most $C_L$ pieces each lying in a lattice translate of $Q_{\lfloor N/4\rfloor}$. This takes a bounded number since the latter side length is comparable to $N$ even for $N<4$. On such a piece the indicator is dominated by a translated sample of $\psi$. Positivity and stationarity bound the $L^2$ norm of its spin sum by $a^{-3}s_a(\psi)$. The triangle inequality gives $|Q_N|\chi(LN)\le C_L^2 a^{-6}s_a(\psi)^2$, as required.
+\end{proof}
+
+Thus the coefficient of a single spin is comparable to that in the susceptibility units of \cite{MSfield},
+\begin{equation*}
+ b_N=\frac{N^{-3}}{s_{1/N}(\psi)}\asymp (N^3\chi(N))^{-1/2}.
+\end{equation*}
+ Comparability alone would not identify limits in these two units. From now on the denominator is the actual standard deviation at $\psi$.
+
+\subsection{A reflected pair and a fourth-moment deficit}
+
+\begin{lemma}\label{record:pair}
+One fixed nonnegative $h\in C_c^\infty(\R^3)$ supported in $x_0>0$ satisfies
+\begin{equation*}
+ \E_\nu[X_{1/N}(\theta h)X_{1/N}(h)]\ge c>0
+\end{equation*}
+at all balanced $N\ge16$.
+\end{lemma}
+\begin{proof}
+We have $\chi(\lfloor N/2\rfloor)\le 2^{-1/2}\chi(N)\le3\chi(N)/4$. The outer shell is covered by six equal-mass slabs by cubic symmetry. Overlaps are harmless since $G\ge0$. In particular,
+\begin{equation*}
+ D_N=\{z\in Q_N:z_0>N/2\},\qquad
+ \sum_{z\in D_N}G(z)\ge \chi(N)/24 .
+\end{equation*}
+Choose $0\le h\le1$ equal to one on $\{\norm{x}_\infty\le2,\ x_0\ge1/16\}$ and supported in $\{\norm{x}_\infty\le3,\ x_0\ge1/32\}$. Let $k=\lfloor N/8\rfloor$. For every $x\in[-2k,-k]^3\cap\Z^3$ and $z\in D_N$, both $\theta x/N$ and $(x+z)/N$ lie on the plateau of $h$ (Figure~\ref{fig:slab}). Indeed $k\ge N/16$ and $2k\le N/4$. Keeping just these $(k+1)^3\ge(N/8)^3$ base points for each displacement gives the lower bound $b_N^2(N/8)^3\chi(N)/24$, uniformly positive by \eqref{record:variance}.
+\end{proof}
+
+\begin{figure}[tbp]
+ \centering
+ \input{figure/slab}
+ \caption{On the left, a section of the positive-time slab $D_N/N$ at $z_2=0$. The dashed box has half the radius. On the right, the time intervals containing the base point, its reflection and the displaced endpoint. Both positive intervals lie on the plateau for all allowed transverse coordinates.}
+ \label{fig:slab}
+\end{figure}
+
+\begin{lemma}\label{record:deficit}
+For the records with $\lambda=3+\delta$ there is $d>0$ independent of $N$ such that
+\begin{equation*}
+  \E_\nu X_{1/N}(\psi)^2=1,\qquad
+  \E_\nu X_{1/N}(\psi)^4\le3-d .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+In \eqref{eq:fourth} take $S=Q_{\lfloor N/2\rfloor}$ and $f_x=b_N\psi(x/N)$. Then $Y=X_{1/N}(\psi)$ and $V=1$ exactly. With $K=K_1$ from Lemma~\ref{record:scale},
+\begin{equation*}
+ \chi(N)\sum_{x\in S} f_x^2\le27K,\qquad
+ \sum_{x,y\in S}G(y-x)^2\le27N^3 B(N)\le27 C_\delta\chi(N)^2.
+\end{equation*}
+The first estimate uses $|S|\le27N^3$, the second that $y\mapsto y-x$ injects $S$ into $Q_N$ for each $x\in S$. Before using the record bound, substitution yields $3-\E_\nu Y^4\gtrsim\chi(N)^2/(N^3 B(N))$ at every radius. At a record the powers of $\chi(N)$ cancel. Thus $d=[9\cdot27 C_\delta(27K)^2]^{-1}$ works.
+\end{proof}
+
+We retain \eqref{record:budget} itself through the next extraction. It will give a single constant for the entire family of small windows in Lemma~\ref{strict:window}.

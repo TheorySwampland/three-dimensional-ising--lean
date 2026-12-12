@@ -1,0 +1,59 @@
+\section{每个非零非负测试函数上的严格负性}\label{sec:strict}
+
+为了对小窗给出定量界，我们保留定理~\ref{main:field} 的陈述中没有写出的一项估计。在它的证明中，取满足 \eqref{record:past} 且 $\lambda=3+\delta$ 的半径，并保留引理~\ref{field:limit} 中的子列抽取映射。这样，所得的每个 $N_j$ 都满足 \eqref{record:budget}，其中的常数仍为原来的 $C_\delta$。在本节余下的论证中固定这条半径列和 $\mu$。保留这一估计后，就能在同一场单位下实施手稿~\cite{MSfourth} 中的小窗论证。
+
+记 $\mathcal{D}_\Phi=-\kappa_\Phi$，格点场的相应量记为 $\mathcal{D}_{X_a}$。两者都是实测试函数上的对称四线性型。我们先比较不同测试函数上的亏损。
+
+\begin{lemma}[非负包络]\label{strict:envelope}
+设 $f_i,g_i\in\Sc$ 且逐点有 $|g_i|\le f_i$，则
+\begin{equation}\label{strict:comparison}
+ |\mathcal{D}_\Phi(g_1,g_2,g_3,g_4)|
+ \le \mathcal{D}_\Phi(f_1,f_2,f_3,f_4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+对每个有序格点四元组 $z=(z_1,\ldots,z_4)$，置
+\begin{equation*}
+ d(z)=\sum_{\{ij,kl\}} G(z_i-z_j)G(z_k-z_l)
+     -\E_\nu[\sigma_{z_1}\sigma_{z_2}\sigma_{z_3}\sigma_{z_4}] .
+\end{equation*}
+由引理~\ref{base:wick} 的四点情形，得到 Lebowitz 不等式~\cite{Lebowitz} 给出的符号 $d(z)\ge0$，不同标号的格点重合时也成立。固定 $a=1/N$，有
+\begin{equation}\label{strict:expansion}
+ \mathcal{D}_{X_a}(g_1,g_2,g_3,g_4)
+ = b_N^4\sum_{z\in(\Z^3)^4} d(z)\prod_{i=1}^4 g_i(az_i).
+\end{equation}
+事实上，三个二阶矩乘积和一个四阶矩均可展开为绝对收敛的级数。每个级数的绝对值之和至多为 $b_N^4\prod_i\sum_x|g_i(ax)|$，对 Schwartz 函数该量有限。因此可将四个和式的指标重新排列到同一集合上，并保留所有重合项。逐项取绝对值即得格点上的比较。再由二阶和四阶混合矩的收敛得到 \eqref{strict:comparison}。这里无须要求 $|g_i|$ 本身光滑。
+\end{proof}
+
+\begin{lemma}[小窗]\label{strict:window}
+设 $u$ 为非零光滑紧支撑函数，$0\le u\le1$，且支撑按最大范数计的直径至多为一。存在与此窗的位置、大小及具体形状无关的常数 $M>0$，使得
+\begin{equation}\label{strict:small}
+ 0<V(u)^4\le M\,\mathcal{D}_\Phi(u^{\otimes4}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+取 $N=N_j$、$a=1/N$，令 $S=\{x:u(ax)\ne0\}$。这个集合有限。即使 $S$ 远离原点，对任意 $x,y\in S$ 仍有 $y-x\in Q_N$。若 $S$ 非空，减去其中任意固定一点就把 $S$ 单射到 $Q_N$ 内，故无论 $S$ 是否为空都有 $|S|\le27N^3$。在 \eqref{eq:fourth} 中给格点 $x$ 赋予权重 $b_Nu(ax)$。无须把窗的中心选在网格上，引理~\ref{record:deficit} 的论证仍然适用。取引理~\ref{record:scale} 的常数 $K=K_1$，有
+\begin{equation*}
+ \sum_{x\in S} b_N^2u(ax)^2\le\frac{27K}{\chi(N)},\qquad
+ \sum_{x,y\in S}G(y-x)^2\le27 C_\delta\chi(N)^2.
+\end{equation*}
+由引理~\ref{detection:units} 知 $V(u)>0$。于是当 $j$ 充分大时，$V_j(u)=\E_\nu X_{a_j}(u)^2>0$，故 \eqref{eq:fourth} 迫使 $\mathcal{D}_{X_{a_j}}(u^{\otimes4})>0$。因此可将其系数增大到 $M=9\cdot27 C_\delta(27K)^2$。在 $V_j(u)^4\le M\mathcal{D}_{X_{a_j}}(u^{\otimes4})$ 中令 $j\to\infty$，即得 \eqref{strict:small}。左端无须有关于 $u$ 的一致正下界。
+\end{proof}
+
+\begin{proof}[定理~\ref{main:strict} 的证明]
+设 $f\ge0$ 是非零实 Schwartz 函数。在某个小球上，$f$ 大于一个正常数。在该球中取非零光滑隆起函数 $u$ 满足 $0\le u\le f$ 及引理~\ref{strict:window} 的条件。由引理~\ref{strict:envelope} 得
+\begin{equation*}
+  \mathcal{D}_\Phi(f^{\otimes4})\ge
+  |\mathcal{D}_\Phi(u^{\otimes4})|\ge V(u)^4/M>0 .
+\end{equation*}
+依赖于 $f$ 选取的只有 $u$。特别地，由矩收敛，对每个这样的 $f$ 都存在 $d_f>0$，使得当 $j$ 充分大时有 $\mathcal{D}_{X_{a_j}}(f^{\otimes4})>d_f$。这里起始指标也可依赖于 $f$。
+
+对于分离支撑的结论，取引理~\ref{detection:separate} 的测试函数 $g_i$。先为它们的紧支撑选取两两不交的开邻域，再在各个邻域内取非负光滑紧支撑函数 $f_i$ 控制 $|g_i|$。只要将一个在相应支撑上等于一的非负截断函数乘以 $\sup|g_i|$ 即可。由 \eqref{strict:comparison} 得
+\begin{equation*}
+ -\kappa_\Phi(f_1,f_2,f_3,f_4)
+ \ge|\kappa_\Phi(g_1,g_2,g_3,g_4)|>0 .
+\end{equation*}
+这是四个分离测试函数的存在性结论。\eqref{eq:strict} 中的全称量词针对同一个测试函数的四次插入。
+
+最后，改用探针 $p$ 的单位时，引理~\ref{detection:units} 给出趋于 $c=c_p>0$ 的因子 $c_j$。尾列上的每个 $n$ 阶混合矩都乘以 $c_j^n$，因而仍然收敛，其极限为乘积测试函数上的 $c^n S_n$。为在整个网格参数域上给出正的场乘子，当 $a>0$ 且 $s_a(p)>0$ 时取 $z_p(a)=1/s_a(p)$，否则取 $1$。只须在该 $p$ 对应的尾列上与归一化场一致。新场仍然中心化，在 $p$ 上的方差为一，两类四阶累积量都乘以 $c^4$。把 OS 二次型中的 $F_n$ 换成 $c^nF_n$ 即得反射正性。阶数为 $n,m$ 的聚类差乘以 $c^{n+m}$，反射范数平方乘以 $c^2$，对称性和实性条件均保持。由 $c^n\le e^c n!$，式 \eqref{eq:osgrowth} 中只须把 $A,\gamma$ 换成 $e^c A,\gamma+1$，$s$ 不变。这样就在原来的子列上得到了全部结论。
+\end{proof}

@@ -1,10 +1,10 @@
 \section{极限场与矩测度}\label{sec:field}
 
 取第~\ref{sec:record}~节选出的一列半径 $N\to\infty$，令 $a=1/N$。由 \eqref{record:variance} 得
-\[
+\begin{equation*}
  b_N=\frac{a^3}{s_a(\psi)},
  \qquad b_N^2\asymp\frac{a^3}{\chi(N)}.
-\]
+\end{equation*}
 我们先构造场律及其联合矩。\eqref{eq:balance} 中的两条不等式各有用途。较小半径上的估计排除了碰撞对角线上的质量，较大半径上的估计则给出两组插入点相距很远时的衰减。方差、正则性与聚类的论证借鉴了文献~\cite{MSfield}。
 
 \subsection{格点场的一致估计}
@@ -12,10 +12,10 @@
 记 $\langle x\rangle=(1+|x|^2)^{1/2}$，其中 $|\cdot|$ 为欧氏范数，令 $p(f)=\sup_x\langle x\rangle^4|f(x)|$。固定网格和自旋构形后，\eqref{eq:normalization} 中的级数绝对收敛，定义了一个实缓增分布。事实上，$\sum_{z\in\Z^3}\langle az\rangle^{-4}<\infty$，故在 Schwartz 空间的每个有界集上，尾和估计对所有自旋构形一致成立。在自旋空间的乘积拓扑下，有限部分和连续，因而级数之和是取值于强对偶空间的连续映射。由此得到强对偶空间上的 Borel 概率律。
 
 对每个 $k\in\Z^3$，以 $T_k$ 表示满足 $az\in k+[0,1)^3$ 的格点 $z$ 的集合。每块恰有 $N^3$ 个格点，块内两点之差落在 $Q_N$ 中。若在 $T_k$ 上有 $|u_z|\le M_k$，由 $G$ 非负可得
-\[
+\begin{equation*}
  \E_{\nu}\left|b_N\sum_{z\in T_k}u_z\sigma_z\right|^2
  \le b_N^2 M_k^2 N^3\chi(N)\lesssim M_k^2.
-\]
+\end{equation*}
 将各块的 $L^2$ 范数相加。由 $\sup_{z\in T_k}\langle az\rangle^{-4}\lesssim\langle k\rangle^{-4}$，存在统一的 $D>0$ 使得
 \begin{equation}\label{field:weight}
  \left\|b_N\sum_z u_z\sigma_z\right\|_{L^2(\nu)}
@@ -40,21 +40,21 @@
 \end{lemma}
 
 \begin{proof}
-为明确极限所在空间的拓扑，我们给出紧性论证。将实 Hermite 函数的张量积按总次数从小到大排列，记为 $h_j$，编号从 $j=0$ 开始。以 $\ell_j(f)$ 记相应的 $L^2$ 展开系数。这里用到 Schwartz 展开~\cite{Hermite} 的两个性质。存在整数 $d$ 使 $p(h_j)\lesssim (1+j)^d$。对每个整数 $b\ge 0$，存在连续的 Schwartz 半范数 $p_b$ 使得
-\[
+关于场的紧性的一般方法，见文献~\cite[引理~2.2]{Sokal}。为明确极限所在空间的拓扑，这里给出具体论证。将实 Hermite 函数的张量积按总次数从小到大排列，记为 $h_j$，编号从 $j=0$ 开始。以 $\ell_j(f)$ 记相应的 $L^2$ 展开系数。这里用到 Schwartz 展开~\cite{Hermite} 的两个性质。存在整数 $d$ 使 $p(h_j)\lesssim (1+j)^d$。对每个整数 $b\ge 0$，存在连续的 Schwartz 半范数 $p_b$ 使得
+\begin{equation*}
  |\ell_j(f)|\le (1+j)^{-b}p_b(f),\qquad
  f=\sum_{j\ge 0}\ell_j(f)h_j\quad\text{在 }\Sc\text{ 中收敛}.
-\]
+\end{equation*}
 事实上，对 Hermite 函数乘以一个坐标或求一次偏导，结果都是升、降一次的两项之和，系数至多为总次数加一的平方根量级。作有限次这样的运算再用 Sobolev 嵌入，就得到每个 Schwartz 半范数的多项式上界。谐振子 $-\Delta+|x|^2$ 在总次数 $m$ 上的特征值为 $2m+3$，且 $1+j\lesssim(1+m)^3$。把谐振子的幂移到 $f$ 上即得展开系数的估计。于是级数在每个半范数下收敛，且其 $L^2$ 和为 $f$。
 
 令 $\lambda_j=(1+j)^{d+2}$，定义
-\[
+\begin{equation*}
  R(u)=\sum_{j\ge 0}\frac{|u(h_j)|}{\lambda_j}.
-\]
+\end{equation*}
 这是 Borel 可测函数，且由 \eqref{field:weight} 有 $\sup_a\E_{\nu}R(X_a)<\infty$。当 $0<R(u)<\infty$ 时，用 $(R(u),v)$ 表示 $u$，其中 $v_j=u(h_j)/(R(u)\lambda_j)$。其余情形取 $(0,0)$。由此得到取值于波兰空间 $[0,\infty)\times[-1,1]^{\N}$ 的可测映射。由这些坐标恢复分布的映射为
-\[
+\begin{equation*}
  (r,v)\longmapsto \left(f\longmapsto r\sum_j \lambda_j v_j\ell_j(f)\right).
-\]
+\end{equation*}
 取 $b=d+4$ 的系数估计可知，当 $r$ 有界时，级数在测试函数的每个有界集上对立方体中的全部 $v$ 一致收敛。强对偶拓扑正是在测试函数的有界集上一致收敛的拓扑，因此该映射连续。只要 $R(u)<\infty$，由展开式便可恢复 $u$，其中也包括 $R(u)=0$ 的情形。限制第一坐标的上界即可得到紧集，故由 Markov 不等式，坐标的概率律族是紧的。在此波兰空间上用 Prokhorov 定理抽取弱收敛子列，再经上述连续映射推到强对偶空间。
 
 在每个固定测试函数上取值是连续的。当 $n\ge 1$ 时，由 Hölder 不等式和 \eqref{field:even}，\eqref{field:moments} 中乘积的二阶矩有一致上界。经截断可知极限也满足同一上界。因此将乘积截断到 $[-L,L]$，两边期望的误差均为 $O(L^{-1})$。截断后可用弱收敛，故无需再取子列即得 \eqref{field:moments}。空乘积为一。自旋翻转使所有奇数阶矩为零，取相应的两对测试函数即得关于二阶矩的两个结论。
@@ -63,20 +63,20 @@
 \subsection{联合测试函数与跨阶增长界}
 
 下文均沿引理~\ref{field:limit} 的子列取极限。对 $n\ge 1$，在 $(\R^3)^n$ 上定义格点测度
-\[
+\begin{equation*}
  S_{n,a}=b_N^n\sum_{z\in(\Z^3)^n}
  \left(\E_{\nu}\prod_{i=1}^n\sigma_{z_i}\right)\delta_{az}.
-\]
+\end{equation*}
 由第一 Griffiths 不等式，这是正测度，奇数阶时为零。在空构形上令 $S_{0,a}(F)=F(\varnothing)$。仿照 \eqref{field:even} 展开以 $u_z=\langle az\rangle^{-4}$ 为系数的自旋和的矩，得到
-\[
+\begin{equation*}
  \int \prod_{i=1}^n\langle x_i\rangle^{-4}\,\dd S_{n,a}(x)
  \le D^n\sqrt{n!}.
-\]
+\end{equation*}
 这里用了 $((2k-1)!!)^2\le (2k)!$。对复值联合 Schwartz 测试函数，回顾 \eqref{eq:osgrowth} 所用的半范数
-\[
+\begin{equation*}
  |F|_l=\max_{|\alpha|\le l}\sup_x
  \left(1+\sum_i |x_i|^2\right)^{l/2}|\partial^\alpha F(x)|.
-\]
+\end{equation*}
 每个 $\langle x_i\rangle$ 均不超过一阶联合权重，故只用零阶导数就有
 \begin{equation}\label{field:growth}
  |S_{n,a}(F)|\le D^n\sqrt{n!}\,|F|_{4n}
@@ -101,9 +101,9 @@ Wick 不等式对测度也成立，并且包括对角线。对偶数 $n$，有
 
 \begin{lemma}\label{field:mirror}
 设 $\theta$ 是关于坐标平面、平面 $x_i=\pm x_j$ 或这些平面的任一平移的反射。任选一侧开半空间 $H$。设 $P$ 是以场在实测试函数上的取值为变量的复系数多项式，且各测试函数均支撑在 $H$ 中。记 $\theta P$ 为将各测试函数 $f$ 换为 $f\circ\theta$ 而保持系数不变所得的多项式。则
-\[
+\begin{equation*}
  \E_\mu\big[\overline{(\theta P)(\Phi)}\,P(\Phi)\big]\ge 0.
-\]
+\end{equation*}
 平移多项式中的测试函数得到一个取值于 $L^2(\mu)$ 的连续映射。
 \end{lemma}
 
@@ -112,18 +112,18 @@ Wick 不等式对测度也成立，并且包括对角线。对偶数 $n$，有
 \end{proof}
 
 OS 反射型还需要一般的联合测试函数。设 $(F_n)$ 只有有限个非零项，每个正阶分量在 $0<(x_1)_0<\cdots<(x_n)_0$ 之外的各阶导数均为零，包括零阶。取时间反射，令
-\[
+\begin{equation*}
  H_{nm}(x,y)=\overline{F_n(\theta x)}F_m(y),
-\]
+\end{equation*}
 其中反射作用于第一组的所有标号。这些联合 Schwartz 测试函数在碰撞处平坦。事实上，组内碰撞破坏严格时间排序，组间碰撞则使反射后至少一组不满足正时间条件。由 Leibniz 公式，各阶导数在碰撞处都为零，即使支撑接触区域边界也成立。固定网格，令
-\[
+\begin{equation*}
  U_a(\sigma)=\sum_n b_N^n\sum_{z\in(\Z^3)^n}F_n(az)\prod_i\sigma_{z_i}.
-\]
+\end{equation*}
 各和对自旋构形绝对且一致收敛，只有正时间格点有贡献。由格点反射正性和乘积展开得
-\[
+\begin{equation*}
  \sum_{n,m} S_{n+m,a}(H_{nm})
  =\E_{\nu}\big[\overline{U_a(\sigma\circ\theta)}\,U_a(\sigma)\big]\ge 0 .
-\]
+\end{equation*}
 取联合测试函数上的极限，可知包括常数项在内的 OS 和为非负实数。
 
 \subsection{短距与长距估计}
@@ -140,11 +140,11 @@ OS 反射型还需要一般的联合测试函数。设 $(F_n)$ 只有有限个�
 
 \begin{proof}
 固定格点 $z$，令 $m=\lceil N\rho\rceil$。在 $S_{2,a}$ 的第 $z$ 行中，距离不超过 $\rho$ 的部分所占的质量满足
-\[
+\begin{equation*}
  b_N^2\sum_{|a(y-z)|\le\rho}G(y-z)
  \le b_N^2\chi(m)\lesssim a^3\sqrt{m/N}
  \lesssim a^3\sqrt{\rho+a}.
-\]
+\end{equation*}
 这里 $1\le m\le N$，因而可用 \eqref{eq:balance} 中对较小半径的估计。若 $az$ 也在给定的物理盒内，则整行在盒内的质量为 $O(a^3)$。只需取一个不小于 $N$ 且与 $N$ 同阶的整数半径，使相应格点盒覆盖全部位移，再用较大半径的估计即可。
 
 在 \eqref{field:pairing} 的格点版本中固定一个配对。与指定碰撞无关的各对在盒内的总质量有界。若靠近的两个标号互相配对，则对 $O(a^{-3})$ 个起点加总上述短距估计。否则，先对它们各自的配对伙伴用整行估计求和。这两个靠近的标号至多有 $O(a^{-3}(1+\rho/a)^3)$ 种格点选择，故这两对的贡献为 $O((\rho+a)^3)$。再对标号选择和配对求和即得第一条结论。对相对紧的开集 $U$ 有 $S_n(U)\le\liminf_a S_{n,a}(U)$。取对角线上紧集的开 $\rho$ 邻域，再令 $\rho$ 递减至零即得零质量结论。
@@ -171,23 +171,23 @@ OS 反射型还需要一般的联合测试函数。设 $(F_n)$ 只有有限个�
 该估计对平移方向一致。若有一组为空，结论直接成立。
 
 先考虑实紧支撑单点测试函数 $f_i,g_j$ 的张量积。在网格 $a$ 上把场的各个取值先截断到 $[-L,L]$，其中 $L\ge 1$，再分别取两组乘积 $U,V$。对实柱函数 $U$，以 $2u_z$ 控制翻转 $z$ 处自旋所引起的振幅，对 $V$ 则用 $2v_y'$。由正关联性得
-\[
+\begin{equation*}
  |\Cov_\nu(U,V)|\le \sum_{z,y}u_z v_y' G(y-z).
-\]
+\end{equation*}
 事实上，$\sum_z u_z\sigma_z\pm U$ 和 $\sum_y v_y'\sigma_y\pm V$ 都单调递增。将同号时的两条协方差不等式相加，再将异号时的两条相加即可。截断映射是 $1$-Lipschitz 的，故将乘积之差逐项拆开后可取
-\[
+\begin{equation*}
  u_z=b_N L^{n-1}\sum_i|f_i(az)|,\qquad
  v_y'=b_N L^{m-1}\sum_j|g_j(ay-v)|.
-\]
+\end{equation*}
 当 $|v|$ 充分大时，每个有贡献的点对在物理尺度下的立方体范数距离至少是 $|v|$ 的某个固定正倍数。两组支撑内的格点数均为 $O(a^{-3})$，与位置无关。因此由 \eqref{field:decay} 可将协方差的绝对值控制在 $C_{f,g}L^{n+m-2}/|v|$ 以内。固定 $v,L$ 后，由截断乘积的有界连续性可将此界传给极限场律。
 
 在 $\mu$ 下去掉截断的误差为 $O_{f,g}(L^{-1})$，对 $v$ 一致。事实上，对任意一组因子，乘积误差的绝对值至多为各因子绝对值之积乘以各因子绝对值之和再除以 $L$。利用 Hölder 不等式与各因子偶数阶矩的平移不变性可知其期望至多为常数乘以 $L^{-1}$。对每组单独应用此估计时，乘积绝对值的期望也保持有界。先令 $|v|$ 趋于无穷，再令 $L$ 趋于无穷，就在张量积上证明了 \eqref{field:cluster}。
 
 最后用这类张量积的有限复线性组合一致逼近每个联合测试函数，并使支撑保持在固定的稍大盒内。为此，可在较大的盒上作多项式逼近，再乘以各单点变量的光滑截断函数，使其在原盒上等于一。取非负光滑紧支撑函数 $h,k$，分别在上述较大的单点盒上等于一，由正性可知相应两个盒的联合质量不超过
-\[
+\begin{equation*}
  S_{n+m}(h^{\otimes n}\otimes(\tau_v k)^{\otimes m})
  \le \big(\E_\mu\Phi(h)^{2n}\,\E_\mu\Phi(k)^{2m}\big)^{1/2}.
-\]
+\end{equation*}
 由平移不变性，右端与 $v$ 无关。各组单独的质量同样有界，故两项逼近误差都能一致控制。这就证明了 \eqref{field:cluster}。
 
 若 $F,G'$ 在碰撞处平坦，则当 $|v|$ 充分大时，平移后的张量积也在碰撞处平坦。组内碰撞可用原有的平坦性，组间碰撞则发生在支撑之外。特别地，\eqref{field:cluster} 给出文献~\cite{OSI,Comparator} 中紧支撑测试函数的空间聚类条件。至此，将矩分布限制到平坦测试函数子空间后，所述标量 OS 条件只剩欧氏不变性中的旋转部分有待证明。第~\ref{sec:cone}~节与第~\ref{sec:angle}~节将在完整分布上证明这一点。证明旋转不变性后，便验证了 OS 重构的假设。论证本身无需重构闵可夫斯基时空上的场。

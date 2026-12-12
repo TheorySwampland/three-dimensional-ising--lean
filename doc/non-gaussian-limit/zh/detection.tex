@@ -1,0 +1,56 @@
+\section{碰撞对角线之外的连通四点函数}\label{sec:detection}
+
+现在把构造的两部分合在一起。我们先从反复使用同一个测试函数过渡到支撑两两分离的四个测试函数，再说明即使归一化探针的支撑远离 $\psi$ 的支撑，仍然可以沿用原来的子列。
+
+\subsection{分离支撑}
+
+\begin{lemma}\label{detection:separate}
+若引理~\ref{field:limit} 中的极限满足 $\kappa_\Phi(\psi^{\otimes4})\ne0$，则存在四个支撑两两不交的实光滑紧支撑测试函数，使得联合四阶累积量非零。
+\end{lemma}
+\begin{proof}
+反设 Wick 等式对每一组这样的测试函数都成立。固定四个两两不同的点 $x_i$，在各点取定理~\ref{cone:analytic} 中同一非负径向磨光函数的平移 $\eta_\epsilon(\cdot-x_i)$。当 $2\epsilon<\min_{i\ne j}|x_i-x_j|$ 时，支撑两两不交。令 $\epsilon$ 趋于零，分别对二阶和四阶用定理~\ref{cone:analytic}，得到对角线之外的等式
+\begin{equation}\label{detection:wick}
+ K_4(x_1,x_2,x_3,x_4)=
+ \sum_{\{ij,kl\}}K_2(x_i,x_j)K_2(x_k,x_l) .
+\end{equation}
+这里对三种配对求和。此步只需等式几乎处处成立。事实上，任一对变量的例外零测集拉回到联合变量后仍是 Lebesgue 零测集，这由坐标置换和 Fubini 定理可知。
+
+据引理~\ref{field:contact}，测度 $S_2$、$S_4$ 在碰撞对角线上都没有质量，因而在紧支撑测试函数上，只用对角线外的密度就能算出全部积分。特别地，$K_2(x,y)\psi(x)\psi(y)$ 可积，对两对变量分别取一份再相乘，在四个变量上也可积。将 \eqref{detection:wick} 乘以 $\prod_i\psi(x_i)$ 并积分，得到
+\begin{equation*}
+ \E_\mu\Phi(\psi)^4=3\left(\E_\mu\Phi(\psi)^2\right)^2 .
+\end{equation*}
+这与假设矛盾。整个论证无须指定密度在碰撞点的取值。
+\end{proof}
+
+为核对连通矩的约定，文献~\cite{Comparator} 对标号集的所有分拆 $\pi$ 求和，每一项是各块对应矩的乘积乘以 $(-1)^{|\pi|-1}(|\pi|-1)!$。中心化使含单元素块的项全部为零。对四个标号，余下的分拆是整个集合组成的一块以及三种配对，系数分别为 $1$ 和 $-1$。这就得到了 \eqref{eq:connected}，即使测试函数重复也成立。
+
+\subsection{换单位时保持网格列}
+
+\begin{lemma}\label{detection:units}
+取引理~\ref{field:limit} 中的 $a_j$ 与 $\mu$。对任一探针 $p$，$V(p)=\E_\mu\Phi(p)^2$ 严格为正，且
+\begin{equation}\label{detection:ratio}
+ \frac{s_{a_j}(p)}{s_{a_j}(\psi)}
+  =\big(\E_\nu X_{a_j}(p)^2\big)^{1/2}
+  \longrightarrow \sqrt{V(p)} .
+\end{equation}
+按 $p$ 定标的场律弱收敛于 $c_p\Phi$ 的律，其中 $c_p$ 由 \eqref{eq:unit} 给出。
+\end{lemma}
+\begin{proof}
+若 $V(p)=0$，由平移不变性，对每个固定的 $v$ 都有 $\Phi(\tau_v p)=0$ 几乎必然成立。取一个球使得其上有 $p>\epsilon$，其中 $\epsilon>0$。用这个球的有限多个平移覆盖 $\supp\psi$。由于 $0\le\psi\le1$，相应的平移满足 $\sum_{i=1}^m\tau_{v_i}p\ge\epsilon\psi$。由格点关联非负和矩收敛，任意非负实 Schwartz 测试函数 $f,g$ 都满足 $\E_\mu[\Phi(f)\Phi(g)]\ge0$。将此式用于 $\psi$ 和 $\sum_i\tau_{v_i}p-\epsilon\psi$。由于 $\psi$ 上方差为一，所得协方差却等于 $-\epsilon$，矛盾。这里取交的概率一事件只有有限多个。
+
+式 \eqref{detection:ratio} 由矩收敛立即得到。在 $s_{a_j}(p)>0$ 的尾列上记 $c_j=s_{a_j}(\psi)/s_{a_j}(p)$，于是 $X_{a_j}^p=c_j X_{a_j}$ 且 $c_j\to c_p$。下面直接在强对偶空间上证明弱收敛。对 $\Sc'$ 上的有界连续实函数 $F$，令
+\begin{equation*}
+ F_k(u)=\min_{|r-c_p|\le1/k} F(ru),\qquad k\ge1 .
+\end{equation*}
+由数乘的联合连续性和区间的紧性，$F_k$ 连续。固定 $k$ 后，当 $j$ 足够大时对所有 $u$ 都有 $F(c_j u)\ge F_k(u)$。因此
+\begin{equation*}
+ \liminf_{j\to\infty}\E_\nu F(X_{a_j}^p)\ge\int F_k\,\dd\mu .
+\end{equation*}
+由有界收敛定理，右边趋于 $\int F(c_p u)\,\dd\mu(u)$。对 $-F$ 应用同一论证即得反向估计。
+\end{proof}
+
+\begin{proof}[定理~\ref{main:field} 的证明]
+在引理~\ref{record:select} 中取 $\lambda=3+\delta$，选出递增的记录尺度。应用引理~\ref{field:limit}，将抽得的子列重新记为 $N_j$。引理~\ref{record:pair} 与混合矩收敛给出 \eqref{eq:pair}。第~\ref{sec:field}~节的结论和定理~\ref{angle:rotation} 给出完整的欧氏不变性与 OS 条件。文献~\cite{Comparator} 中允许使用任意正乘子 $z(a)$。当 $s_a(\psi)^{-1}$ 有定义且为正时，就取它作 $z(a)$，其他情形取 $1$。这样得到的场极限所用网格正是 $1/N_j$。若只证非零场的存在性，在开头取 $\lambda=1$ 即可独立完成上述论证。
+
+由引理~\ref{record:deficit} 和四阶矩收敛，$\E_\mu\Phi(\psi)^4\le3-d$。再由引理~\ref{detection:separate} 得到支撑分离的四个测试函数。最后应用引理~\ref{detection:units}，$\psi$ 上的四阶亏损乘以 $c_p^4>0$。若 $c_p\Phi(\psi)$ 服从实高斯分布，则其均值为零。记方差为 $v\ge0$，则矩母函数 $L(t)=e^{vt^2/2}$ 满足 $L'=vtL$，故 $L^{(n+2)}(0)=v(n+1)L^{(n)}(0)$。即使 $v=0$，四阶矩也应等于二阶矩平方的三倍。这就证明了非高斯边缘的结论。
+\end{proof}

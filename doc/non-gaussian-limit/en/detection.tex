@@ -1,0 +1,56 @@
+\section{A connected four-point function away from collisions}\label{sec:detection}
+
+We now combine the two parts of the construction. We first pass from one repeated test to four disjoint supports. We then show why the same sequence can be used with a probe whose support might be far from that of $\psi$.
+
+\subsection{Separation}
+
+\begin{lemma}\label{detection:separate}
+Suppose that the limit in Lemma~\ref{field:limit} satisfies $\kappa_\Phi(\psi^{\otimes4})\ne0$. Then there are four smooth real tests of pairwise disjoint compact supports whose joint fourth cumulant is nonzero.
+\end{lemma}
+\begin{proof}
+Suppose instead that the Wick identity holds on every such quadruple. Fix four pairwise distinct points $x_i$ and at each use the translate $\eta_\epsilon(\cdot-x_i)$ of the same nonnegative radial mollifier of Theorem~\ref{cone:analytic}. For $2\epsilon<\min_{i\ne j}|x_i-x_j|$ the supports are disjoint. Letting $\epsilon$ tend to zero and using Theorem~\ref{cone:analytic} at orders two and four gives
+\begin{equation}\label{detection:wick}
+ K_4(x_1,x_2,x_3,x_4)=
+ \sum_{\{ij,kl\}}K_2(x_i,x_j)K_2(x_k,x_l)
+\end{equation}
+off the diagonals. The sum runs over the three pairings. An almost everywhere identity would suffice here. Indeed the pullback of any exceptional null set for a pair is null for the joint Lebesgue measure, by a permutation of coordinates and Fubini's theorem.
+
+By Lemma~\ref{field:contact} the measures $S_2$ and $S_4$ have no diagonal mass. Their densities off the diagonals therefore give the full integrals on compact tests. In particular $K_2(x,y)\psi(x)\psi(y)$ is integrable, and the product of two copies on separate pairs is integrable in the four variables. Multiplying \eqref{detection:wick} by $\prod_i\psi(x_i)$ and integrating gives
+\begin{equation*}
+ \E_\mu\Phi(\psi)^4=3\left(\E_\mu\Phi(\psi)^2\right)^2.
+\end{equation*}
+This contradicts the hypothesis. The argument requires no assignment of pointwise values to a density at collisions.
+\end{proof}
+
+For completeness, the connected moment convention in \cite{Comparator} sums over partitions $\pi$ of the labels, with coefficient $(-1)^{|\pi|-1}(|\pi|-1)!$ times the product of the block moments. Centering kills every partition with a singleton block. For four labels the remaining partitions consist of the whole set and the three pairings with coefficients $1$ and $-1$, respectively. This proves \eqref{eq:connected} even with repeated tests.
+
+\subsection{Changing units without changing the meshes}
+
+\begin{lemma}\label{detection:units}
+Let $a_j$ and $\mu$ be as in Lemma~\ref{field:limit}. For every probe $p$, $V(p)=\E_\mu\Phi(p)^2$ is strictly positive. In particular
+\begin{equation}\label{detection:ratio}
+ \frac{s_{a_j}(p)}{s_{a_j}(\psi)}
+  =\big(\E_\nu X_{a_j}(p)^2\big)^{1/2}
+  \longrightarrow \sqrt{V(p)}.
+\end{equation}
+The laws in the units of $p$ converge weakly to the law of $c_p\Phi$ with $c_p$ as in \eqref{eq:unit}.
+\end{lemma}
+\begin{proof}
+If $V(p)=0$, translation invariance gives $\Phi(\tau_v p)=0$ almost surely for each fixed $v$. There is a ball on which $p>\epsilon$ for some $\epsilon>0$. Finitely many translates of this ball cover $\supp\psi$. Since $0\le\psi\le1$, the corresponding translates satisfy $\sum_{i=1}^m\tau_{v_i}p\ge\epsilon\psi$ everywhere. For nonnegative real Schwartz tests $f,g$ the covariance $\E_\mu[\Phi(f)\Phi(g)]$ is nonnegative by lattice positivity and moment convergence. Apply this to $\psi$ and $\sum_i\tau_{v_i}p-\epsilon\psi$. The covariance would be $-\epsilon$ by the unit variance of $\psi$. This contradiction uses only a finite intersection of probability-one events.
+
+Equation \eqref{detection:ratio} now follows from moment convergence. Write $c_j=s_{a_j}(\psi)/s_{a_j}(p)$ on the tail where $s_{a_j}(p)>0$, so $X_{a_j}^p=c_j X_{a_j}$ and $c_j\to c_p$. We give the weak-convergence step directly for the strong dual. For a real bounded continuous function $F$ on $\Sc'$, let
+\begin{equation*}
+ F_k(u)=\min_{|r-c_p|\le1/k} F(ru),\qquad k\ge1 .
+\end{equation*}
+These functions are continuous by joint continuity of scalar multiplication and compactness of the interval. For fixed $k$, eventually $F(c_j u)\ge F_k(u)$ for every $u$. Thus
+\begin{equation*}
+ \liminf_{j\to\infty}\E_\nu F(X_{a_j}^p)\ge\int F_k\,\dd\mu .
+\end{equation*}
+By bounded convergence the right hand side tends to $\int F(c_p u)\,\dd\mu(u)$. Use $-F$ for the opposite bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:field}]
+Take increasing records supplied by Lemma~\ref{record:select} at $\lambda=3+\delta$. Apply Lemma~\ref{field:limit} and relabel the resulting subsequence $N_j$. Lemma~\ref{record:pair} and convergence of mixed moments give \eqref{eq:pair}. The results of Section~\ref{sec:field} and Theorem~\ref{angle:rotation} give the full Euclidean and OS conclusions. In the formulation with an arbitrary positive multiplier $z(a)$ in \cite{Comparator}, choose $z(a)=s_a(\psi)^{-1}$ when this is defined and positive, and $1$ elsewhere. It works on the very meshes $1/N_j$. The same steps using $\lambda=1$ would prove the nonzero assertion independently.
+
+Lemma~\ref{record:deficit} gives $\E_\mu\Phi(\psi)^4\le3-d$ by fourth-moment convergence. Lemma~\ref{detection:separate} now supplies the separated tests. Finally apply Lemma~\ref{detection:units}. The discrepancy at $\psi$ is multiplied by $c_p^4>0$. A real Gaussian with the same law as $c_p\Phi(\psi)$ would have mean zero. For its variance $v\ge0$, the generating function $L(t)=e^{vt^2/2}$ satisfies $L'=vtL$, so $L^{(n+2)}(0)=v(n+1)L^{(n)}(0)$. The fourth moment would be three times the square of the second, even if $v=0$. This proves the marginal assertion.
+\end{proof}

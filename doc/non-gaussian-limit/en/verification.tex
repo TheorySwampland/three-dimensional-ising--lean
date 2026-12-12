@@ -1,0 +1,39 @@
+\section{Proof correspondence and verification}\label{sec:verification}
+
+\subsection{What the statements quantify over}
+
+The two theorems of Section~\ref{sec:model} combine results from two versioned Lean developments. Both use Lean 4.37.0-rc1 and mathlib \texttt{31ce06e} \cite{LeanMath}, with the definitions of \cite{Comparator} at \texttt{3cb1ac6}. In particular the test space in the formal model has one time and two space coordinates. A critical state carries the free-box cylinder limit as part of its definition. Its existence is proved. A probe carries nonnegativity and nonvanishing as part of its definition.
+
+The first development, revision \texttt{d683008}, proves three registered statements. Write $\mathcal{Q}(\nu,\mu)$ for the existence of positive mesh-dependent units and a vanishing mesh with law and moment convergence, together with centering, the OS conclusion and \eqref{eq:pair}. The distinction between these statements is visible in their quantifiers.
+\begin{description}[font=\normalfont\bfseries,leftmargin=2em,style=nextline]
+ \item[A. Nonzero field.] There exist $\nu,\mu$ with $\mathcal{Q}(\nu,\mu)$. Its separate proof uses Theorem~\ref{base:bounds} and $\lambda=1$ in Lemma~\ref{record:select}. A conditional variant using divergent bubble sum and sliding infrared bounds is unnecessary.
+ \item[B. Non-Gaussian field.] There exist $\nu,\mu$ with $\mathcal{Q}(\nu,\mu)$ and a nonzero connected moment of some order $n\ge3$ on disjoint supports. The proof gives $n=4$ with compact supports. It constructs both properties together. Intersecting subsequences from two existence statements would have no justification.
+ \item[Marginal.] For each $\nu,p$ there exist meshes and a limiting law in the $p$ units with some non-Gaussian marginal. The detecting test is existential.
+\end{description}
+Neither A nor B starts with a prescribed state. For Theorem~\ref{main:field} we use a stronger intermediate result. For each $\nu$ there exist a sequence $N$ and a law $\mu$ with the properties collected in \texttt{FourthTangent}. These include convergence of mixed moments along the specified sequence and both fourth-order witnesses. Normalized convergence and \eqref{eq:pair} yield the required positive multiplier on this sequence. A change of unit then gives the marginal assertion for every probe.
+
+The second development builds on this precise revision of the first. Its proof modules at \texttt{90bf29f} establish Theorem~\ref{main:strict}, including the strict integral inequality and the sign for a separated quadruple. Writing $\mathcal{P}$ for the properties in \texttt{PositiveFourthLimit}, the order of choice is
+\begin{equation*}
+ \forall\nu\ \exists N,\mu\quad
+ \mathcal{P}(\nu,\psi,N,\mu)\ \land\
+ \forall p\ \exists c>0\quad \mathcal{P}(\nu,p,N,(c\,\cdot)_*\mu),
+\end{equation*}
+where $\mathcal{P}$ includes normalized convergence, all mixed moments, the OS field, \eqref{eq:strict} and a negative separated witness. These additional quantifiers and strict signs have their own proof. They are outside the three comparison targets above.
+
+\subsection{Origin of the arguments}
+
+This article was prepared with AI assistance from the formal proofs and the earlier AI-assisted manuscripts \cite{MSfield,MSlattice,MSfourth}. Its aim is to give a mathematical derivation of the checked conclusions. Those manuscripts supply the original lines of argument, with the following changes of particular relevance to verification.
+
+\begin{itemize}
+ \item In Sections~\ref{sec:fourth}--\ref{sec:energy} the weighted visit estimate is used with unit auxiliary weights on a finite set. The three edge states permit switching outside a protected exploration. The real-space sliding estimate, exponentially damped Fourier calculation, individual bond restorations and finite cubic separator lead to the energy bound and scale comparison. The folded calculation stays in finite boxes. Squared tents with a truncation and two exact refinements replace equilibrium charges and a limiting inverse spectrum.
+ \item Section~\ref{sec:record} uses unboundedness in \eqref{eq:growth} together with future control. The all-distance power lower bound, dyadic restriction and density of favorable indices discussed in \cite{MSfourth} are outside the claims here. Section~\ref{sec:strict} keeps the bubble bound after extraction and uses positive envelopes even for tests with infinite support.
+ \item In Sections~\ref{sec:field}--\ref{sec:angle} ordinary moment convergence fixes the tensor values of a joint distribution constructed formally by an ultrafilter. We give a density argument for joint tests and use the bounded spectral theorem to shorten a scalar moment construction. The formal insertion argument can first work on the closed span of point vectors and extend by zero on its orthogonal complement. Here we prove density directly for the chosen field using absence of contact mass. Continuity allows us to glue the angular traces on a dense set before passing to all separated tuples.
+\end{itemize}
+
+The software contributions used in the proofs have separate provenance. The finite torus bounds and lattice definitions were ported from ATLAS \cite{Atlas}. The comparison in arbitrary external fields uses an adaptation of four OpenAI modules proving the Ding--Song--Sun inequality \cite{DSS,DSSLean}. The signed second variation and edge restorations follow that comparison. The Hermite expansion, Bochner theorem, Laplace integral and unbounded spectral calculus use \cite{Hermite,BochnerLean,GFFLean,HilbertLean}. Four components of Qiu's formalization \cite{Qiu} were adapted for scalar Hankel arguments, finite Gram approximations and angular gluing. The proof of rotation invariance at all orders is given above. Related finite Ising inequalities in \cite{PaperLib,Phasetr} were consulted for comparison and are not dependencies.
+
+\subsection{Reading the checks}
+
+No conjectural mathematical input occurs as an extra hypothesis in the final existence assertions. Their transitive axiom lists contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The proofs import the definitions without importing the proposed statements as assumptions. The comparison checks match the target types and verify the proofs in the default kernel. For the first development, B and the marginal were also replayed together by six checkers. Section~\ref{sec:strict} requires inspection of its own expanded theorem types in addition to checking their projections.
+
+The accompanying source map identifies each argument by its source module and declaration. To inspect the first development, import \texttt{NonzeroQFT} and \texttt{NonGaussianQFT} and run the supplied \texttt{inspect.lean}. For the second use its own \texttt{Verify.lean} in a separate process. The independent packages use the same names for the three original statements. The reproduction note specifies the fixed revisions, commands and checks. Kernel checking concerns the formal terms. Correspondence of their definitions with the model and the mathematical exposition is a separate question for review.

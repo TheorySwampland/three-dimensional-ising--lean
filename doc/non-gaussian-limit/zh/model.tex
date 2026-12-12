@@ -1,0 +1,97 @@
+\section{模型与主定理}\label{sec:model}
+
+\subsection{临界自由边界态与场的单位}
+
+令 $Q_r=[-r,r]^3\cap\Z^3$。在有限集 $D\subset\Z^3$ 上，自旋构形 $\sigma\in\{-1,1\}^D$ 的概率正比于
+\begin{equation*}
+ \exp\left\{\beta\!\!\sum_{\substack{\{x,y\}\subseteq D\\ x\sim y}}\!\sigma_x\sigma_y
+    +\beta b\!\!\sum_{\substack{x\in D,\ y\notin D\\ x\sim y}}\!\sigma_x\right\},
+ \qquad b\in\{0,1\}.
+\end{equation*}
+这里 $x\sim y$ 表示 $\norm{x-y}_1=1$，每条内部键只计一次。$b=0$ 为自由边界，$b=1$ 为正边界，体内无外场。以 $\langle\cdot\rangle^+_{Q_r,\beta}$ 表示正边界期望，定义临界逆温度
+\begin{equation*}
+ \beta_c=\inf\left\{\beta\ge0:
+   \lim_{r\to\infty}\langle\sigma_0\rangle^+_{Q_r,\beta}
+   \text{ 存在且严格为正}\right\}.
+\end{equation*}
+设 $\nu$ 是整个自旋乘积空间上的概率律。如果每个有限柱集在 $\nu$ 下的概率都等于该柱集在 $\beta_c$ 处自由边界盒中的概率极限，就称 $\nu$ 为临界自由边界态。第~\ref{sec:base}~节将证明它的存在性。本文只需这一特定边界条件的极限。Aizenman、Duminil-Copin 和 Sidoravicius~\cite{ADS} 已证明此模型在临界点的自发磁化为零。下文的证明无须假定这一结论。
+
+记 $\Sc=\Sc(\R^3,\R)$，在实连续对偶空间 $\Sc'$ 上取对 $\Sc$ 的有界集一致收敛的拓扑。该空间上 Borel 概率律的弱收敛，是指对这一拓扑下的所有有界连续函数，积分均收敛。称满足 $p\ge0$、$p\ne0$ 的 $p\in\Sc$ 为\emph{归一化探针}。对网格间距 $a>0$，置
+\begin{equation}\label{eq:normalization}
+ M_a(f)=a^3\sum_{x\in\Z^3}\sigma_x f(ax),\qquad
+ s_a(p)=\big(\E_\nu M_a(p)^2\big)^{1/2},\qquad
+ X_a^p=\frac{M_a}{s_a(p)} .
+\end{equation}
+若 $s_a(p)=0$，约定 $X_a^p$ 为零场。对每个固定的 $p$，在任一趋于零的正网格列上，这一约定至多影响有限项。事实上，只要网格足够细，总有某个采样值严格为正。由二点关联非负即得 $s_a(p)>0$。固定一个光滑隆起函数 $\psi$ 作基准探针，它满足 $0\le\psi\le1$，在 $\norm{x}_\infty\le1/4$ 时等于一，在 $\norm{x}_\infty\ge1/2$ 时等于零。对所有 $a>0$ 都有 $s_a(\psi)>0$。简记 $X_a=X_a^\psi$。
+
+对中心化随机场 $\Phi$，记 $C_{ij}=\E[\Phi(f_i)\Phi(f_j)]$，并记
+\begin{equation}\label{eq:connected}
+ \kappa_\Phi(f_1,f_2,f_3,f_4)
+ =\E\prod_{i=1}^4\Phi(f_i)-C_{12}C_{34}-C_{13}C_{24}-C_{14}C_{23}.
+\end{equation}
+四个测试函数相同时简记为 $\kappa_\Phi(f^{\otimes4})$。在 $\R^3$ 中以 $x_0$ 为时间坐标，$\theta$ 为时间反射，$(\theta f)(x)=f(\theta x)$。本文所说的支撑均指闭支撑。
+
+\begin{theorem}[共同子列]\label{main:field}
+对每个临界自由边界态 $\nu$，存在严格递增的正整数列 $N_j$ 和 $\Sc'$ 上的概率律 $\mu$，使得取 $a_j=1/N_j$、$\Phi$ 的律为 $\mu$ 时，以下结论同时成立。
+\begin{enumerate}
+ \item $X_{a_j}$ 的律弱收敛于 $\mu$。对实 Schwartz 测试函数的一切混合矩，极限均为 $\Phi$ 的相应矩，且沿同一列收敛。场 $\Phi$ 中心化，$\E_\mu\Phi(\psi)^2=1$。
+ \item 矩分布在完整的联合 Schwartz 空间上具有欧氏不变性。将其限制在所有碰撞对角线上平坦的测试函数上，便得到满足增长条件 \eqref{eq:osgrowth} 的标量 Osterwalder--Schrader 族。存在支撑于 $x_0>0$ 的 $h\in C_c^\infty(\R^3,\R)$，使得
+ \begin{equation}\label{eq:pair}
+   \E_\mu[\Phi(\theta h)\Phi(h)]>0 .
+ \end{equation}
+ \item 有 $\E_\mu\Phi(\psi)^4<3$。存在四个实光滑紧支撑测试函数 $g_1,\ldots,g_4$，支撑两两不交，且 $\kappa_\Phi(g_1,g_2,g_3,g_4)\ne0$。
+ \item 对每个探针 $p$，沿相同网格列，$X_{a_j}^{p}$ 的律收敛于 $c_p\Phi$ 的律，其中
+ \begin{equation}\label{eq:unit}
+   c_p=(\E_\mu\Phi(p)^2)^{-1/2}\in(0,\infty).
+ \end{equation}
+ 这个极限律具有非高斯的一维边缘分布。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[四阶累积量的严格负性]\label{main:strict}
+定理~\ref{main:field} 中的子列和场律还可选得满足
+\begin{equation}\label{eq:strict}
+ \forall f\in\Sc,\quad f\ge0,\ f\ne0
+ \quad\Longrightarrow\quad
+ \kappa_\Phi(f^{\otimes4})=\E_\mu\Phi(f)^4-3(\E_\mu\Phi(f)^2)^2<0 .
+\end{equation}
+支撑两两不交的四个测试函数可取为非负函数，其联合四阶累积量严格为负。对每个探针 $p$，按 $p$ 定标后所有混合矩仍沿同一子列收敛，$c_p\Phi$ 在 $p$ 上的方差为一，并满足相同的 OS 条件和严格负性结论。
+\end{theorem}
+
+这里的量词次序很重要。在 \eqref{eq:strict} 中，$N_j$ 和 $\mu$ 均与 $f$ 无关。亏损大小可依赖于 $f$，把 $f$ 乘以常数时，亏损相应地乘以该常数的四次方。改变 $p$ 则是改变整个场的单位。定理~\ref{main:field} 已给出在各种单位下都能见证非高斯性的 $\psi$。定理~\ref{main:strict} 进一步保证，探针 $p$ 本身的边缘分布也非高斯。本文结论只涉及选出的子列，不主张极限唯一、沿任意网格收敛、归一化因子具有正则变化性，也不主张尺度协变或共形协变。
+
+\subsection{欧氏条件}
+
+我们按文献~\cite{OSI,OSII,Comparator} 说明 OS 结论的确切含义。记 $(\R^3)^n$ 上的复 Schwartz 空间为 $\Sc_n$。其中在任意两个标号对应的点重合时各阶导数均为零的函数构成子空间 $\,{}^0\Sc_n$，零阶导数也包括在内。连续复线性泛函 $S_n$ 定义在 $\Sc_n$ 上，它在实张量 $\bigotimes_i f_i$ 上的值为 $\E_\mu\prod_i\Phi(f_i)$。在 $\Sc_n$ 上的欧氏不变性指对所有插入点同时施以任意平移和任意三维正交变换，配对值保持不变。
+
+限制到 $\,{}^0\Sc_n$ 后，要求 $S_0(F)=F(\varnothing)$、$S_n(\overline{F\circ\theta})=\overline{S_n(F)}$，并满足欧氏不变性和标号置换对称性。反射正性要求
+\begin{equation*}
+ \sum_{n,m} S_{n+m}(\overline{F_n\circ\theta}\otimes F_m)\ \ge\ 0
+\end{equation*}
+且左边为实数。这里 $(F_n)$ 遍历有限序列，其正阶分量在 $0<(x_1)_0<\cdots<(x_n)_0$ 之外平坦，支撑可以接触该区域的边界。对紧支撑的 $F\in{}^0\Sc_n$ 和 $G'\in{}^0\Sc_m$，当空间平移向量 $v$ 的长度趋于无穷时，要求 $S_{n+m}(F\otimes\tau_v G')\to S_n(F)S_m(G')$ 对方向一致成立。$\tau_v$ 将支撑平移 $v$。这两个条件中的张量均属于平坦子空间，后一条件中只需两组支撑已经分离。
+
+OS II 的线性增长条件指存在与 $n\ge1$ 无关的正整数 $s$、$A>0$ 及 $\gamma\in\R$，使得对所有 $F\in{}^0\Sc_n$ 有
+\begin{equation}\label{eq:osgrowth}
+ |S_n(F)|\le A(n!)^\gamma |F|_{ns},\qquad
+ |F|_k=\max_{|\alpha|\le k}\sup_x(1+|x|^2)^{k/2}|\partial^\alpha F(x)|.
+\end{equation}
+此处所用的是全部 $3n$ 个坐标的欧氏范数。这些条件是重构两维空间、一维时间的标量场所需的欧氏假设。本文证明到这些假设以及式 \eqref{eq:pair} 的严格正范数平方为止。旋转对称性的证明也无须预先使用重构定理。
+
+\subsection{格点估计}
+
+记 $G(x)=\E_\nu[\sigma_0\sigma_x]$，沿任一坐标轴记 $q(r)=G(re_1)$，并令 $\chi(r)=\sum_{x\in Q_r}G(x)$、$B(r)=\sum_{x\in Q_r}G(x)^2$。这些求和中的半径均取整数。符号 $\lesssim$ 中的隐常数与尺度无关，$\asymp$ 表示双向比较。我们将证明两项估计。第一项针对有限集 $S$ 上的 $Y=\sum_{x\in S}f_x\sigma_x$，其中 $f_x\ge0$。置 $V=\E_\nu Y^2$，则
+\begin{equation}\label{eq:fourth}
+ V^4\le9\left(\sum_{x\in S} f_x^2\right)^2
+ \left(\sum_{x,y\in S}G(y-x)^2\right)\left(3V^2-\E_\nu Y^4\right).
+\end{equation}
+第二项为
+\begin{equation}\label{eq:growth}
+ \exists\,\delta\in(0,1)\qquad
+ \sup_{r\ge1}\frac{\chi(r)^2}{r^{3+\delta}}=\infty .
+\end{equation}
+这里只要求某个指数下的比值无界，对 $\chi$ 不预设渐近形式。为证明此式，我们使用逆协方差的变分表示。以计数测度定义配对，置 $(Gu)(x)=\sum_y G(y-x)u(y)$，对有限支撑实函数 $v$ 定义
+\begin{equation}\label{eq:energy}
+ \cE(v)=\sup_{u\text{ 有限支撑}}
+       \big\{2\pair{u}{v}-\pair{u}{Gu}\big\}.
+\end{equation}
+这里无须假定无穷矩阵的逆存在。若 \eqref{eq:growth} 不成立，则可选出这样的尺度 $s$，使每个满足深度条件的平移帐篷函数都能修正为在与镜面相连的点集上消失，且平均能量代价与 $s^3/\chi(s)$ 之比可任意小。反射与精确细分恰好排除了在这些尺度上成立的这种一致估计。下面先建立两项估计所共用的有限体积基础。

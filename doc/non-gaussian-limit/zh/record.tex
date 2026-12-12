@@ -1,0 +1,111 @@
+\section{同时满足两类估计的尺度列}\label{sec:record}
+
+$\chi(N)$ 的大小要放在它与其他半径的比较中看。我们希望小盒只占总易感率的很小一部分，同时在 $Q_N$ 所定的单位下，大盒的易感率有二次上界。要控制四阶矩，还需要对小盒提出更高的要求。下面先选好同时满足这些条件的尺度，再应用紧性。
+
+\subsection{两个相容的记录条件}
+
+若整数 $N\ge2$ 满足
+\begin{equation}\label{eq:balance}
+ \frac{\chi(r)}{\chi(N)}\le\sqrt{r/N}\quad(1\le r\le N),\qquad
+ \frac{\chi(r)}{r^2}\le 2\,\frac{\chi(N)}{N^2}\quad(r\ge N),
+\end{equation}
+则称 $N$ 为平衡尺度。
+
+\begin{lemma}\label{record:select}
+设对所有 $r\ge1$ 均有 $0<\chi(r)\le Cr^2$。若 $1\le \lambda\le4$ 且 $F_{\lambda}(r)=\chi(r)^2/r^\lambda$ 无界，则有任意大的平衡尺度 $N$ 满足
+\begin{equation}\label{record:past}
+ F_{\lambda}(r)\le F_{\lambda}(N)\quad(1\le r\le N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+固定阈值 $b\ge1$。取最小的正整数 $M$ 使 $F_{\lambda}(M)$ 超过 $F_{\lambda}$ 在前 $b$ 项中的最大值。记 $g(r)=\chi(r)/r^2$。因 $\sup_{r\ge M}g(r)$ 有限且为正，可取 $s\ge M$ 使 $2g(s)$ 大于这个上确界。在 $1,\ldots,s$ 上取 $F_{\lambda}$ 的一个最大值点 $N$。于是 $b<M\le N\le s$，且 \eqref{record:past} 成立。由
+\begin{equation*}
+ g(s)^2=F_{\lambda}(s)s^{\lambda-4}\le F_{\lambda}(N)N^{\lambda-4}=g(N)^2
+\end{equation*}
+得到 \eqref{eq:balance} 的第二式。第一式则来自 $\chi(r)/\chi(N)\le(r/N)^{\lambda/2}$。
+\end{proof}
+
+定理~\ref{base:bounds} 给出 $\chi(r)\ge r/6$，所以可取 $\lambda=1$。这样已经得到满足 \eqref{eq:balance} 的严格递增序列，足以构造非零场。为进一步得到非高斯性，由定理~\ref{energy:growth} 可取 $\lambda=3+\delta$。两种情形下，抽取子列后每个所选半径都仍满足原来的估计。这里无须断言任意给定的半径列都含有这样的记录点。
+
+\begin{lemma}\label{record:bubble}
+在满足 \eqref{record:past} 且 $\lambda=3+\delta$、$\delta>0$ 的记录尺度上，有
+\begin{equation}\label{record:budget}
+ B(N)\le C_\delta\,\frac{\chi(N)^2}{N^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+记 $A=F_{3+\delta}(N)$。对 $2\le r\le N$，在 $Q_r$ 中去掉 $Q_{\lfloor r/2\rfloor}$ 后，用引理~\ref{base:box} 估计 $G^2$ 中的一个因子，得上界 $8K_0\chi(r)/r^3$，其中 $K_0$ 为该引理的常数。将另一个因子求和即得
+\begin{equation*}
+ B(r)-B(\lfloor r/2\rfloor)
+ \le 8K_0\chi(r)^2/r^3\le 8K_0 A r^\delta .
+\end{equation*}
+半径为一时有 $B(1)\le\chi(1)^2\le A$。从 $N$ 开始反复将半径减半取整，逐层求和得到上界 $(8K_0+1)AN^\delta/(1-2^{-\delta})$，即 \eqref{record:budget}。
+\end{proof}
+
+这里用到了指数严格超过 $3$。若 $\delta=0$，同一计算会在每次减半时付出常数量级的代价，归一化的四阶累积量估计便可能损失一个对数因子。
+
+\subsection{基准单位的大小}
+
+\begin{lemma}\label{record:scale}
+对所有正整数 $N$ 有
+\begin{equation}\label{record:variance}
+ s_{1/N}(\psi)^2\asymp N^{-3}\chi(N).
+\end{equation}
+更一般地，对每个固定的正整数 $L$，有 $N^{-3}\chi(LN)\le K_L s_{1/N}(\psi)^2$。
+\end{lemma}
+\begin{proof}
+取 $a=1/N$。所有有贡献的格点均落在 $Q_{\lfloor N/2\rfloor}$ 内，故两点之差属于 $Q_N$。先对位移求和，再对起点求和，得
+\begin{equation*}
+ s_a(\psi)^2\le a^6 |Q_{\lfloor N/2\rfloor}|\chi(N)
+              \le 27 N^{-3}\chi(N).
+\end{equation*}
+为证另一方向，令 $Z=\sum_{x\in Q_{(L+1)N}}\sigma_x$。由正性，只保留 $x\in Q_N$ 和 $y=x+z$、$z\in Q_{LN}$ 的项，得 $\E_\nu Z^2\ge |Q_N|\chi(LN)$。把 $Q_{(L+1)N}$ 分成至多 $C_L$ 块，每块含于 $Q_{\lfloor N/4\rfloor}$ 的某个格点平移中。即使 $N<4$，后者按格点个数计的边长也与 $N$ 同阶，所需块数因而有一致上界。每块的示性函数都以某个平移后的 $\psi$ 的采样值为上界。由关联非负和平移不变性，每块自旋和的 $L^2$ 范数至多为 $a^{-3}s_a(\psi)$。由三角不等式即得 $|Q_N|\chi(LN)\le C_L^2 a^{-6}s_a(\psi)^2$。
+\end{proof}
+
+手稿~\cite{MSfield} 采用易感率定标。由此可见，两种定标下单个自旋的系数同阶，即
+\begin{equation*}
+ b_N=\frac{N^{-3}}{s_{1/N}(\psi)}\asymp (N^3\chi(N))^{-1/2}.
+\end{equation*}
+仅凭同阶性尚不能将两种单位下的极限等同。下文始终以 $\psi$ 上的实际标准差为分母。
+
+\subsection{正的反射配对与四阶矩亏损}
+
+\begin{lemma}\label{record:pair}
+存在固定的非负函数 $h\in C_c^\infty(\R^3)$，支撑于 $x_0>0$，使得对所有平衡尺度 $N\ge16$ 均有
+\begin{equation*}
+ \E_\nu[X_{1/N}(\theta h)X_{1/N}(h)]\ge c>0 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+由 $\chi(\lfloor N/2\rfloor)\le 2^{-1/2}\chi(N)\le3\chi(N)/4$，外壳至少占总质量的四分之一。六个由立方对称性相互对应的厚片覆盖外壳，它们的质量相等，且由 $G\ge0$ 可允许重叠。特别地，
+\begin{equation*}
+ D_N=\{z\in Q_N:z_0>N/2\},\qquad
+ \sum_{z\in D_N}G(z)\ge \chi(N)/24 .
+\end{equation*}
+取 $0\le h\le1$，使它在 $\{\norm{x}_\infty\le2,\ x_0\ge1/16\}$ 上等于一，支撑于 $\{\norm{x}_\infty\le3,\ x_0\ge1/32\}$。令 $k=\lfloor N/8\rfloor$。对每个 $x\in[-2k,-k]^3\cap\Z^3$ 和 $z\in D_N$，由 $k\ge N/16$、$2k\le N/4$，$\theta x/N$ 与 $(x+z)/N$ 都落在 $h$ 的平台区域内，见图~\ref{fig:slab}。对每个位移只保留这 $(k+1)^3\ge(N/8)^3$ 个起点，便得到下界 $b_N^2(N/8)^3\chi(N)/24$，由 \eqref{record:variance} 知它一致地严格为正。
+\end{proof}
+
+\begin{figure}[tbp]
+ \centering
+ \input{figure/slab}
+ \caption{左图为正时间厚片 $D_N/N$ 在 $z_2=0$ 处的截面，虚线方框的半径为外框的一半。右图为起点、反射点和位移后终点所在的时间区间。对所有允许的横向坐标，正时间的两个区间均落在平台上。}
+ \label{fig:slab}
+\end{figure}
+
+\begin{lemma}\label{record:deficit}
+在 $\lambda=3+\delta$ 的记录尺度上，存在与 $N$ 无关的 $d>0$ 使得
+\begin{equation*}
+  \E_\nu X_{1/N}(\psi)^2=1,\qquad
+  \E_\nu X_{1/N}(\psi)^4\le3-d .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+在 \eqref{eq:fourth} 中取 $S=Q_{\lfloor N/2\rfloor}$、$f_x=b_N\psi(x/N)$，于是 $Y=X_{1/N}(\psi)$ 且恰有 $V=1$。取引理~\ref{record:scale} 中的 $K=K_1$，则
+\begin{equation*}
+ \chi(N)\sum_{x\in S} f_x^2\le27K,\qquad
+ \sum_{x,y\in S}G(y-x)^2\le27N^3 B(N)\le27 C_\delta\chi(N)^2.
+\end{equation*}
+第一式用到 $|S|\le27N^3$。第二式用到对每个 $x\in S$，映射 $y\mapsto y-x$ 都将 $S$ 单射到 $Q_N$ 中。在使用记录条件之前，代入便得每个半径上都有 $3-\E_\nu Y^4\gtrsim\chi(N)^2/(N^3 B(N))$。在记录尺度上，$\chi(N)$ 的幂次恰好相消，因此可取 $d=[9\cdot27 C_\delta(27K)^2]^{-1}$。
+\end{proof}
+
+下一步抽取子列时，我们还要保留 \eqref{record:budget} 本身。借此可以在引理~\ref{strict:window} 中对全部小窗使用同一个常数。

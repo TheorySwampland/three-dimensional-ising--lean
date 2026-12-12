@@ -9,18 +9,18 @@ Write $\tau_a v(x)=v(x-a)$ and $Y(s)=s^3/\chi(s)$. The product tent $T_s(x)=\pro
   cY(s)\le\cE(T_s)\le CY(s).
 \end{equation}
 Indeed, $T_s\ge1/8$ on $Q_{\lfloor s/2\rfloor}$, and each coordinate difference is bounded by $1/s$ and supported in $Q_s$. The upper energy estimate follows from Lemma~\ref{inverse:cost}. For the lower estimate use multiples of $T_s$ as trials in \eqref{eq:energy}. Then
-\[
+\begin{equation*}
   \norm{T_s}_2^4\le\cE(T_s)\pair{T_s}{GT_s},
   \qquad \pair{T_s}{GT_s}\le27s^3\chi(2s).
-\]
-The second inequality follows by summing each row over displacements in $Q_{2s}$. Lemma~\ref{inverse:sliding} gives $\chi(2s)\lesssim\chi(s)$.
+\end{equation*}
+For the second bound, each row has displacements in $Q_{2s}$. Lemma~\ref{inverse:sliding} gives $\chi(2s)\lesssim\chi(s)$.
 
 \begin{definition}\label{energy:correct}
 Say that $s$ admits correction with error $\eta>0$ if for every coordinate $i$ and center $a\in\Z^3$ with $2a_i\ge3s$, the tent $v=\tau_aT_s$ has the following property. For all sufficiently large $R$, one can choose $u=u_R(A)$ satisfying
-\[
+\begin{equation*}
   \supp u\subset H_R\setminus A,\qquad
   \E_R^{\mathrm{fold}}\cE(v-u)\le\eta Y(s).
-\]
+\end{equation*}
 Here the mirror is $x_i=0$. The threshold for $R$ may depend on $i$ and $a$.
 \end{definition}
 
@@ -37,14 +37,14 @@ Suppose \eqref{eq:growth} fails. Fix an integer $m\ge1$ and put $C_0=(2m^4)^2$. 
 \end{lemma}
 \begin{proof}
 Choose $0<\epsilon<1/4$ with $d^{16\epsilon}\le L$ and set $p=3/2+\epsilon$. The boundedness of $\chi(k)^2/k^{3+\epsilon}$ implies $\chi(k)/k^p\to0$. Hence there are arbitrarily large positive integers $k$ at which this last ratio is minimal over $1,\ldots,k$. Choose one with $k\ge m^4d^{16N_0}$. Retain the leading digit of $k/m^4$ in base $d^{16}$ by taking
-\[
+\begin{equation*}
   d^{16N}\le k/m^4<d^{16(N+1)},\qquad
   t=\left\lfloor\frac{k}{m^4d^{16N}}\right\rfloor .
-\]
+\end{equation*}
 Then $sm^4\le k<2sm^4$. Monotonicity and the minimum property give
-\[
+\begin{equation*}
  \chi(sm^4)\le\chi(k)\le(2m^4)^p\chi(s)\le4m^7\chi(s),
-\]
+\end{equation*}
 since $p<7/4$. Likewise $\chi(s)\le\chi(k)\le(2m^4)^p d^{16jp}\chi(r_j)$, giving \eqref{energy:inner}. The factor two in the rounding is independent of $d$.
 \end{proof}
 
@@ -54,35 +54,35 @@ Throughout the correction construction assume \eqref{energy:inner}, $C_0\ge1$ an
 
 \begin{lemma}\label{energy:sum}
 For arbitrary finitely supported profiles $f_1,\ldots,f_N$,
-\[
+\begin{equation*}
   \cE\left(\sum_{j=1}^{N} f_j\right)
   \lesssim \frac{1}{S}\sum_{j=1}^{N} W^j C_{r_j}(f_j).
-\]
+\end{equation*}
 The constant depends only on $C_0$ and the state. In particular, summing the layers costs no extra factor of $N$.
 \end{lemma}
 \begin{proof}
 For $1\le r\le b\le h$ let $M_b$ average translations over $Q_b$. This is self-adjoint for $\cE$ by translation invariance and symmetry of the box. We have
-\[
+\begin{equation*}
   C_b(M_b u)\lesssim C_r(u),\qquad
   C_b(v-M_b v)\lesssim (b/h)^2 C_h(v).
-\]
+\end{equation*}
 Indeed, taking a coordinate difference of the average leaves the difference of two face averages divided by $2b+1$. For the second estimate, telescope each translation along the three coordinates to get $\norm{v-M_bv}_2\le\sqrt{3}b\norm{\nabla v}_2$, and bound the gradient of the difference by $2\norm{\nabla v}_2$. Split the pairing as
-\[
+\begin{equation*}
   \cE(u,v)=\cE(M_bu,v)+\cE(u,v-M_bv).
-\]
+\end{equation*}
 Cauchy--Schwarz and the energy cost bound give
-\[
+\begin{equation*}
   |\cE(u,v)|^2\lesssim C_r(u)C_h(v)
   \left(\frac{1}{\chi(b)\chi(h)}
   +\frac{(b/h)^2}{\chi(r)\chi(b)}\right).
-\]
+\end{equation*}
 
 For $i\le j$ take $u=f_j$, $v=f_i$, $k=j-i$, $r=r_j$, $h=r_i=r d^{16k}$ and $b=r d^{4k}$. The linear ratio bound in Section~\ref{sec:inverse} gives $S/\chi(b)\lesssim d^{-4k} S/\chi(r)$. Multiplying the parenthesis by $S^2$ and using \eqref{energy:inner} bounds it by a constant times
-\[
+\begin{equation*}
  d^{-4k}W^j(W^i+d^{-24k}W^j)
  =d^{-4k}(1+L^k)W^{i+j}\le 2\cdot4^{-k}W^{i+j}.
-\]
-With $D_j=W^j C_{r_j}(f_j)$, the absolute pairing is thus bounded by a constant times $2^{-|i-j|}\sqrt{D_iD_j}/S$. Sum using $2\sqrt{D_iD_j}\le D_i+D_j$ and the row sum bound $3$.
+\end{equation*}
+Set $D_j=W^j C_{r_j}(f_j)$. The absolute value of the pairing is at most a constant times $2^{-|i-j|}\sqrt{D_iD_j}/S$. Sum using $2\sqrt{D_iD_j}\le D_i+D_j$ and the row sum bound $3$.
 \end{proof}
 
 \subsection{A correction by squared tents}
@@ -92,9 +92,9 @@ Assume the prefix tail estimate of Theorem~\ref{fold:tail} with parameters $d,\a
 \end{lemma}
 \begin{proof}
 Fix $i,a$ as in Definition~\ref{energy:correct} and put $v=\tau_a T_s$. Choose provisionally $1\le n\le N$. In the enlarged box $\Lambda=a+Q_{s+\lfloor s/4\rfloor}$, define for $0\le k\le N$
-\[
+\begin{equation*}
  U_k=\{w\in A\cap \Lambda\mid k<n\ \text{or}\ P_k(w,A)<\alpha k\}.
-\]
+\end{equation*}
 Every $w\in \Lambda$ has $4w_i\ge s$, and $|\Lambda|\le125s^3$. The single-site attachment bound $\Prob_R^{\mathrm{fold}}(w\in A)\lesssim S/s^3$ follows from the folded identity on the diagonal and $G_{Q_R}(w,\theta w)\le q(2w_i)\lesssim S/s^3$ by axial monotonicity and the axial estimate. Applying the prefix tail for $k\ge n$ gives, for all sufficiently large $R$,
 \begin{equation}\label{energy:card}
   \E_R^{\mathrm{fold}}|U_k|\lesssim S\gamma_k,\qquad
@@ -103,11 +103,11 @@ Every $w\in \Lambda$ has $4w_i\ge s$, and $|\Lambda|\le125s^3$. The single-site 
 Only finitely many sites and indices enter this simultaneous estimate.
 
 For $1\le j\le N$ let
-\[
+\begin{equation*}
  B_{r,U}(x)=\min\left(1,\frac{64}{\chi(r)}
               \sum_{w\in U}T_{8r}(x-w)^2\right),\qquad
  b_j=B_{r_j,U_{j-1}} .
-\]
+\end{equation*}
 The use of squares makes the cost bound linear in the number of centers, even when the supports overlap. Indeed, put $z(x)=(8T_{8r}(x-w)/\sqrt{\chi(r)})_{w\in U}$. Then $B_{r,U}(x)^2\le\norm{z(x)}_2^2$, and $z\mapsto\min(1,\norm{z}_2^2)$ is $2$-Lipschitz. Summing over sites and edges and using \eqref{energy:tent} gives
 \begin{equation}\label{energy:cover}
  C_r(B_{r,U})\lesssim\frac{|U|}{\chi(r)}C_r(T_{8r})
@@ -120,57 +120,57 @@ We claim that for $x\in a+Q_s$,
  \sum_{j=1}^N b_j(x)\ge\alpha n .
 \end{equation}
 First, if $\norm{y-x}_\infty\le r=r_j$, then
-\[
+\begin{equation*}
  \min(1,L_{y,r}(A))\le B_{r,A\cap \Lambda}(x).
-\]
+\end{equation*}
 Each site counted at $y$ is within $3r$ of $y$ and hence within $4r$ of $x$. It belongs to $\Lambda$ since $16r\le s$. Its tent value at $x$ at radius $8r$ is at least $1/8$, which accounts for the factor $64$.
 
 Suppose $\sum_j b_j(x)<\alpha n$. By induction on $j$, every $b_j(x)$ equals its value with all centers in $A\cap \Lambda$ retained. This holds for $j\le n$. For $j>n$, any contributing center $w\in A\cap \Lambda$ satisfies $\norm{w-x}_\infty\le8r_j\le r_\ell$ for all $\ell<j$. By the preceding comparison and the induction hypothesis,
-\[
+\begin{equation*}
  P_{j-1}(w,A)\le\sum_{\ell<j} b_\ell(x)<\alpha n\le\alpha(j-1).
-\]
+\end{equation*}
 Thus $w\in U_{j-1}$, completing the induction. Taking $y=x$ in the comparison now gives $P_N(x,A)<\alpha n$, proving \eqref{energy:saturation}.
 
 To stop adding mass once the target $T=\alpha n$ is reached, set
-\[
+\begin{equation*}
  p_j=\sum_{\ell=1}^j b_\ell,\quad p_0=0,\quad
  h_j=\min\{b_j,(T-p_{j-1})_+\},\quad
  F=\frac{1}{T}\sum_{j=1}^N v h_j .
-\]
+\end{equation*}
 Since $h_j=\min(T,p_j)-\min(T,p_{j-1})$, one has $0\le F\le v$ and $F=v$ wherever $p_N\ge T$. We must account for the gradients of the earlier layers in the cost of $v h_j$. On an edge with difference operator $\Delta$,
-\[
+\begin{equation*}
  |\Delta h_j|^2\le|\Delta b_j|^2+|\Delta p_{j-1}|^2
-\]
+\end{equation*}
 by the Lipschitz property of the minimum in the maximum norm. As $|\Delta v|\le1/s$, $0\le h_j\le b_j$ and $r_j\le s$, the product rule gives
-\[
+\begin{equation*}
  C_{r_j}(vh_j)\le 7 C_{r_j}(b_j)+2r_j^2\norm{\nabla p_{j-1}}_2^2 .
-\]
+\end{equation*}
 The weights $\lambda_j=W^jr_j^2$ satisfy $\lambda_j/\lambda_{j-1}=L/d^8\le1/4$. Putting $e_j=\lambda_j\norm{\nabla p_j}_2^2/2$ and expanding $p_j=p_{j-1}+b_j$ gives
-\[
+\begin{equation*}
  \lambda_j\norm{\nabla p_{j-1}}_2^2+e_j-e_{j-1}
  \le\lambda_j\norm{\nabla b_j}_2^2 .
-\]
+\end{equation*}
 Summing and using $e_0=0$ bounds the weighted sum of the product costs by nine times that of the $b_j$. By Lemma~\ref{energy:sum} and \eqref{energy:cover},
-\[
+\begin{equation*}
  \cE(F)\lesssim\frac{1}{T^2 S}
        \sum_{j=1}^N W^j Y(r_j)|U_{j-1}|.
-\]
+\end{equation*}
 Since $r_j^3 W^{2j}=s^3 L^{2j}$, \eqref{energy:inner} implies $W^j Y(r_j)\le C_0Y(s)L^{2j}$. Fix $\rho<\xi<1$ and require $L^2\rho\le\xi$, $L^{2n}\le2$. By \eqref{energy:card},
-\[
+\begin{equation*}
  \E_R^{\mathrm{fold}}\cE(F)
  \lesssim\frac{Y(s)}{(\alpha n)^2}
        \sum_{j=1}^N L^{2j}\gamma_{j-1}
  \le\frac{Y(s)}{(\alpha n)^2}\left(2n+\frac{4}{1-\xi}\right).
-\]
+\end{equation*}
 
 Finally take $u=(v-F)\one_{A^c}$, supported in $H_R\setminus A$ for large $R$. The remainder $g=(v-F)\one_A$ is bounded by one and supported in $U_N$ by \eqref{energy:saturation} and $n\le N$. Thus $\cE(g)\lesssim C_1(g)\le13\norm{g}_2^2\le13|U_N|$. Squaring \eqref{energy:inner} at $j=N$ yields
-\[
+\begin{equation*}
   S\le C_0^2\frac{\chi(t)^2}{t^3}Y(s)L^{2N}.
-\]
+\end{equation*}
 The multiplier $\chi(t)^2/t^3$ is bounded for $1\le t<d^{16}$. Thus \eqref{energy:card} gives $\E_R^{\mathrm{fold}}\cE(g)\lesssim Y(s)(L^2\rho)^N$. Using $\cE(v-u)\le2\cE(F)+2\cE(g)$, we obtain
-\[
+\begin{equation*}
  \E_R^{\mathrm{fold}}\cE(v-u)\le (K/n+J\xi^N)Y(s)
-\]
+\end{equation*}
 with $K,J$ independent of $n,L,t,N,i,a$. First take $n$ large enough that $K/n\le\eta/2$. Then choose $1<L\le2$ close enough to one for both requirements on $L$ to hold. Finally take $N_0\ge n$ with $J\xi^{N_0}\le\eta/2$.
 \end{proof}
 
@@ -178,23 +178,23 @@ with $K,J$ independent of $n,L,t,N,i,a$. First take $n$ large enough that $K/n\l
 
 \begin{lemma}\label{energy:reflection}
 On finitely supported profiles in $H$ the form $(u,v)\mapsto-\cE(u,\theta v)$ is positive semidefinite. If such a $v$ has approximants $u_R(A)$ supported in $H_R\setminus A$ with $\E_R^{\mathrm{fold}}\cE(v-u_R(A))\le e$ for all large $R$, then for $0<\lambda\le1$,
-\[
+\begin{equation*}
  |\cE(v,\theta v)|\le10\lambda\cE(v)+10e/\lambda .
-\]
+\end{equation*}
 \end{lemma}
 \begin{proof}
 For $v+\theta v$ one may average each trial in \eqref{eq:energy} with its reflection. This preserves the pairing and reduces the covariance penalty by convexity. Write the even trial as $w+\theta w$ with $w$ on the closed half-space, assigning half the value on the plane to $w$. Replacing it by $w-\theta w$ and the potential by $v-\theta v$ leaves the linear term equal to $4\pair{w}{v}$. The penalty decreases by $4\pair{w}{G\theta w}\ge0$ by reflection positivity. Thus $\cE(v+\theta v)\le\cE(v-\theta v)$, proving the sign. Symmetry follows by reflection invariance. Likewise, averaging a trial with the negative of its reflection gives
-\[
+\begin{equation*}
  \cE(v-\theta v)=
  \sup_{\supp w\subset H}\{4\pair{w}{v}-D(w)\},\qquad
  D(w)=\pair{w-\theta w}{G(w-\theta w)} .
-\]
+\end{equation*}
 Here the trial is determined by its restriction to the open side since it vanishes on the plane.
 
 Fix such a $w$, put $u=u_R(A)$ and $g=v-u$. Testing the odd formula for $g$ with $2\lambda w$ and using $\cE(g-\theta g)\le4\cE(g)$ gives
-\[
+\begin{equation*}
  2\pair{w}{g}\le\lambda D(w)+\lambda^{-1}\cE(g).
-\]
+\end{equation*}
 Also $\cE(u)\le(1+\lambda)\cE(v)+(1+\lambda^{-1})\cE(g)$. Combining these estimates with Lemma~\ref{inverse:deletion} gives
 \begin{align*}
  2\pair{w}{v}
@@ -203,10 +203,10 @@ Also $\cE(u)\le(1+\lambda)\cE(v)+(1+\lambda^{-1})\cE(g)$. Combining these estima
        +\lambda D(w)+3\lambda^{-1}\cE(g).
 \end{align*}
 Average first, then send $R$ to infinity with $w$ fixed. Lemma~\ref{fold:identity} gives the limit $\pair{w}{Gw}-\pair{w}{G\theta w}=D(w)/2$ for the first term. Hence
-\[
+\begin{equation*}
  4\pair{w}{v}-(1+2\lambda)D(w)
  \le 2(1+\lambda)\cE(v)+6e/\lambda .
-\]
+\end{equation*}
 Replace $w$ by $w/(1+2\lambda)$, multiply by $1+2\lambda$ and take the supremum. The left side becomes $\cE(v-\theta v)=2\cE(v)+2|\cE(v,\theta v)|$. Subtracting $2\cE(v)$ and using $\lambda\le1$ proves the estimate.
 \end{proof}
 
@@ -216,46 +216,46 @@ Write $J_s(z)=\cE(T_s,\tau_{sz}T_s)$ and $\kappa_s=\sum_{z\in Q_2}J_s(z)$. If di
 
 \begin{lemma}\label{energy:far}
 There are positive integers $m,B$ and $\varepsilon>0$ such that for every $s\ge1$ satisfying \eqref{energy:outer} some $z\in Q_B\setminus Q_2$ satisfies
-\[
+\begin{equation*}
  |J_s(z)|\ge\varepsilon Y(s).
-\]
+\end{equation*}
 \end{lemma}
 \begin{proof}
 For any integer $l\ge1$ there is an exact refinement
-\[
+\begin{equation*}
  T_{sl}=\sum_{p\in Q_l} T_l(p)\tau_{sp}T_s .
-\]
+\end{equation*}
 In one dimension the large tent is linear between consecutive multiples of $s$ and has the prescribed values there. Linear interpolation gives the formula in each coordinate, and multiplication gives the identity. Translation invariance therefore yields
-\[
+\begin{equation*}
  \cE(T_{sl})=\sum_{z\in Q_{2l}} J_s(z)\pair{T_l}{\tau_zT_l}.
-\]
+\end{equation*}
 If $e\ge0$ and $|J_s(z)|\le e$ on $Q_{2l}\setminus Q_2$, then for an absolute $D>0$,
 \begin{equation}\label{energy:tile}
  \left|\cE(T_{sl})-\kappa_s\norm{T_l}_2^2\right|
  \le D\left(l\cE(T_s)+l^6 e\right).
 \end{equation}
 Indeed the distant terms involve at most $|Q_l|^2$ ordered pairs, each with weight at most one. For $z\in Q_2$, $|J_s(z)|\le\cE(T_s)$ and
-\[
+\begin{equation*}
  \norm{T_l}_2^2-\pair{T_l}{\tau_z T_l}
  =\tfrac{1}{2}\norm{T_l-\tau_zT_l}_2^2\le 27l^3(6/l)^2 .
-\]
+\end{equation*}
 Here the difference is supported on at most $2|Q_l|$ sites and each displacement takes at most six steps. This cancellation leaves a linear error in $l$.
 
 Fix $K$ such that $Y(bh)\le K b^2 Y(h)$ for positive integers $b,h$, using the linear ratio bound. With $c,C$ from \eqref{energy:tent}, choose integers $b,m\ge1$ successively so that
-\[
+\begin{equation*}
  CK+c/2<\frac{bc}{2\cdot64\cdot27},\qquad
  8D(C+1)b\le cm .
-\]
+\end{equation*}
 Put $l_0=m^4$, $B=2bl_0$ and $\varepsilon=(bl_0)^{-6}$. Write $U=Y(s)$ and $V=Y(sl_0)$. By \eqref{energy:outer}, $m^5 U\le4V$. If all the indicated distant pairings were smaller in absolute value than $\varepsilon U$, the right side of \eqref{energy:tile} for both $l=l_0$ and $l=bl_0$ would be at most
-\[
+\begin{equation*}
  D(Cbl_0+1)U\le cV/2 .
-\]
+\end{equation*}
 At $l_0$ this implies $\kappa_s\norm{T_{l_0}}_2^2\ge cV/2$. In particular $\kappa_s>0$. At $bl_0$, using both norm bounds in \eqref{energy:tent}, we obtain
-\[
+\begin{equation*}
  \frac{b^3cV}{2\cdot64\cdot27}
  \le\kappa_s\norm{T_{bl_0}}_2^2
  \le CK b^2 V+cV/2 .
-\]
+\end{equation*}
 This contradicts the choice of $b$.
 \end{proof}
 
@@ -264,14 +264,14 @@ For some integer $m\ge1$ and $\eta>0$, no positive even $s$ satisfying \eqref{en
 \end{lemma}
 \begin{proof}
 Take $m,\varepsilon$ from Lemma~\ref{energy:far} and $C$ from \eqref{energy:tent}. Set
-\[
+\begin{equation*}
  \lambda=\min\{1,\varepsilon/(40C)\},\qquad \eta=\varepsilon\lambda/40 .
-\]
+\end{equation*}
 If correction were possible, Lemma~\ref{energy:reflection} and \eqref{energy:tent} would give $|\cE(v,\theta v)|\le\varepsilon Y(s)/2$ for every center and mirror in Definition~\ref{energy:correct}. Take $z$ given by Lemma~\ref{energy:far}. Since $s$ is even, translation by $-sz/2$ puts the two centers at opposite lattice sites. Some coordinate of $z$ has absolute value at least three. Order the two centers as $a,-a$ so that $2a_i\ge3s$ in that coordinate and use its mirror. Both $a$ and $a'=\theta(-a)$ have this depth. Since $\theta\tau_{a'}T_s=\tau_{-a}T_s$, Cauchy--Schwarz for the positive form of Lemma~\ref{energy:reflection} gives
-\[
+\begin{equation*}
  |J_s(z)|=|\cE(\tau_a T_s,\theta\tau_{a'}T_s)|
  \le\varepsilon Y(s)/2 ,
-\]
+\end{equation*}
 contrary to the choice of $z$.
 \end{proof}
 

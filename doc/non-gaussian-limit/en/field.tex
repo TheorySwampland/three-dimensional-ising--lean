@@ -1,10 +1,10 @@
 \section{The limiting field and its moment measures}\label{sec:field}
 
 Fix a sequence of radii $N\to\infty$ from Section~\ref{sec:record} and put $a=1/N$. By \eqref{record:variance} we have
-\[
+\begin{equation*}
  b_N=\frac{a^3}{s_a(\psi)},
  \qquad b_N^2\asymp\frac{a^3}{\chi(N)}.
-\]
+\end{equation*}
 We first construct a field law and its joint moments. The two inequalities in \eqref{eq:balance} will play different roles. The estimate for smaller radii removes mass from the collision diagonals. The estimate for larger radii gives decay between distant groups of insertions. For the variance, regularity and clustering arguments we draw on \cite{MSfield}.
 
 \subsection{A common bound for the lattice fields}
@@ -12,10 +12,10 @@ We first construct a field law and its joint moments. The two inequalities in \e
 Let $\langle x\rangle=(1+|x|^2)^{1/2}$, with $|\cdot|$ Euclidean, and set $p(f)=\sup_x\langle x\rangle^4|f(x)|$. For each fixed mesh and spin configuration the series in \eqref{eq:normalization} converges absolutely and defines a real tempered distribution. Indeed, $\sum_{z\in\Z^3}\langle az\rangle^{-4}<\infty$. The tail estimate is uniform on every bounded set of Schwartz functions and over all spin configurations. Finite partial sums are continuous functions of the spins in the product topology, so the sum is continuous into the strong dual. This gives Borel field laws there.
 
 For each $k\in\Z^3$ let $T_k$ consist of the sites $z$ with $az\in k+[0,1)^3$. Each tile contains $N^3$ sites and its differences lie in $Q_N$. If $|u_z|\le M_k$ on $T_k$, then positivity of $G$ gives
-\[
+\begin{equation*}
  \E_{\nu}\left|b_N\sum_{z\in T_k}u_z\sigma_z\right|^2
  \le b_N^2 M_k^2 N^3\chi(N)\lesssim M_k^2.
-\]
+\end{equation*}
 Sum the $L^2$ norms over tiles. Since $\sup_{z\in T_k}\langle az\rangle^{-4}\lesssim\langle k\rangle^{-4}$, there is a single $D>0$ with
 \begin{equation}\label{field:weight}
  \left\|b_N\sum_z u_z\sigma_z\right\|_{L^2(\nu)}
@@ -40,21 +40,21 @@ All products here are integrable. In particular $\Phi$ is centered, $\E_{\mu}\Ph
 \end{lemma}
 
 \begin{proof}
-We give the compactness argument explicitly since it matters which topology receives the limit. Use real tensor Hermite functions $h_j$, enumerated from $j=0$ in order of total degree. Write $\ell_j(f)$ for the $L^2$ coefficient. We use the following facts about the Schwartz expansion \cite{Hermite}. For some integer $d$ we have $p(h_j)\lesssim (1+j)^d$. For every integer $b\ge 0$ there is a continuous Schwartz seminorm $p_b$ with
-\[
+For a general approach to compactness of fields see \cite[Lemma~2.2]{Sokal}. We give the argument explicitly since it matters which topology receives the limit. Use real tensor Hermite functions $h_j$, enumerated from $j=0$ in order of total degree. Write $\ell_j(f)$ for the $L^2$ coefficient. We use the following facts about the Schwartz expansion \cite{Hermite}. For some integer $d$ we have $p(h_j)\lesssim (1+j)^d$. For every integer $b\ge 0$ there is a continuous Schwartz seminorm $p_b$ with
+\begin{equation*}
  |\ell_j(f)|\le (1+j)^{-b}p_b(f),\qquad
  f=\sum_{j\ge 0}\ell_j(f)h_j\quad\text{in }\Sc.
-\]
+\end{equation*}
 Indeed, multiplication by a coordinate and differentiation each give a sum of two degree shifts with coefficients of order at most the square root of one plus the degree. Sobolev embedding after finitely many such operations gives polynomial bounds in every Schwartz seminorm. The oscillator $-\Delta+|x|^2$ has eigenvalue $2m+3$ in degree $m$, with $1+j\lesssim(1+m)^3$. Moving powers of the oscillator onto $f$ gives the coefficient estimate. The series thus converges in every seminorm and has $L^2$ sum $f$.
 
 Put $\lambda_j=(1+j)^{d+2}$ and define
-\[
+\begin{equation*}
  R(u)=\sum_{j\ge 0}\frac{|u(h_j)|}{\lambda_j}.
-\]
+\end{equation*}
 This is Borel and \eqref{field:weight} gives $\sup_a\E_{\nu}R(X_a)<\infty$. When $0<R(u)<\infty$, encode $u$ by $(R(u),v)$ with $v_j=u(h_j)/(R(u)\lambda_j)$. Use $(0,0)$ otherwise. The encoding is measurable into the Polish space $[0,\infty)\times[-1,1]^{\N}$. The decoding map is
-\[
+\begin{equation*}
  (r,v)\longmapsto \left(f\longmapsto r\sum_j \lambda_j v_j\ell_j(f)\right).
-\]
+\end{equation*}
 The coefficient bound with $b=d+4$ gives uniform convergence on bounded test sets for bounded $r$, uniformly for $v$ in the cube. Thus decoding is continuous into the strong dual, whose topology is uniform convergence on bounded test sets. It recovers $u$ whenever $R(u)<\infty$, including $R(u)=0$ by the expansion. Markov's inequality makes the encoded laws tight since bounding the first coordinate confines them to a compact set. Apply Prokhorov's theorem on the Polish space and push the converging subsequence through the continuous decoder.
 
 Evaluation on each fixed test is continuous. For $n\ge 1$, Hölder's inequality and \eqref{field:even} bound the second moment of the product in \eqref{field:moments} uniformly. The same bound holds in the limit by truncation. Clipping the product to $[-L,L]$ therefore costs $O(L^{-1})$ in expectation on either side. Weak convergence applies to each clipped product, proving \eqref{field:moments} without further extraction. The empty product is one. Spin flip annihilates every odd moment, and the two assertions about second moments follow by taking the corresponding pairs of tests.
@@ -63,20 +63,20 @@ Evaluation on each fixed test is continuous. For $n\ge 1$, Hölder's inequality 
 \subsection{Joint tests and growth across orders}
 
 From now on we work along the subsequence of Lemma~\ref{field:limit}. For $n\ge 1$ define the lattice measure on $(\R^3)^n$ by
-\[
+\begin{equation*}
  S_{n,a}=b_N^n\sum_{z\in(\Z^3)^n}
  \left(\E_{\nu}\prod_{i=1}^n\sigma_{z_i}\right)\delta_{az}.
-\]
+\end{equation*}
 It is positive by the first Griffiths inequality and zero in odd orders. Set $S_{0,a}(F)=F(\varnothing)$ on the empty configuration. Expanding the moment of the source $u_z=\langle az\rangle^{-4}$ as in \eqref{field:even} gives
-\[
+\begin{equation*}
  \int \prod_{i=1}^n\langle x_i\rangle^{-4}\,\dd S_{n,a}(x)
  \le D^n\sqrt{n!}.
-\]
+\end{equation*}
 Here $((2k-1)!!)^2\le (2k)!$. For a complex joint Schwartz test we use the seminorm from \eqref{eq:osgrowth},
-\[
+\begin{equation*}
  |F|_l=\max_{|\alpha|\le l}\sup_x
  \left(1+\sum_i |x_i|^2\right)^{l/2}|\partial^\alpha F(x)|.
-\]
+\end{equation*}
 Since each $\langle x_i\rangle$ is at most the joint weight of order one, the zero derivative alone yields
 \begin{equation}\label{field:growth}
  |S_{n,a}(F)|\le D^n\sqrt{n!}\,|F|_{4n}
@@ -101,9 +101,9 @@ Permutation symmetry, simultaneous signed coordinate permutations and compatibil
 
 \begin{lemma}\label{field:mirror}
 Let $\theta$ reflect in a coordinate plane or a plane $x_i=\pm x_j$, or any translate of such a plane. Choose either open half-space $H$. For a complex polynomial $P$ in real field evaluations on tests supported in $H$, let $\theta P$ replace each test $f$ by $f\circ\theta$, leaving coefficients unchanged. Then
-\[
+\begin{equation*}
  \E_\mu\big[\overline{(\theta P)(\Phi)}\,P(\Phi)\big]\ge 0.
-\]
+\end{equation*}
 Translating the tests of a polynomial gives a continuous map into $L^2(\mu)$.
 \end{lemma}
 
@@ -112,18 +112,18 @@ For mirrors through the origin each sampled polynomial uses only spins on its si
 \end{proof}
 
 For the OS form we need general joint tests. Let $(F_n)$ have finite degree, with all derivatives including order zero vanishing outside $0<(x_1)_0<\cdots<(x_n)_0$ in each positive degree. For time reflection set
-\[
+\begin{equation*}
  H_{nm}(x,y)=\overline{F_n(\theta x)}F_m(y),
-\]
+\end{equation*}
 acting on all labels in the first group. These are joint Schwartz tests flat at collisions. In fact a collision within a group violates strict ordering there, and a collision between groups forces at least one of the two positive-time conditions to fail after reflection. Leibniz's rule gives vanishing in every derivative, even when the support meets the boundary. At fixed mesh form
-\[
+\begin{equation*}
  U_a(\sigma)=\sum_n b_N^n\sum_{z\in(\Z^3)^n}F_n(az)\prod_i\sigma_{z_i}.
-\]
+\end{equation*}
 The sums converge absolutely and uniformly in the spins. Only positive-time sites contribute. Lattice reflection positivity and expansion give
-\[
+\begin{equation*}
  \sum_{n,m} S_{n+m,a}(H_{nm})
  =\E_{\nu}\big[\overline{U_a(\sigma\circ\theta)}\,U_a(\sigma)\big]\ge 0 .
-\]
+\end{equation*}
 Passing to joint limits proves that the OS sum is real and nonnegative, including the constant component.
 
 \subsection{Short and long distances}
@@ -140,11 +140,11 @@ where $\dd x$ denotes Lebesgue measure and $C$ is independent of $n$.
 
 \begin{proof}
 Fix a site $z$ and put $m=\lceil N\rho\rceil$. The part of the $z$ row of $S_{2,a}$ within distance $\rho$ has mass bounded by
-\[
+\begin{equation*}
  b_N^2\sum_{|a(y-z)|\le\rho}G(y-z)
  \le b_N^2\chi(m)\lesssim a^3\sqrt{m/N}
  \lesssim a^3\sqrt{\rho+a}.
-\]
+\end{equation*}
 Here $1\le m\le N$, so the past bound of \eqref{eq:balance} applies. The entire row in a fixed physical box, with $az$ also in that box, is $O(a^3)$ by the future bound applied at an integer radius at least $N$ covering the differences and of order $N$.
 
 Fix a pairing in the lattice version of \eqref{field:pairing}. Pairs unconstrained by the specified collision have bounded total mass in the box. If the two close labels are paired together, sum the short row bound over $O(a^{-3})$ initial sites. Otherwise sum out their respective partners by the entire row bound. There are at most $O(a^{-3}(1+\rho/a)^3)$ choices for the close labels, giving $O((\rho+a)^3)$ for these two pairs. Summing over the choices of labels and pairings proves the first assertion. For a relatively compact open set $U$ we have $S_n(U)\le\liminf_a S_{n,a}(U)$. Apply this to open $\rho$-neighborhoods of compact pieces of the diagonals and let $\rho$ decrease to zero.
@@ -171,23 +171,23 @@ Let $\tau_v g(x)=g(x-v)$, with simultaneous translation on joint tests. For comp
 The estimate is uniform in direction. The assertion is immediate for an empty group.
 
 First consider products of real compactly supported one-point tests $f_i,g_j$. Clip each field evaluation to $[-L,L]$ with $L\ge 1$, before taking the two products $U,V$ at mesh $a$. For a real cylinder function $U$, let $2u_z$ bound its oscillation under a flip at $z$, and use $2v_y'$ for $V$. Positive association gives
-\[
+\begin{equation*}
  |\Cov_\nu(U,V)|\le \sum_{z,y}u_z v_y' G(y-z).
-\]
+\end{equation*}
 Indeed, $\sum_z u_z\sigma_z\pm U$ and $\sum_y v_y'\sigma_y\pm V$ are increasing. Add the covariance inequalities for equal signs, then for opposite signs. Clipping is $1$-Lipschitz, so telescoping the products allows
-\[
+\begin{equation*}
  u_z=b_N L^{n-1}\sum_i|f_i(az)|,\qquad
  v_y'=b_N L^{m-1}\sum_j|g_j(ay-v)|.
-\]
+\end{equation*}
 For sufficiently large $|v|$, each contributing pair is separated in the cube norm by at least a fixed multiple of $|v|$ in physical units. Both supports contain $O(a^{-3})$ sites uniformly in their locations. Thus \eqref{field:decay} bounds the covariance by $C_{f,g}L^{n+m-2}/|v|$. For fixed $v,L$ this passes to the limit law by bounded continuity.
 
 Removing the clipping costs $O_{f,g}(L^{-1})$ uniformly in $v$ under $\mu$. Indeed, for any list of the factors the absolute product error is at most the product of their absolute values times the sum of their absolute values divided by $L$. Hölder's inequality and translation invariance of the individual even moments bound its expectation by a constant times $L^{-1}$. This applies also to each separate group, whose expected absolute product stays bounded. Taking $|v|$ large and then $L$ large proves \eqref{field:cluster} on products.
 
 Finally, approximate each joint test uniformly by complex linear combinations of such products with supports in a fixed larger box. Polynomial approximation on the larger box followed by multiplication by one-point smooth cutoffs equal to one on the original box suffices. For fixed nonnegative compact smooth majorants $h,k$ equal to one on the larger one-point boxes, positivity bounds the joint mass of the corresponding two boxes by
-\[
+\begin{equation*}
  S_{n+m}(h^{\otimes n}\otimes(\tau_v k)^{\otimes m})
  \le \big(\E_\mu\Phi(h)^{2n}\,\E_\mu\Phi(k)^{2m}\big)^{1/2}.
-\]
+\end{equation*}
 The right side is independent of $v$ by translation invariance. The separate masses are bounded as well, so both approximation errors are uniform. This proves \eqref{field:cluster}.
 
 When $F,G'$ are flat at collisions, the translated tensor is also flat for all sufficiently large $|v|$. Internal collisions are covered by the original flatness, and cross collisions lie outside its support. In particular \eqref{field:cluster} gives the compact-test spatial cluster condition of \cite{OSI,Comparator}. Restricting the moment distributions to the flat subspaces now gives all the stated scalar OS conditions except for the rotation part of Euclidean invariance. Sections~\ref{sec:cone} and~\ref{sec:angle} address this remaining condition on the full distributions. The assertion verified here is that the hypotheses of OS reconstruction hold once rotation invariance is proved. No reconstruction of a Minkowski field enters the argument.

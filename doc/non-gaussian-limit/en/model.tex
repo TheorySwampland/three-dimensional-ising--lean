@@ -1,0 +1,97 @@
+\section{Model and main theorem}\label{sec:model}
+
+\subsection{The critical free state and the field unit}
+
+Let $Q_r=[-r,r]^3\cap\Z^3$. On a finite set $D\subset\Z^3$ give $\sigma\in\{-1,1\}^D$ probability proportional to
+\begin{equation*}
+ \exp\left\{\beta\!\!\sum_{\substack{\{x,y\}\subseteq D\\ x\sim y}}\!\sigma_x\sigma_y
+    +\beta b\!\!\sum_{\substack{x\in D,\ y\notin D\\ x\sim y}}\!\sigma_x\right\},
+ \qquad b\in\{0,1\}.
+\end{equation*}
+Here $x\sim y$ means $\norm{x-y}_1=1$, each internal bond is counted once, $b=0$ is the free boundary and $b=1$ is the plus boundary. There is no bulk field. With $\langle\cdot\rangle^+_{Q_r,\beta}$ denoting the plus expectation, set
+\begin{equation*}
+ \beta_c=\inf\left\{\beta\ge0:
+   \lim_{r\to\infty}\langle\sigma_0\rangle^+_{Q_r,\beta}
+   \text{ exists and is strictly positive}\right\}.
+\end{equation*}
+A critical free state $\nu$ is a probability law on the whole spin product space whose finite cylinder probabilities are the limits of the corresponding free-box probabilities at $\beta_c$. Section~\ref{sec:base} proves existence. Only this particular boundary limit is required. Aizenman, Duminil-Copin and Sidoravicius \cite{ADS} proved that the spontaneous magnetization vanishes at criticality for this model. The proof below does not assume their theorem.
+
+Write $\Sc=\Sc(\R^3,\R)$ and give its continuous real dual $\Sc'$ the topology of uniform convergence on bounded subsets of $\Sc$. Weak convergence of Borel probability laws on this space means convergence against bounded continuous functions for that topology. For a mesh $a>0$ and a \emph{probe} $p\in\Sc$ with $p\ge0$, $p\ne0$, put
+\begin{equation}\label{eq:normalization}
+ M_a(f)=a^3\sum_{x\in\Z^3}\sigma_x f(ax),\qquad
+ s_a(p)=\big(\E_\nu M_a(p)^2\big)^{1/2},\qquad
+ X_a^p=\frac{M_a}{s_a(p)} .
+\end{equation}
+Set $X_a^p=0$ when $s_a(p)=0$. For each fixed $p$ this affects at most finitely many terms along any sequence of positive meshes tending to zero. Indeed, some sampled value is positive on every sufficiently fine mesh, and all pair correlations are nonnegative. The reference probe $\psi$ is a fixed smooth bump with $0\le\psi\le1$, equal to one for $\norm{x}_\infty\le1/4$ and zero for $\norm{x}_\infty\ge1/2$. It has $s_a(\psi)>0$ for every $a>0$. We write $X_a=X_a^\psi$.
+
+For a centered random field $\Phi$ write $C_{ij}=\E[\Phi(f_i)\Phi(f_j)]$ and
+\begin{equation}\label{eq:connected}
+ \kappa_\Phi(f_1,f_2,f_3,f_4)
+ =\E\prod_{i=1}^4\Phi(f_i)-C_{12}C_{34}-C_{13}C_{24}-C_{14}C_{23}.
+\end{equation}
+Write $\kappa_\Phi(f^{\otimes4})$ when the tests coincide. We use $\theta$ for the reflection of time $x_0$ in $\R^3$ and $(\theta f)(x)=f(\theta x)$. Support means closed support.
+
+\begin{theorem}[A common subsequence]\label{main:field}
+For each critical free state $\nu$ there exist strictly increasing positive integers $N_j$ and a probability law $\mu$ on $\Sc'$ such that, for $a_j=1/N_j$ and $\Phi$ of law $\mu$, the following assertions hold.
+\begin{enumerate}
+ \item The laws of $X_{a_j}$ converge weakly to $\mu$, and all mixed moments of real Schwartz evaluations converge to those of $\Phi$ on this sequence. The field is centered and $\E_\mu\Phi(\psi)^2=1$.
+ \item The moment distributions are Euclidean invariant on the full joint Schwartz spaces. Their restrictions to tests flat on all coincidence diagonals form a scalar Osterwalder--Schrader family with the growth condition \eqref{eq:osgrowth}. For some $h\in C_c^\infty(\R^3,\R)$ supported in $x_0>0$,
+ \begin{equation}\label{eq:pair}
+   \E_\mu[\Phi(\theta h)\Phi(h)]>0 .
+ \end{equation}
+ \item One has $\E_\mu\Phi(\psi)^4<3$. There exist real compactly supported smooth $g_1,\ldots,g_4$ with pairwise disjoint supports and $\kappa_\Phi(g_1,g_2,g_3,g_4)\ne0$.
+ \item For every probe $p$, the laws of $X_{a_j}^{p}$ converge on the same meshes to the law of $c_p\Phi$, where
+ \begin{equation}\label{eq:unit}
+   c_p=(\E_\mu\Phi(p)^2)^{-1/2}\in(0,\infty).
+ \end{equation}
+ This law has a non-Gaussian one-dimensional marginal.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Strict fourth cumulants]\label{main:strict}
+The sequence and law in Theorem~\ref{main:field} can be chosen so that
+\begin{equation}\label{eq:strict}
+ \forall f\in\Sc,\quad f\ge0,\ f\ne0
+ \quad\Longrightarrow\quad
+ \kappa_\Phi(f^{\otimes4})=\E_\mu\Phi(f)^4-3(\E_\mu\Phi(f)^2)^2<0 .
+\end{equation}
+The four disjointly supported tests can be taken nonnegative with strictly negative joint fourth cumulant. For every probe $p$, all mixed moments in the $p$ units converge on this same sequence, and $c_p\Phi$ satisfies the same OS and strict sign conclusions with unit variance at $p$.
+\end{theorem}
+
+The order of choice is important. In \eqref{eq:strict} neither $N_j$ nor $\mu$ depends on $f$. The deficit may depend on $f$ and scales as the fourth power under multiplication of $f$ by a scalar. Changing $p$ changes the unit of the whole field. Even the marginal at $p$ itself is non-Gaussian by Theorem~\ref{main:strict}. Theorem~\ref{main:field} alone already gives a witness, namely $\psi$, in every unit. The results concern selected subsequences. They do not assert a unique limit, convergence along every mesh, regular variation of the normalization, or scale or conformal covariance.
+
+\subsection{The Euclidean conditions}
+
+Here we specify the meaning of the OS conclusion, following \cite{OSI,OSII,Comparator}. Denote the complex Schwartz space on $(\R^3)^n$ by $\Sc_n$ and its subspace of functions whose derivatives of every order, including zero, vanish whenever two labels coincide by ${}^0\Sc_n$. The continuous complex linear functional $S_n$ on $\Sc_n$ takes the value $\E_\mu\prod_i\Phi(f_i)$ on a real tensor $\bigotimes_i f_i$. Invariance on $\Sc_n$ is simultaneous invariance under every translation and every orthogonal matrix in three dimensions.
+
+On ${}^0\Sc_n$ the family has $S_0(F)=F(\varnothing)$, $S_n(\overline{F\circ\theta})=\overline{S_n(F)}$, Euclidean invariance and symmetry under all permutations. Reflection positivity requires
+\begin{equation*}
+ \sum_{n,m} S_{n+m}(\overline{F_n\circ\theta}\otimes F_m)\ \ge\ 0
+\end{equation*}
+as a real number for every finite sequence of joint tests flat outside $0<(x_1)_0<\cdots<(x_n)_0$ in positive degree. The supports may meet the boundary. For compactly supported $F\in{}^0\Sc_n$, $G'\in{}^0\Sc_m$ one requires $S_{n+m}(F\otimes\tau_v G')\to S_n(F)S_m(G')$ uniformly as the spatial translation $v$ tends to infinity. Here $\tau_v$ moves every support by $v$. The tensors in these two conditions belong to the flat space, in the second case once the supports separate.
+
+The linear growth condition of OS II means that there are $s\in\N$, $s>0$, $A>0$ and $\gamma\in\R$, independent of $n\ge1$, such that for every $F\in{}^0\Sc_n$,
+\begin{equation}\label{eq:osgrowth}
+ |S_n(F)|\le A(n!)^\gamma |F|_{ns},\qquad
+ |F|_k=\max_{|\alpha|\le k}\sup_x(1+|x|^2)^{k/2}|\partial^\alpha F(x)|.
+\end{equation}
+The norm in this formula is Euclidean in all $3n$ coordinates. These are the Euclidean hypotheses for scalar reconstruction in two space dimensions and one time dimension. Our theorem stops at these hypotheses and the positive squared norm \eqref{eq:pair}. We do not invoke reconstruction as an input to the symmetry proof.
+
+\subsection{The lattice estimates}
+
+Use $G(x)=\E_\nu[\sigma_0\sigma_x]$, $q(r)=G(re_1)$ on any coordinate axis, $\chi(r)=\sum_{x\in Q_r}G(x)$ and $B(r)=\sum_{x\in Q_r}G(x)^2$. Radii in these sums are integers. Constants in $\lesssim$ are independent of scale, and $\asymp$ denotes both inequalities. We prove two estimates. The first says that for $Y=\sum_{x\in S}f_x\sigma_x$ with $S$ finite, $f_x\ge0$ and $V=\E_\nu Y^2$,
+\begin{equation}\label{eq:fourth}
+ V^4\le9\left(\sum_{x\in S} f_x^2\right)^2
+ \left(\sum_{x,y\in S}G(y-x)^2\right)\left(3V^2-\E_\nu Y^4\right).
+\end{equation}
+The second asserts
+\begin{equation}\label{eq:growth}
+ \exists\,\delta\in(0,1)\qquad
+ \sup_{r\ge1}\frac{\chi(r)^2}{r^{3+\delta}}=\infty .
+\end{equation}
+This is an unbounded ratio at some exponent, with no postulated asymptotics for $\chi$. To prove it we use the inverse covariance in variational form. With counting measure pairing and $(Gu)(x)=\sum_y G(y-x)u(y)$, for finite real profiles $v$ define
+\begin{equation}\label{eq:energy}
+ \cE(v)=\sup_{u\text{ of finite support}}
+       \big\{2\pair{u}{v}-\pair{u}{Gu}\big\}.
+\end{equation}
+No inverse of an infinite matrix is assumed. If \eqref{eq:growth} failed, we could select scales $s$ at which every sufficiently deep translated tent could be corrected to vanish on the sites attached to a mirror, with mean energy cost arbitrarily small in units of $s^3/\chi(s)$. Reflection and exact subdivision rule out this uniform estimate on precisely those scales. We begin with the finite-volume foundations needed by both estimates.
