@@ -1,3 +1,5 @@
 /.aux/
+/output/review.zip
+__pycache__/
 /tmp/
 .DS_Store

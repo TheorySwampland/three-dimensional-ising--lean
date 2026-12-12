@@ -1,0 +1,164 @@
+# 三维临界 Ising 磁化场的非高斯子列极限
+
+**A non-Gaussian subsequential limit for critical Ising magnetization in three dimensions**
+
+| 文本 / Document | 匿名审阅稿 / Review copy | TeX |
+| --- | --- | --- |
+| 中文论文 | [全文与参考文献](output/pdf/paper-zh.pdf) | [入口](paper-zh.tex) · [分节](zh/) |
+| English paper | [Full text and bibliography](output/pdf/paper-en.pdf) | [Main file](paper-en.tex) · [Text](en/) |
+| 重要性说明 | [中文单页](output/pdf/significance-zh.pdf) | [源文件](significance-zh.tex) |
+| Significance | [English brief](output/pdf/significance-en.pdf) | [Source](significance-en.tex) |
+
+[证明对应表 / Source map](SOURCE.md) · [参考文献 / Bibliography](reference.tex) · [编译 / Build](build.sh) · [核对 / Check](verify.py)
+
+## 阅读范围 / Scope
+
+两篇论文均可独立阅读。定理 2.1 将非零场、分离四点与非高斯边缘放在同一条子列上。定理 2.2 在同一场律上证明每个非零非负实 Schwartz 测试的四阶累积量严格为负，并给出一组支撑两两不交的非负测试，其联合四阶累积量严格为负。更换归一化探针保留所选半径列，只改变场单位。没有对任意子列、唯一性、标度协变或共形协变作出断言。
+
+Both papers are self-contained. Theorem 2.1 uses a joint construction of a nonzero OS field, a separated fourth-order witness and a non-Gaussian marginal. Theorem 2.2 adds strict negativity for every nonzero nonnegative real Schwartz test on a single law and a negative joint cumulant for some nonnegative quadruple with disjoint compact supports. The same radii work for all choices of probe. The claims stop at selected subsequences and the Euclidean OS conditions.
+
+## 编译与核对 / Typesetting and checks
+
+在本文档目录中工作。本机使用 `latexmk` 的 XeLaTeX 设置，辅助文件均在 `.aux/`。标准 TeX Live 环境可用 `--portable` 跳过本机配置。中文使用 Fandol，无须操作系统中文字体。四份定稿复制到 `output/pdf/`。编译脚本仅处理 TeX。
+
+Run from this directory. Use a full TeX Live installation with XeLaTeX, latexmk, ctex, Fandol, TeX Gyre, Latin Modern, newpxmath and TikZ. The supplied editions were built with TeX Live 2025. The shared [style](style.tex) defines theorem environments with amsthm. Native builds can use the site customization in `theorem-native.tex`. The standalone review archive omits that optional file and retains the same theorem numbering. The two figures are [vector drawings](figure/) in TeX. The article needs neither a bibliography processor nor a Lean installation to compile.
+
+```sh
+./build.sh --portable
+uv run --no-project --offline python -B verify.py --tex-only
+```
+
+For the native latexmk configuration that selects XeLaTeX from the leading engine directive, use `./build.sh`. The default timestamp for fresh builds is 12 December 2026 UTC. Different engines and font releases can change PDF bytes. `verify.py` uses Python 3 and Poppler's `pdfinfo`, `pdffonts` and `pdftotext`. It checks logs, page counts, embedded fonts, author metadata, label coverage in the source map, citations and displayed math, ignoring translated text inside formulas. It compares the distributed PDFs to the latest build in `.aux/`. It cannot certify translations or mathematical correctness.
+
+使用默认本机配置时，执行 `./build.sh` 即可。核对程序依赖 Python 3 和 Poppler，检查编译日志、页数、字体嵌入、作者字段、编号覆盖、引文及去掉翻译文字后的独立公式。程序比较成稿与本次构建的字节，不要求不同发行版产生完全相同的 PDF。翻译与数学论证仍需独立审阅。
+
+### 匿名本地包 / Local review archive
+
+编译并核对后可用 `uv run --no-project --offline python -B bundle.py` 生成 `output/review.zip`。该文件只含上述四份成稿、TeX 源码、文档、核对脚本和 `SHA256SUMS`，不含 Git 元数据、外部证明项目、编译缓存或 SyncTeX。解压后可在包内执行 `shasum -a 256 -c SHA256SUMS` 核对分发时的文件。有关证明的跨目录链接按原仓布局解析。
+
+After building and checking the four documents, use `uv run --no-project --offline python -B bundle.py` to create a local `output/review.zip`. On extraction, verify the original bytes with `shasum -a 256 -c SHA256SUMS` before rebuilding. The archive contains the papers, briefs, TeX sources, documentation and inspection tools. It omits Git metadata, caches and external proof repositories. Cross-directory proof links resolve in the original repository layout.
+
+## 固定版本 / Source revision
+
+| 内容 / Component | 固定标识 / Pin |
+| --- | --- |
+| A, B and the marginal, `research/nonzero-qft` | `d683008e423d964a39887f5196f3e331b97a923c` |
+| Base `output/` tree | `9d687af16f8c8f0f916eea3874adf0326449415b` |
+| Strict signs, `research/positive-fourth-lean`, first complete proof | `90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45` |
+| `PositiveFourth/` tree and `PositiveFourth.lean` blob | `79cc68b81bbfc761f42e0d9b940c85a34fa72998` and `8e013ae95fc9dea30513a212af140ac5b2f56ab0` |
+| Archived extension package with corrected display in `Verify.lean` | `10e9b05e0d2055c50a832fdab11590143ddf61ec` |
+| Constructive QFT Comparator, `lean/` | `3cb1ac6f220125060ea5463d13f57245c1469758` |
+| Lean and mathlib | `leanprover/lean4:v4.37.0-rc1` and `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
+
+两套证明各有 Lake 清单。加强证明依赖表中固定的基线。首个完整证明与归档包的证明目录及主入口相同，后者修正了一条检查命令的打印方式并补充文档。形式化依赖的外部代码、许可证与适配记录留在固定的证明包中。审阅稿不附带私有仓库、凭据、依赖缓存或已编译的 Lean 模块。复核 Lean 需要能读取固定源码及清单中的依赖。
+
+Keep both Lake manifests. The extension pins the base revision above. The later archive retains the proof tree and entry module unchanged. It updates the display of one `#check` command and adds documentation. The proof packages contain the upstream notices and licenses. Access to the pinned repositories and dependencies is needed for the Lean steps. These are separate from compiling the paper.
+
+## 从归档复核 / Reproduction from source
+
+在有权读取源码的项目副本中，从 `doc/non-gaussian-limit/` 运行。以下 Bash 命令解出独立的构建目录，不复制共享缓存。若已有与版本一致的独立构建，可直接使用其 `output/` 目录执行类型检查。勿在正在开发的 Lean 工作树中执行完整构建。
+
+Start in `doc/non-gaussian-limit/` of an authorized project checkout. For a separate document archive, set `PROOF_REPOSITORY` to the path of that checkout before running this block. The following Bash commands keep the two builds in a fresh directory. A prebuilt, revision-matched copy can be used directly for the inspection steps.
+
+```bash
+set -euo pipefail
+article=$(pwd -P)
+repo=${PROOF_REPOSITORY:-$(git rev-parse --show-toplevel)}
+base_rev=d683008e423d964a39887f5196f3e331b97a923c
+proof_rev=90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45
+extra_rev=10e9b05e0d2055c50a832fdab11590143ddf61ec
+work=$(mktemp -d)
+base="$work/research/nonzero-qft/output"
+extra="$work/research/positive-fourth-lean/output"
+git -C "$repo" archive "$base_rev" research/nonzero-qft/output | tar -x -C "$work"
+git -C "$repo" archive "$extra_rev" research/positive-fourth-lean/output | tar -x -C "$work"
+git -C "$repo" diff --exit-code "$proof_rev" "$extra_rev" -- \
+  research/positive-fourth-lean/output/PositiveFourth \
+  research/positive-fourth-lean/output/PositiveFourth.lean
+export LEAN_NUM_THREADS=1
+elan toolchain install leanprover/lean4:v4.37.0-rc1
+(
+    cd "$base"
+    lake exe cache get
+    lake build
+    lake env lean -j1 --stdin < "$article/inspect.lean"
+)
+(
+    cd "$extra"
+    lake exe cache get
+    lake build
+    lake env lean -j1 Verify.lean
+    lake env lean -j1 --stdin < "$article/inspect-strict.lean"
+)
+uv run --no-project --offline python -B verify.py --base "$base" --extra "$extra" \
+  --comparator "$base/.lake/packages/constructive_qft_comparator"
+```
+
+`lake exe cache get` is optional when building dependencies from source. The extension obtains its own dependency on the base via its locked Git revision. A package override for an already built base is described in its `SETUP.md`. Keep machine-specific overrides out of the archive. For a checkout with both packages and their dependencies already in place, run `uv run --no-project --offline python -B verify.py` after compiling the articles. The declaration checks resolve source lines, including private lemmas. They do not execute Lean.
+
+从源码重建依赖时可略去 `lake exe cache get`。加强包按自己的锁文件取得基础包，复用已有构建可查加强包 `SETUP.md`。请勿将本机覆盖配置放入归档。在具备默认目录和定义依赖的项目中，编译论文后直接运行 `uv run --no-project --offline python -B verify.py` 即可核对映射中的声明行。这一步只读源码，不执行 Lean。
+
+## 类型与内核 / Statements and kernels
+
+[基线检查](inspect.lean) 展开边界权重、归一化、OS 与连通矩定义，查看三项原命题、共同极限和格点界。加强包的 `Verify.lean` 展开新类型并检查其推论。[论文形式的检查](inspect-strict.lean) 再从共同探针声明推导与定理 2.2 一致的量词，保留网格及两个严格符号，并用单位方差识别给定的乘子。须在不同的 Lean 进程中分别检查两个包，因为其原命题声明同名。
+
+The [base inspection](inspect.lean) prints definitions, the three registered targets and the common tangent. The extension's `Verify.lean` examines its theorem types and projections. The [article inspection](inspect-strict.lean) specializes the common-probe theorem to the explicit multiplier in equation (2.4), with the same reciprocal meshes in each clause. Run the two packages in separate Lean processes because the projections reuse the original names.
+
+| Statement / 命题 | Entry in `ConstructiveQFT.Model.Ising3D.ScalingLimit` | Check / 复核 |
+| --- | --- | --- |
+| A, nonzero OS limit / 非零场 | `exists_nonzero_qft_limit` | Base `comparator.json` |
+| B, separated higher cumulant / 分离高阶连通矩 | `exists_non_gaussian_qft_limit` | Base `comparator-b.json` |
+| Marginal / 非高斯边缘 | `Auxiliary.NonGaussianity.exists_nonGaussian_tangent` | Base `comparator-marginal.json` |
+| Joint construction / 同列构造 | `CriticalState.exists_fourthTangent` | `FourthTangent` retains the mesh, law, moments, reflected pairing via `qft`, fourth deficit and separated witness |
+| Common strict inequality / 同律严格性 | `CriticalState.exists_strictFourth_tangent` | `StrictFourth` on the same field |
+| Expanded statement / 展开式 | `CriticalState.exists_strict_fourth_qft_limit` | Actual integrals, disjoint supports and a positive field unit on the chosen mesh |
+| All probes / 所有探针 | `CriticalState.exists_positiveFourth_all_probes` and `exists_positive_fourth_qft_limit` | The latter constructs the critical free state as well |
+
+All seven axiom reports from `inspect.lean`, the 25 from `Verify.lean` and the separate one for `Article.commonLaw` give `propext`, `Classical.choice` and `Quot.sound`. No conjectural mathematical hypothesis occurs in the closed existence statements. A critical state and a normalization probe have explicit defining conditions when supplied as parameters. The stronger signs and quantifier order have no registered comparison target. Their three projections recover the old types. Comparing those projections does not check the stronger conclusion itself.
+
+基线的七项、加强包的二十五项和 `Article.commonLaw` 的单独一项传递公理检查均为 `propext`、`Classical.choice`、`Quot.sound`。闭合存在性声明没有额外的数学猜想假设。带参数版本所用的临界态和探针有明确的定义条件。加强定理有独立的证明与类型核对，三项原命题投影的类型比对仅覆盖原有范围。
+
+### 可选的内核回放 / Optional kernel replay
+
+Use the same completed builds as above. The following commands assume a Linux host with the supported sandbox. The recorded macOS runs used the additional flag `--inadvisably-no-sandbox` for `lake comparator` and `lake check`. The report field `sandboxed` distinguishes these modes. Export and replay each closure consecutively. An exported stream by itself carries no proof of its correspondence to the named source tree.
+
+以下示例针对具备相应沙箱的 Linux 环境。原始 macOS 记录中各条 `lake comparator` 和 `lake check` 命令另带参数 `--inadvisably-no-sandbox`。请结合报告的 `sandboxed` 字段区分环境。导出与回放应使用同一份构建。单看导出文件不能判定它来自哪一套源码。
+
+```bash
+(
+    cd "$base"
+    for config in comparator.json comparator-b.json comparator-marginal.json
+    do
+        lake comparator --config "$config" --json
+    done
+    ns=ConstructiveQFT.Model.Ising3D.ScalingLimit
+    lake env leanexport NonGaussianQFT.Challenge -- \
+      "$ns.exists_non_gaussian_qft_limit" \
+      "$ns.Auxiliary.NonGaussianity.exists_nonGaussian_tangent" \
+      > .lake/field.ndjson
+    lake check --from-export .lake/field.ndjson --paranoid --json
+)
+(
+    cd "$extra"
+    for config in comparator-a.json comparator-b.json comparator-marginal.json
+    do
+        lake comparator --config "$config" --json
+    done
+    ./export-proof > .lake/positive-fourth.ndjson
+    lake check --from-export .lake/positive-fourth.ndjson --paranoid --json
+)
+```
+
+### 核验记录 / Evidence
+
+* **A.** The [base record](../../research/nonzero-qft/work/STATE.md) reports a clean build and default-kernel comparison at `6bf8358c0a61d3b0ea87c1e953c123eb9c0d4f65`. The `NonzeroQFT/` tree there and at `d683008` is `262772057f5a654ade257cd4e3a1c1203c9db886`. A 的单独核验记录较早，两个版本的该证明目录一致。
+* **B and the marginal.** The [joint record](../../research/nonzero-qft/work/NONGAUSSIAN.md) reports clean compilation at `c12d68d2e4fc2c7fca019e509e88dfbd66588520`, two accepted comparisons and a joint replay by Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron. Only three Markdown files in the output changed between that build and `d683008`. The recorded export has SHA-256 `fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc`. B 与边缘命题共同回放，最终版本仅更新交付文档。此哈希标识记录中的导出文件。
+* **Extension.** Its [build record](../../research/positive-fourth-lean/work/verification/build.txt), [type and axiom output](../../research/positive-fourth-lean/work/verification/lean.txt), [imports](../../research/positive-fourth-lean/work/verification/import.txt) and [source checksums](../../research/positive-fourth-lean/work/verification/source.sha256) are recorded separately. The solution uses four lattice and field foundation modules and two OS modules of the comparator, with no challenge statement imported. 加强证明保留独立构建、导入与公理记录。题面只提供定义模块。
+* **Projections.** Revision `a03f078767e5f27b2f11f2cf99833b1e134cccca` records the [A](../../research/positive-fourth-lean/work/verification/comparator-a.json), [B](../../research/positive-fourth-lean/work/verification/comparator-b.json) and [marginal](../../research/positive-fourth-lean/work/verification/comparator-marginal.json) comparisons through `PositiveFourth.Projection`. Each has `judgement = accepted`, a successful statement match and a successful default-kernel report. 各投影只比较原命题。三个报告均注明 `sandboxed = false`。
+* **Relocated build.** At `130ee91b8e8264f97ccfae182d17cea719372d5c`, the [recovery record](../../research/positive-fourth-lean/work/verification/recovery.txt) covers the output tree `4a4647ee3e49592c411b8560aef9786cf21c5266`. It verifies 25 file hashes and rebuilds the 15 extension modules from an empty package build directory. The pinned base and other dependencies were supplied from existing read-only builds. The verification output agrees byte for byte with the recorded transcript. 异地恢复只重建了加强包，使用既有依赖缓存。
+
+The reference checks for this edition resolve 366 declaration references against archives of the three source roots, compare 139 labels including all numbered statements and match 266 mathematical displays per paper after allowing for translated text. The standalone archive builds with the amsthm fallback. For all four documents its extracted text, including page boundaries, agrees with the native build. 论文映射核对了 366 处声明引用、139 个标签及每版 266 组独立数学公式。审阅包在无本机样式文件的环境中可编译，四份文档按页提取的文本与本机版本一致。
+
+The article review used the versioned build records and single-threaded Lean imports against existing artifacts. The independent checks here cover type elaboration, axiom inspection, declaration locations and PDF production. The clean builds and exported kernel replays are credited to the proof records. The mathematical exposition and its interpretation of the definitions require ordinary refereeing.
+
+论文复核使用已有构建及上述版本记录，在单线程 Lean 进程中检查声明类型和传递公理，并核对源码行与出版文件。全量构建和导出内核回放的数据来自对应证明记录。数学表述与定义含义仍须独立评审。
