@@ -1,0 +1,44 @@
+{
+  "atlas": {
+    "repository": "https://github.com/Deicyde/atlas-lean",
+    "revision": "035e1808ca0c8983682b74153a02628d616d77ce",
+    "license_path": "LICENSE"
+  },
+  "bochner": {
+    "repository": "https://github.com/mrdouglasny/bochner",
+    "revision": "58405ecd328cf8383a1c0b53d37605fe61a0b3f6",
+    "license_path": "LICENSE"
+  },
+  "gaussian-field": {
+    "repository": "https://github.com/mrdouglasny/gaussian-field",
+    "revision": "1283a2721377a36e80672799fcc1f69a494c8ea0",
+    "license_path": "LICENSE"
+  },
+  "hilbert6": {
+    "repository": "https://github.com/hilbert6/hilbert6",
+    "revision": "833d80ea0ab6792a5b1ee1b013310f45c1c27d1e",
+    "license_path": "LICENSE"
+  },
+  "openai-math": {
+    "repository": "https://github.com/openai/math",
+    "revision": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "license_path": "lean/LICENSE"
+  },
+  "osforgff": {
+    "repository": "https://github.com/mrdouglasny/OSforGFF",
+    "revision": "fef84a82937dfd2bb7f672108a72da329d3ef0fd",
+    "license_path": "LICENSE"
+  },
+  "rp-rotation": {
+    "repository": "https://github.com/whyihaveyou/rp-rotation-lean",
+    "revision": "d356bb2f5c5a5966d608cc900ccd372c81373389",
+    "license_path": "LICENSE",
+    "upstream_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  },
+  "os-reconstruction": {
+    "repository": "https://github.com/xiyin137/OSreconstruction",
+    "revision": "cf0904e34a7c146a9f312f601e3707dca4a87697",
+    "license_path": "LICENSE",
+    "other_license_path": "os-reconstruction/LICENSE"
+  }
+}

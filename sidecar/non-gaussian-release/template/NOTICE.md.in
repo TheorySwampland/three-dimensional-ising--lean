@@ -1,0 +1,41 @@
+# Source and rights / 来源与许可
+
+**Private review copy.** The original proof, statement and documentation repositories did not supply a blanket public license for these files at the recorded revisions. Distribution of the local contributions, both statement slices and the surrounding materials requires clearance by the relevant rights holders. No new license is assigned here. Third-party components retain their respective notices and terms.
+
+**仅供内部审阅。** 自有证明、两套题面与配套材料的公开权限、署名和许可仍需权利人确认。当前包没有统一改授任何许可。下列出处和原许可适用于各自材料。打包检查不代替权利审查。
+
+## Port / 移植
+
+The [machine-readable inventory](record/dependency.json) lists full revision IDs and license SHA-256 values. The original notices in the source files remain in place. Keep the licenses, per-file notices, provenance and modification history with the corresponding sources. The fixed references below distinguish the finite-model ATLAS code from the separate Research Atlas problem statements.
+
+| Upstream and credit | Included use | License and adaptation record |
+| --- | --- | --- |
+| [ATLAS](https://github.com/Deicyde/atlas-lean/tree/035e1808ca0c8983682b74153a02628d616d77ce) · Meta Platforms, Inc. and affiliates | Selected finite-model, thermodynamic-limit and torus estimates | [License with original preface](base/vendor/atlas/LICENSE) · [ORIGIN with upstream hashes](base/vendor/atlas/ORIGIN) |
+| [Bochner](https://github.com/mrdouglasny/bochner/tree/58405ecd328cf8383a1c0b53d37605fe61a0b3f6) · Michael R. Douglas | Three finite-dimensional representation modules | [Apache 2.0](base/vendor/bochner/LICENSE) · [ORIGIN](base/vendor/bochner/ORIGIN) |
+| [Gaussian Field](https://github.com/mrdouglasny/gaussian-field/tree/1283a2721377a36e80672799fcc1f69a494c8ea0) · Michael R. Douglas | Nine Hermite and nuclear-space modules, including a truncated module | [Apache 2.0](base/vendor/gaussian-field/LICENSE) · [ORIGIN](base/vendor/gaussian-field/ORIGIN) |
+| [Hilbert6](https://github.com/hilbert6/hilbert6/tree/833d80ea0ab6792a5b1ee1b013310f45c1c27d1e) · Lean Community | Eighteen spectral theory modules | [Apache 2.0](base/vendor/hilbert6/LICENSE) · [ORIGIN](base/vendor/hilbert6/ORIGIN.md) |
+| [OpenAI math, Lean subtree](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Probability/Ising) | Four adapted files for the Ding–Song–Sun comparison inside [Deletion](base/NonGaussianQFT/Deletion/) | [Lean Apache 2.0](base/vendor/openai-math/LICENSE) · [file mapping](base/vendor/openai-math/ORIGIN) |
+| [OSforGFF](https://github.com/mrdouglasny/OSforGFF/tree/fef84a82937dfd2bb7f672108a72da329d3ef0fd) · Michael R. Douglas, Sarah Hoback, Anna Mei and Ron Nissim | Scalar Laplace integral, proof adaptations and an added substitution identity | [Apache 2.0](base/vendor/osforgff/LICENSE) · [in-file record](base/NonzeroQFT/SpectralYukawaLaplace.lean#L1) |
+| [Zhongpu Qiu, Universal rotational invariance of two-point functions in cubic lattice models](https://github.com/whyihaveyou/rp-rotation-lean/tree/d356bb2f5c5a5966d608cc900ccd372c81373389) · [archive](https://doi.org/10.5281/zenodo.24557203) | Two scalar Hankel arguments, a Fourier Gram approximation and a generalized strip overlap argument | [CC BY 4.0](base/vendor/rp-rotation/LICENSE) · [original paths, credits and changes](base/vendor/rp-rotation/ORIGIN) |
+| [OSreconstruction](https://github.com/xiyin137/OSreconstruction/blob/cf0904e34a7c146a9f312f601e3707dca4a87697/os-reconstruction/verification/comparator/Definitions.lean) · ModularPhysics Contributors | Scalar OS definitions adapted within the problem package, including vacuum normalization and product existence requirements | [Apache 2.0](license/apache-2.0.txt) · [credit and adaptation](reference/cqc/ConstructiveQFT/OsterwalderSchraderAxiom/ScalarField.lean#L13) |
+
+The ATLAS license begins with a statement about machine-learning use. Retain that preface and review it separately before redistribution. For Qiu's work retain the attribution, links, adaptation descriptions and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). See also [Apache License 2.0, section 4](https://www.apache.org/licenses/LICENSE-2.0). These acknowledgments imply no endorsement.
+
+## Reference / 题面
+
+* [ConstructiveQFT](reference/cqc/ConstructiveQFT/) is a union of two revisions under one Lean module prefix. The earlier `e5a34e2` supplies three Ising definitions and two OS modules. The OS files and three configuration files agree with `3cb1ac6`. The latter supplies the four scaling-limit foundation modules and two reference statement files. The earlier revision is the one pinned by the Atlas statements. The later one is the pin for the base and its strengthening.
+* [ResearchAtlas](reference/atlas/ResearchAtlas/) includes exactly the shared #13 definitions and the two unmodified registered challenge files from `72201c4`. The parent repository's problem text, review files, other challenges and earlier manuscripts are excluded. Both slices need explicit release clearance. The Apache notice for the adapted OS material grants no blanket license over either slice.
+* [Reference objects](record/reference.json) records the revision and original Git blob for each Lean file and for the three configuration files of each reference package. The latter were inputs to the [unified configuration](lakefile.toml). [Changes](record/change.json) records the two removed private links and nine added modification notices. [Pin history](record/pin.json) identifies the remaining source archives.
+
+## External software / 外部依赖
+
+The toolchain and public libraries are fetched separately. This tree carries their notices and lock data. No toolchain, mathlib source tree, precompiled dependency, private checkout, manuscript archive or proof export is bundled.
+
+* [Lean 4](https://github.com/leanprover/lean4/tree/0b77e12952ad39077d80d8bd6b66d601f225c321) · [license](license/lean.txt) and [bundled notices](license/lean-notice.txt)
+* [mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) · [Apache 2.0](license/mathlib.txt)
+* plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq and batteries · [shared license bytes](license/apache-2.0.txt)
+* Cli · [MIT](license/cli.txt)
+
+On 2026-12-12 UTC the 18 upstream repositories for the toolchain, nine locked packages and eight ports reported public visibility. Anonymous reads of the pinned license files matched the recorded bytes, except for one extra final newline in the upstream CC BY file. Appending that byte to the unchanged local file reproduces the upstream SHA-256 in the inventory. Both OSreconstruction license locations matched the shared Apache text. The OpenAI license was checked at `lean/LICENSE`.
+
+The eight port repository roots, plus `lean/` for OpenAI and `os-reconstruction/` for OSreconstruction, showed no separate top-level NOTICE entry. Anonymous HTTP HEAD requests for the Lean v4.37.0-rc1 Linux x86-64 and macOS ARM64 release archives returned 200 after redirection. No toolchain archive was downloaded in this check. This scoped review does not establish future access, exhaustive legal clearance or a successful clean fetch of the whole dependency graph.

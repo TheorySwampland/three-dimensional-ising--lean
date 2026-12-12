@@ -1,0 +1,70 @@
+# Verification record / 核验记录
+
+The results below belong to the pinned projects. **The assembled source tree has not been built or kernel-replayed as a new release.** The preparation checks used Git objects, SHA-256, existing import indices, archived transcripts, statements and Lake path resolution. No Linux sandbox was exercised. All recorded comparisons ran on macOS with `--inadvisably-no-sandbox`. Each preserved JSON report says `sandboxed = false`. Directory write protection in some runs is a separate measure.
+
+Lake's own loader found all 846 library modules after relocation. A separate project using the relative dependency in [the README](README.md) also resolved the source paths. The source tree used its distributed manifest. The downstream test used a temporary lock with the same nine public revisions. Both tests used existing public dependencies, with network access disabled. Neither test ran the Ising build or a proof comparison.
+
+下表中的验收对应原始版本。此次重排只做静态检查、既有编译索引核对和依赖路径测试。区分三件事很重要。类型比对确定比较了哪一题，传递公理表列出证明所依赖的公理，内核回放检查给定导出的证明。三者都不能代替对原题含义的人工审阅。
+
+## Result / 结论
+
+| Entry | Exact comparison or check | Evidence and scope |
+| --- | --- | --- |
+| A | [NonzeroQFT](config/base/comparator.json), original | [Recorded acceptance](record/base.json) at `6bf8358`, statement match and Lean default, exit 0. Clean project build with a shared mathlib cache. Narrative evidence |
+| B | [NonGaussianQFT](config/base/comparator-b.json), original | [Recorded acceptance](record/base.json) at `c12d68d`, separate statement and axiom checks, Lean default |
+| Marginal | [NonGaussianLimit](config/base/comparator-marginal.json), original | Same record and revision, individually compared. The test detecting non-Gaussianity is existential |
+| B + marginal | One joint export from `NonGaussianQFT.Challenge` | [Recorded replay](record/base.json) accepted by Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron. A was outside that export |
+| Strict signs | [Expanded type](check/Positive.lean), [Lean output](record/positive/lean.txt), [seven roots](record/positive/closure.json) | [Joint replay accepted](record/positive/check.json) at `674038c` by all six checkers listed above. No registered Comparator target for the strengthening |
+| Three corollaries of the strengthening | [A](record/positive/comparator-a.json) · [B](record/positive/comparator-b.json) · [Marginal](record/positive/comparator-marginal.json) | Three accepted comparisons against the original targets, each using `PositiveFourth.Projection` and Lean default |
+| Atlas #89 Main | [Configuration](config/atlas/comparator-89.json) · [report](record/atlas/comparator-89.json) | Accepted, statement match, permitted axioms, Lean default. No paranoid replay claimed |
+| Atlas #13 VarianceNonGaussian | [Configuration](config/atlas/comparator-13.json) · [report](record/atlas/comparator-13.json) | Independently accepted with the same settings. Only this substatement of #13 was compared |
+
+A、B 和边缘在源归档中有文字验收记录，对应段落及原文件散列见 [base.json](record/base.json)。未补造原始 JSON。增强结论的三份同名投影报告只能验收原题。两份 Atlas 报告分别给出独立比对，均未请求 `--paranoid`。#89 的解答在数学上从 #13 的这条子命题取出所需见证。
+
+In all five preserved Comparator JSON files, dependency resolution, builds and exports of both sides, statement comparison, axiom checking and Lean default succeeded. Each configuration names one theorem and specifies no definition holes. The reference-side warnings about placeholders are preserved. In particular, the unedited A/B challenge also contains placeholders for C, D and E. No configuration selects them. **C remains unproved.**
+
+## Axiom and import boundary / 公理与导入边界
+
+The common transitive axiom set is `propext`, `Classical.choice` and `Quot.sound`. No conjectural mathematical premise is added to a closed existence statement. Parameterized statements retain their specified critical state, probe or test hypotheses. The conditional alternative in [the A module](base/NonzeroQFT/Challenge.lean) takes bubble and sliding infrared bounds. The unconditional A theorem instead uses the linear lower and quadratic upper susceptibility bounds. Importing the module does not make the conditional proof a premise of A.
+
+| Check | Count | Basis |
+| --- | ---: | --- |
+| [Base](check/Base.lean) | 7 | Reported by the article review. The base verification excerpts cover the primary conclusions. No raw transcript supplied here |
+| [Strict signs and corollaries](check/Positive.lean) | 25 | [Recorded output](record/positive/lean.txt), including the lattice inputs and DSS comparison |
+| [Article.commonLaw](check/Article.lean) | 1 | Separate article review. The multiplier is fixed by positive scaling and unit variance. No raw transcript supplied here |
+| [Atlas](check/Atlas.lean) | 34 | [Recorded output](record/atlas/lean.txt), including both registered theorems, the common witness, Hermite and DSS |
+
+The [axiom table](record/axiom.tsv) distinguishes the [article review summary](record/article.json) from the two original Lean transcripts. Of the six additional inputs listed in the strict export index, five have separate entries in the 25 checks. The sixth, [boxExpectation_le_sum_pair](base/NonzeroQFT/CurrentStep.lean#L142), was identified in that export, without a separate axiom print in that transcript.
+
+Counts below include each root itself. The [import inventory](record/import.json) closes all local library edges, including `import all`. It stops at explicit mathlib imports. Some ported files import the entire `Mathlib` module. Each package revision and tree is locked in the [dependency record](record/dependency.json). Module counts measure imports. Kernel declaration counts measure a different closure.
+
+| Entry | NonzeroQFT | NonGaussianQFT | PositiveFourth | AtlasTangent | ConstructiveQFT | ResearchAtlas | Other local ports | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `NonzeroQFT.Challenge` | 531 | 0 | 0 | 0 | 6 | 0 | 55 | 592 |
+| `NonGaussianQFT.Challenge` | 530 | 182 | 0 | 0 | 6 | 0 | 55 | 773 |
+| `PositiveFourth` | 531 | 181 | 14 | 0 | 6 | 0 | 55 | 787 |
+| `PositiveFourth.Projection` | 531 | 181 | 15 | 0 | 6 | 0 | 55 | 788 |
+| `AtlasTangent.VarianceNonGaussian` | 531 | 181 | 13 | 11 | 9 | 1 | 55 | 801 |
+| `AtlasTangent.Main` | 531 | 181 | 13 | 12 | 9 | 1 | 55 | 802 |
+
+* The preparation compared all 846 local library modules with existing Lean `.ilean` indices, checking module names, direct imports and modifiers. No cached file is distributed. This checks the observed graph of the original builds, without authenticating the underlying binaries. The offline script recomputes the source graph. The [projection log](record/positive/import.txt) and [Atlas log](record/atlas/lean.txt) also inspect the actual loaded environments.
+* Only four scaling-limit foundation modules and two OS modules are imported from ConstructiveQFT in the base and strengthening. The Atlas proofs additionally use three earlier ConstructiveQFT definition modules and [the Atlas #13 definition](reference/atlas/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/Definition.lean). Neither proof imports a reference challenge. The solution modules whose own names end in `.Challenge` are local proofs.
+* The 55 ports consist of 25 finite-model modules, 3 Bochner, 18 Hilbert6, 3 Nuclear and 6 SchwartzNuclear. The DSS files and other adaptations inside the two proof directories already count under their respective namespaces. [Selection](atlas/AtlasTangent/Selection.lean) retains the extraction needed for both the bubble bound and future susceptibility control. The [Gaussian-unit witness](atlas/AtlasTangent/Common.lean) uses the same radii for the strict signs and the Atlas limit.
+* The #89 and #13 reference closures respectively reach four and five ConstructiveQFT modules, all from `e5a34e2`. Neither imports a newer scaling-limit foundation. An optional comparison against exports from a second, isolated reference build was withdrawn before execution. There is no claim of byte-identical isolated exports.
+
+## Version correspondence / 版本对应
+
+All abbreviated identifiers below expand in [pin.json](record/pin.json). The [reference inventory](record/reference.json) gives original Git blob IDs and revisions. The raw unit checksum files use their old paths. [Positive layout](record/positive/layout.json) and [Atlas layout](record/atlas/layout.json) identify exact byte matches and omitted or replaced tools. Use the root [inventory](SHA256SUMS) for this tree.
+
+The seven strengthened declarations were replayed together with `lake check --from-export` and `--paranoid`. The [export log](record/positive/export.txt) identifies the stream. The [report](record/positive/check.json) shows `skipped` for resolution and build because the check consumed the existing stream. The hash and source association come from the build, export and indexing record. The replay report alone does not authenticate the source. The default Lean thread limit does not control every checker. In particular, con-leche reports eight workers.
+
+* **Base.** The `NonzeroQFT` proof tree `2627720`, entry, A configuration, original ports and dependency lock match between `6bf8358` and `d683008`. Only three Markdown files differ between the clean B build at `c12d68d` and archive `d683008`. The recorded joint B and marginal stream contains 68,585 theorems, 15,736 definitions, 2 opaque declarations and 3 axioms. Its SHA-256 is `fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc`.
+* **Positive tests.** Atlas pinned the first proof `90bf29f`. The proof tree `79cc68b` and entry blob `8e013ae` are identical at archive `10e9b05`. That archive corrects one `#check` display. The [build record](record/positive/build.txt), [25 file hashes](record/positive/source.sha256) and [recovery log](record/positive/recovery.txt) concern that original layout. Recovery rebuilt the 15 added modules from an empty package build directory using existing dependencies. Its verification transcript matched byte for byte. [The joint export](record/positive/closure.json) has 68,668 theorems, 15,743 definitions, 2 opaque declarations and 3 axioms. Its SHA-256 is `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4`.
+* **Atlas.** The 12-module proof at `acad7c4` has tree `73f9e0d`. [Build](record/atlas/build.txt) · [timing](record/atlas/time.txt) · [34 file hashes](record/atlas/source.sha256). The two reports were present at `9c37fcf`. The pinned reference is `72201c4`. Its older ConstructiveQFT input `e5a34e2` and the later `3cb1ac6` required by the first two projects share the OS modules and configuration byte for byte.
+* **Assembly.** One Lake project now supplies the same module paths and library options. [Eleven annotated source files](record/change.json) differ only in comments. Two private manuscript links became plain titles and nine existing port adaptations gained per-file notices. No lines were inserted or deleted. The original inspection scripts, reference statements and comparison configurations keep their original bytes. [Resolve](check/Resolve.lean) is a new layout check. No exported proof stream is included.
+
+## Reading boundary / 纸面范围
+
+The [article index](INDEX.md) maps 419 references from the integrated manuscript to source lines, including private lemmas. It locates the proofs underlying Theorems 2.1–2.3. The text's particular routes through positive association, tensor density and the bounded spectral theorem, its translations and its identification of the model with the intended physics require ordinary review. The numerical equality of file digests or a proof of an endpoint does not certify the exposition line by line.
+
+论文中的替代论证及物理解释只按纸面材料看待。尤其不能把正文采用的稠密性证明、谱定理捷径或从欧氏条件到物理理论的解释算成单独通过 Comparator 的结果。逐测试严格性也没有给出所有测试共用的数值间隙。

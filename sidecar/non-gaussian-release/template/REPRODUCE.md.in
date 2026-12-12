@@ -1,0 +1,103 @@
+# Reproduction / 重现
+
+Work from the root of a fresh extraction. Use a short writable path outside any other Lake workspace. The following are manual commands. Nothing runs on checkout.
+
+在新解压目录的根部操作。全套命令是复核入口，本次打包仅执行离线核对、原有索引比对和 Lake 路径解析。原工程已有的核验范围见[记录](EVIDENCE.md)。
+
+## Integrity / 完整性
+
+```sh
+python3 -I -B verify.py
+python3 -I -B verify.py --imports AtlasTangent.Main
+```
+
+Python 3.11+ suffices. The first command recomputes the [inventory](SHA256SUMS) and checks the statement text, axiom and comparison records, license digests, Lake configuration, source correspondence and local import boundaries. The second also lists the modules reachable from the chosen entry, stopping at the explicit mathlib imports. Other examples are `NonzeroQFT.Challenge`, `NonGaussianQFT.Challenge`, `PositiveFourth`, `PositiveFourth.Projection` and `AtlasTangent.VarianceNonGaussian`.
+
+For an independent file check, use `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Check the inventory digest against a trusted delivery record first. A copied checksum list alone cannot establish provenance. The Python check expects the exact file set and ignores the top-level Git and Lake directories. Keep new logs outside the source tree or in `.lake/`.
+
+If you already have the separate anonymous review archive from `5500665`, keep it outside this directory. Run `python3 -I -B verify.py --review ../review.zip` to check its exact ZIP digest, 49 file digests, two Lean inspection files and all 110 rows in the [portable index](INDEX.md). This is optional. Neither the paper archive nor any private repository is needed for the ordinary offline check or the Lean build.
+
+## Build / 构建
+
+Use Elan and Git. Clear local Lean path overrides and start with the distributed [toolchain](lean-toolchain), [Lake configuration](lakefile.toml) and [manifest](lake-manifest.json). The one direct Git requirement is mathlib. Its eight inherited packages are locked too. The four proof libraries, four port libraries and two reference libraries share the same project. No private override or sibling checkout is required.
+
+```sh
+set -eu
+unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT ELAN_TOOLCHAIN
+export LEAN_NUM_THREADS=1
+elan toolchain install leanprover/lean4:v4.37.0-rc1
+lean --version
+lake --version
+lean -j1 --run check/Resolve.lean
+lake build
+```
+
+Expect Lean `0b77e12952ad39077d80d8bd6b66d601f225c321` and mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. [Resolve](check/Resolve.lean) imports Lake alone and lists 846 local modules. It checks the source layout without loading project proofs or downloading dependencies. If you trust the public mathlib cache, `lake exe cache get` before `lake build` can save substantial work. Some ported modules import the umbrella `Mathlib` module. Budget for a full dependency build without the cache. Keep the manifest fixed. Running `lake update` can change the inputs.
+
+原始证明、正窗增强和 Atlas 桥接共用一个源码树，不能单独拷出一个子目录构建。只有依赖下载需要访问公共仓。离线完整构建另需自行备齐同版本的工具链与依赖。合并树的默认构建不要求编译参考题面中的任何占位声明。
+
+For a narrower check, replace the final build with one target such as `lake build +AtlasTangent.Main`. Run only the matching inspection below. The default build also covers the two umbrella modules and projection required for all inspections.
+
+## Inspect / 类型、公理与实际导入
+
+Run these separately after the default build. The first and third environments intentionally contain different proofs under the same names.
+
+```sh
+lake env lean -j1 check/Base.lean
+lake env lean -j1 check/Article.lean
+lake env lean -j1 check/Positive.lean
+lake env lean -j1 check/Projection.lean
+lake env lean -j1 check/Atlas.lean
+```
+
+[Base](check/Base.lean) prints seven axiom lists. [Article](check/Article.lean) checks the specified positive multiplier. [Positive](check/Positive.lean) checks expanded quantifiers and 25 axiom lists. [Projection](check/Projection.lean) checks the loaded modules. [Atlas](check/Atlas.lean) checks the solution imports, the two exact Atlas types and 34 axiom lists. The recorded common set is `propext`, `Classical.choice` and `Quot.sound`. An axiom list does not compare a theorem against its intended statement.
+
+## Compare / 原题比对
+
+These commands target Linux with working bubblewrap support. Use a clean trusted toolchain, dependencies and working tree. Each configuration asks for a single named theorem. Lake builds and exports the two sides separately. The three middle comparisons, for `PositiveFourth.Projection`, only check the three original statements.
+
+```sh
+set -eu
+export LEAN_NUM_THREADS=1
+for config in config/base/comparator.json config/base/comparator-b.json config/base/comparator-marginal.json \
+              config/positive/comparator-a.json config/positive/comparator-b.json config/positive/comparator-marginal.json \
+              config/atlas/comparator-89.json config/atlas/comparator-13.json
+do
+    lake comparator --config "$config" --json
+done
+```
+
+Check the process exit code, `judgement`, `sandboxed`, effective configuration, successful builds and exports, `compare_statements`, `check_axioms` and `kernel_reports`. The recorded macOS runs added `--inadvisably-no-sandbox`. Reproducing that historical mode disables the Linux sandbox. Use it only with trusted inputs. Neither the recorded runs nor the source preparation tested Linux sandbox execution.
+
+## Replay / 联合导出回放
+
+The following Linux examples use fresh exports from the current build. Each block creates a new directory under `.lake`. The two streams are large. Keep each export with its own report. The [export script](export-proof) for the seven strengthening roots is unchanged and now resides at the Lake root.
+
+```sh
+set -eu
+export LEAN_NUM_THREADS=1
+run=$(mktemp -d .lake/joint.XXXXXXXX)
+ns=ConstructiveQFT.Model.Ising3D.ScalingLimit
+lake env leanexport NonGaussianQFT.Challenge -- \
+    "$ns.exists_non_gaussian_qft_limit" \
+    "$ns.Auxiliary.NonGaussianity.exists_nonGaussian_tangent" > "$run/proof.ndjson"
+sha256sum "$run/proof.ndjson"
+lake check --from-export "$run/proof.ndjson" --paranoid --json > "$run/report.json"
+cat "$run/report.json"
+```
+
+```sh
+set -eu
+export LEAN_NUM_THREADS=1
+run=$(mktemp -d .lake/strict.XXXXXXXX)
+sh export-proof > "$run/proof.ndjson"
+sha256sum "$run/proof.ndjson"
+lake check --from-export "$run/proof.ndjson" --paranoid --json > "$run/report.json"
+cat "$run/report.json"
+```
+
+While `$run` still points to the strict export, `python3 -I -B check/closure.py "$run/proof.ndjson"` optionally reads that stream to find seven root theorems and six inputs, count declarations and check the axiom names. The [index reader](check/closure.py) retains the original algorithm from `674038c` with the relative path to `export-proof` adjusted for this layout. Reading a large export can take time. No stream is needed to inspect the [archived index](record/positive/closure.json).
+
+Use `shasum -a 256` in place of `sha256sum` on macOS. The sandbox distinction above also applies to `lake check`. A replay checks the supplied stream. It neither proves its origin nor compares it to a challenge. Historical hashes identify earlier streams. Changes to paths, package composition or source comments can affect a fresh export.
+
+导出与回放应来自同一构建。旧散列只标识当时的导出。合并后若要取得新的验收记录，需保留本次源码清单、工具链版本、导出散列与实际报告，分开记录题面比对和内核回放。不要把多核回放结果移用到 A 或两条 Atlas 题面。

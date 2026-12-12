@@ -1,0 +1,60 @@
+# A non-Gaussian subsequential limit for critical Ising magnetization in three dimensions
+
+**Private review copy · 仅供内部审阅**　[Reproduction / 重现](REPRODUCE.md) · [Evidence / 核验](EVIDENCE.md) · [Article index / 论文对应](INDEX.md) · [Attribution and rights / 署名与许可](NOTICE.md)
+
+For the zero-field nearest-neighbor ferromagnet at criticality, a single sequence of meshes gives a nonzero Euclidean Osterwalder–Schrader field. In the strengthened theorem, the law can be fixed before testing the sign of the fourth cumulant. It is strictly negative for every nonzero, nonnegative real Schwartz test. There also exist four nonnegative tests of pairwise disjoint compact support with negative joint fourth cumulant. The selected radii work across choices of normalization probe. Only the field unit changes.
+
+三维临界零场最近邻铁磁 Ising 模型沿选定子列有非零 OS 极限场。增强结论先固定场律，再对每个非零非负实 Schwartz 测试给出严格负的四阶累积量。另存在一组非负紧支撑测试，支撑两两不交且联合四阶累积量严格为负。不同测试的数值间隙可以不同。更换归一化探针保留半径列，只改变场单位。
+
+**C remains open in this work.** No full-mesh convergence or uniqueness, scale covariance, conformal covariance or solution of Atlas #13 Main is claimed. The Lean targets end at Euclidean conditions and a positive reflected pairing. Construction of a Wightman theory is outside this package.
+
+**C 尚未证明。** 本包没有给出全格距极限、唯一性、标度或共形协变，也没有解决 Atlas #13 主问题。仅以下五个原题及相应增强在本包范围内。
+
+| Target / 范围 | Read the statement and proof / 入口 | What the target asks for / 题意 |
+| --- | --- | --- |
+| A · NonzeroQFT | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [Solution](base/NonzeroQFT/Challenge.lean) | A critical free state and a nonzero scalar OS tangent |
+| B · NonGaussianQFT | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [Solution](base/NonGaussianQFT/Challenge.lean) | A higher connected moment on separated supports. The proof gives order four |
+| NonGaussianLimit | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean) · [Solution](base/NonGaussianQFT/Challenge.lean) | For each critical free state and normalization probe, a tangent with some non-Gaussian marginal |
+| Strict fourth cumulant · 正窗增强 | [Expanded theorem](positive/PositiveFourth.lean) · [All probes](positive/PositiveFourth/Common.lean) | Common law and strict signs. No registered comparison for the stronger quantifiers |
+| Atlas #89 Main · Q-V | [Original](reference/atlas/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean) · [Solution](atlas/AtlasTangent/Main.lean) | Fixed Gaussian probe, deterministic decreasing mesh, convergence in law and all mixed moments, OS conditions and nonzero pairing |
+| Atlas #13 VarianceNonGaussian · Q-V-NG | [Original](reference/atlas/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean) · [Solution](atlas/AtlasTangent/VarianceNonGaussian.lean) | The variance-normalized limit also has a non-Gaussian marginal. The proof uses the Gaussian probe itself |
+
+## Start here / 起点
+
+From the directory containing this file, check the distribution offline with Python 3.11 or later. No private Git access is needed after extraction.
+
+```sh
+python3 -I -B verify.py
+```
+
+Use the [build instructions](REPRODUCE.md) for Lean. They require an installed toolchain and nine public packages, or access to fetch them. Use the whole tree as one Lake project. All five reference targets are included. The default build selects proofs. Reference files with placeholders are for separate comparisons only.
+
+解压后在本目录运行上面的离线检查。源码树只用一个 Lake 工程，初次构建仍需固定工具链与公共依赖。已记录的验收均对应[锁定的原工程](record/pin.json)。本次合并只做轻量检查，未对合并树重新编译或回放。原有比较均未启用 Linux 沙箱。
+
+## Reuse / 复用
+
+For the original solutions use `import NonzeroQFT` and `import NonGaussianQFT`. For the strengthened theorem use `import PositiveFourth`. For both Atlas solutions use `import AtlasTangent.Main`. The latter imports the #13 substatement proof and projects it to #89. [The common witness](atlas/AtlasTangent/Common.lean) retains the extra sign information.
+
+The optional [projection module](positive/PositiveFourth/Projection.lean) gives the three old names from the strengthened theorem. Keep that module and the two old solution entries in separate Lean processes. They declare the same names. Likewise, never mix a reference challenge and its solution in one environment.
+
+如需同名推论，在单独进程中导入 `PositiveFourth.Projection`。该入口与基础包的原解答声明重名。参考侧的占位题面与解答也要分开。论文定理 2.1、2.2、2.3 的对应位置见[编号索引](INDEX.md)。
+
+To use the extracted tree from a compatible project beside it, add this local dependency to the consuming project's `lakefile.toml`. Keep the same Lean version and mathlib revision.
+
+```toml
+[[require]]
+name = "ising_non_gaussian"
+path = "../ising-lean"
+```
+
+For example, the following imports expose the stronger fourth-moment result and both named Atlas solutions.
+
+```lean
+import PositiveFourth
+import AtlasTangent.Main
+
+#check ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strict_fourth_qft_limit
+#check AtlasTangent.exists_common
+#check ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit
+#check ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.exists_variance_normalized_non_gaussian_subsequential_limit
+```

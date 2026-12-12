@@ -1,0 +1,45 @@
+{
+  "base": {
+    "a": "6bf8358c0a61d3b0ea87c1e953c123eb9c0d4f65",
+    "b_and_marginal": "c12d68d2e4fc2c7fca019e509e88dfbd66588520",
+    "archive": "d683008e423d964a39887f5196f3e331b97a923c",
+    "output_tree": "9d687af16f8c8f0f916eea3874adf0326449415b",
+    "NonzeroQFT_tree": "262772057f5a654ade257cd4e3a1c1203c9db886",
+    "NonGaussianQFT_tree": "8bbe45f4a90de7e0cade19a8921bb467a0da602f",
+    "NonzeroQFT_blob": "a5d0e104f5e3f15105cbd5cf721175e956131c9f",
+    "NonGaussianQFT_blob": "11b0d249bc9d7949973f97bdd1ec53c33ab604ff",
+    "vendor_tree": "9556ccca748158b3638e750483113f673d12772b",
+    "joint_export_sha256": "fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc"
+  },
+  "positive": {
+    "proof": "90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45",
+    "proof_output_tree": "e20b8b11e524851823db897fafb07496a68025cb",
+    "PositiveFourth_tree": "79cc68b81bbfc761f42e0d9b940c85a34fa72998",
+    "PositiveFourth_blob": "8e013ae95fc9dea30513a212af140ac5b2f56ab0",
+    "archive": "10e9b05e0d2055c50a832fdab11590143ddf61ec",
+    "output_tree": "4a4647ee3e49592c411b8560aef9786cf21c5266",
+    "projection": "a03f078767e5f27b2f11f2cf99833b1e134cccca",
+    "recovery": "130ee91b8e8264f97ccfae182d17cea719372d5c",
+    "index": "f75148c134cd30bfc1e20263b6e7ec03c1fcde87",
+    "index_script_blob": "f7f671927a00e3d0bac78b0c6a34720255751151",
+    "record": "674038c7eb437a302ab24b9cb812e8ced71d308e",
+    "replay_report_sha256": "20ad0f99aae1585eea9856b53363b89583dad590af7e66df279afd6fa1a6260c",
+    "joint_export_sha256": "344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4"
+  },
+  "atlas": {
+    "proof": "acad7c419cf707ee0ed1cd7846e3fac5f60a3167",
+    "AtlasTangent_tree": "73f9e0db2d988569a4e6f595e78d6cbc776e7a8c",
+    "comparison": "9c37fcf31d8b13ec846f1183cb262b43420a9355",
+    "archive": "b88a0fe4881691782d4669b1db62f9899b2c08ea",
+    "output_tree": "509de0b8a987dc939481eb3e59184bb33f5c6ba2",
+    "record": "3390d90f54218fd177fbb51602e935a638a1da81"
+  },
+  "reference": {
+    "cqc": "3cb1ac6f220125060ea5463d13f57245c1469758",
+    "cqc_atlas": "e5a34e26ae0366de23e08877285e1eeea9ee1fdf",
+    "atlas": "72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b"
+  },
+  "article": "550066596739c46553ec6e519824b1adc58aac66",
+  "article_map_blob": "beb6929f3bafff8e17f49643e4667d2549bcd26b",
+  "review_zip_sha256": "a45c7077a587a3e533fcbc2268d35c72bac875b05e0605b20ac946b13244e3f0"
+}
