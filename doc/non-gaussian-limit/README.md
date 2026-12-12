@@ -47,6 +47,7 @@ After building and checking the four documents, use `uv run --no-project --offli
 | Strict signs, `research/positive-fourth-lean`, first complete proof | `90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45` |
 | `PositiveFourth/` tree and `PositiveFourth.lean` blob | `79cc68b81bbfc761f42e0d9b940c85a34fa72998` and `8e013ae95fc9dea30513a212af140ac5b2f56ab0` |
 | Archived extension package with corrected display in `Verify.lean` | `10e9b05e0d2055c50a832fdab11590143ddf61ec` |
+| Final replay and verification archive, same extension output tree | `674038c7eb437a302ab24b9cb812e8ced71d308e` |
 | Constructive QFT Comparator, `lean/` | `3cb1ac6f220125060ea5463d13f57245c1469758` |
 | Research Atlas Comparator | `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` |
 | Variance-normalized Atlas proofs, `research/atlas-tangent-lean` | `acad7c419cf707ee0ed1cd7846e3fac5f60a3167` |
@@ -86,14 +87,14 @@ article=$(pwd -P)
 repo=${PROOF_REPOSITORY:-$(git rev-parse --show-toplevel)}
 base_rev=d683008e423d964a39887f5196f3e331b97a923c
 proof_rev=90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45
-extra_rev=10e9b05e0d2055c50a832fdab11590143ddf61ec
+extra_rev=674038c7eb437a302ab24b9cb812e8ced71d308e
 atlas_rev=b88a0fe4881691782d4669b1db62f9899b2c08ea
 work=$(mktemp -d)
 base="$work/research/nonzero-qft/output"
 extra="$work/research/positive-fourth-lean/output"
 atlas="$work/research/atlas-tangent-lean"
 git -C "$repo" archive "$base_rev" research/nonzero-qft/output | tar -x -C "$work"
-git -C "$repo" archive "$extra_rev" research/positive-fourth-lean/output | tar -x -C "$work"
+git -C "$repo" archive "$extra_rev" research/positive-fourth-lean | tar -x -C "$work"
 git -C "$repo" archive "$atlas_rev" research/atlas-tangent-lean | tar -x -C "$work"
 git -C "$repo" diff --exit-code acad7c4 "$atlas_rev" -- research/atlas-tangent-lean/output/AtlasTangent
 git -C "$repo" diff --exit-code "$proof_rev" "$extra_rev" -- \
@@ -109,6 +110,7 @@ elan toolchain install leanprover/lean4:v4.37.0-rc1
 )
 (
     cd "$extra"
+    uv run --no-project --offline python -B ../work/verification/audit.py
     lake exe cache get
     lake build
     lake env lean -j1 Verify.lean
@@ -198,6 +200,7 @@ Use the same completed builds as above. The following commands assume a Linux ho
 * **Projections.** Revision `a03f078767e5f27b2f11f2cf99833b1e134cccca` records the [A](../../research/positive-fourth-lean/work/verification/comparator-a.json), [B](../../research/positive-fourth-lean/work/verification/comparator-b.json) and [marginal](../../research/positive-fourth-lean/work/verification/comparator-marginal.json) comparisons through `PositiveFourth.Projection`. Each has `judgement = accepted`, a successful statement match and a successful default-kernel report. 各投影只比较原命题。三个报告均注明 `sandboxed = false`。
 * **Relocated build.** At `130ee91b8e8264f97ccfae182d17cea719372d5c`, the [recovery record](../../research/positive-fourth-lean/work/verification/recovery.txt) covers the output tree `4a4647ee3e49592c411b8560aef9786cf21c5266`. It verifies 25 file hashes and rebuilds the 15 extension modules from an empty package build directory. The pinned base and other dependencies were supplied from existing read-only builds. The verification output agrees byte for byte with the recorded transcript. 异地恢复只重建了加强包，使用既有依赖缓存。
 * **Strict sign export.** The [index](../../research/positive-fourth-lean/work/verification/closure.json) at `f75148c134cd30bfc1e20263b6e7ec03c1fcde87` covers the seven roots in [export-proof](../../research/positive-fourth-lean/output/export-proof). The review independently verified the 793,714,374-byte stream's SHA-256 `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4` and the seven root names. The index includes imported dependencies. 加强定理导出件的散列与七个根声明已独立核对。索引统计包含传递依赖，不能据此统计新增工作量。
+* **Strict sign replay.** The [final report](../../research/positive-fourth-lean/work/verification/check.json) and [export log](../../research/positive-fourth-lean/work/verification/export.txt) at `674038c7eb437a302ab24b9cb812e8ced71d308e` record `accepted` for this joint export. Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron all succeeded. The axiom report gives exactly the three standard axioms. The replay reads the existing export, so dependency resolution and building are marked `skipped`. Its macOS report has `sandboxed = false`. This replay is independent of the three comparisons of the original target types. The [consistency check](../../research/positive-fourth-lean/work/verification/audit.py) can be run on the extracted unit without rebuilding. 定稿记录中的七条加强声明已由六种检查器联合回放通过。回放读取前一步的导出件，构建与依赖解析不重复执行。该核验独立于原有三项投影比对。
 * **Atlas.** At `9c37fcf` the [Q-V report](../../research/atlas-tangent-lean/work/verification/comparator-89.json) and [Q-V-NG report](../../research/atlas-tangent-lean/work/verification/comparator-13.json) both say `accepted`, with separate type comparisons, axiom checks and Lean default kernel checks. Both used macOS with `sandboxed = false`. The [transcript](../../research/atlas-tangent-lean/work/verification/lean.txt) records 34 standard-only axiom lists and no imported Challenge. The source review checked these reports against 17 input blobs, the 12 compatibility files and the [34 source hashes](../../research/atlas-tangent-lean/work/verification/source.sha256). The checksum manifest was added at `b88a0fe` with no change to the proof or the two reports. The Atlas comparisons used the default kernel only. 两项报告已按固定的配置及原声明核对。后续归档 `b88a0fe` 补入散列清单，证明与两份报告未变。34 项文件校验与 34 项公理检查含义不同。没有把其他工程的多内核记录计入 Atlas 验收。
 
 The reference checks for this edition resolve 419 declaration references against the pinned source archives, compare 147 labels including all numbered statements and match 279 mathematical displays per paper after allowing for translated text. The standalone archive builds with the amsthm fallback. For all four documents its extracted text, including page boundaries, agrees with the native build. 论文映射核对了 419 处声明引用、147 个标签及每版 279 组独立数学公式。审阅包在无本机样式文件的环境中可编译，四份文档按页提取的文本与本机版本一致。

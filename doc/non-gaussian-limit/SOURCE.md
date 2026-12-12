@@ -37,14 +37,14 @@ Append `.lean` to the expanded path. The standalone prefix `P` denotes the file 
 * **§§ 8–9.** Lemma 8.1 combines two uses of a record argument, at $1$ and $3+\delta$. Ordinary subsequence convergence applies to laws and mixed moments. The Lean construction uses a refining ultrafilter for joint tests. The paper uses Hermite tensor density and the uniform joint bound to identify those values and to obtain ordinary convergence on joint tests as well.
 * **§§ 10–11.** For scalar Hankel moments the article uses the bounded spectral theorem. Positivity of matrix measures still has to be proved. The initial spectral cone is the coordinate cone. The formal insertion can first act on the closed span of the point vectors, with zero on its orthogonal complement. The article establishes density for the selected field before adjoining the insertion. It uses continuity on separated tuples to pass from generic angular traces to all such tuples. The formal transfer also works with almost-everywhere representatives.
 * **§§ 12–13.** The positive multiplier on the specified meshes follows from normalized convergence and convergence of moments. Projecting the existential mesh out of `IsQFTTangent` alone would lose that information. Only the small-window minorant depends on the test. A test-dependent positive lower bound eventually holds for the lattice deficit. No common quantitative gap is claimed.
-* **§ 14.** The prescribed Gaussian is obtained from a rescaled Hermite tensor. Positivity at every mesh uses the origin term. Statement identifiers and namespace prefixes for the two public Atlas propositions are given in [Reproduction](README.md). The pointwise representative of a reflected test and the flat tensor both enter the same OS pairing. Polynomial clustering is extended from compact smearings at fixed clipping level before the clips are removed.
+* **§ 14.** The prescribed Gaussian is obtained from a rescaled Hermite tensor. Positivity at every mesh uses the origin term. Statement identifiers and namespace prefixes for the two public Atlas propositions are given in [Reproduction](README.md). The pointwise representative of a reflected test and the flat tensor both enter the same OS pairing. For polynomial reflection positivity, `R/Reflection @19` uses the lattice positivity and the mixed moments already in the new units. The article applies Lemma 9.2 after multiplying each degree-$n$ coefficient by $c_\star^n$. Polynomial clustering is extended from compact smearings at fixed clipping level before the clips are removed.
 
 * **第 3–4 节。** 正文用条件化和归纳证明正关联，形式化采用对数超模性。盒平均上界对有限盒一致，因此正文可先取临界温度再穷尽体积，形式化先取次临界无限体积平均。正文按每条流的无源配分函数归一化，双流和四流恒等式分别乘 $Z_D^2$ 和 $Z_D^4$ 即可与形式化的有限和比较。传入热力学极限的是最终方差不等式。
 * **第 5–7 节。** 正文以 Hilbert 空间对偶说明二次性，形式化对有限支撑试探函数取上确界并证明平行四边形等式。折叠比较中 `pinAvoid_term` 可把钉扎点限制在正侧，后续引理容许扩大求和。移动估计只在满足 `B/Annulus/Move @106` 的标记高度条件下使用。修正能量的论证先固定试探源取极限，再取上确界。
 * **第 8–9 节。** 引理 8.1 统一了指数 $1$ 和 $3+\delta$ 的两次记录论证。场律和混合矩沿通常子列收敛。Lean 对联合测试先用细化尾滤子的超滤子取极限。正文以 Hermite 张量稠密性和一致界识别该极限，同时说明联合测试也沿普通子列收敛。
 * **第 10–11 节。** 正文用有界算子谱定理处理标量 Hankel 矩，仍需证明矩阵测度的正性。最初得到的谱锥是坐标谱锥。形式化可先在点向量的闭线性包上作插入，再在正交补上补零。正文对所选场先证稠密性，再构造插入。角变量延拓从一般位置推广到全部分离构形时，正文用连续性，形式化也容许几乎处处的代表元。
 * **第 12–13 节。** 指定网格上的正乘子来自归一化收敛和矩收敛。单取 `IsQFTTangent` 中网格的存在性会丢失此信息。依赖测试函数的是小窗的选择。格点亏损对每个测试最终有正下界，并未主张所有测试共用一个数值间隙。
-* **第 14 节。** 由伸缩的 Hermite 张量得到指定高斯探针。原点自项给出所有正格距上的严格正性。两项公开 Atlas 命题的名称和命名空间见[重现说明](README.md)。反射测试函数的逐点表示和对角线上平坦的张量对应同一个 OS 配对。先在固定截断下从紧支撑因子延拓聚类，再去截断。
+* **第 14 节。** 由伸缩的 Hermite 张量得到指定高斯探针。原点自项给出所有正格距上的严格正性。两项公开 Atlas 命题的名称和命名空间见[重现说明](README.md)。反射测试函数的逐点表示和对角线上平坦的张量对应同一个 OS 配对。对多项式反射正性，`R/Reflection @19` 直接使用格点正性和新单位下的混合矩收敛。正文将各个 $n$ 次项的系数乘以 $c_\star^n$，再用引理 9.2。先在固定截断下从紧支撑因子延拓聚类，再去截断。
 
 ## § 2　[Model and main result](en/model.tex) / [模型与主定理](zh/model.tex)
 
@@ -226,9 +226,11 @@ Append `.lean` to the expanded path. The standalone prefix `P` denotes the file 
 | --- | --- | --- |
 | § A | Separate projections to the three original statements / 另行推出原有三个命题 | `P/Projection` [`exists_nonzero_qft_limit @13`](../../research/positive-fourth-lean/output/PositiveFourth/Projection.lean#L13), [`exists_non_gaussian_qft_limit @19`](../../research/positive-fourth-lean/output/PositiveFourth/Projection.lean#L19), [`Auxiliary.NonGaussianity.exists_nonGaussian_tangent @25`](../../research/positive-fourth-lean/output/PositiveFourth/Projection.lean#L25) |
 
-The [expanded article type](inspect-strict.lean) derives `Article.commonLaw` from `CriticalState.exists_positiveFourth_all_probes`. It uses `PositiveFourthLimit.fieldLimit` on each specified grid. Unit variance gives $c^2 V(p)=1$, so positivity identifies $c=V(p)^{-1/2}$. Its single transitive axiom check is separate from the 25 checks in `Verify.lean`.
+The [expanded article type](inspect-strict.lean) derives `Article.commonLaw` from `CriticalState.exists_positiveFourth_all_probes`. It uses `PositiveFourthLimit.fieldLimit` on each specified grid. Unit variance gives $c^2 V(p)=1$, so positivity identifies $c=V(p)^{-1/2}$. Its single transitive axiom check is separate from the 25 checks in `Verify.lean`. The [replay](../../research/positive-fourth-lean/work/verification/check.json) at `674038c` checks the seven exported roots of the proof package. The article's type check is a separate short derivation.
 
-[正文类型复核](inspect-strict.lean) 将共同探针定理展开为 `Article.commonLaw`。每次都用 `PositiveFourthLimit.fieldLimit` 给出指定网格上的收敛。单位方差给出 $c^2 V(p)=1$，由正性识别 $c=V(p)^{-1/2}$。此文件的一项传递公理检查与 `Verify.lean` 中的 25 项分开计。
+[正文类型复核](inspect-strict.lean) 将共同探针定理展开为 `Article.commonLaw`。每次都用 `PositiveFourthLimit.fieldLimit` 给出指定网格上的收敛。单位方差给出 $c^2 V(p)=1$，由正性识别 $c=V(p)^{-1/2}$。此文件的一项传递公理检查与 `Verify.lean` 中的 25 项分开计。`674038c` 的回放针对证明包导出的七个根声明。论文的类型复核是单独的短推导。
+
+The [Atlas proof note](../../research/atlas-tangent-lean/output/PROOF.md) at `3390d90f54218fd177fbb51602e935a638a1da81` independently lists the new bilingual labels in §§ 2, 9 and 14. The proof tree and both comparison reports agree with `9c37fcf`. 这份补记把两个版本的新增标签同固定探针证明互相对照。它不改变题面、证明或核验结论。
 
 ### Manuscript provenance / 手稿来源
 
