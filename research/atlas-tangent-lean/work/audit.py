@@ -116,5 +116,15 @@ if __name__ == "__main__":
     parser.add_argument("--results", action="store_true", help="Check the two recorded Comparator reports too")
     args = parser.parse_args()
     check_input()
+    if args.results:
+        checked = set()
+        for line in (RESULT / "source.sha256").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            require(hashlib.sha256((OUT / name).read_bytes()).hexdigest() == digest,
+                    f"Source file changed since verification: {name}")
+            checked.add(name)
+        require(all(p.relative_to(OUT).as_posix() in checked
+                    for p in (OUT / "AtlasTangent").glob("*.lean")), "Unrecorded solution module")
+        print(f"{len(checked)} project files match their verification hashes.")
     check_problem(89, "Main", args.results)
     check_problem(13, "VarianceNonGaussian", args.results)

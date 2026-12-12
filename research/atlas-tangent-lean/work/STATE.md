@@ -44,3 +44,7 @@
 [#13 VarianceNonGaussian 的独立 Comparator](verification/comparator-13.json) 退出 0，判定 `accepted`。原始 Challenge 侧 6,654 项，解答侧 19,905 项。两侧构建、导出、类型比对、公理检查与 Lean default 均为 `success`，与 #89 使用同样的 macOS 参数。两份配置都没有定义占位，分别仅核验一个完整定理名。`uv run --no-project work/audit.py --results` 确认两报告及全部 34 份公理表与声明一致。两项实际运行均未请求 `--paranoid`。此前 A、B 的额外内核结果不计入本次验收。
 
 12 个新模块 773 行，包含对两个原始 Challenge 文件逐行比较时保留不变的 46 行，另有 929 行未改动的兼容包 Lean 源码不计入新模块。核验文件 92 行，另计。约 55 分钟是首次接续至两份报告落地的墙钟时间，包括共享机器等待，不能据此分摊账号消耗。
+
+## 2026-12-12 03:40–03:42 UTC
+
+已向 t146 发送同稿整合交接，并确认交接内容已到达其会话。给出 `acad7c4` 的源码、`9c37fcf` 的分题记录、[引理映射](../output/PROOF.md)和准确的结论范围。未在本单元另写论文。已向 t13y 短报两题独立验收。另存 [34 个工程文件的校验和](verification/source.sha256)，已从源码及核验记录双向核对。追加的原题导出对照在 Ising 共享队列排队。

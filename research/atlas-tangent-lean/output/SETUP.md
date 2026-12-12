@@ -69,4 +69,4 @@ lake comparator --config comparator-13.json --inadvisably-no-sandbox --json
 
 ## 校验记录
 
-从单元根目录运行 `uv run --no-project work/audit.py --results`，核对原文件和两份记录与声明及配置的一致性。此命令本身不运行内核。重放证明需执行上面的 Lean 和 Comparator 命令。锁定输入在 [input](../input/README.md)，实际的版本和移植许可在[依赖表](../input/dependency.json)。
+从单元根目录运行 `uv run --no-project work/audit.py --results`，核对原文件和两份记录与声明及配置的一致性。也可从 `output/` 运行 `shasum -a 256 -c ../work/verification/source.sha256` 直接核实 34 个证明、配置与检查文件。此命令本身不运行内核。重放证明需执行上面的 Lean 和 Comparator 命令。锁定输入在 [input](../input/README.md)，实际的版本和移植许可在[依赖表](../input/dependency.json)。
