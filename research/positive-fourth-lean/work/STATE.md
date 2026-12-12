@@ -31,3 +31,9 @@
 [Common](../output/PositiveFourth/Common.lean) 给出共同探针定理和指定边缘非高斯、同列尾部亏损、原题分拆累积量严格为负等推论。[主入口](../output/PositiveFourth.lean) 直接写出每个临界自由态下的量词和符号。[Projection](../output/PositiveFourth/Projection.lean) 独立提供题面三条原名推论。净新增 199 行，库与推论合计 15 个文件、1,090 行。[Verify](../output/Verify.lean) 另有 65 行类型与公理检查，未计入证明。
 
 单线程 Lake 分批编译上述全部 15 个模块，最终默认构建成功，共 19,876 项，含依赖检查。旧工程和共享 mathlib 在构建时由 macOS 限制为只读，未重编。缓存的 vendor 模块重放旧警告，本次新增模块无警告。[构建摘要](verification/build.txt) 只保留新增构建和每步结论。[Lean 原始输出](verification/lean.txt) 来自 `lake env lean -j1 Verify.lean`，退出码 0。25 个传递公理检查均为同一标准三项，含移植的 DSS 协方差比较。已从锁定题面工具生成三份 Comparator 配置，分别核验原命题。增强命题另做内核回放。
+
+## 2026-12-12 02:41–02:55
+
+证明源码锁定于 `90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45`。随后将检查文件中 `#check @PositiveFourthLimit.connected_neg` 改为 `#check PositiveFourthLimit.connected_neg`，消除打印名称的显示故障。重新检查的 25 个公理列表一致，原始输出已更新。另有 23 行独立环境检查 [Import](verification/Import.lean)。[实际导入](verification/import.txt)有本包 15、B 181、A 531 个模块，题面仓仅 4 个 Foundation 模块和 2 个 OS 模块。解答未加载任何 Challenge 或辅助占位题面。
+
+已核对 12 个原稿文件与 Git 对象，按内容去重保存许可证。用 Git 归档提取 `10e9b05e0d2055c50a832fdab11590143ddf61ec` 的独立输出目录，25 项源码和配置的校验和匹配，11 个外部包可在新位置只读复用。当前 [B 的 Comparator](verification/comparator-b.json) 已通过，另两项与增强命题导出检查待记录。

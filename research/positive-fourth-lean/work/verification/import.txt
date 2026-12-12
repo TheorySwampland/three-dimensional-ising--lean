@@ -1,0 +1,11 @@
+PositiveFourth modules = 15
+NonGaussianQFT modules = 181
+NonzeroQFT modules = 531
+ConstructiveQFT modules = 6
+ConstructiveQFT.OsterwalderSchraderAxiom.ScalarField
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Lattice
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Magnetization
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Limit
+ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth
+ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.ContinuumField
+No Challenge or auxiliary statement imported.
