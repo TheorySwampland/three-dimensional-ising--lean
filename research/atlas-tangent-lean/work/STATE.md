@@ -30,3 +30,7 @@
 * 证明源码保持 `acad7c4`，新增证明 0 行。[独立恢复脚本](restore.py)在新目录导出单元与两份锁定证明包的源码，导出约 7.6 MiB，不含 olean 或 mathlib。导出目录的源码检查通过，仅合并已有公共依赖路径后，禁网的 `lake env printenv LEAN_PATH` 解析到导出目录中的三个私有源码路径。该项是恢复和路径检查，未全编共享依赖。
 * [证明对应](../output/PROOF.md)的 23 个双语稿标签在中英文原文件中均已匹配，另有 5 个旧稿标签。已核对本机路径、私有 Git 对象和上游源码。评估材料位于被忽略的 `zoo/`，以摘要记录其查阅版本。没有改稿、更新外仓登记或推送。
 * 03:07:26 已启动的串行脚本执行 Lean 检查及两题 Comparator。03:09 收到共享机器队列指引，已有脚本自然结束，后续重核验使用统一单线程锁。
+
+## 2026-12-12 03:08:03–03:22:33 UTC
+
+[#89 Main 的独立 Comparator](verification/comparator-89.json) 退出 0，判定 `accepted`。两侧构建、导出、`compare_statements`、`check_axioms` 与 Lean default 均为 `success`。原始 Challenge 侧 6,384 项，解答侧 19,907 项，均含依赖检查。参考侧原有占位的警告随原始 JSON 保留。解答侧没有导入它。macOS 按题面流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。证明仍为 `acad7c4`，新增证明 0 行。同一个先前启动的脚本接着单独运行 #13 VarianceNonGaussian。
