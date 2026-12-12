@@ -3,6 +3,12 @@ version = "0.1.0"
 defaultTargets = ["AtlasTangent"]
 
 [[require]]
+name = "positive_fourth"
+git = "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git"
+rev = "90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45"
+subDir = "research/positive-fourth-lean/output"
+
+[[require]]
 name = "nonzero_qft"
 git = "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git"
 rev = "d683008e423d964a39887f5196f3e331b97a923c"

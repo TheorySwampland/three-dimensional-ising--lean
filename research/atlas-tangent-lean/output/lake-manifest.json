@@ -36,6 +36,18 @@
       "subDir": "research/nonzero-qft/output"
     },
     {
+      "scope": "",
+      "inherited": false,
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "name": "positive_fourth",
+      "url": "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git",
+      "type": "git",
+      "rev": "90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45",
+      "inputRev": "90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45",
+      "subDir": "research/positive-fourth-lean/output"
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4.git",
       "type": "git",
       "subDir": null,
