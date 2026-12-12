@@ -2,12 +2,12 @@
 
 在 [research-atlas-comparator@72201c4](https://github.com/ACACIA0047/research-atlas-comparator/tree/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b) 中，**#89 Main** 要求一条确定的严格递减格距列，方差归一化的临界 Ising 场沿此列收敛到非零标量 OS 场。**#13 VarianceNonGaussian** 还要求同一场律有非高斯实 Schwartz 边缘。解答先得到后一项，再保留前一项所需的见证。
 
-| Atlas 题名 | 参考声明 | 同名证明 | 配置 |
-| --- | --- | --- | --- |
-| #89 Main，Q-V | [Challenge](../input/atlas/lean/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean) | [Main](AtlasTangent/Main.lean) | [89](comparator-89.json) |
-| #13 VarianceNonGaussian，Q-V-NG | [Challenge](../input/atlas/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean) | [VarianceNonGaussian](AtlasTangent/VarianceNonGaussian.lean) | [13](comparator-13.json) |
+| Atlas 题名 | 参考声明 | 同名证明 | 配置 | Comparator |
+| --- | --- | --- | --- | --- |
+| #89 Main，Q-V | [Challenge](../input/atlas/lean/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean) | [Main](AtlasTangent/Main.lean) | [89](comparator-89.json) | [accepted](../work/verification/comparator-89.json) |
+| #13 VarianceNonGaussian，Q-V-NG | [Challenge](../input/atlas/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean) | [VarianceNonGaussian](AtlasTangent/VarianceNonGaussian.lean) | [13](comparator-13.json) | [accepted](../work/verification/comparator-13.json) |
 
-完整声明名如下。两项均为无附加假设的存在定理。
+2026-12-12 UTC，两份报告的题面比对、公理检查和 Lean 默认内核均通过。运行环境为 macOS，使用共享缓存和题面指引中的无 Linux 沙箱参数。两项均为无附加假设的存在定理。
 
 ```lean
 #check ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit

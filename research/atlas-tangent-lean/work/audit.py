@@ -88,6 +88,7 @@ def check_problem(number, registered_name, results):
     data = read_json(RESULT / f"comparator-{number}.json")
     report = data["report"]
     require(data["judgement"] == "accepted", f"Unaccepted report for {number}")
+    require(not report["config"].get("definition_names"), "Unexpected definition holes")
     for key, value in config.items():
         require(report["config"][key] == value, f"Wrong {key} for {number}")
     for key in ("resolve_dependencies", "build_challenge", "build_solution",
@@ -99,6 +100,11 @@ def check_problem(number, registered_name, results):
     require("No Challenge in the solution imports." in log and "error:" not in log and
             "error(" not in log and "sorryAx" not in log, "Read the Lean verification log")
     matches = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)
+    requested = re.findall(r"^#print axioms ([^\s]+)", (OUT / "Verify.lean").read_text(), re.M)
+    require(len(dict(matches)) == len(matches) == len(requested), "Incomplete axiom audit")
+    for decl in requested:
+        require(any(k == decl or k.endswith("." + decl) for k, _ in matches),
+                f"Axiom report does not cover {decl}")
     require(full in dict(matches), f"No axiom list for {full}")
     for name, axioms in matches:
         require({ax.strip() for ax in axioms.split(",")} == AXIOMS, f"Review axioms for {name}")

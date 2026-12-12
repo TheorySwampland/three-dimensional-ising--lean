@@ -1,5 +1,9 @@
 # 状态
 
+**两条 Atlas 原声明均已独立通过 Comparator。** 见 [#89 Main](verification/comparator-89.json)、[#13 VarianceNonGaussian](verification/comparator-13.json)、[完整 Lean 类型和传递公理](verification/lean.txt)及[命令时间](verification/time.txt)。两题的证明源码为 `acad7c419cf707ee0ed1cd7846e3fac5f60a3167`，证明目录的 Git 树为 `73f9e0db2d988569a4e6f595e78d6cbc776e7a8c`。以下按时间保留过程记录。
+
+## 暂停时的现场
+
 * 已比对 Atlas 72201c4 与命题 A、B 的依赖版本，生成[兼容包](../output/vendor/cqc/ORIGIN.md)。九个原始模块和 Atlas 13 的 Definition 已构建。独立副本中的 `lake --no-build build NonGaussianQFT.Challenge` 确认 A、B 的 19,843 个构建任务全部可复用。
 * 下一步为临界态、固定高斯探针的格点归一化、换探针、任意方向的 Schwartz 聚类和反射配对建立桥梁，核验两条原声明。
 
@@ -34,3 +38,9 @@
 ## 2026-12-12 03:08:03–03:22:33 UTC
 
 [#89 Main 的独立 Comparator](verification/comparator-89.json) 退出 0，判定 `accepted`。两侧构建、导出、`compare_statements`、`check_axioms` 与 Lean default 均为 `success`。原始 Challenge 侧 6,384 项，解答侧 19,907 项，均含依赖检查。参考侧原有占位的警告随原始 JSON 保留。解答侧没有导入它。macOS 按题面流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。证明仍为 `acad7c4`，新增证明 0 行。同一个先前启动的脚本接着单独运行 #13 VarianceNonGaussian。
+
+## 2026-12-12 03:22:33–03:40:07 UTC
+
+[#13 VarianceNonGaussian 的独立 Comparator](verification/comparator-13.json) 退出 0，判定 `accepted`。原始 Challenge 侧 6,654 项，解答侧 19,905 项。两侧构建、导出、类型比对、公理检查与 Lean default 均为 `success`，与 #89 使用同样的 macOS 参数。两份配置都没有定义占位，分别仅核验一个完整定理名。`uv run --no-project work/audit.py --results` 确认两报告及全部 34 份公理表与声明一致。两项实际运行均未请求 `--paranoid`。此前 A、B 的额外内核结果不计入本次验收。
+
+12 个新模块 773 行，包含对两个原始 Challenge 文件逐行比较时保留不变的 46 行，另有 929 行未改动的兼容包 Lean 源码不计入新模块。核验文件 92 行，另计。约 55 分钟是首次接续至两份报告落地的墙钟时间，包括共享机器等待，不能据此分摊账号消耗。

@@ -1,0 +1,6 @@
+2026-12-12 03:07:26 UTC lake env lean -j1 Verify.lean
+2026-12-12 03:08:03 UTC Verify.lean exit 0
+2026-12-12 03:08:03 UTC lake comparator --config comparator-89.json --inadvisably-no-sandbox --json
+2026-12-12 03:22:33 UTC comparator-89 exit 0
+2026-12-12 03:22:33 UTC lake comparator --config comparator-13.json --inadvisably-no-sandbox --json
+2026-12-12 03:40:07 UTC comparator-13 exit 0
