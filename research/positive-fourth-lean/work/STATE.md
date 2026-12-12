@@ -25,3 +25,9 @@
 并行完成 [UnitOS](../output/PositiveFourth/UnitOS.lean)、[UnitMoment](../output/PositiveFourth/UnitMoment.lean) 和 [Unit](../output/PositiveFourth/Unit.lean) 的源码，编译串行。任一归一化探针的正方差给出唯一所用的振幅因子 $c=1/\sqrt{V(p)}$。已证弱收敛、各阶矩收敛、反射正性和 OS II 增长随该换单位传递。[Separation](../output/PositiveFourth/Separation.lean) 以 A 的光滑包络和四点比较加强 B 的见证，得到四个非负紧支撑测试，闭支撑两两不交且联合四阶累积量严格为负。
 
 新增 316 行，累计 891 行。四模块均已编译。复核 `FourthTangent.changeUnit`、`HasOSMoments.smul`、`ProbeMomentsConverge.changeProbe_of_pos`、`connectedMoment_fieldLaw_smul`、`FourthTangent.negativeSeparatedFourth`，均只见标准三项公理。
+
+## 2026-12-12 02:34–02:41
+
+[Common](../output/PositiveFourth/Common.lean) 给出共同探针定理和指定边缘非高斯、同列尾部亏损、原题分拆累积量严格为负等推论。[主入口](../output/PositiveFourth.lean) 直接写出每个临界自由态下的量词和符号。[Projection](../output/PositiveFourth/Projection.lean) 独立提供题面三条原名推论。净新增 199 行，库与推论合计 15 个文件、1,090 行。[Verify](../output/Verify.lean) 另有 65 行类型与公理检查，未计入证明。
+
+单线程 Lake 分批编译上述全部 15 个模块，最终默认构建成功，共 19,876 项，含依赖检查。旧工程和共享 mathlib 在构建时由 macOS 限制为只读，未重编。缓存的 vendor 模块重放旧警告，本次新增模块无警告。[构建摘要](verification/build.txt) 只保留新增构建和每步结论。[Lean 原始输出](verification/lean.txt) 来自 `lake env lean -j1 Verify.lean`，退出码 0。25 个传递公理检查均为同一标准三项，含移植的 DSS 协方差比较。已从锁定题面工具生成三份 Comparator 配置，分别核验原命题。增强命题另做内核回放。

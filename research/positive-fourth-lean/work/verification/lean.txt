@@ -1,0 +1,154 @@
+CriticalState.exists_strict_fourth_qft_limit : ∀ (ν : CriticalState),
+  ∃ N μ,
+    StrictMono N ∧
+      (∀ (j : ℕ), 0 < N j) ∧
+        StrictAnti (inverseScale N) ∧
+          IsProbeTangent (↑ν) selectionProbe (inverseScale N) μ ∧
+            ProbeMomentsConverge (↑ν) selectionProbe (inverseScale N) μ ∧
+              IsVarianceNormalized selectionProbe μ ∧
+                (∃ z, IsFieldLimit ν atTop (inverseScale N) z μ) ∧
+                  IsNonzeroLaw μ ∧
+                    IsQFTTangent ν μ ∧
+                      (∀ (f : RealTest),
+                          (∀ (x : Point 2), 0 ≤ f x) →
+                            f ≠ 0 →
+                              ∫ (ω : TemperedField), ω f ^ 4 ∂↑μ - 3 * (∫ (ω : TemperedField), ω f ^ 2 ∂↑μ) ^ 2 < 0) ∧
+                        ∃ g,
+                          (∀ (i : Fin 4) (x : Point 2), 0 ≤ (g i) x) ∧
+                            (∀ (i : Fin 4), HasCompactSupport ⇑(g i)) ∧
+                              (Pairwise fun i j => Disjoint (tsupport ⇑(g i)) (tsupport ⇑(g j))) ∧
+                                connectedMoment μ g < 0
+CriticalState.exists_positiveFourth_all_probes : ∀ (ν : CriticalState),
+  ∃ N μ,
+    PositiveFourthLimit ν selectionProbe N μ ∧
+      ∀ (p : NormalizationProbe), ∃ c, 0 < c ∧ PositiveFourthLimit ν p N (ProbabilityMeasure.map μ fun ω => c • ω)
+exists_positive_fourth_qft_limit : ∃ ν N μ,
+  PositiveFourthLimit ν selectionProbe N μ ∧
+    ∀ (p : NormalizationProbe), ∃ c, 0 < c ∧ PositiveFourthLimit ν p N (ProbabilityMeasure.map μ fun ω => c • ω)
+structure ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit (ν : CriticalState) (p : NormalizationProbe)
+  (N : ℕ → ℕ) (μ : FieldLaw) : Prop
+number of parameters: 4
+fields:
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.increasing : StrictMono N
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.tangent : IsProbeTangent (↑ν) p (inverseScale N) μ
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.moments : ProbeMomentsConverge (↑ν) p (inverseScale N)
+      μ
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.normalized : IsVarianceNormalized p μ
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.qft : IsQFTTangent ν μ
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.strictFourth : StrictFourth μ
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.separated : NegativeSeparatedFourth μ
+constructor:
+  ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.mk {ν : CriticalState} {p : NormalizationProbe}
+    {N : ℕ → ℕ} {μ : FieldLaw} (increasing : StrictMono N) (tangent : IsProbeTangent (↑ν) p (inverseScale N) μ)
+    (moments : ProbeMomentsConverge (↑ν) p (inverseScale N) μ) (normalized : IsVarianceNormalized p μ)
+    (qft : IsQFTTangent ν μ) (strictFourth : StrictFourth μ) (separated : NegativeSeparatedFourth μ) :
+    PositiveFourthLimit ν p N μ
+def ConstructiveQFT.Model.Ising3D.ScalingLimit.StrictFourth : FieldLaw → Prop :=
+fun μ =>
+  ∀ (f : RealTest),
+    (∀ (x : Point 2), 0 ≤ f x) →
+      f ≠ 0 → ∫ (ω : TemperedField), ω f ^ 4 ∂↑μ - 3 * (∫ (ω : TemperedField), ω f ^ 2 ∂↑μ) ^ 2 < 0
+def ConstructiveQFT.Model.Ising3D.ScalingLimit.NegativeSeparatedFourth : FieldLaw → Prop :=
+fun μ =>
+  ∃ g,
+    (∀ (i : Fin 4) (x : Point 2), 0 ≤ (g i) x) ∧
+      (∀ (i : Fin 4), HasCompactSupport ⇑(g i)) ∧
+        (Pairwise fun i j => Disjoint (tsupport ⇑(g i)) (tsupport ⇑(g j))) ∧ connectedMoment μ g < 0
+failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) : ∀ {ν : CriticalState}
+  {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
+  PositiveFourthLimit ν p N μ →
+    ∀ (f : RealTest), (∀ (x : Point 2), 0 ≤ f x) → f ≠ 0 → (connectedMoment μ fun x => f) < 0
+@PositiveFourthLimit.not_gaussian : ∀ {ν : CriticalState} {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
+  PositiveFourthLimit ν p N μ →
+    ∀ (f : RealTest),
+      (∀ (x : Point 2), 0 ≤ f x) →
+        f ≠ 0 → ∀ (m : ℝ) (v : NNReal), Measure.map (fun ω => ω f) ↑μ ≠ ProbabilityTheory.gaussianReal m v
+@PositiveFourthLimit.eventually_deficit : ∀ {ν : CriticalState} {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
+  PositiveFourthLimit ν p N μ →
+    ∀ (f : RealTest),
+      (∀ (x : Point 2), 0 ≤ f x) →
+        f ≠ 0 → ∃ d, 0 < d ∧ ∀ᶠ (j : ℕ) in atTop, d < fourthDeficit (probeFieldLaw (↑ν) p (inverseScale N j)) fun x => f
+@ProbeMomentsConverge.abs_fourthDeficit_le : ∀ {ν : CriticalState} {p : NormalizationProbe} {μ : FieldLaw} {a : ℕ → ℝ},
+  ProbeMomentsConverge (↑ν) p a μ →
+    (∀ (j : ℕ), 0 < a j) →
+      ∀ {f g : Fin 4 → RealTest},
+        (∀ (i : Fin 4) (x : Point 2), |(g i) x| ≤ (f i) x) → |fourthDeficit μ g| ≤ fourthDeficit μ f
+exists_nonzero_qft_limit : ∃ ν μ, IsQFTTangent ν μ
+exists_non_gaussian_qft_limit : ∃ ν μ, IsQFTTangent ν μ ∧ HasSeparatedConnectedMoment μ
+Auxiliary.NonGaussianity.exists_nonGaussian_tangent : ∀ (ν : CriticalState) (p : NormalizationProbe),
+  ∃ a μ, IsProbeTangent (↑ν) p a μ ∧ HasNonGaussianMarginal μ
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strict_fourth_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_positiveFourth_all_probes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_positive_fourth_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.connected_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.not_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.eventually_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strictFourth_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.FourthTangent.negativeSeparatedFourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.ProbeMomentsConverge.abs_fourthDeficit_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.hasSum_fourthDeficit_probeFieldLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.spin_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.BubbleScales.window_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.SmallWindow.variance_pow_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_smallWindow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.FourthTangent.changeUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.connectedMoment_fieldLaw_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_fourthTangent_with_bubble' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_fourthTangent_of_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasFourthCumulantBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasSupervolumeSusceptibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.IsProbeTangent.probe_secondMoment_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.DSS.covariance_le_zero_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_non_gaussian_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConstructiveQFT.Model.Ising3D.ScalingLimit.Auxiliary.NonGaussianity.exists_nonGaussian_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

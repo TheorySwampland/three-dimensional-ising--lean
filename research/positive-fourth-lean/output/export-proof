@@ -1,0 +1,15 @@
+#!/bin/sh
+# Export only the named new theorems and their transitive kernel dependencies.
+# Run in a built project. The output file is for "lake check --from-export".
+set -eu
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS=1
+ns=ConstructiveQFT.Model.Ising3D.ScalingLimit
+exec lake env leanexport PositiveFourth -- \
+  "$ns.CriticalState.exists_strict_fourth_qft_limit" \
+  "$ns.CriticalState.exists_positiveFourth_all_probes" \
+  "$ns.exists_positive_fourth_qft_limit" \
+  "$ns.PositiveFourthLimit.connected_neg" \
+  "$ns.PositiveFourthLimit.not_gaussian" \
+  "$ns.PositiveFourthLimit.eventually_deficit" \
+  "$ns.ProbeMomentsConverge.abs_fourthDeficit_le"
