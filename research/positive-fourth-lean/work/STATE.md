@@ -19,3 +19,9 @@
 [Spin](../output/PositiveFourth/Spin.lean) 用 A 的带标号单步 Wick 不等式证明临界自由态的四点符号，含重复格点。[Expansion](../output/PositiveFourth/Expansion.lean) 把三种配对和联合四点矩化为同指标集上的绝对收敛和。[Comparison](../output/PositiveFourth/Comparison.lean) 推出符号任意的四个测试在非负包络下的绝对值比较，再用小窗推出 `CriticalState.exists_strictFourth_tangent`。这是每个临界自由态下无额外输入的共同 OS 子列结论，严格性在选定同一场律后才量化测试。三模块增量编译通过，新增 220 行，累计 575 行。
 
 已在导入端展开 `StrictFourth` 并查看主定理类型。对格点符号、绝对求和、极限比较和主定理的 `#print axioms` 均只见标准三项。继续整理换单位与非负分离见证、独立复现和最终核验。
+
+## 2026-12-12 02:23–02:34
+
+并行完成 [UnitOS](../output/PositiveFourth/UnitOS.lean)、[UnitMoment](../output/PositiveFourth/UnitMoment.lean) 和 [Unit](../output/PositiveFourth/Unit.lean) 的源码，编译串行。任一归一化探针的正方差给出唯一所用的振幅因子 $c=1/\sqrt{V(p)}$。已证弱收敛、各阶矩收敛、反射正性和 OS II 增长随该换单位传递。[Separation](../output/PositiveFourth/Separation.lean) 以 A 的光滑包络和四点比较加强 B 的见证，得到四个非负紧支撑测试，闭支撑两两不交且联合四阶累积量严格为负。
+
+新增 316 行，累计 891 行。四模块均已编译。复核 `FourthTangent.changeUnit`、`HasOSMoments.smul`、`ProbeMomentsConverge.changeProbe_of_pos`、`connectedMoment_fieldLaw_smul`、`FourthTangent.negativeSeparatedFourth`，均只见标准三项公理。
