@@ -30,7 +30,7 @@ example (ν : CriticalState) :
 #print PositiveFourthLimit
 #print StrictFourth
 #print NegativeSeparatedFourth
-#check @PositiveFourthLimit.connected_neg
+#check PositiveFourthLimit.connected_neg
 #check @PositiveFourthLimit.not_gaussian
 #check @PositiveFourthLimit.eventually_deficit
 #check @ProbeMomentsConverge.abs_fourthDeficit_le

@@ -54,10 +54,9 @@ fun μ =>
     (∀ (i : Fin 4) (x : Point 2), 0 ≤ (g i) x) ∧
       (∀ (i : Fin 4), HasCompactSupport ⇑(g i)) ∧
         (Pairwise fun i j => Disjoint (tsupport ⇑(g i)) (tsupport ⇑(g j))) ∧ connectedMoment μ g < 0
-failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) : ∀ {ν : CriticalState}
-  {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
-  PositiveFourthLimit ν p N μ →
-    ∀ (f : RealTest), (∀ (x : Point 2), 0 ≤ f x) → f ≠ 0 → (connectedMoment μ fun x => f) < 0
+ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.connected_neg {ν : CriticalState}
+  {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw} (h : PositiveFourthLimit ν p N μ) (f : RealTest)
+  (hf : ∀ (x : Point 2), 0 ≤ f x) (hne : f ≠ 0) : (connectedMoment μ fun x => f) < 0
 @PositiveFourthLimit.not_gaussian : ∀ {ν : CriticalState} {p : NormalizationProbe} {N : ℕ → ℕ} {μ : FieldLaw},
   PositiveFourthLimit ν p N μ →
     ∀ (f : RealTest),
