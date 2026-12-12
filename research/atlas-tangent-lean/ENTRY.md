@@ -8,16 +8,18 @@
 
 ### 已有材料
 
-复用 [A、B 源码](../nonzero-qft/output/)，先读[输入与版本](input/README.md)和[当前状态](work/STATE.md)。入口定理为 `CriticalState.exists_fourthTangent`。证明以 [Lake 工程](output/lakefile.toml) 中锁定的依赖为准。
+先读[输入与版本](input/README.md)和[当前状态](work/STATE.md)。复用 [A、B@d683008](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output) 及 [PositiveFourth@90bf29f](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45/research/positive-fourth-lean/output)。[选列桥](output/AtlasTangent/Selection.lean)从 `CriticalState.exists_fourthTangent_of_deficit` 取回抽取映射，[共同入口](output/AtlasTangent/Common.lean)为 `AtlasTangent.exists_common`。证明以 [Lake 锁文件](output/lake-manifest.json) 中的版本为准。
 
 ### 资源和权限
 
 * 写入限于本单元。其余仓库只读，复用相同版本的共享 mathlib 缓存与 A、B 编译产物的独立副本。
 * 本机与其他任务共享 24 GB 内存，设置 `LEAN_NUM_THREADS=1` 增量构建。仅分批提交本单元，不推送。
 
-## 证明推进
+## 证明与核验
 
-在原始定义之间证明转换引理。保留对所有正网格的要求和两种不同的探针，不引入额外公理或待证假设，不导入任何含未完成题目的 Challenge 模块。推进时更新[状态](work/STATE.md)，有复用价值的未完成文件存入 `draft/`。
+[声明与核验入口](output/README.md) · [引理与同仓双语稿的对应](output/PROOF.md) · [独立恢复](output/SETUP.md) · [上游核查](input/UPSTREAM.md)
+
+保留所有正格距上的归一化和两种测试的不同作用，不引入额外公理或待证假设，不在解答侧导入任何 Challenge。推进时更新[状态](work/STATE.md)，有复用价值的未完成文件存入 `draft/`。
 
 ## 交付
 
