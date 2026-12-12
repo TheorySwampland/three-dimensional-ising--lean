@@ -1,0 +1,25 @@
+name = "atlas_tangent"
+version = "0.1.0"
+defaultTargets = ["AtlasTangent"]
+
+[[require]]
+name = "nonzero_qft"
+git = "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git"
+rev = "d683008e423d964a39887f5196f3e331b97a923c"
+subDir = "research/nonzero-qft/output"
+
+[[require]]
+name = "research_atlas_comparator"
+git = "https://github.com/ACACIA0047/research-atlas-comparator.git"
+rev = "72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b"
+subDir = "lean"
+
+[[require]]
+name = "constructive_qft_comparator"
+path = "vendor/cqc"
+
+[[lean_lib]]
+name = "AtlasTangent"
+globs = ["AtlasTangent.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

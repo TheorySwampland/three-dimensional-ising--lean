@@ -1,0 +1,47 @@
+#!/bin/sh
+# Compare the complete inventory and the twelve local files. With an optional
+# checkout, check both Git commits as well. Replace BLOB only after success.
+set -eu
+dir=$(dirname "$0")
+old=e5a34e26ae0366de23e08877285e1eeea9ee1fdf
+new=3cb1ac6f220125060ea5463d13f57245c1469758
+mode=check
+if test "${1:-}" = --write; then
+    test "$#" = 2 || exit 2
+    mode=write
+    shift
+fi
+test "$#" -le 1 || exit 2
+if test "$#" = 1; then
+    upstream=$(cd "$1" && pwd)
+    git -C "$upstream" diff --exit-code "$old" "$new" -- lean/lakefile.toml \
+        lean/lake-manifest.json lean/lean-toolchain lean/ConstructiveQFT/OsterwalderSchraderAxiom
+fi
+cd "$dir"
+mkdir -p .lake
+tmp=$(mktemp .lake/manifest.XXXXXX)
+trap 'unlink "$tmp"' EXIT
+{
+    find ConstructiveQFT -type f -name '*.lean'
+    printf '%s\n' lake-manifest.json lakefile.toml lean-toolchain
+} | LC_ALL=C sort | while read -r file; do
+    case "$file" in
+        ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/*) revision=$new ;;
+        *) revision=$old ;;
+    esac
+    blob=$(git hash-object --no-filters "$file")
+    if test "$#" = 1; then
+        original=$(git -C "$upstream" rev-parse --verify "${revision}:lean/$file")
+        test "$original" = "$blob" || { echo "Mismatch in $file" >&2; exit 1; }
+    fi
+    printf '%s %s %s\n' "$revision" "$blob" "$file"
+done > "$tmp"
+test "$(wc -l < "$tmp")" -eq 12
+test "$(grep -c "^$new " "$tmp")" -eq 4
+if test "$mode" = write; then
+    cp "$tmp" BLOB.new
+    mv BLOB.new BLOB
+else
+    diff -u BLOB "$tmp"
+fi
+echo 'Checked all 12 files.'
