@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "version": "4.37.0-rc1"
+    }
+  },
+  "sha256": "344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4",
+  "bytes": 793714374,
+  "lines": 14655425,
+  "roots": [
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strict_fourth_qft_limit",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_positiveFourth_all_probes",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_positive_fourth_qft_limit",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.connected_neg",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.not_gaussian",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.PositiveFourthLimit.eventually_deficit",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.ProbeMomentsConverge.abs_fourthDeficit_le"
+  ],
+  "checked_dependencies": [
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasSupervolumeSusceptibility",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.hasFourthCumulantBound",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.DSS.covariance_le_zero_field",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_fourthTangent_of_deficit",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.IsProbeTangent.probe_secondMoment_pos",
+    "ConstructiveQFT.Model.Ising3D.ScalingLimit.boxExpectation_le_sum_pair"
+  ],
+  "counts": {
+    "def": 15743,
+    "thm": 68668,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -55,3 +55,9 @@
 从仓根对 `10e9b05e0d2055c50a832fdab11590143ddf61ec:research/positive-fourth-lean/output` 运行 `git archive`，输出树为 `4a4647ee3e49592c411b8560aef9786cf21c5266`。在新位置从空的本包构建目录开始，按 [SETUP](../output/SETUP.md) 以原基础包绝对路径运行 `share.py`。检查 `LEAN_PATH` 包含新位置而不含旧的本单元编译目录。重新构建的只有 15 个新增模块。旧 A、B、题面和共享 mathlib 由写保护下的既有缓存提供。未在空机器上重新编译这些外部依赖。
 
 [恢复摘要](verification/recovery.txt)保留 25 个文件的散列检查结果和各步构建范围。最终 `lake build` 成功，`lake env lean -j1 Verify.lean` 退出码为 0，`cmp` 确认输出与 [lean.txt](verification/lean.txt) 逐字节相同。证明源码新增 0 行。后续增强声明的回放使用此次恢复项目。
+
+## 2026-12-12 03:32–03:42
+
+从恢复目录运行 [export-proof](../output/export-proof)，导出七条新声明的联合证明闭包，用于 `lake check --from-export`。导出 SHA-256 为 `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4`，共 793,714,374 字节。[只读索引程序](verification/closure.py)对原始 NDJSON 重新计算了相同散列，并确认七个根声明与指定的六项底层输入确实作为定理出现在导出中，包括 OpenAI DSS 的本机移植。对应记录有 68,668 条定理、15,743 条定义、2 条 opaque 和 3 条标准公理。详见[索引](verification/closure.json)。此统计是对七个根的传递依赖去重后的记录数，不代表本项新增工作量。
+
+导出件在本机 `output/.lake/recovery-10e9b05/.lake/positive-fourth.ndjson`，可按固定版本重新生成。独立回放按队列进行，最终判定另记。
