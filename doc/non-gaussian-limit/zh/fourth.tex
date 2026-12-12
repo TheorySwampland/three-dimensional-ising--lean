@@ -20,6 +20,10 @@
 \end{equation}
 \end{theorem}
 
+\begin{remark}
+当 $f\ne0$ 时，手稿~\cite{MSfourth} 中额外的测试函数 $u$ 在此可取为 $\one_S$。该函数在分子中给 $F_x^2$ 加权，在分母中给 $G_D(x,y)^2$ 的两个端点加权。这样选取 $u$ 后清去分母，就得到 \eqref{fourth:bound} 的第一个不等式。自旋系数 $f_a$ 仍可在 $S$ 上变化，$f=0$ 时不等式也显然成立。下文统计相交次数时还要用权重校正各点被访问的概率。
+\end{remark}
+
 \subsection{保留指定边状态的切换}
 
 对耦合常数为 $t_e\ge 0$ 的边 $e=uv$，令 $n_e$ 取值 $0,1,2$，权重依次为 $1,\sinh t_e,\cosh t_e-1$。这对应于指数级数中重数为零、为奇数和为正偶数的三类项。以 $w_D(n)$ 表示乘积权重，$\partial n$ 表示状态为 $1$ 的边所成子图中的奇度顶点集，自环计两次。记 $ab=\{a\}\triangle\{b\}$，并以标号的并置表示对称差相加，故 $aa=\varnothing$。定义
@@ -29,7 +33,7 @@
 \end{equation*}
 展开自旋权重后作均匀平均，只要某一顶点的指数为奇数，该项就消失。因此自旋乘积的期望为 $Z_D(P)/Z_D$，其中 $P$ 由带有奇数个插入标号的格点组成。特别地，$\lambda_D^{ab}$ 的质量为 $G_D(a,b)$，分母统一取为使无源测度 $\lambda_D^\varnothing$ 具有单位质量的配分函数。对诱导子图 $R\subseteq D$，约定只要有一个标号不在 $R$ 中，就把 $G_R$ 延拓为零，即使两个标号重合也如此。由引理~\ref{base:gks}，$0\le G_R\le G_D$。
 
-令 $U(n)$ 为状态非零的边集，$K_x(n,m)$ 为 $x$ 在 $U=U(n)\cup U(m)$ 中的连通分量，其中包括 $x$ 本身。单流的相应分量记作 $K_x(n)$。在并图的每个分量内对度数求和可知，按重数计算，每个流在其中的源标号个数均为偶数。特别地，源为 $ab$ 的流连接 $a$ 与 $b$，路径长度可以为零。以 $[\,\cdot\,]_{P,Q}$ 表示对 $\lambda_D^P\otimes\lambda_D^Q$ 的积分，括号内的事件代表其示性函数。
+在以下有限图的论证中简记 $G=G_D$。令 $U(n)$ 为状态非零的边集，$K_x(n,m)$ 为 $x$ 在 $U=U(n)\cup U(m)$ 中的连通分量，其中包括 $x$ 本身。单流的相应分量记作 $K_x(n)$。在并图的每个分量内对度数求和可知，按重数计算，每个流在其中的源标号个数均为偶数。特别地，源为 $ab$ 的流连接 $a$ 与 $b$，路径长度可以为零。以 $[\,\cdot\,]_{P,Q}$ 表示对 $\lambda_D^P\otimes\lambda_D^Q$ 的积分，括号内的事件代表其示性函数。
 
 \begin{lemma}\label{fourth:switch}
 设已检查的边集 $I$ 和函数 $L$ 可由并集 $U$ 及 $n$ 在已检查边上的取值确定。确切地说，只要保持 $U$ 和 $n$ 在原来 $I$ 上的取值不变，就应得到相同的 $I$ 和 $L$。若 $C$ 表示 $x$ 与 $y$ 在 $U\setminus I$ 中连通，则
@@ -52,7 +56,7 @@
 这是因为切换前 $b$ 属于 $K_a$，切换后第二个流连接 $x,b$。
 
 \begin{lemma}\label{fourth:two}
-在有限图内简记 $G=G_D$，则
+两点访问满足下列上界
 \begin{equation*}
  [x,y\in K_a]_{ab,\varnothing}
  \le G(a,x)G(x,y)G(y,b)+G(a,y)G(y,x)G(x,b).
@@ -170,4 +174,4 @@
 由 Cauchy--Schwarz 不等式，第一个积分的平方至多为 $\mathcal{M}(H)\int N^2\,\dd\mathcal{M}\le4\Delta B_S$，由此得到因子 $9$。再对 $V=\sum_{a\in S} f_aF_a$ 应用一次 Cauchy--Schwarz 不等式，即得 \eqref{fourth:bound} 的第二个不等式。两步均无须假设 $V>0$。
 \end{proof}
 
-为得 \eqref{eq:fourth}，固定有限集 $S\subset\Z^3$ 和 $S$ 上的非负函数 $f$。对每个包含 $S$ 的盒 $Q_r$，在临界点取自由边界条件并应用上述定理。由引理~\ref{base:free}，有界局部函数 $Y^2,Y^4$ 及每个 $x,y\in S$ 对应的 $\sigma_x\sigma_y$ 的期望均收敛。由于 \eqref{fourth:bound} 中的求和只涉及固定的 $S$，两个不等式都可传到 $\nu$，其中 $G_D(x,y)$ 换为 $G(y-x)$。
+为得 \eqref{eq:fourth}，固定有限集 $S\subseteq\Z^3$ 和 $S$ 上的非负函数 $f$。对每个包含 $S$ 的盒 $Q_r$，在临界点取自由边界条件并应用上述定理。由引理~\ref{base:free}，有界局部函数 $Y^2,Y^4$ 及每个 $x,y\in S$ 对应的 $\sigma_x\sigma_y$ 的期望均收敛。由于 \eqref{fourth:bound} 中的求和只涉及固定的 $S$，两个不等式都可传到 $\nu$，其中 $G_D(x,y)$ 换为 $G(y-x)$。

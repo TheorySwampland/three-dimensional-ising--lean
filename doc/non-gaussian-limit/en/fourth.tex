@@ -20,6 +20,10 @@ Then
 \end{equation}
 \end{theorem}
 
+\begin{remark}
+For $f\ne0$ the additional test $u$ of \cite{MSfourth} may be taken to be $\one_S$ for this application. It weights $F_x^2$ in the numerator and the two endpoints of $G_D(x,y)^2$ in the denominator. The first inequality of \eqref{fourth:bound} is that specialization with the denominator cleared. The spin coefficients $f_a$ remain free to vary on $S$, and the inequality also holds trivially for $f=0$. The weights in the intersection count below also correct for the probability of visiting each site.
+\end{remark}
+
 \subsection{Switching with a protected set of edges}
 
 For an edge $e=uv$ of coupling $t_e\ge 0$, let $n_e$ take values $0,1,2$ with respective weights $1,\sinh t_e,\cosh t_e-1$. They group the exponential series according to zero, odd and positive even multiplicity. Write $w_D(n)$ for the product weight and $\partial n$ for the set of vertices of odd degree in the edges of state $1$, counting a loop twice. Write $ab=\{a\}\triangle\{b\}$, and use concatenation for addition by symmetric difference, so $aa=\varnothing$. Define
@@ -29,7 +33,7 @@ For an edge $e=uv$ of coupling $t_e\ge 0$, let $n_e$ take values $0,1,2$ with re
 \end{equation*}
 In the spin expansion the uniform average kills each term having an odd exponent at any vertex. Thus the expectation of a product of spins is $Z_D(P)/Z_D$ for the parity set $P$ of its labels. In particular $\lambda_D^{ab}$ has mass $G_D(a,b)$, and $\lambda_D^\varnothing$ is the vacuum probability measure. On induced subgraphs $R\subseteq D$ extend $G_R$ by zero if either label is absent, even for a repeated absent label. By Lemma~\ref{base:gks}, $0\le G_R\le G_D$.
 
-Let $U(n)$ be the set of nonzero edges and $K_x(n,m)$ the component of $x$ in $U=U(n)\cup U(m)$, including $x$ itself. Similarly write $K_x(n)$ for a single current. A component in the union contains an even number of source labels of each current, counted with multiplicity, by summing the degrees inside it. In particular a current with sources $ab$ connects $a$ to $b$, allowing a path of length zero. Write $[\,\cdot\,]_{P,Q}$ for integration against $\lambda_D^P\otimes\lambda_D^Q$, using events inside brackets for their indicators.
+We abbreviate $G_D$ to $G$ for the rest of the finite-graph argument. Let $U(n)$ be the set of nonzero edges and $K_x(n,m)$ the component of $x$ in $U=U(n)\cup U(m)$, including $x$ itself. Similarly write $K_x(n)$ for a single current. A component in the union contains an even number of source labels of each current, counted with multiplicity, by summing the degrees inside it. In particular a current with sources $ab$ connects $a$ to $b$, allowing a path of length zero. Write $[\,\cdot\,]_{P,Q}$ for integration against $\lambda_D^P\otimes\lambda_D^Q$, using events inside brackets for their indicators.
 
 \begin{lemma}\label{fourth:switch}
 Suppose a set $I$ of inspected edges and a function $L$ can be recovered from the union $U$ and the inspected entries of $n$. Precisely, keeping $U$ fixed and preserving $n$ on the original $I$ must reproduce both $I$ and $L$. If $C$ is the event that $x$ and $y$ are connected in $U\setminus I$, then
@@ -52,7 +56,7 @@ A trial with labels $a,b$ consists of $(n,m)$ with measure $\lambda_D^{ab}\otime
 Indeed $b$ belongs to $K_a$ before the switch, and the second current connects $x,b$ afterward.
 
 \begin{lemma}\label{fourth:two}
-Writing $G=G_D$ within the finite graph, we have
+The two-site visit has the bound
 \begin{equation*}
  [x,y\in K_a]_{ab,\varnothing}
  \le G(a,x)G(x,y)G(y,b)+G(a,y)G(y,x)G(x,b).
@@ -170,4 +174,4 @@ Use $w_x=F_x^{-2}$ where $F_x>0$ and $w_x=0$ elsewhere, and set $N=\sum_{x\in S}
 Cauchy--Schwarz bounds the square of the first integral by $\mathcal{M}(H)\int N^2\,\dd\mathcal{M}\le4\Delta B_S$. This gives the factor $9$. Applying Cauchy--Schwarz once more to $V=\sum_{a\in S} f_aF_a$ proves the second inequality of \eqref{fourth:bound}. Neither step requires $V>0$.
 \end{proof}
 
-To obtain \eqref{eq:fourth}, fix $S\subset\Z^3$ finite and $f\ge0$ on $S$. Apply the theorem in each free box $Q_r$ at criticality once $Q_r$ contains $S$. By Lemma~\ref{base:free}, the bounded local functions $Y^2,Y^4$ and each $\sigma_x\sigma_y$ for $x,y\in S$ have convergent expectations. The sums in \eqref{fourth:bound} run only over the fixed $S$, so both inequalities pass to $\nu$ with $G_D(x,y)$ replaced by $G(y-x)$.
+To obtain \eqref{eq:fourth}, fix $S\subseteq\Z^3$ finite and $f\ge0$ on $S$. Apply the theorem in each free box $Q_r$ at criticality once $Q_r$ contains $S$. By Lemma~\ref{base:free}, the bounded local functions $Y^2,Y^4$ and each $\sigma_x\sigma_y$ for $x,y\in S$ have convergent expectations. The sums in \eqref{fourth:bound} run only over the fixed $S$, so both inequalities pass to $\nu$ with $G_D(x,y)$ replaced by $G(y-x)$.

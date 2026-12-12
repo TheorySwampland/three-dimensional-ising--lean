@@ -3,6 +3,21 @@ import NonGaussianQFT
 
 open ConstructiveQFT.Model.Ising3D.ScalingLimit
 
+-- Boundary convention, field unit and probe normalization.
+#print weight
+#print criticalBeta
+#print IsFreeBoundaryState
+#print RealTest
+#print TemperedField
+#print FieldUnit
+#print rawMagnetization
+#print NormalizationProbe
+#print normalization
+#print normalizedMagnetization
+#print selectionProbe
+#print IsMesh
+#print IsFieldLimit
+
 -- The three comparison targets, in their original namespace.
 #check exists_nonzero_qft_limit
 #check exists_non_gaussian_qft_limit
@@ -21,9 +36,14 @@ open ConstructiveQFT.Model.Ising3D.ScalingLimit
 -- The OS, convergence, and detection predicates.
 #print IsQFTTangent
 #print HasOSMoments
+#print RepresentsFieldMoments
+#print IsEuclideanInvariant
+#print ConstructiveQFT.OsterwalderSchraderAxiom.OsterwalderSchraderFamily
+#print ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth
 #print HasPositiveReflectedPairing
 #print IsProbeTangent
 #print ProbeMomentsConverge
+#print connectedMoment
 #print HasSeparatedConnectedMoment
 #print HasNonGaussianMarginal
 

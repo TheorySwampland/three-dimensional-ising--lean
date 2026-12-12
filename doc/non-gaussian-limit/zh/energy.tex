@@ -18,7 +18,7 @@
 \begin{definition}\label{energy:correct}
 设 $\eta>0$。若对每个坐标 $i$ 及每个满足 $2a_i\ge3s$ 的中心 $a\in\Z^3$，帐篷函数 $v=\tau_aT_s$ 都具有如下性质，则称尺度 $s$ 可在误差 $\eta$ 内修正。对一切充分大的 $R$，可以选取 $u=u_R(A)$ 使得
 \begin{equation*}
-  \supp u\subset H_R\setminus A,\qquad
+  \supp u\subseteq H_R\setminus A,\qquad
   \E_R^{\mathrm{fold}}\cE(v-u)\le\eta Y(s).
 \end{equation*}
 这里的镜面为 $x_i=0$，$R$ 的下限可依赖于 $i$ 和 $a$。
@@ -186,7 +186,7 @@
 对 $v+\theta v$，在 \eqref{eq:energy} 中可将每个试探函数与其反射取平均。这样配对值不变，而由凸性，协方差项不会增大。将所得偶函数写为 $w+\theta w$，其中 $w$ 支撑在闭半空间内，在镜面上取原值的一半。将试探函数换成 $w-\theta w$，同时将势换成 $v-\theta v$，线性项仍为 $4\pair{w}{v}$。由反射正性，协方差项减少了 $4\pair{w}{G\theta w}\ge0$。故 $\cE(v+\theta v)\le\cE(v-\theta v)$，这就证明了所需符号。对称性来自反射不变性。类似地，将试探函数与其反射的相反数取平均，得到
 \begin{equation*}
  \cE(v-\theta v)=
- \sup_{\supp w\subset H}\{4\pair{w}{v}-D(w)\},\qquad
+ \sup_{\supp w\subseteq H}\{4\pair{w}{v}-D(w)\},\qquad
  D(w)=\pair{w-\theta w}{G(w-\theta w)} .
 \end{equation*}
 此时试探函数在镜面上为零，故由它在开半空间上的限制唯一确定。

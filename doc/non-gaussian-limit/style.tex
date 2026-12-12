@@ -24,7 +24,8 @@
 \usepackage[noOT1]{newpxmath}
 \usepackage[protrusion=true,expansion=false]{microtype}
 \usepackage{etoolbox}
-\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{
+\InputIfFileExists{theorem-native.tex}{}{}
+\ifdefined\theorem\else
   \newtheoremstyle{Research}{\parskip}{\parskip}{\itshape}{}{\bfseries}{.}{ }{}
   \theoremstyle{Research}
   \newtheorem{definition}{Definition}[section]
@@ -35,7 +36,7 @@
   \theoremstyle{Note}
   \newtheorem*{remark}{Remark}
   \newtheorem*{fact}{Fact}
-}
+\fi
 \ifdefined\ChineseEdition
   \patchcmd{\theorem}{{Theorem}}{{定理}}{}{}
   \patchcmd{\lemma}{{Lemma}}{{引理}}{}{}

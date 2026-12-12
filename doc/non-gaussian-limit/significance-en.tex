@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newcommand{\ShortNote}{}
+\input{style}
+\hypersetup{pdftitle={Significance of a non-Gaussian subsequential limit for critical Ising magnetization in three dimensions}}
+\begin{document}
+\NoteTitle{Significance of the result}{A non-Gaussian subsequential limit for\\critical Ising magnetization in three dimensions}
+
+For a centered Gaussian field, three pairings account for the entire fourth moment. Can a residual signal between four separated regions survive as the mesh tends to zero? We prove that it can for the critical three-dimensional nearest-neighbor Ising ferromagnet at zero field.
+
+\section*{What survives in the limit}
+
+Fix a nonzero nonnegative real Schwartz probe. Normalize the free-state magnetization by its standard deviation at this probe. Along one mesh sequence the laws converge on the strong Schwartz dual and all mixed moments converge. The centered limit $\Phi$ has Euclidean invariant moments satisfying the scalar Osterwalder--Schrader axioms with OS II growth. Some positive-time test has positive reflected norm.
+
+There exist four nonnegative smooth tests with pairwise disjoint compact supports whose joint fourth cumulant is strictly negative. Coincidences alone cannot explain this signal. For this same law, every nonzero nonnegative real Schwartz function $f$ satisfies
+\begin{equation*}
+ \E\big[\Phi(f)^4\big] < 3\big(\E\big[\Phi(f)^2\big]\big)^2 .
+\end{equation*}
+Every other such probe gives a positive multiple of the field on the same sequence. The strict gap can depend on the test.
+
+\section*{Why three dimensions matter}
+
+\href{https://doi.org/10.4007/annals.2021.194.1.3}{Aizenman and Duminil-Copin} proved Gaussianity in four dimensions. In three, \href{https://arxiv.org/abs/2611.35889}{Qiu} proved rotational invariance for two-point limits. A covariance cannot decide the fourth-order question. Weighted random currents give a fourth-moment deficit. Susceptibility growth yields scales with a uniform deficit at one probe and decay between distant regions. Reflection positivity and analytic continuation then give rotations at every order. The proof assumes neither a critical exponent nor conformal symmetry.
+
+\section*{What has been checked}
+
+This AI-assisted work builds on credited manuscripts and software. Exact subdivision of lattice tents replaces a limiting energy argument. At \texttt{d683008}, Lean checks the nonzero field theorem A, the non-Gaussian field theorem B and the existence of a non-Gaussian marginal. The extension \texttt{90bf29f} proves both strict signs above for one law. The conclusions use only Lean's three standard axioms. The source map identifies each proof. Uniqueness, scale invariance and conformal invariance are beyond these results.
+\end{document}

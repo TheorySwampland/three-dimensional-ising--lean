@@ -2,7 +2,7 @@
 
 \subsection{临界自由边界态与场的单位}
 
-令 $Q_r=[-r,r]^3\cap\Z^3$。在有限集 $D\subset\Z^3$ 上，自旋构形 $\sigma\in\{-1,1\}^D$ 的概率正比于
+令 $Q_r=[-r,r]^3\cap\Z^3$。在有限集 $D\subseteq\Z^3$ 上，自旋构形 $\sigma\in\{-1,1\}^D$ 的概率正比于
 \begin{equation*}
  \exp\left\{\beta\!\!\sum_{\substack{\{x,y\}\subseteq D\\ x\sim y}}\!\sigma_x\sigma_y
     +\beta b\!\!\sum_{\substack{x\in D,\ y\notin D\\ x\sim y}}\!\sigma_x\right\},
@@ -24,12 +24,14 @@
 \end{equation}
 若 $s_a(p)=0$，约定 $X_a^p$ 为零场。对每个固定的 $p$，在任一趋于零的正网格列上，这一约定至多影响有限项。事实上，只要网格足够细，总有某个采样值严格为正。由二点关联非负即得 $s_a(p)>0$。固定一个光滑隆起函数 $\psi$ 作基准探针，它满足 $0\le\psi\le1$，在 $\norm{x}_\infty\le1/4$ 时等于一，在 $\norm{x}_\infty\ge1/2$ 时等于零。对所有 $a>0$ 都有 $s_a(\psi)>0$。简记 $X_a=X_a^\psi$。
 
+在文献~\cite{Comparator} 的一般场极限命题中，定标是给 $M_a$ 乘上一个确定的正数 $z(a)$。当 $s_a(p)>0$ 时，式 \eqref{eq:normalization} 采用的乘子是 $1/s_a(p)$。因 $M_a$ 已含体积元，求和中每个自旋在乘以测试函数值之前的系数为 $a^3/s_a(p)$。在 $a=1/N$ 时，引理~\ref{record:scale} 会将 $p=\psi$ 时的系数与手稿~\cite{MSfield} 的易感率定标作比较。
+
 对中心化随机场 $\Phi$，记 $C_{ij}=\E[\Phi(f_i)\Phi(f_j)]$，并记
 \begin{equation}\label{eq:connected}
  \kappa_\Phi(f_1,f_2,f_3,f_4)
  =\E\prod_{i=1}^4\Phi(f_i)-C_{12}C_{34}-C_{13}C_{24}-C_{14}C_{23}.
 \end{equation}
-四个测试函数相同时简记为 $\kappa_\Phi(f^{\otimes4})$。在 $\R^3$ 中以 $x_0$ 为时间坐标，$\theta$ 为时间反射，$(\theta f)(x)=f(\theta x)$。本文所说的支撑均指闭支撑。
+四个测试函数相同时简记为 $\kappa_\Phi(f^{\otimes4})$。在 $\R^3$ 中以 $x_0$ 为时间坐标，$\theta$ 为时间反射，$(\theta f)(x)=f(\theta x)$。本文所说的支撑均指闭支撑。当三个格点方向地位相同时，坐标轴按 $1,2,3$ 编号。指定时间方向后，改用 $0,1,2$，其中第 $0$ 轴垂直于时间反射面。
 
 \begin{theorem}[共同子列]\label{main:field}
 对每个临界自由边界态 $\nu$，存在严格递增的正整数列 $N_j$ 和 $\Sc'$ 上的概率律 $\mu$，使得取 $a_j=1/N_j$、$\Phi$ 的律为 $\mu$ 时，以下结论同时成立。
@@ -75,7 +77,7 @@ OS II 的线性增长条件指存在与 $n\ge1$ 无关的正整数 $s$、$A>0$ �
  |S_n(F)|\le A(n!)^\gamma |F|_{ns},\qquad
  |F|_k=\max_{|\alpha|\le k}\sup_x(1+|x|^2)^{k/2}|\partial^\alpha F(x)|.
 \end{equation}
-此处所用的是全部 $3n$ 个坐标的欧氏范数。这些条件是重构两维空间、一维时间的标量场所需的欧氏假设。本文证明到这些假设以及式 \eqref{eq:pair} 的严格正范数平方为止。旋转对称性的证明也无须预先使用重构定理。
+此处所用的是全部 $3n$ 个坐标的欧氏范数。OS 旋转公理只要求在平坦测试空间上对保向旋转不变。本文在整个 Schwartz 空间上得到对一切正交变换的不变性。这些条件是重构两维空间、一维时间的标量场所需的欧氏假设。本文的结论止于验证这些假设和严格正性 \eqref{eq:pair}。旋转对称性的证明也无须预先使用重构定理。
 
 \subsection{格点估计}
 

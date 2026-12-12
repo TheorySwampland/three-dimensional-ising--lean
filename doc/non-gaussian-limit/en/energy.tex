@@ -18,7 +18,7 @@ For the second bound, each row has displacements in $Q_{2s}$. Lemma~\ref{inverse
 \begin{definition}\label{energy:correct}
 Say that $s$ admits correction with error $\eta>0$ if for every coordinate $i$ and center $a\in\Z^3$ with $2a_i\ge3s$, the tent $v=\tau_aT_s$ has the following property. For all sufficiently large $R$, one can choose $u=u_R(A)$ satisfying
 \begin{equation*}
-  \supp u\subset H_R\setminus A,\qquad
+  \supp u\subseteq H_R\setminus A,\qquad
   \E_R^{\mathrm{fold}}\cE(v-u)\le\eta Y(s).
 \end{equation*}
 Here the mirror is $x_i=0$. The threshold for $R$ may depend on $i$ and $a$.
@@ -186,7 +186,7 @@ On finitely supported profiles in $H$ the form $(u,v)\mapsto-\cE(u,\theta v)$ is
 For $v+\theta v$ one may average each trial in \eqref{eq:energy} with its reflection. This preserves the pairing and reduces the covariance penalty by convexity. Write the even trial as $w+\theta w$ with $w$ on the closed half-space, assigning half the value on the plane to $w$. Replacing it by $w-\theta w$ and the potential by $v-\theta v$ leaves the linear term equal to $4\pair{w}{v}$. The penalty decreases by $4\pair{w}{G\theta w}\ge0$ by reflection positivity. Thus $\cE(v+\theta v)\le\cE(v-\theta v)$, proving the sign. Symmetry follows by reflection invariance. Likewise, averaging a trial with the negative of its reflection gives
 \begin{equation*}
  \cE(v-\theta v)=
- \sup_{\supp w\subset H}\{4\pair{w}{v}-D(w)\},\qquad
+ \sup_{\supp w\subseteq H}\{4\pair{w}{v}-D(w)\},\qquad
  D(w)=\pair{w-\theta w}{G(w-\theta w)} .
 \end{equation*}
 Here the trial is determined by its restriction to the open side since it vanishes on the plane.

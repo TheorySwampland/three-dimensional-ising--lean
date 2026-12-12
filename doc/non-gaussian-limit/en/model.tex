@@ -2,7 +2,7 @@
 
 \subsection{The critical free state and the field unit}
 
-Let $Q_r=[-r,r]^3\cap\Z^3$. On a finite set $D\subset\Z^3$ give $\sigma\in\{-1,1\}^D$ probability proportional to
+Let $Q_r=[-r,r]^3\cap\Z^3$. On a finite set $D\subseteq\Z^3$ give $\sigma\in\{-1,1\}^D$ probability proportional to
 \begin{equation*}
  \exp\left\{\beta\!\!\sum_{\substack{\{x,y\}\subseteq D\\ x\sim y}}\!\sigma_x\sigma_y
     +\beta b\!\!\sum_{\substack{x\in D,\ y\notin D\\ x\sim y}}\!\sigma_x\right\},
@@ -24,12 +24,14 @@ Write $\Sc=\Sc(\R^3,\R)$ and give its continuous real dual $\Sc'$ the topology o
 \end{equation}
 Set $X_a^p=0$ when $s_a(p)=0$. For each fixed $p$ this affects at most finitely many terms along any sequence of positive meshes tending to zero. Indeed, some sampled value is positive on every sufficiently fine mesh, and all pair correlations are nonnegative. The reference probe $\psi$ is a fixed smooth bump with $0\le\psi\le1$, equal to one for $\norm{x}_\infty\le1/4$ and zero for $\norm{x}_\infty\ge1/2$. It has $s_a(\psi)>0$ for every $a>0$. We write $X_a=X_a^\psi$.
 
+In the general field-limit statement of \cite{Comparator}, the unit is a deterministic multiplier $z(a)>0$ applied to $M_a$. In \eqref{eq:normalization} this multiplier is $1/s_a(p)$ once $s_a(p)>0$. The coefficient of a spin before evaluating the test is then $a^3/s_a(p)$. At $a=1/N$ we will compare that coefficient for $\psi$ with the susceptibility normalization of \cite{MSfield} in Lemma~\ref{record:scale}.
+
 For a centered random field $\Phi$ write $C_{ij}=\E[\Phi(f_i)\Phi(f_j)]$ and
 \begin{equation}\label{eq:connected}
  \kappa_\Phi(f_1,f_2,f_3,f_4)
  =\E\prod_{i=1}^4\Phi(f_i)-C_{12}C_{34}-C_{13}C_{24}-C_{14}C_{23}.
 \end{equation}
-Write $\kappa_\Phi(f^{\otimes4})$ when the tests coincide. We use $\theta$ for the reflection of time $x_0$ in $\R^3$ and $(\theta f)(x)=f(\theta x)$. Support means closed support.
+Write $\kappa_\Phi(f^{\otimes4})$ when the tests coincide. We use $\theta$ for the reflection of time $x_0$ in $\R^3$ and $(\theta f)(x)=f(\theta x)$. Support means closed support. In lattice arguments treating all directions alike we number the axes $1,2,3$. When choosing time we relabel them $0,1,2$, with axis $0$ normal to the reflection plane.
 
 \begin{theorem}[A common subsequence]\label{main:field}
 For each critical free state $\nu$ there exist strictly increasing positive integers $N_j$ and a probability law $\mu$ on $\Sc'$ such that, for $a_j=1/N_j$ and $\Phi$ of law $\mu$, the following assertions hold.
@@ -75,7 +77,7 @@ The linear growth condition of OS II means that there are $s\in\N$, $s>0$, $A>0$
  |S_n(F)|\le A(n!)^\gamma |F|_{ns},\qquad
  |F|_k=\max_{|\alpha|\le k}\sup_x(1+|x|^2)^{k/2}|\partial^\alpha F(x)|.
 \end{equation}
-The norm in this formula is Euclidean in all $3n$ coordinates. These are the Euclidean hypotheses for scalar reconstruction in two space dimensions and one time dimension. Our theorem stops at these hypotheses and the positive squared norm \eqref{eq:pair}. We do not invoke reconstruction as an input to the symmetry proof.
+The norm in this formula is Euclidean in all $3n$ coordinates. The OS rotation axiom only requires proper rotations on the flat test space. We obtain all orthogonal transformations on the full Schwartz space. These are the Euclidean hypotheses for scalar reconstruction in two space dimensions and one time dimension. Our theorem stops at these hypotheses and the strict positivity in \eqref{eq:pair}. We do not invoke reconstruction as an input to the symmetry proof.
 
 \subsection{The lattice estimates}
 

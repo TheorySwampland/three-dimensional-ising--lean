@@ -12,13 +12,13 @@
 \end{description}
 A、B 均不预先指定一个临界态。定理~\ref{main:field} 采用了更强的中间结论。对每个 $\nu$，存在尺度列 $N$ 与场律 $\mu$，满足结构 \texttt{FourthTangent} 所列的性质，其中包括指定列上的混合矩收敛和两个四阶见证。由归一化的收敛和 \eqref{eq:pair} 可在这条尺度列上给出所需的正场乘子。随后换单位就得到每个探针对应的边缘命题。
 
-第二份证明以第一份的上述版本为基础。\texttt{90bf29f} 中的证明模块给出了定理~\ref{main:strict}，包括严格积分不等式和一组分离四点的严格符号。用 $\mathcal{P}$ 表示结构 \texttt{PositiveFourthLimit} 所列的性质，量词次序为
+第二份证明以第一份的上述版本为基础。\texttt{90bf29f} 中的证明模块给出了定理~\ref{main:strict}，包括严格积分不等式，以及四个非负光滑紧支撑测试函数的存在性。它们的支撑两两不交，联合四阶累积量严格为负。用 $\mathcal{P}$ 表示结构 \texttt{PositiveFourthLimit} 所列的性质，量词次序为
 \begin{equation*}
  \forall\nu\ \exists N,\mu\quad
  \mathcal{P}(\nu,\psi,N,\mu)\ \land\
  \forall p\ \exists c>0\quad \mathcal{P}(\nu,p,N,(c\,\cdot)_*\mu),
 \end{equation*}
-其中 $\mathcal{P}$ 包含归一化收敛、全部混合矩、OS 场、\eqref{eq:strict} 和分离四点的严格负性见证。这些新增量词和严格符号有单独的证明，超出了上述三个比对目标。
+其中 $\mathcal{P}$ 包含归一化收敛、全部混合矩、OS 场、\eqref{eq:strict} 和上述四个测试函数的存在性。这些新增量词和严格符号有单独的证明，超出了上述三个比对目标。
 
 \subsection{论证来源}
 
@@ -30,10 +30,14 @@ A、B 均不预先指定一个临界态。定理~\ref{main:field} 采用了更�
  \item 在第~\ref{sec:field} 至第~\ref{sec:angle}~节，通常的子列矩收敛确定了形式化中用超滤子构造的联合分布在张量上的取值。正文给出联合测试函数的稠密性论证，并用有界自伴算子的谱定理简化一个标量矩表示。形式化中可先在点向量的闭线性包上构造插入算子，再在正交补上补零。本文利用所选极限场没有接触质量，先直接证明稠密性。连续性使我们可以先在稠密集上拼接角变量延拓，再推广到所有分离构形。
 \end{itemize}
 
-证明所用的软件成果另有出处。周期格有限体积估计和相关格点定义移植自 ATLAS~\cite{Atlas}。任意外场下的比较使用了 OpenAI 证明 Ding--Song--Sun 不等式的四个模块的适配版本~\cite{DSS,DSSLean}。沿变号方向的二阶变分和逐边恢复是在这项比较之后完成的。Hermite 展开、Bochner 定理、Laplace 积分和无界算子的谱演算分别使用文献~\cite{Hermite,BochnerLean,GFFLean,HilbertLean}。标量 Hankel 论证、有限 Gram 逼近和角条带拼接改编自 Qiu 形式化中的四个部分~\cite{Qiu}。本文在此基础上给出各阶旋转不变性的证明。文献~\cite{PaperLib,Phasetr} 中相关的有限 Ising 不等式用于对照，未列入证明依赖。
+证明所用的软件成果另有出处。周期格有限体积估计和相关格点定义移植自 ATLAS~\cite{Atlas}。任意外场下的比较使用了 OpenAI 证明 Ding--Song--Sun 不等式的四个模块的适配版本~\cite{DSS,DSSLean}。沿变号方向的二阶变分和逐边恢复是在这项比较之后完成的。Hermite 展开、Bochner 定理、Laplace 积分和无界算子的谱演算分别使用文献~\cite{Hermite,BochnerLean,GFFLean,HilbertLean}。标量 Hankel 论证、有限 Gram 逼近和角条带拼接改编自 Qiu 形式化中的四个部分~\cite{Qiu}。第~\ref{sec:cone}、\ref{sec:angle}~节说明了怎样将旋转不变性推广到所有阶。文献~\cite{PaperLib,Phasetr} 中相关的有限 Ising 不等式用于对照，未列入证明依赖。
 
 \subsection{如何复核}
 
 最终的存在性命题不依赖任何额外的数学猜想。沿证明依赖关系追溯，用到的公理只有 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。证明导入了题面所需的定义，没有将待证命题作为假设导入。已有记录给出了目标类型比对和默认内核核验。第一份证明中的 B 与边缘命题还一起经过了六种检查器的回放。对第~\ref{sec:strict}~节，除检查它对原命题的推论外，还须查看加强定理自身的展开类型。
 
-随附源码映射按论证列出模块及声明。复核第一份证明时，导入 \texttt{NonzeroQFT} 与 \texttt{NonGaussianQFT}，使用随附的 \texttt{inspect.lean}。复核第二份时，在单独的进程中使用其 \texttt{Verify.lean}。两份证明对三个原命题使用了相同的全名。固定版本、命令与核验范围见重现说明。内核核验针对形式证明项，定义是否忠实表达模型、正文与证明是否对应，仍须通过数学审阅判断。
+随附源码映射按论证列出模块及声明。复核第一份证明时，导入 \texttt{NonzeroQFT} 与 \texttt{NonGaussianQFT}，使用随附的 \texttt{inspect.lean}。复核第二份时，在单独的进程中使用其 \texttt{Verify.lean}。两份证明对三个原命题使用了相同的全名。
+
+附加文件 \texttt{inspect-strict.lean} 以第二份证明为依据，核对定理~\ref{main:strict} 的表述。定理的类型中给出一个正常数 $c$。正文则用 \eqref{eq:unit} 指定这个数。事实上，推前律的单位方差条件给出 $c^2 V(p)=1$，取正平方根即得 $c=c_p$。核对文件在识别乘子时，确保场律、所有混合矩和正场单位的陈述中使用同一个 $N$。这一步只是共同探针定理的推论。
+
+固定版本、命令与核验范围见重现说明。内核核验针对形式证明项，定义是否忠实表达模型、正文与证明是否对应，仍须通过数学审阅判断。
