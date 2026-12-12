@@ -1,0 +1,159 @@
+{
+  "package": [
+    {
+      "package": "nonzero_qft",
+      "repository": "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git",
+      "revision": "d683008e423d964a39887f5196f3e331b97a923c",
+      "subdirectory": "research/nonzero-qft/output",
+      "license": null
+    },
+    {
+      "package": "constructive_qft_comparator",
+      "repository": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "revision": "3cb1ac6f220125060ea5463d13f57245c1469758",
+      "subdirectory": "lean",
+      "license": null
+    },
+    {
+      "package": "mathlib",
+      "repository": "https://github.com/leanprover-community/mathlib4.git",
+      "revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+      "subdirectory": null,
+      "license": {
+        "file": "license/mathlib.txt",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      }
+    },
+    {
+      "package": "plausible",
+      "repository": "https://github.com/leanprover-community/plausible",
+      "revision": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "LeanSearchClient",
+      "repository": "https://github.com/leanprover-community/LeanSearchClient",
+      "revision": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "importGraph",
+      "repository": "https://github.com/leanprover-community/import-graph",
+      "revision": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "proofwidgets",
+      "repository": "https://github.com/leanprover-community/ProofWidgets4",
+      "revision": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "aesop",
+      "repository": "https://github.com/leanprover-community/aesop",
+      "revision": "637fdbb8689a3387a82568b07355231f892144d7",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "Qq",
+      "repository": "https://github.com/leanprover-community/quote4",
+      "revision": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "batteries",
+      "repository": "https://github.com/leanprover-community/batteries",
+      "revision": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+      "subdirectory": null,
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "package": "Cli",
+      "repository": "https://github.com/leanprover/lean4-cli",
+      "revision": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+      "subdirectory": null,
+      "license": {
+        "file": "license/cli.txt",
+        "sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac"
+      }
+    }
+  ],
+  "vendor": [
+    {
+      "directory": "atlas",
+      "license": {
+        "file": "license/atlas.txt",
+        "sha256": "fc78801eadec58b04e0d5cabe735eb6808e23f47b0cb92b89b55792019b54131"
+      }
+    },
+    {
+      "directory": "bochner",
+      "license": {
+        "file": "license/bochner.txt",
+        "sha256": "8ebdd6164d5245aba45342f898b1a9f1c1509246a22fdf3002a66bbbe5d70089"
+      }
+    },
+    {
+      "directory": "gaussian-field",
+      "license": {
+        "file": "license/gaussian-field.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "directory": "hilbert6",
+      "license": {
+        "file": "license/gaussian-field.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "directory": "openai-math",
+      "license": {
+        "file": "license/apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "directory": "osforgff",
+      "license": {
+        "file": "license/osforgff.txt",
+        "sha256": "375bd1c170a96855dc3177b9da61c46bb4dd92fbe54b6ca1e59c4dcf7ba2586b"
+      }
+    },
+    {
+      "directory": "rp-rotation",
+      "license": {
+        "file": "license/rp-rotation.txt",
+        "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+      }
+    }
+  ]
+}
