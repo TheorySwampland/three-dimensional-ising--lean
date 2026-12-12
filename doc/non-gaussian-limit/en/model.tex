@@ -1,4 +1,4 @@
-\section{Model and main theorem}\label{sec:model}
+\section{Model and main result}\label{sec:model}
 
 \subsection{The critical free state and the field unit}
 
@@ -37,7 +37,7 @@ Write $\kappa_\Phi(f^{\otimes4})$ when the tests coincide. We use $\theta$ for t
 For each critical free state $\nu$ there exist strictly increasing positive integers $N_j$ and a probability law $\mu$ on $\Sc'$ such that, for $a_j=1/N_j$ and $\Phi$ of law $\mu$, the following assertions hold.
 \begin{enumerate}
  \item The laws of $X_{a_j}$ converge weakly to $\mu$, and all mixed moments of real Schwartz evaluations converge to those of $\Phi$ on this sequence. The field is centered and $\E_\mu\Phi(\psi)^2=1$.
- \item The moment distributions are Euclidean invariant on the full joint Schwartz spaces. Their restrictions to tests flat on all coincidence diagonals form a scalar Osterwalder--Schrader family with the growth condition \eqref{eq:osgrowth}. For some $h\in C_c^\infty(\R^3,\R)$ supported in $x_0>0$,
+ \item The moment distributions $S_n$ are Euclidean invariant on the full joint Schwartz spaces. Their restrictions to tests flat on all coincidence diagonals form a scalar Osterwalder--Schrader family with the growth condition \eqref{eq:osgrowth}. For some $h\in C_c^\infty(\R^3,\R)$ supported in $x_0>0$,
  \begin{equation}\label{eq:pair}
    \E_\mu[\Phi(\theta h)\Phi(h)]>0 .
  \end{equation}
@@ -61,6 +61,36 @@ The four disjointly supported tests can be taken nonnegative with strictly negat
 \end{theorem}
 
 The order of choice is important. In \eqref{eq:strict} neither $N_j$ nor $\mu$ depends on $f$. The deficit may depend on $f$ and scales as the fourth power under multiplication of $f$ by a scalar. Changing $p$ changes the unit of the whole field. Even the marginal at $p$ itself is non-Gaussian by Theorem~\ref{main:strict}. Theorem~\ref{main:field} alone already gives a witness, namely $\psi$, in every unit. The results concern selected subsequences. They do not assert a unique limit, convergence along every mesh, regular variation of the normalization, or scale or conformal covariance.
+
+\subsection{A fixed Gaussian probe}
+
+A useful specification of the field unit is the one in \cite{AtlasVariance}. Set
+\begin{equation}\label{eq:gaussian}
+ f_\star(x)=\exp\left(-\sum_{i=0}^2 x_i^2\right),\qquad
+ Z_a=s_a(f_\star),\qquad \Psi_a=M_a/Z_a .
+\end{equation}
+Here Gaussian describes the shape of the test. A field polynomial is a finite complex linear combination of finite products of evaluations at real Schwartz tests, including the empty product. Write $\theta P$ and $\tau_v P$ for replacement of each test $f$ of $P$ by $\theta f$ and $f(\cdot-v)$, respectively, leaving the coefficients unchanged.
+
+\begin{theorem}[Variance normalization]\label{main:gaussian}
+For every critical free state $\nu$, the radii and law of Theorems~\ref{main:field} and~\ref{main:strict} can be chosen with the following properties.
+\begin{enumerate}
+ \item For every real $a>0$, the lattice sum at every real Schwartz test converges absolutely, $a^6\le Z_a^2<\infty$, and $\Psi_a$ is measurable with all mixed moments finite.
+ \item Along the deterministic meshes $a_j=1/N_j$ strictly decreasing to zero, $\Psi_{a_j}$ converges weakly in law on $\Sc'$ and in all mixed moments to $\Psi=c_{f_\star}\Phi$. Its law $\mu_\star$ is centered, with $\E\Psi(f_\star)^2=1$ and $\E\Psi(f_\star)^4<3$. Both strict signs of Theorem~\ref{main:strict} hold for this law.
+ \item The full moment distributions $S_n^\star=c_{f_\star}^n S_n$ have Euclidean symmetry and their restrictions satisfy the OS conditions with linear growth. For some compactly supported smooth $h$ supported in positive time,
+ \begin{equation}\label{eq:star-pair}
+ S_2^\star((\theta h)\otimes h)
+   =\E[\Psi(\theta h)\Psi(h)]>0 .
+ \end{equation}
+ \item If every test of $P$ is supported in positive time, $\overline{(\theta P)(\Psi)}P(\Psi)$ is integrable and has nonnegative expectation, with overlaps allowed. For any field polynomials $P,Q$,
+ \begin{equation}\label{eq:star-cluster}
+ \E[P(\Psi)(\tau_v Q)(\Psi)]\ \longrightarrow\
+ \E P(\Psi)\,\E Q(\Psi)
+ \qquad (v\in\R^3,\ |v|\to\infty).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The Gaussian probe $f_\star$ sets the unit, and the random variable $\Psi(f_\star)$ has a non-Gaussian distribution. The compact test $h$ has a separate role. Its reflected tensor is admissible in the OS family, whereas $f_\star$ is positive everywhere. The polynomial conditions include noncompact smearings, and in \eqref{eq:star-cluster} the translation may have a time component. Section~\ref{sec:gaussian} proves the theorem.
 
 \subsection{The Euclidean conditions}
 

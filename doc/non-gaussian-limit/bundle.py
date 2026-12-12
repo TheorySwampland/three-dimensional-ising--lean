@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = (
     "intro model base fourth inverse fold energy record field cone angle "
-    "detection strict verification"
+    "detection strict gaussian verification"
 ).split()
 ENTRY = ("paper-en", "paper-zh", "significance-en", "significance-zh")
 FILES = (

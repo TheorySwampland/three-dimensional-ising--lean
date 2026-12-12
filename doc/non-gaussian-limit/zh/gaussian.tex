@@ -1,0 +1,46 @@
+\section{高斯探针定标下的极限场}\label{sec:gaussian}
+
+我们在已构造的子列上验证文献~\cite{AtlasVariance} 的固定探针命题。这里要同时保留三项性质。式 \eqref{eq:gaussian} 的定标在每个正实格距上都须有意义。正反射范数须由表示场矩的同一个 Schwinger 族给出。多项式聚类还须容许任意实 Schwartz 因子和三维空间中任意方向的平移。
+
+\subsection{每个正格距上的归一化}
+
+由于 $f_\star$ 的各阶导数都是多项式与同一个高斯函数之积，$f_\star$ 是实 Schwartz 函数。形式化中使用文献~\cite{Hermite} 的 Hermite 展开来实现这一函数。若基态函数为 $h_0(t)=h_0(0)e^{-t^2/2}$，则
+\begin{equation*}
+ f_\star(x)=h_0(0)^{-3}\prod_{i=0}^2 h_0(\sqrt{2}x_i).
+\end{equation*}
+这样即使坐标空间配备的是最大范数，指数中用的仍是三个坐标的欧氏平方和。
+
+固定 $a>0$，置 $w_x=a^3 f_\star(ax)$。由 Schwartz 函数格点采样的可和性，$\sum_{x,y}|w_x w_y|<\infty$，所以展开二阶矩后可逐项积分，得到
+\begin{equation}\label{gaussian:lower}
+ Z_a^2=\sum_{x,y}w_x w_y G(y-x)\ge w_0^2G(0)=a^6.
+\end{equation}
+这里所有项均非负。对一般非负探针，引理~\ref{detection:units} 中只需归一化因子在序列尾部为正。对 $f_\star$，所有正格距都适用。由第~\ref{sec:field}~节，对每个 $a>0$，映射 $\sigma\mapsto M_a$ 在强对偶拓扑下连续。因此 $\sigma\mapsto\Psi_a$ 可测，而且对每个 $\sigma$ 和 $f\in\Sc$，按格点求和的级数均绝对收敛，任意次序的和均为 $Z_a\Psi_a(f)$。归一化场的任意有限个取值之积在紧自旋空间上连续，因而可积。
+
+\subsection{共同的极限场律}
+
+\begin{proof}[定理~\ref{main:gaussian} 的证明]
+在第~\ref{sec:strict}~节的选列过程中，将半径列与引理~\ref{field:limit} 的抽取映射复合时，同时保留 \eqref{record:budget} 和 \eqref{eq:balance} 中对更大半径的不等式。前者给出严格负性，后者给出引理~\ref{field:polynomial} 所用的远距衰减 \eqref{field:decay}。若只保留不含这些界的抽象存在性命题，便失去了这部分选列信息。
+
+置 $c_\star=c_{f_\star}$。在所得格距列 $a_j=1/N_j$ 上，由引理~\ref{detection:units} 有
+\begin{equation}\label{gaussian:multiple}
+ \Psi_{a_j}=\frac{s_{a_j}(\psi)}{Z_{a_j}}X_{a_j},
+ \qquad \frac{s_{a_j}(\psi)}{Z_{a_j}}\longrightarrow c_\star>0,
+ \qquad \mu_\star=(c_\star\,\cdot)_*\mu .
+\end{equation}
+有限格距下的乘子可以随 $j$ 变化。由于正整数 $N_j$ 严格递增，格距列严格递减至零。对有界连续观测量或若干场取值的乘积 $F$，恒等式
+\begin{equation*}
+ \int F(\Psi_{a_j}(\sigma))\,\dd\nu(\sigma)
+ =\int F(\omega)\,\dd\big((\Psi_{a_j})_*\nu\big)(\omega)
+\end{equation*}
+把沿格距列取自旋期望的收敛与在场律下取期望的收敛联系起来。定理~\ref{main:strict} 给出这两类收敛、中心化以及 $f_\star$ 上的单位方差。在 $f_\star$ 处应用 \eqref{eq:strict} 得 $\E\Psi(f_\star)^4<3$。因此，定标探针本身就给出了一个非高斯边缘。整个过程没有再次抽取子列。
+
+第~\ref{sec:strict}~节的换单位同时作用于完整矩分布及其 OS 限制。取引理~\ref{record:pair} 中的 $h$。由于 $\theta h$ 和 $h$ 的紧支撑彼此分离，$(\theta h)\otimes h$ 在对角线的一个邻域内恒为零，因而在对角线上平坦。故可以直接在受限的 Schwinger 族中取值，且
+\begin{equation*}
+ S_2^\star((\theta h)\otimes h)=
+ c_\star^2\E_\mu[\Phi(\theta h)\Phi(h)]>0.
+\end{equation*}
+
+把多项式反射形式展开为单项式的两两配对。将反射过和未反射的因子依次拼接，由相应混合矩的可积性知每一项均可积，允许因子重复、单项式次数不同。将多项式的每个 $n$ 次项的系数乘以 $c_\star^n$，再应用引理~\ref{field:mirror}。所得关于 $\Phi$ 的反射形式正是关于 $\Psi$ 的所求形式。最后，对次数为 $n,m$ 的单项式，引理~\ref{field:polynomial} 中收敛式的两端均乘以 $c_\star^{n+m}$，求和便得 \eqref{eq:star-cluster}。
+\end{proof}
+
+按文献~\cite{AtlasVariance} 的用语，方差归一化的存在命题 Q-V 允许极限场律为高斯律。后续命题 Q-V-NG 另要求同一场律有某个非高斯边缘。上述构造用同一组网格和同一个 $\mu_\star$ 同时满足这两项要求。全格距极限和纯幂定标仍是另行研究的问题。

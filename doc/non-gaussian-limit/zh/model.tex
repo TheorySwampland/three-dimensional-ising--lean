@@ -37,7 +37,7 @@
 对每个临界自由边界态 $\nu$，存在严格递增的正整数列 $N_j$ 和 $\Sc'$ 上的概率律 $\mu$，使得取 $a_j=1/N_j$、$\Phi$ 的律为 $\mu$ 时，以下结论同时成立。
 \begin{enumerate}
  \item $X_{a_j}$ 的律弱收敛于 $\mu$。对实 Schwartz 测试函数的一切混合矩，极限均为 $\Phi$ 的相应矩，且沿同一列收敛。场 $\Phi$ 中心化，$\E_\mu\Phi(\psi)^2=1$。
- \item 矩分布在完整的联合 Schwartz 空间上具有欧氏不变性。将其限制在所有碰撞对角线上平坦的测试函数上，便得到满足增长条件 \eqref{eq:osgrowth} 的标量 Osterwalder--Schrader 族。存在支撑于 $x_0>0$ 的 $h\in C_c^\infty(\R^3,\R)$，使得
+ \item 矩分布 $S_n$ 在完整的联合 Schwartz 空间上具有欧氏不变性。将其限制在所有碰撞对角线上平坦的测试函数上，便得到满足增长条件 \eqref{eq:osgrowth} 的标量 Osterwalder--Schrader 族。存在支撑于 $x_0>0$ 的 $h\in C_c^\infty(\R^3,\R)$，使得
  \begin{equation}\label{eq:pair}
    \E_\mu[\Phi(\theta h)\Phi(h)]>0 .
  \end{equation}
@@ -61,6 +61,36 @@
 \end{theorem}
 
 这里的量词次序很重要。在 \eqref{eq:strict} 中，$N_j$ 和 $\mu$ 均与 $f$ 无关。亏损大小可依赖于 $f$，把 $f$ 乘以常数时，亏损相应地乘以该常数的四次方。改变 $p$ 则是改变整个场的单位。定理~\ref{main:field} 已给出在各种单位下都能见证非高斯性的 $\psi$。定理~\ref{main:strict} 进一步保证，探针 $p$ 本身的边缘分布也非高斯。本文结论只涉及选出的子列，不主张极限唯一、沿任意网格收敛、归一化因子具有正则变化性，也不主张尺度协变或共形协变。
+
+\subsection{固定的高斯探针}
+
+文献~\cite{AtlasVariance} 指定了下列场单位。置
+\begin{equation}\label{eq:gaussian}
+ f_\star(x)=\exp\left(-\sum_{i=0}^2 x_i^2\right),\qquad
+ Z_a=s_a(f_\star),\qquad \Psi_a=M_a/Z_a .
+\end{equation}
+这里的“高斯”描述探针的形状。先将场在若干实 Schwartz 测试函数上的取值相乘，允许空积。这样的单项式的有限复线性组合称为场多项式。对场多项式 $P$，将其中每个测试函数 $f$ 换成 $\theta f$ 或 $f(\cdot-v)$，系数不变，所得多项式分别记为 $\theta P$ 和 $\tau_v P$。
+
+\begin{theorem}[方差定标]\label{main:gaussian}
+对每个临界自由边界态 $\nu$，定理~\ref{main:field} 和~\ref{main:strict} 的半径列与场律可选得同时具有下列性质。
+\begin{enumerate}
+ \item 对每个实数 $a>0$，每个实 Schwartz 测试函数的格点和均绝对收敛，$a^6\le Z_a^2<\infty$，且 $\Psi_a$ 可测，全部混合矩有限。
+ \item 沿严格递减至零的确定网格列 $a_j=1/N_j$，$\Psi_{a_j}$ 的律在 $\Sc'$ 上弱收敛于 $\Psi=c_{f_\star}\Phi$ 的律 $\mu_\star$，所有混合矩收敛于同一极限场的相应矩。$\Psi$ 中心化，满足 $\E\Psi(f_\star)^2=1$ 和 $\E\Psi(f_\star)^4<3$。定理~\ref{main:strict} 的两项严格负性对这一场律均成立。
+ \item 完整矩分布 $S_n^\star=c_{f_\star}^n S_n$ 具有欧氏对称性，其限制满足 OS 条件和线性增长界。存在支撑位于正时间的光滑紧支撑函数 $h$，使
+ \begin{equation}\label{eq:star-pair}
+ S_2^\star((\theta h)\otimes h)
+   =\E[\Psi(\theta h)\Psi(h)]>0 .
+ \end{equation}
+ \item 若 $P$ 中每个测试函数的支撑均位于正时间，则 $\overline{(\theta P)(\Psi)}P(\Psi)$ 可积且期望非负，允许各支撑相互重叠。任取场多项式 $P,Q$，均有
+ \begin{equation}\label{eq:star-cluster}
+ \E[P(\Psi)(\tau_v Q)(\Psi)]\ \longrightarrow\
+ \E P(\Psi)\,\E Q(\Psi)
+ \qquad (v\in\R^3,\ |v|\to\infty).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+高斯探针 $f_\star$ 决定场的单位，而随机变量 $\Psi(f_\star)$ 的分布非高斯。紧支撑函数 $h$ 另有用途。它与自身反射构成的张量可用于 OS 配对，而 $f_\star$ 处处为正。多项式条件允许支撑无界的测试函数，\eqref{eq:star-cluster} 中的平移还可带有时间分量。第~\ref{sec:gaussian}~节将证明这一定理。
 
 \subsection{欧氏条件}
 

@@ -2,7 +2,7 @@
 
 \subsection{What the statements quantify over}
 
-The two theorems of Section~\ref{sec:model} combine results from two versioned Lean developments. Both use Lean 4.37.0-rc1 and mathlib \texttt{31ce06e} \cite{LeanMath}, with the definitions of \cite{Comparator} at \texttt{3cb1ac6}. In particular the test space in the formal model has one time and two space coordinates. A critical state carries the free-box cylinder limit as part of its definition. Its existence is proved. A probe carries nonnegativity and nonvanishing as part of its definition.
+Section~\ref{sec:model} combines three versioned Lean developments. All use Lean 4.37.0-rc1 and mathlib \texttt{31ce06e} \cite{LeanMath}. The first two use the definitions of \cite{Comparator} at \texttt{3cb1ac6}. In particular the test space in the formal model has one time and two space coordinates. A critical state carries the free-box cylinder limit as part of its definition. Its existence is proved. A probe carries nonnegativity and nonvanishing as part of its definition.
 
 The first development, revision \texttt{d683008}, proves three registered statements. Write $\mathcal{Q}(\nu,\mu)$ for the existence of positive mesh-dependent units and a vanishing mesh with law and moment convergence, together with centering, the OS conclusion and \eqref{eq:pair}. The distinction between these statements is visible in their quantifiers.
 \begin{description}[font=\normalfont\bfseries,leftmargin=2em,style=nextline]
@@ -19,6 +19,12 @@ The second development builds on this precise revision of the first. Its proof m
  \forall p\ \exists c>0\quad \mathcal{P}(\nu,p,N,(c\,\cdot)_*\mu),
 \end{equation*}
 where $\mathcal{P}$ includes normalized convergence, all mixed moments, the OS field, \eqref{eq:strict} and the existence of such a quadruple of tests. These additional quantifiers and strict signs have their own proof. They are outside the three comparison targets above.
+
+\subsection{The two fixed-probe statements}
+
+The third development, \texttt{acad7c4}, proves the two variance-normalized statements of \cite{AtlasVariance} at \texttt{72201c4}. Its joint construction yields Theorem~\ref{main:gaussian}. Q-V requires a deterministic mesh sequence decreasing strictly to zero, the specified Gaussian unit at all positive cutoffs, convergence in law and in mixed moments, polynomial reflection positivity and clustering, the OS conclusions and \eqref{eq:star-pair}. Q-V-NG adds a non-Gaussian marginal. The proof uses $f_\star$ itself for this marginal and obtains Q-V by dropping the additional conclusion. The two statements take no parameters. The second is the variance-normalized follow-up only.
+
+The older definitions in \cite{AtlasVariance} use a Boolean boundary flag. The plus weight gives exactly the same critical inverse temperature as in Section~\ref{sec:model}. For a cylinder event, summing its restricted weights equals the expectation numerator of its indicator. Thus the two formulations have the same critical free states. Both use the Borel structure of the strong dual. The two OS definition files agree across the revisions. The four foundation modules of \cite{Comparator} needed by the proofs are retained at their distinct module paths.
 
 \subsection{Origin of the arguments}
 
@@ -40,4 +46,4 @@ The accompanying source map identifies each argument by its source module and de
 
 The additional file \texttt{inspect-strict.lean} checks the formulation of Theorem~\ref{main:strict} against the second package. The public type at the end of the package gives a positive scalar $c$. In the paper this scalar is specified by \eqref{eq:unit}. Indeed the normalization of the image law gives $c^2 V(p)=1$. Taking positive square roots gives exactly $c=c_p$. The file makes this identification while keeping the same $N$ in the statements about the law, all mixed moments and the positive field unit. This check is a consequence of the common-probe theorem.
 
-The reproduction note specifies the fixed revisions, commands and checks. Kernel checking concerns the formal terms. Correspondence of their definitions with the model and the mathematical exposition is a separate question for review.
+For each fixed-probe statement, the type comparison and the default Lean kernel check succeeded. The reports are at \texttt{9c37fcf}. The third package also provides a \texttt{Verify.lean} file that inspects its imports and 34 axiom lists. The reproduction note specifies the fixed revisions, commands and checks. Kernel checking concerns the formal terms. Correspondence of their definitions with the model and the mathematical exposition is a separate question for review.

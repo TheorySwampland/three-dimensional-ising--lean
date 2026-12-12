@@ -2,7 +2,7 @@
 
 \subsection{各项声明的量词}
 
-第~\ref{sec:model}~节两条定理汇集了两份有固定版本的 Lean 证明。二者均采用 Lean 4.37.0-rc1 与版本为 \texttt{31ce06e} 的 mathlib~\cite{LeanMath}，定义取自文献~\cite{Comparator} 的 \texttt{3cb1ac6} 版本。形式化模型的测试函数有一个时间坐标和两个空间坐标。临界自由边界态的定义包含自由盒柱集概率的极限性质，这样的态由证明构造。归一化探针的定义包含非负与非零条件。
+第~\ref{sec:model}~节汇集了三份有固定版本的 Lean 证明，均采用 Lean 4.37.0-rc1 与版本为 \texttt{31ce06e} 的 mathlib~\cite{LeanMath}。前两份的定义取自文献~\cite{Comparator} 的 \texttt{3cb1ac6} 版本。形式化模型的测试函数有一个时间坐标和两个空间坐标。临界自由边界态的定义包含自由盒柱集概率的极限性质，这样的态由证明构造。归一化探针的定义包含非负与非零条件。
 
 第一份证明固定于 \texttt{d683008}，给出三个登记命题。用 $\mathcal{Q}(\nu,\mu)$ 表示存在依赖于网格的正场单位和趋于零的网格列，使场律与各阶矩收敛，且极限满足中心化、OS 条件和 \eqref{eq:pair}。三个命题的区别体现在量词上。
 \begin{description}[font=\normalfont\bfseries,leftmargin=2em,style=nextline]
@@ -19,6 +19,12 @@ A、B 均不预先指定一个临界态。定理~\ref{main:field} 采用了更�
  \forall p\ \exists c>0\quad \mathcal{P}(\nu,p,N,(c\,\cdot)_*\mu),
 \end{equation*}
 其中 $\mathcal{P}$ 包含归一化收敛、全部混合矩、OS 场、\eqref{eq:strict} 和上述四个测试函数的存在性。这些新增量词和严格符号有单独的证明，超出了上述三个比对目标。
+
+\subsection{两个固定探针命题}
+
+第三份证明 \texttt{acad7c4} 以文献~\cite{AtlasVariance} 的 \texttt{72201c4} 版本为准，核验了两个方差归一化命题。共同构造给出定理~\ref{main:gaussian}。Q-V 要求严格递减至零的确定网格列、所有正格距上指定的高斯探针定标、场律与混合矩收敛、多项式反射正性与聚类、OS 条件和 \eqref{eq:star-pair}。Q-V-NG 另要求一个非高斯边缘。证明用 $f_\star$ 本身给出该边缘，再舍去这一附加结论得到 Q-V。两个命题均无参数，后一项仅指方差归一化的后续命题。
+
+文献~\cite{AtlasVariance} 沿用较早的定义，用布尔值标记边界条件。正边界权重给出的临界逆温度与第~\ref{sec:model}~节完全相同。对一个柱集事件，按事件限制后求权重和，等于对示性函数取期望时的分子。因此两套定义的临界自由边界态相同，且均用强对偶空间的 Borel 结构。两个版本的 OS 定义文件一致。证明所需的文献~\cite{Comparator} 的四个基础模块保留在不重叠的模块路径上。
 
 \subsection{论证来源}
 
@@ -40,4 +46,4 @@ A、B 均不预先指定一个临界态。定理~\ref{main:field} 采用了更�
 
 附加文件 \texttt{inspect-strict.lean} 以第二份证明为依据，核对定理~\ref{main:strict} 的表述。定理的类型中给出一个正常数 $c$。正文则用 \eqref{eq:unit} 指定这个数。事实上，推前律的单位方差条件给出 $c^2 V(p)=1$，取正平方根即得 $c=c_p$。核对文件在识别乘子时，确保场律、所有混合矩和正场单位的陈述中使用同一个 $N$。这一步只是共同探针定理的推论。
 
-固定版本、命令与核验范围见重现说明。内核核验针对形式证明项，定义是否忠实表达模型、正文与证明是否对应，仍须通过数学审阅判断。
+两个固定探针命题分别通过了目标类型比对和默认内核检查，记录见 \texttt{9c37fcf}。第三份证明的 \texttt{Verify.lean} 检查实际导入的模块和 34 项传递公理列表。固定版本、命令与核验范围见重现说明。内核核验针对形式证明项，定义是否忠实表达模型、正文与证明是否对应，仍须通过数学审阅判断。

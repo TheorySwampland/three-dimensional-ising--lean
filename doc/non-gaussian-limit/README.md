@@ -13,9 +13,9 @@
 
 ## 阅读范围 / Scope
 
-两篇论文均可独立阅读。定理 2.1 将非零场、分离四点与非高斯边缘放在同一条子列上。定理 2.2 在同一场律上证明每个非零非负实 Schwartz 测试的四阶累积量严格为负，并给出一组支撑两两不交的非负测试，其联合四阶累积量严格为负。更换归一化探针保留所选半径列，只改变场单位。没有对任意子列、唯一性、标度协变或共形协变作出断言。
+两篇论文均可独立阅读。定理 2.1 将非零场、分离四点与非高斯边缘放在同一条子列上。定理 2.2 在同一场律上证明每个非零非负实 Schwartz 测试的四阶累积量严格为负，并给出一组支撑两两不交的非负测试，其联合四阶累积量严格为负。更换归一化探针保留所选半径列，只改变场单位。定理 2.3 处理固定高斯探针。它在每个正格距上都能定标，极限场在该探针上的取值服从非高斯分布。多项式在任意时空方向远移时满足聚类。没有对任意子列、唯一性、标度协变或共形协变作出断言。
 
-Both papers are self-contained. Theorem 2.1 uses a joint construction of a nonzero OS field, a separated fourth-order witness and a non-Gaussian marginal. Theorem 2.2 adds strict negativity for every nonzero nonnegative real Schwartz test on a single law and a negative joint cumulant for some nonnegative quadruple with disjoint compact supports. The same radii work for all choices of probe. The claims stop at selected subsequences and the Euclidean OS conditions.
+Both papers are self-contained. Theorem 2.1 uses a joint construction of a nonzero OS field, a separated fourth-order witness and a non-Gaussian marginal. Theorem 2.2 adds strict negativity for every nonzero nonnegative real Schwartz test on a single law and a negative joint cumulant for some nonnegative quadruple with disjoint compact supports. The same radii work for all choices of probe. Theorem 2.3 treats the prescribed Gaussian probe, the non-Gaussian law of the field evaluated at this probe and clustering of Schwartz field polynomials in every spacetime direction. The claims stop at selected subsequences and the Euclidean OS conditions.
 
 ## 编译与核对 / Typesetting and checks
 
@@ -48,17 +48,37 @@ After building and checking the four documents, use `uv run --no-project --offli
 | `PositiveFourth/` tree and `PositiveFourth.lean` blob | `79cc68b81bbfc761f42e0d9b940c85a34fa72998` and `8e013ae95fc9dea30513a212af140ac5b2f56ab0` |
 | Archived extension package with corrected display in `Verify.lean` | `10e9b05e0d2055c50a832fdab11590143ddf61ec` |
 | Constructive QFT Comparator, `lean/` | `3cb1ac6f220125060ea5463d13f57245c1469758` |
+| Research Atlas Comparator | `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` |
+| Variance-normalized Atlas proofs, `research/atlas-tangent-lean` | `acad7c419cf707ee0ed1cd7846e3fac5f60a3167` |
+| Atlas check files and reports, same `AtlasTangent/` tree | `9c37fcf31d8b13ec846f1183cb262b43420a9355`, tree `73f9e0db2d988569a4e6f595e78d6cbc776e7a8c` |
+| Atlas archive binding the reports to the source hashes | `b88a0fe4881691782d4669b1db62f9899b2c08ea` |
+| Atlas version of the Ising and OS definitions | `e5a34e26ae0366de23e08877285e1eeea9ee1fdf` |
 | Lean and mathlib | `leanprover/lean4:v4.37.0-rc1` and `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
 
-两套证明各有 Lake 清单。加强证明依赖表中固定的基线。首个完整证明与归档包的证明目录及主入口相同，后者修正了一条检查命令的打印方式并补充文档。形式化依赖的外部代码、许可证与适配记录留在固定的证明包中。审阅稿不附带私有仓库、凭据、依赖缓存或已编译的 Lean 模块。复核 Lean 需要能读取固定源码及清单中的依赖。
+三套证明各有 Lake 清单。加强证明依赖表中固定的基线。首个完整证明与归档包的证明目录及主入口相同，后者修正了一条检查命令的打印方式并补充文档。形式化依赖的外部代码、许可证与适配记录留在固定的证明包中。审阅稿不附带私有仓库、凭据、依赖缓存或已编译的 Lean 模块。复核 Lean 需要能读取固定源码及清单中的依赖。
 
-Keep both Lake manifests. The extension pins the base revision above. The later archive retains the proof tree and entry module unchanged. It updates the display of one `#check` command and adds documentation. The proof packages contain the upstream notices and licenses. Access to the pinned repositories and dependencies is needed for the Lean steps. These are separate from compiling the paper.
+Keep the three Lake manifests. The extension pins the base revision above. The later archive retains the proof tree and entry module unchanged. It updates the display of one `#check` command and adds documentation. The proof packages contain the upstream notices and licenses. Access to the pinned repositories and dependencies is needed for the Lean steps. These are separate from compiling the paper.
+
+### 两套题面的关系 / Two sets of statements
+
+Research Atlas Q-V 和 Q-V-NG 另用第三套证明，沿用 A、B 和严格四阶证明的计算结果及定义。`vendor/cqc` 兼容包保留 `e5a34e2` 的三份 Ising 定义、两份 OS 定义和构建配置，另补入 `3cb1ac6` 的四个基础模块。两版 OS 定义文件相同。有限格点估计所用的软件 ATLAS 是另一个项目。
+
+The third proof package uses the original Ising definitions of `e5a34e2` plus four nonoverlapping foundation modules of `3cb1ac6`. Both revisions use identical OS files. See the [blob manifest](../../research/atlas-tangent-lean/output/vendor/cqc/BLOB). The ATLAS software used for finite-lattice estimates has separate provenance.
+
+| Research Atlas statement | Exact Lean declaration | Scope / 范围 |
+| --- | --- | --- |
+| 89 Main, Q-V | `ResearchAtlas.Atlas0089IsingSubsequentialQftExistence.exists_variance_normalized_subsequential_limit` | Gaussian law allowed / 允许高斯律 |
+| 13 VarianceNonGaussian, Q-V-NG | `ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.VarianceNonGaussian.exists_variance_normalized_non_gaussian_subsequential_limit` | Some non-Gaussian marginal on the same law / 同一场律有非高斯边缘 |
+
+The second row is a specific follow-up. It does not address Atlas 13 Main. [Selection](../../research/atlas-tangent-lean/output/AtlasTangent/Selection.lean) retains the large-radius estimate and bubble bound on the same extracted radii. [Common](../../research/atlas-tangent-lean/output/AtlasTangent/Common.lean) uses these to construct one normalized law for both rows. The joint witness supplies the stronger conclusions of Theorem 2.3. The fixed $f_\star$ and the compact positive-time test $h$ have different roles.
+
+第二行仅为指定的方差归一化后续问题，不涉及 Atlas 第 13 题主命题。抽取时保留大尺度衰减和气泡和界。用 $f_\star$ 定标以后的同一场律同时满足两项要求，另取正时间紧支撑函数 $h$ 作反射范数见证。两项验收与 A、B 及边缘命题的验收分开。
 
 ## 从归档复核 / Reproduction from source
 
 在有权读取源码的项目副本中，从 `doc/non-gaussian-limit/` 运行。以下 Bash 命令解出独立的构建目录，不复制共享缓存。若已有与版本一致的独立构建，可直接使用其 `output/` 目录执行类型检查。勿在正在开发的 Lean 工作树中执行完整构建。
 
-Start in `doc/non-gaussian-limit/` of an authorized project checkout. For a separate document archive, set `PROOF_REPOSITORY` to the path of that checkout before running this block. The following Bash commands keep the two builds in a fresh directory. A prebuilt, revision-matched copy can be used directly for the inspection steps.
+Start in `doc/non-gaussian-limit/` of an authorized project checkout. For a separate document archive, set `PROOF_REPOSITORY` to the path of that checkout before running this block. The following Bash commands keep the three builds in a fresh directory. A prebuilt, revision-matched copy can be used directly for the inspection steps.
 
 ```bash
 set -euo pipefail
@@ -67,11 +87,15 @@ repo=${PROOF_REPOSITORY:-$(git rev-parse --show-toplevel)}
 base_rev=d683008e423d964a39887f5196f3e331b97a923c
 proof_rev=90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45
 extra_rev=10e9b05e0d2055c50a832fdab11590143ddf61ec
+atlas_rev=b88a0fe4881691782d4669b1db62f9899b2c08ea
 work=$(mktemp -d)
 base="$work/research/nonzero-qft/output"
 extra="$work/research/positive-fourth-lean/output"
+atlas="$work/research/atlas-tangent-lean"
 git -C "$repo" archive "$base_rev" research/nonzero-qft/output | tar -x -C "$work"
 git -C "$repo" archive "$extra_rev" research/positive-fourth-lean/output | tar -x -C "$work"
+git -C "$repo" archive "$atlas_rev" research/atlas-tangent-lean | tar -x -C "$work"
+git -C "$repo" diff --exit-code acad7c4 "$atlas_rev" -- research/atlas-tangent-lean/output/AtlasTangent
 git -C "$repo" diff --exit-code "$proof_rev" "$extra_rev" -- \
   research/positive-fourth-lean/output/PositiveFourth \
   research/positive-fourth-lean/output/PositiveFourth.lean
@@ -90,19 +114,31 @@ elan toolchain install leanprover/lean4:v4.37.0-rc1
     lake env lean -j1 Verify.lean
     lake env lean -j1 --stdin < "$article/inspect-strict.lean"
 )
-uv run --no-project --offline python -B verify.py --base "$base" --extra "$extra" \
+(
+    cd "$atlas"
+    uv run --no-project --offline python -B work/audit.py --results
+    cd output
+    lake exe cache get
+    lake build
+    lake env lean -j1 Verify.lean
+)
+uv run --no-project --offline python -B verify.py --base "$base" --extra "$extra" --atlas "$atlas" \
   --comparator "$base/.lake/packages/constructive_qft_comparator"
 ```
 
-`lake exe cache get` is optional when building dependencies from source. The extension obtains its own dependency on the base via its locked Git revision. A package override for an already built base is described in its `SETUP.md`. Keep machine-specific overrides out of the archive. For a checkout with both packages and their dependencies already in place, run `uv run --no-project --offline python -B verify.py` after compiling the articles. The declaration checks resolve source lines, including private lemmas. They do not execute Lean.
+`lake exe cache get` is optional when building dependencies from source. The extension obtains its own dependency on the base via its locked Git revision. A package override for an already built base is described in its `SETUP.md`. Keep machine-specific overrides out of the archive. For a checkout with all three packages and their dependencies already in place, run `uv run --no-project --offline python -B verify.py` after compiling the articles. The declaration checks resolve source lines, including private lemmas. They do not execute Lean.
 
 从源码重建依赖时可略去 `lake exe cache get`。加强包按自己的锁文件取得基础包，复用已有构建可查加强包 `SETUP.md`。请勿将本机覆盖配置放入归档。在具备默认目录和定义依赖的项目中，编译论文后直接运行 `uv run --no-project --offline python -B verify.py` 即可核对映射中的声明行。这一步只读源码，不执行 Lean。
 
+An alternative [recovery procedure](../../research/atlas-tangent-lean/output/SETUP.md) uses `work/restore.py` from the original Atlas proof directory. It extracts Git objects and supplies relative paths for the two local proof dependencies. This needs access to the original Git objects. For a review of recorded evidence alone, run `work/audit.py --results` on the extracted copy without running Lake. The audit checks the snapshots, statement text, notices, reports and hashes. It does not replay a proof.
+
+Atlas 证明另有[本地归档恢复方式](../../research/atlas-tangent-lean/output/SETUP.md)。原仓中的 `work/restore.py` 可同时导出固定的两个上游证明包。若只核对记录，可在导出副本上单独运行 `work/audit.py --results`，无须调用 Lake。这个检查覆盖原文、声明、许可、报告和散列，不能替代内核回放。
+
 ## 类型与内核 / Statements and kernels
 
-[基线检查](inspect.lean) 展开边界权重、归一化、OS 与连通矩定义，查看三项原命题、共同极限和格点界。加强包的 `Verify.lean` 展开新类型并检查其推论。[论文形式的检查](inspect-strict.lean) 再从共同探针声明推导与定理 2.2 一致的量词，保留网格及两个严格符号，并用单位方差识别给定的乘子。须在不同的 Lean 进程中分别检查两个包，因为其原命题声明同名。
+[基线检查](inspect.lean) 展开边界权重、归一化、OS 与连通矩定义，查看三项原命题、共同极限和格点界。加强包的 `Verify.lean` 展开新类型并检查其推论。[论文形式的检查](inspect-strict.lean) 再从共同探针声明推导与定理 2.2 一致的量词，保留网格及两个严格符号，并用单位方差识别给定的乘子。前三个命题和它们的投影使用相同全名，应在两个独立的 Lean 进程中核对。第三个包另用其 `Verify.lean` 核对两项 Atlas 类型及导入关系。
 
-The [base inspection](inspect.lean) prints definitions, the three registered targets and the common tangent. The extension's `Verify.lean` examines its theorem types and projections. The [article inspection](inspect-strict.lean) specializes the common-probe theorem to the explicit multiplier in equation (2.4), with the same reciprocal meshes in each clause. Run the two packages in separate Lean processes because the projections reuse the original names.
+The [base inspection](inspect.lean) prints definitions, the three registered targets and the common tangent. The extension's `Verify.lean` examines its theorem types and projections. The [article inspection](inspect-strict.lean) specializes the common-probe theorem to the explicit multiplier in equation (2.4), with the same reciprocal meshes in each clause. Run the first two packages in separate Lean processes because the projections reuse the original names. The third package has its own `Verify.lean` for the Atlas statements and their imports.
 
 | Statement / 命题 | Entry in `ConstructiveQFT.Model.Ising3D.ScalingLimit` | Check / 复核 |
 | --- | --- | --- |
@@ -147,6 +183,11 @@ Use the same completed builds as above. The following commands assume a Linux ho
     ./export-proof > .lake/positive-fourth.ndjson
     lake check --from-export .lake/positive-fourth.ndjson --paranoid --json
 )
+(
+    cd "$atlas/output"
+    lake comparator --config comparator-89.json --json
+    lake comparator --config comparator-13.json --json
+)
 ```
 
 ### 核验记录 / Evidence
@@ -156,9 +197,11 @@ Use the same completed builds as above. The following commands assume a Linux ho
 * **Extension.** Its [build record](../../research/positive-fourth-lean/work/verification/build.txt), [type and axiom output](../../research/positive-fourth-lean/work/verification/lean.txt), [imports](../../research/positive-fourth-lean/work/verification/import.txt) and [source checksums](../../research/positive-fourth-lean/work/verification/source.sha256) are recorded separately. The solution uses four lattice and field foundation modules and two OS modules of the comparator, with no challenge statement imported. 加强证明保留独立构建、导入与公理记录。题面只提供定义模块。
 * **Projections.** Revision `a03f078767e5f27b2f11f2cf99833b1e134cccca` records the [A](../../research/positive-fourth-lean/work/verification/comparator-a.json), [B](../../research/positive-fourth-lean/work/verification/comparator-b.json) and [marginal](../../research/positive-fourth-lean/work/verification/comparator-marginal.json) comparisons through `PositiveFourth.Projection`. Each has `judgement = accepted`, a successful statement match and a successful default-kernel report. 各投影只比较原命题。三个报告均注明 `sandboxed = false`。
 * **Relocated build.** At `130ee91b8e8264f97ccfae182d17cea719372d5c`, the [recovery record](../../research/positive-fourth-lean/work/verification/recovery.txt) covers the output tree `4a4647ee3e49592c411b8560aef9786cf21c5266`. It verifies 25 file hashes and rebuilds the 15 extension modules from an empty package build directory. The pinned base and other dependencies were supplied from existing read-only builds. The verification output agrees byte for byte with the recorded transcript. 异地恢复只重建了加强包，使用既有依赖缓存。
+* **Strict sign export.** The [index](../../research/positive-fourth-lean/work/verification/closure.json) at `f75148c134cd30bfc1e20263b6e7ec03c1fcde87` covers the seven roots in [export-proof](../../research/positive-fourth-lean/output/export-proof). The review independently verified the 793,714,374-byte stream's SHA-256 `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4` and the seven root names. The index includes imported dependencies. 加强定理导出件的散列与七个根声明已独立核对。索引统计包含传递依赖，不能据此统计新增工作量。
+* **Atlas.** At `9c37fcf` the [Q-V report](../../research/atlas-tangent-lean/work/verification/comparator-89.json) and [Q-V-NG report](../../research/atlas-tangent-lean/work/verification/comparator-13.json) both say `accepted`, with separate type comparisons, axiom checks and Lean default kernel checks. Both used macOS with `sandboxed = false`. The [transcript](../../research/atlas-tangent-lean/work/verification/lean.txt) records 34 standard-only axiom lists and no imported Challenge. The source review checked these reports against 17 input blobs, the 12 compatibility files and the [34 source hashes](../../research/atlas-tangent-lean/work/verification/source.sha256). The checksum manifest was added at `b88a0fe` with no change to the proof or the two reports. The Atlas comparisons used the default kernel only. 两项报告已按固定的配置及原声明核对。后续归档 `b88a0fe` 补入散列清单，证明与两份报告未变。34 项文件校验与 34 项公理检查含义不同。没有把其他工程的多内核记录计入 Atlas 验收。
 
-The reference checks for this edition resolve 366 declaration references against archives of the three source roots, compare 139 labels including all numbered statements and match 266 mathematical displays per paper after allowing for translated text. The standalone archive builds with the amsthm fallback. For all four documents its extracted text, including page boundaries, agrees with the native build. 论文映射核对了 366 处声明引用、139 个标签及每版 266 组独立数学公式。审阅包在无本机样式文件的环境中可编译，四份文档按页提取的文本与本机版本一致。
+The reference checks for this edition resolve 419 declaration references against the pinned source archives, compare 147 labels including all numbered statements and match 279 mathematical displays per paper after allowing for translated text. The standalone archive builds with the amsthm fallback. For all four documents its extracted text, including page boundaries, agrees with the native build. 论文映射核对了 419 处声明引用、147 个标签及每版 279 组独立数学公式。审阅包在无本机样式文件的环境中可编译，四份文档按页提取的文本与本机版本一致。
 
-The article review used the versioned build records and single-threaded Lean imports against existing artifacts. The independent checks here cover type elaboration, axiom inspection, declaration locations and PDF production. The clean builds and exported kernel replays are credited to the proof records. The mathematical exposition and its interpretation of the definitions require ordinary refereeing.
+The article review used the versioned build records and single-threaded Lean imports against existing artifacts. The independent checks here cover type elaboration for the base and strict fourth-moment statements, review of both recorded Atlas comparisons, axiom inspection, declaration locations and PDF production. The clean builds and exported kernel replays are credited to the proof records. The mathematical exposition and its interpretation of the definitions require ordinary refereeing.
 
-论文复核使用已有构建及上述版本记录，在单线程 Lean 进程中检查声明类型和传递公理，并核对源码行与出版文件。全量构建和导出内核回放的数据来自对应证明记录。数学表述与定义含义仍须独立评审。
+论文复核使用已有构建及上述版本记录。基线与严格四阶结论另在单线程 Lean 进程中导入检查。Atlas 的两份正式报告在固定版本的归档中核对。全量构建和导出内核回放的数据来自对应证明记录。数学表述与定义含义仍须独立评审。

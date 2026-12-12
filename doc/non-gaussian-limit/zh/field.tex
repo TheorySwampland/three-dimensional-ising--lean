@@ -163,14 +163,24 @@ OS 反射型还需要一般的联合测试函数。设 $(F_n)$ 只有有限个�
 
 \subsection{聚类}
 
-记 $\tau_v g(x)=g(x-v)$，对联合测试函数则同时平移各个变量。我们证明对阶数分别为 $n,m$ 的紧支撑联合 Schwartz 测试函数 $F,G'$，有
-\begin{equation}\label{field:cluster}
- S_{n+m}(F\otimes\tau_v G')-S_n(F)S_m(G')\longrightarrow 0
- \qquad (|v|\to\infty).
-\end{equation}
-该估计对平移方向一致。若有一组为空，结论直接成立。
+记 $\tau_v g(x)=g(x-v)$，对联合测试函数则同时平移各个变量。
 
-先考虑实紧支撑单点测试函数 $f_i,g_j$ 的张量积。在网格 $a$ 上把场的各个取值先截断到 $[-L,L]$，其中 $L\ge 1$，再分别取两组乘积 $U,V$。对实柱函数 $U$，以 $2u_z$ 控制翻转 $z$ 处自旋所引起的振幅，对 $V$ 则用 $2v_y'$。由正关联性得
+\begin{lemma}\label{field:polynomial}
+设 $\mu$ 为引理~\ref{field:limit} 中的场律。任取两组实 Schwartz 测试函数 $f=(f_i)_{i=1}^n$ 和 $g=(g_j)_{j=1}^m$，允许重复，支撑也可以相交。记 $P(f)=\prod_i\Phi(f_i)$，空积为一。则
+\begin{equation*}
+ \E_{\mu}\big[P(f)P(\tau_v g)\big]
+ \longrightarrow \E_{\mu}P(f)\,\E_{\mu}P(g)
+ \qquad (v\in\R^3,\ |v|\to\infty).
+\end{equation*}
+平移作用于 $g$ 中的每个因子，平移向量可有时间分量。由线性性，极限对任意两个场多项式成立。
+\end{lemma}
+
+\begin{proof}
+若有一组为空，由矩的平移不变性，两边对每个 $v$ 都相等。设 $n,m\ge 1$。对 $L\ge 1$，以 $P_L$ 表示将场的各个取值截断到 $[-L,L]$ 后所得的乘积。令
+\begin{equation*}
+ C_L(f,g;v)=\Cov_{\mu}\big(P_L(f),P_L(\tau_v g)\big).
+\end{equation*}
+先设所有测试函数都有紧支撑。在网格 $a$ 上，记 $U,V$ 为以 $X_a$ 代替 $\Phi$ 后所得的两个截断乘积。对实柱函数 $U$，以 $2u_z$ 控制翻转 $z$ 处自旋所引起的振幅，对 $V$ 则用 $2v_y'$。由正关联性得
 \begin{equation*}
  |\Cov_\nu(U,V)|\le \sum_{z,y}u_z v_y' G(y-z).
 \end{equation*}
@@ -181,9 +191,35 @@ OS 反射型还需要一般的联合测试函数。设 $(F_n)$ 只有有限个�
 \end{equation*}
 当 $|v|$ 充分大时，每个有贡献的点对在物理尺度下的立方体范数距离至少是 $|v|$ 的某个固定正倍数。两组支撑内的格点数均为 $O(a^{-3})$，与位置无关。因此由 \eqref{field:decay} 可将协方差的绝对值控制在 $C_{f,g}L^{n+m-2}/|v|$ 以内。固定 $v,L$ 后，由截断乘积的有界连续性可将此界传给极限场律。
 
-在 $\mu$ 下去掉截断的误差为 $O_{f,g}(L^{-1})$，对 $v$ 一致。事实上，对任意一组因子，乘积误差的绝对值至多为各因子绝对值之积乘以各因子绝对值之和再除以 $L$。利用 Hölder 不等式与各因子偶数阶矩的平移不变性可知其期望至多为常数乘以 $L^{-1}$。对每组单独应用此估计时，乘积绝对值的期望也保持有界。先令 $|v|$ 趋于无穷，再令 $L$ 趋于无穷，就在张量积上证明了 \eqref{field:cluster}。
+为使测试函数的逼近误差对 $v$ 一致可控，利用 \eqref{field:even}、\eqref{field:moments} 与二阶矩的平移不变性。对任意 $w\in\R^3$，有
+\begin{equation*}
+ \E_{\mu}|\Phi(\tau_w u)|
+ \le \|\Phi(u)\|_{L^2(\mu)}\le Dp(u)=:q(u).
+\end{equation*}
+连续半范数 $q$ 作用于平移前的测试函数。对任意两组长度为 $r\ge 1$ 的测试函数 $h,h'$ 和任意平移向量 $w_i$，再次将乘积之差逐项拆开，得到
+\begin{equation*}
+ \left|\E_{\mu}P_L((\tau_{w_i}h_i)_i)
+       -\E_{\mu}P_L((\tau_{w_i}h'_i)_i)\right|
+ \le L^{r-1}\sum_i q(h_i-h'_i).
+\end{equation*}
+将此估计用于合并后的列表和各组自身。由 $|P_L(h)|\le L^r$ 得
+\begin{equation*}
+ |C_L(f,g;v)-C_L(f',g';v)|
+ \le 2L^{n+m-1}\left(\sum_i q(f_i-f'_i)+\sum_j q(g_j-g'_j)\right).
+\end{equation*}
+固定 $L$，在 Schwartz 拓扑中用实光滑紧支撑测试函数逼近每个因子。上界与 $v$ 无关，故对任意实 Schwartz 因子，$C_L(f,g;v)$ 都随 $|v|\to\infty$ 而趋于零。
 
-最后用这类张量积的有限复线性组合一致逼近每个联合测试函数，并使支撑保持在固定的稍大盒内。为此，可在较大的盒上作多项式逼近，再乘以各单点变量的光滑截断函数，使其在原盒上等于一。取非负光滑紧支撑函数 $h,k$，分别在上述较大的单点盒上等于一，由正性可知相应两个盒的联合质量不超过
+在 $\mu$ 下，去掉截断给协方差带来的误差为 $O_{f,g}(L^{-1})$，对 $v$ 一致。事实上，对任意一组因子，乘积误差的绝对值至多为各因子绝对值之积乘以各因子绝对值之和再除以 $L$。利用 Hölder 不等式与各因子偶数阶矩的平移不变性可知其期望至多为常数乘以 $L^{-1}$。对每组单独应用此估计时，乘积绝对值的期望也保持有界。先令 $|v|\to\infty$，再令 $L\to\infty$，便知原乘积的协方差趋于零。由矩的平移不变性，$\E_{\mu}P(\tau_v g)=\E_{\mu}P(g)$，引理得证。
+\end{proof}
+
+我们证明对阶数分别为 $n,m$ 的紧支撑联合 Schwartz 测试函数 $F,G'$，有
+\begin{equation}\label{field:cluster}
+ S_{n+m}(F\otimes\tau_v G')-S_n(F)S_m(G')\longrightarrow 0
+ \qquad (|v|\to\infty).
+\end{equation}
+该估计对平移方向一致。若有一组为空，结论直接成立。
+
+由引理~\ref{field:polynomial}，\eqref{field:cluster} 对实紧支撑单点测试函数的张量积成立。现用这类张量积的有限复线性组合一致逼近每个联合测试函数，并使支撑保持在固定的稍大盒内。为此，可在较大的盒上作多项式逼近，再乘以各单点变量的光滑截断函数，使其在原盒上等于一。取非负光滑紧支撑函数 $h,k$，分别在上述较大的单点盒上等于一，由正性可知相应两个盒的联合质量不超过
 \begin{equation*}
  S_{n+m}(h^{\otimes n}\otimes(\tau_v k)^{\otimes m})
  \le \big(\E_\mu\Phi(h)^{2n}\,\E_\mu\Phi(k)^{2m}\big)^{1/2}.

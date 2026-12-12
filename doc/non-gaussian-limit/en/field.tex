@@ -163,14 +163,24 @@ For the first range use monotonicity of $\chi$ and for the second use the future
 
 \subsection{Clustering}
 
-Let $\tau_v g(x)=g(x-v)$, with simultaneous translation on joint tests. For compactly supported joint Schwartz tests $F,G'$ of orders $n,m$ we claim
-\begin{equation}\label{field:cluster}
- S_{n+m}(F\otimes\tau_v G')-S_n(F)S_m(G')\longrightarrow 0
- \qquad (|v|\to\infty).
-\end{equation}
-The estimate is uniform in direction. The assertion is immediate for an empty group.
+Let $\tau_v g(x)=g(x-v)$, with simultaneous translation on joint tests.
 
-First consider products of real compactly supported one-point tests $f_i,g_j$. Clip each field evaluation to $[-L,L]$ with $L\ge 1$, before taking the two products $U,V$ at mesh $a$. For a real cylinder function $U$, let $2u_z$ bound its oscillation under a flip at $z$, and use $2v_y'$ for $V$. Positive association gives
+\begin{lemma}\label{field:polynomial}
+Let $\mu$ be the law of Lemma~\ref{field:limit}. Let $f=(f_i)_{i=1}^n$ and $g=(g_j)_{j=1}^m$ be any two lists of real Schwartz tests. Repetitions and overlapping supports are allowed. Write $P(f)=\prod_i\Phi(f_i)$, with empty product one. Then
+\begin{equation*}
+ \E_{\mu}\big[P(f)P(\tau_v g)\big]
+ \longrightarrow \E_{\mu}P(f)\,\E_{\mu}P(g)
+ \qquad (v\in\R^3,\ |v|\to\infty).
+\end{equation*}
+The translation acts on every member of $g$ and may have a time component. By linearity the limit holds for any two field polynomials.
+\end{lemma}
+
+\begin{proof}
+If either list is empty, the equality holds for every $v$ by translation invariance of moments. Assume $n,m\ge 1$. For $L\ge 1$ write $P_L$ for the product with each evaluation clipped to $[-L,L]$ and put
+\begin{equation*}
+ C_L(f,g;v)=\Cov_{\mu}\big(P_L(f),P_L(\tau_v g)\big).
+\end{equation*}
+First suppose all tests have compact support. At mesh $a$ let $U,V$ be the two clipped products with $X_a$ in place of $\Phi$. For a real cylinder function $U$, let $2u_z$ bound its oscillation under a flip at $z$, and for $V$ use $2v_y'$. Positive association gives
 \begin{equation*}
  |\Cov_\nu(U,V)|\le \sum_{z,y}u_z v_y' G(y-z).
 \end{equation*}
@@ -181,9 +191,35 @@ Indeed, $\sum_z u_z\sigma_z\pm U$ and $\sum_y v_y'\sigma_y\pm V$ are increasing.
 \end{equation*}
 For sufficiently large $|v|$, each contributing pair is separated in the cube norm by at least a fixed multiple of $|v|$ in physical units. Both supports contain $O(a^{-3})$ sites uniformly in their locations. Thus \eqref{field:decay} bounds the covariance by $C_{f,g}L^{n+m-2}/|v|$. For fixed $v,L$ this passes to the limit law by bounded continuity.
 
-Removing the clipping costs $O_{f,g}(L^{-1})$ uniformly in $v$ under $\mu$. Indeed, for any list of the factors the absolute product error is at most the product of their absolute values times the sum of their absolute values divided by $L$. Hölder's inequality and translation invariance of the individual even moments bound its expectation by a constant times $L^{-1}$. This applies also to each separate group, whose expected absolute product stays bounded. Taking $|v|$ large and then $L$ large proves \eqref{field:cluster} on products.
+To approximate the tests uniformly in $v$, use \eqref{field:even}, \eqref{field:moments} and translation invariance of second moments. For every $w\in\R^3$,
+\begin{equation*}
+ \E_{\mu}|\Phi(\tau_w u)|
+ \le \|\Phi(u)\|_{L^2(\mu)}\le Dp(u)=:q(u).
+\end{equation*}
+Thus the continuous seminorm $q$ acts on the original test. Telescoping again, now for any two lists of length $r\ge 1$, denoted by $h,h'$ and arbitrary shifts $w_i$, gives
+\begin{equation*}
+ \left|\E_{\mu}P_L((\tau_{w_i}h_i)_i)
+       -\E_{\mu}P_L((\tau_{w_i}h'_i)_i)\right|
+ \le L^{r-1}\sum_i q(h_i-h'_i).
+\end{equation*}
+Apply this to the combined list and to each group separately. Since $|P_L(h)|\le L^r$,
+\begin{equation*}
+ |C_L(f,g;v)-C_L(f',g';v)|
+ \le 2L^{n+m-1}\left(\sum_i q(f_i-f'_i)+\sum_j q(g_j-g'_j)\right).
+\end{equation*}
+For fixed $L$, approximate each factor in the Schwartz topology by real smooth compactly supported tests. The bound is independent of $v$, so $C_L(f,g;v)$ tends to zero for all real Schwartz factors as $|v|\to\infty$.
 
-Finally, approximate each joint test uniformly by complex linear combinations of such products with supports in a fixed larger box. Polynomial approximation on the larger box followed by multiplication by one-point smooth cutoffs equal to one on the original box suffices. For fixed nonnegative compact smooth majorants $h,k$ equal to one on the larger one-point boxes, positivity bounds the joint mass of the corresponding two boxes by
+Under $\mu$, removing the clips changes the covariance by $O_{f,g}(L^{-1})$ uniformly in $v$. Indeed, for any list of the factors the absolute product error is at most the product of their absolute values times the sum of their absolute values divided by $L$. Hölder's inequality and translation invariance of the individual even moments bound its expectation by a constant times $L^{-1}$. This applies also to each separate group, whose expected absolute product stays bounded. Taking $|v|\to\infty$ first and then $L\to\infty$ gives vanishing covariance for the original products. Translation invariance of moments gives $\E_{\mu}P(\tau_v g)=\E_{\mu}P(g)$, as required.
+\end{proof}
+
+For compactly supported joint Schwartz tests of orders $n,m$, denoted by $F,G'$, we claim
+\begin{equation}\label{field:cluster}
+ S_{n+m}(F\otimes\tau_v G')-S_n(F)S_m(G')\longrightarrow 0
+ \qquad (|v|\to\infty).
+\end{equation}
+The estimate is uniform in direction. The assertion is immediate for an empty group.
+
+Lemma~\ref{field:polynomial} gives \eqref{field:cluster} on tensors of real compactly supported one-point tests. Now approximate each joint test uniformly by complex linear combinations of such products with supports in a fixed larger box. Polynomial approximation on the larger box followed by multiplication by one-point smooth cutoffs equal to one on the original box suffices. For fixed nonnegative compact smooth majorants $h,k$ equal to one on the larger one-point boxes, positivity bounds the joint mass of the corresponding two boxes by
 \begin{equation*}
  S_{n+m}(h^{\otimes n}\otimes(\tau_v k)^{\otimes m})
  \le \big(\E_\mu\Phi(h)^{2n}\,\E_\mu\Phi(k)^{2m}\big)^{1/2}.

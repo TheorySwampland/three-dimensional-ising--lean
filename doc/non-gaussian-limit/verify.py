@@ -118,12 +118,15 @@ def check_edition():
         print(f"{name}: {pages} page(s)")
 
 
-def check_map(base, extra, comparator):
+def check_map(base, extra, comparator, atlas):
     c = comparator / "lean" / "ConstructiveQFT"
     roots = {
         "A": base / "NonzeroQFT", "B": base / "NonGaussianQFT",
         "T": base / "vendor" / "atlas" / "Code" / "FrontierA",
         "P": extra / "PositiveFourth",
+        "R": atlas / "output/AtlasTangent",
+        "D": atlas / "output/vendor/cqc/ConstructiveQFT/Model/Ising3D",
+        "Q": atlas / "input/atlas/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit",
         "L": c / "Model" / "Ising3D" / "ScalingLimit" / "Foundation",
         "O": c / "OsterwalderSchraderAxiom",
     }
@@ -145,9 +148,14 @@ def check_map(base, extra, comparator):
                 match = DECLARATION.search(lines(src)[int(n) - 1])
                 require(match and match[1] == decl, f"Check {module}:{n} for {decl}")
                 if module[0] not in "LO":
-                    suffix = src.relative_to(extra if module[0] == "P" else base)
-                    branch = "positive-fourth-lean" if module[0] == "P" else "nonzero-qft"
-                    link = f"(../../research/{branch}/output/{suffix.as_posix()}#L{n})"
+                    if module[0] in "RDQ":
+                        folder, branch = atlas, "atlas-tangent-lean"
+                    elif module[0] == "P":
+                        folder, branch = extra, "positive-fourth-lean/output"
+                    else:
+                        folder, branch = base, "nonzero-qft/output"
+                    suffix = src.relative_to(folder)
+                    link = f"(../../research/{branch}/{suffix.as_posix()}#L{n})"
                     require(link in item, f"Broken source link for {decl}")
                 count += 1
     require(count > 0, "Empty source map")
@@ -159,9 +167,10 @@ if __name__ == "__main__":
     parser.add_argument("--tex-only", action="store_true", help="skip Lean source lookup")
     parser.add_argument("--base", type=Path, default=ROOT / "../../research/nonzero-qft/output")
     parser.add_argument("--extra", type=Path, default=ROOT / "../../research/positive-fourth-lean/output")
+    parser.add_argument("--atlas", type=Path, default=ROOT / "../../research/atlas-tangent-lean")
     parser.add_argument("--comparator", type=Path, help="comparator checkout containing lean/")
     args = parser.parse_args()
     check_edition()
     if not args.tex_only:
         comparator = args.comparator or args.base / ".lake" / "packages" / "constructive_qft_comparator"
-        check_map(args.base, args.extra, comparator)
+        check_map(args.base, args.extra, comparator, args.atlas)

@@ -1,0 +1,46 @@
+\section{The field in Gaussian probe units}\label{sec:gaussian}
+
+We establish the fixed-probe formulation \cite{AtlasVariance} on the sequence already constructed. Three facts must be kept together. The normalization in \eqref{eq:gaussian} must make sense at every positive real mesh. The positive reflected norm must be evaluated in the same Schwinger family that represents the moments of the field. Finally, the polynomial cluster property concerns arbitrary real Schwartz factors and translations in all three directions.
+
+\subsection{Normalization on the whole mesh domain}
+
+The function $f_\star$ is real Schwartz since its derivatives are polynomials times the same Gaussian. The formal proof realizes it using the Hermite expansion of \cite{Hermite}. If the ground-state function is $h_0(t)=h_0(0)e^{-t^2/2}$, then
+\begin{equation*}
+ f_\star(x)=h_0(0)^{-3}\prod_{i=0}^2 h_0(\sqrt{2}x_i).
+\end{equation*}
+This specifies the Euclidean sum of squares even when the coordinates are equipped with the maximum norm.
+
+For fixed $a>0$ put $w_x=a^3 f_\star(ax)$. The summability of the sampled Schwartz function gives $\sum_{x,y}|w_x w_y|<\infty$. The correlation expansion is therefore absolutely integrable term by term and
+\begin{equation}\label{gaussian:lower}
+ Z_a^2=\sum_{x,y}w_x w_y G(y-x)\ge w_0^2G(0)=a^6.
+\end{equation}
+Here all terms are nonnegative. For a general nonnegative probe, positivity of the normalization on a tail had sufficed in Lemma~\ref{detection:units}. For $f_\star$ no exceptional mesh is needed. By Section~\ref{sec:field} the map $\sigma\mapsto M_a$ is continuous into the strong dual for every $a>0$. Thus $\sigma\mapsto\Psi_a$ is measurable, and for every $\sigma$ and $f\in\Sc$ the unordered, absolutely convergent cell sum has value $Z_a\Psi_a(f)$. Every finite product of its normalized evaluations is integrable by continuity on the compact spin space.
+
+\subsection{The common law}
+
+\begin{proof}[Proof of Theorem~\ref{main:gaussian}]
+In the selection of Section~\ref{sec:strict} keep both \eqref{record:budget} and the large-radius inequality in \eqref{eq:balance} when composing the radii with the extraction map of Lemma~\ref{field:limit}. The former supplies the strict sign, the latter the decay in \eqref{field:decay} used in Lemma~\ref{field:polynomial}. An abstract existence statement from which these bounds have been dropped would no longer specify this construction.
+
+Set $c_\star=c_{f_\star}$. On the resulting meshes $a_j=1/N_j$ we have
+\begin{equation}\label{gaussian:multiple}
+ \Psi_{a_j}=\frac{s_{a_j}(\psi)}{Z_{a_j}}X_{a_j},
+ \qquad \frac{s_{a_j}(\psi)}{Z_{a_j}}\longrightarrow c_\star>0,
+ \qquad \mu_\star=(c_\star\,\cdot)_*\mu .
+\end{equation}
+This follows from Lemma~\ref{detection:units}. The finite-mesh multiplier may vary with $j$. The mesh sequence decreases strictly to zero since the positive integers $N_j$ increase strictly. For a bounded continuous observable or a product of evaluations $F$, the identity
+\begin{equation*}
+ \int F(\Psi_{a_j}(\sigma))\,\dd\nu(\sigma)
+ =\int F(\omega)\,\dd\big((\Psi_{a_j})_*\nu\big)(\omega)
+\end{equation*}
+identifies convergence of spin expectations along the sequence with convergence under the field laws. Theorem~\ref{main:strict} gives convergence in both cases, together with centering and unit variance at $f_\star$. Applying \eqref{eq:strict} at $f_\star$ yields $\E\Psi(f_\star)^4<3$. In particular the normalization probe itself detects a non-Gaussian marginal. No further subsequence has been taken.
+
+The rescaling of the OS family in Section~\ref{sec:strict} acts on the full distributions and their restrictions together. Let $h$ be the test of Lemma~\ref{record:pair}. The two compact supports of $\theta h$ and $h$ are separated, so $(\theta h)\otimes h$ vanishes on a neighborhood of the diagonal and is flat there. Thus evaluation in the restricted family is legitimate and gives
+\begin{equation*}
+ S_2^\star((\theta h)\otimes h)=
+ c_\star^2\E_\mu[\Phi(\theta h)\Phi(h)]>0.
+\end{equation*}
+
+For the polynomial reflection form, expand into pairs of monomials. Each term is integrable by the mixed moment for the concatenated lists of reflected and unreflected factors. This also covers coinciding factors and different degrees. Apply Lemma~\ref{field:mirror} to the polynomial obtained by multiplying the coefficients of its degree-$n$ terms by $c_\star^n$. Its reflected form for $\Phi$ is the required one for $\Psi$. Finally, for degrees $n,m$, both sides of the convergence in Lemma~\ref{field:polynomial} acquire the factor $c_\star^{n+m}$. Summation gives \eqref{eq:star-cluster}.
+\end{proof}
+
+In the terminology of \cite{AtlasVariance}, the variance-normalized existence assertion Q-V allows a Gaussian law. The follow-up Q-V-NG additionally requires some non-Gaussian marginal of that same law. The construction supplies both with $\mu_\star$ and the same meshes. The full-limit and power-normalized questions are separate.
