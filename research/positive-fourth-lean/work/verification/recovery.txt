@@ -1,0 +1,62 @@
+Started at 2026-12-12T03:24:19Z
+Git tree 4a4647ee3e49592c411b8560aef9786cf21c5266
+LEAN_NUM_THREADS=1
+leanprover/lean4:v4.37.0-rc1
+PositiveFourth.lean: OK
+PositiveFourth/Bound.lean: OK
+PositiveFourth/Common.lean: OK
+PositiveFourth/Comparison.lean: OK
+PositiveFourth/Deficit.lean: OK
+PositiveFourth/Expansion.lean: OK
+PositiveFourth/Limit.lean: OK
+PositiveFourth/Projection.lean: OK
+PositiveFourth/Selection.lean: OK
+PositiveFourth/Separation.lean: OK
+PositiveFourth/Spin.lean: OK
+PositiveFourth/Unit.lean: OK
+PositiveFourth/UnitMoment.lean: OK
+PositiveFourth/UnitOS.lean: OK
+PositiveFourth/Window.lean: OK
+Verify.lean: OK
+comparator-a.json: OK
+comparator-b.json: OK
+comparator-marginal.json: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+export-proof: OK
+share.py: OK
+check-module: OK
+lake build +PositiveFourth.Selection
+✔ [19844/19845] Built PositiveFourth.Selection (8.5s)
+Build completed successfully (19845 jobs).
+lake build +PositiveFourth.Unit
+✔ [6372/6408] Built PositiveFourth.UnitOS (2.0s)
+✔ [6662/6755] Built PositiveFourth.UnitMoment (2.6s)
+✔ [19474/19475] Built PositiveFourth.Unit (14s)
+Build completed successfully (19475 jobs).
+lake build +PositiveFourth.Bound
+✔ [6405/6465] Built PositiveFourth.Window (4.2s)
+✔ [6770/6771] Built PositiveFourth.Bound (3.7s)
+Build completed successfully (6771 jobs).
+lake build +PositiveFourth.Expansion
+✔ [6739/6753] Built PositiveFourth.Deficit (4.4s)
+✔ [6742/6765] Built PositiveFourth.Spin (2.5s)
+✔ [6764/6765] Built PositiveFourth.Expansion (12s)
+Build completed successfully (6765 jobs).
+lake build +PositiveFourth.Separation
+✔ [19858/19863] Built PositiveFourth.Limit (10s)
+✔ [19860/19863] Built PositiveFourth.Comparison (3.5s)
+✔ [19862/19863] Built PositiveFourth.Separation (4.9s)
+Build completed successfully (19863 jobs).
+lake build +PositiveFourth.Common
+✔ [19870/19871] Built PositiveFourth.Common (10s)
+Build completed successfully (19871 jobs).
+lake build +PositiveFourth.Projection
+✔ [19872/19875] Built PositiveFourth (12s)
+✔ [19874/19875] Built PositiveFourth.Projection (4.4s)
+Build completed successfully (19875 jobs).
+lake build
+Build completed successfully (19876 jobs).
+The output of Verify.lean matches lean.txt byte for byte.
+2026-12-12T03:31:55Z

@@ -49,3 +49,9 @@
 | NonGaussianLimit | [边缘](../output/comparator-marginal.json) | [JSON](verification/comparator-marginal.json) | accepted |
 
 上述结论针对原名推论。逐测试严格性的新增定理单独导出核验。题面提交为 `3cb1ac6f220125060ea5463d13f57245c1469758`。三次执行共用既有编译缓存，报告中的 `sandboxed` 均为 `false`。目录写保护独立于 Comparator 内建沙箱。协调端调整资源后，后续重核验逐命令使用 `ising.lock` 和 `LEAN_NUM_THREADS=1`。本阶段证明源码新增 0 行。
+
+## 2026-12-12 03:24–03:32
+
+从仓根对 `10e9b05e0d2055c50a832fdab11590143ddf61ec:research/positive-fourth-lean/output` 运行 `git archive`，输出树为 `4a4647ee3e49592c411b8560aef9786cf21c5266`。在新位置从空的本包构建目录开始，按 [SETUP](../output/SETUP.md) 以原基础包绝对路径运行 `share.py`。检查 `LEAN_PATH` 包含新位置而不含旧的本单元编译目录。重新构建的只有 15 个新增模块。旧 A、B、题面和共享 mathlib 由写保护下的既有缓存提供。未在空机器上重新编译这些外部依赖。
+
+[恢复摘要](verification/recovery.txt)保留 25 个文件的散列检查结果和各步构建范围。最终 `lake build` 成功，`lake env lean -j1 Verify.lean` 退出码为 0，`cmp` 确认输出与 [lean.txt](verification/lean.txt) 逐字节相同。证明源码新增 0 行。后续增强声明的回放使用此次恢复项目。
