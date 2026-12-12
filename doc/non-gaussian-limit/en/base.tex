@@ -1,0 +1,192 @@
+\section{Free boundary and susceptibility}\label{sec:base}
+
+The free state supplies the correlations, whereas the plus boundary locates the critical point. We connect these two roles by comparing both boundary conditions with the same periodic system. This will give the two susceptibility bounds needed in the selection argument without an assumption on the magnetization at criticality.
+
+\subsection{Finite spin inequalities and the free state}
+
+Write $\langle\cdot\rangle$ for a finite Gibbs expectation, with superscripts $\mathrm{f}$ and $+$ for free and plus boundary conditions. The notation $\sigma_I$ means $\prod_{i\in I}\sigma_{x_i}$ for a family of sites indexed by labels $i$. Distinct labels can occupy the same site.
+
+\begin{lemma}\label{base:gks}
+On a finite graph with nonnegative pair couplings and nonnegative fields,
+\[
+ \langle\sigma_I\rangle\ge 0,\qquad
+ \langle\sigma_I\sigma_J\rangle\ge
+ \langle\sigma_I\rangle\langle\sigma_J\rangle .
+\]
+Consequently spin moments increase weakly with each coupling and field. With nonnegative pair couplings and fields of either sign, increasing real observables are positively associated, and their expectations increase weakly with the fields.
+\end{lemma}
+
+\begin{proof}
+To prove the Griffiths--Kelly--Sherman inequalities \cite{Griffiths,GKS}, denote the exponent by $\sum_D k_D\sigma_D$, with $k_D\ge0$. Expanding each exponential as $\cosh k_D+\sigma_D\sinh k_D$ gives the first assertion since every monomial has nonnegative sum over spins. For two independent copies $\sigma,\tau$, twice the covariance is the expectation of
+$(\sigma_I-\tau_I)(\sigma_J-\tau_J)$. Put $\tau_x=\eta_x\sigma_x$ and sum first over $\sigma$. For fixed $\eta$ the insertion becomes $(1-\eta_I)(1-\eta_J)\sigma_I\sigma_J$ and the new couplings are $k_D(1+\eta_D)$. The first assertion applies. Differentiation gives the monotonicity.
+
+For the association assertion \cite{FKG}, induct on the number of sites, conditioning on the last spin. In the remaining system the conditional covariance is nonnegative by induction. The conditional means increase with the last spin because the observables increase and all induced field increments are nonnegative. Here monotonicity in a field follows at each induction stage by differentiating the mean and applying association to its covariance with the corresponding spin. The covariance of the two conditional means on a single spin is nonnegative, completing the induction.
+\end{proof}
+
+\begin{lemma}\label{base:free}
+At each $\beta\ge0$ the free box measures converge weakly to a unique free boundary state $\nu_\beta$. It is invariant under translations, signed coordinate permutations and spin reversal. For reflection $\theta$ in any lattice plane
+$x_i=k$ or $x_i\pm x_j=k$ with $i\ne j$ and $k\in\Z$, and every continuous complex observable $F$ on one closed half-space,
+\[
+ \E_{\nu_\beta}\big[\overline{F(\theta\sigma)}F(\sigma)\big]\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Embed a smaller graph into a larger one with the added spins initially independent. Adding the missing bonds increases each old moment by Lemma~\ref{base:gks}. These moments are bounded by one, so their limits are independent of the exhaustion by finite induced subgraphs. A cylinder prescribing the values $\epsilon_x$ on a finite set $D$ has indicator $\prod_{x\in D}(1+\epsilon_x\sigma_x)/2^{|D|}$. Thus its probability converges. Compactness of the spin product space gives a weak limit along a subsequence, and the clopen cylinders determine it uniquely. This proves full convergence as well as the stated symmetries. Positive association passes to $\nu_\beta$ since real increasing cylinder functions and their products are bounded and continuous. The finite Gibbs conditional identity on any fixed inner region passes to the limit against exterior cylinders since the conditional law uses only the neighboring spins.
+
+For $k=0$ reflection in the plane preserves the centered box and no bond joins its two open halves. Conditional on the spins on the plane the halves are independent and their laws correspond by reflection. The conditional reflection product has mean $|\E[F\mid\text{plane spins}]|^2$. Pass to the limit for cylinder functions, then use uniform approximation by cylinders on the chosen half-space. Translation gives the general plane.
+\end{proof}
+
+\begin{lemma}[Wick bound]\label{base:wick}
+In a finite zero-field ferromagnet and in $\nu_\beta$, for any $2s$ labels,
+\[
+ 0\le\langle\sigma_I\rangle\le
+ \sum_{\pi}\prod_{\{i,j\}\in\pi}\langle\sigma_{x_i}\sigma_{x_j}\rangle ,
+\]
+where $\pi$ runs over perfect matchings of the labels. Odd moments vanish.
+\end{lemma}
+
+\begin{proof}
+We give the finite version of the current switching argument of \cite{Aiz}. For the two bond products $u,v\in\{-1,1\}$ in two replicas and coupling $k$,
+\[
+ e^{k(u+v)}
+ =1+\cosh k\,\sinh k\,(u+v)+\tfrac{1}{2}\sinh^2 k\,(u+v)^2 .
+\]
+Choose on each edge a power from $\{0,1,2\}$ and color each of its labeled copies according to the replica chosen in expanding the power. Summation over both spin configurations gives a common factor $2^{2|V|}$ if each color has odd-degree set equal to the sites with odd insertion multiplicity in that replica, and zero otherwise. At fixed edge multiplicities the coefficients are nonnegative and independent of the coloring.
+
+Put all labels in the first replica and fix $i\in I$. Each component of the uncolored multigraph contains an even number of labels by the degree parity rule. Choose a partner $j\ne i$ in the component of $x_i$ and a path between the sites by a rule depending only on the uncolored graph and the labels. Use the empty path for coincident sites. Exchanging colors along the path moves the two insertions to the second replica in the parity rule. This is injective at fixed graph and partner since the same switch recovers the coloring. Summing over partners and dividing by the square of the partition function gives
+\[
+ \langle\sigma_I\rangle\le
+ \sum_{j\in I\setminus\{i\}}\langle\sigma_{x_i}\sigma_{x_j}\rangle
+ \langle\sigma_{I\setminus\{i,j\}}\rangle .
+\]
+Iterate and pass to the free limit. Spin reversal gives the odd case.
+\end{proof}
+
+\subsection{Periodic comparison and the critical point}
+
+Let $m_r(\beta)=\langle\sigma_0\rangle^+_{Q_r,\beta}$. For fixed exterior spins, the field at each site of $Q_r$ lies between the fields from the two constant boundaries. By Lemma~\ref{base:gks} and spin reversal the absolute value of the origin mean is at most $m_r(\beta)$. Conditioning in a larger plus box gives
+\[
+ 0\le\langle\sigma_y\rangle^+_{\Lambda,\beta}\le m_r(\beta)
+ \qquad(y+Q_r\subseteq\Lambda).
+\]
+Thus $m_r(\beta)$ decreases to $m(\beta)$ and the threshold in the model is $\beta_c=\inf\{\beta\ge0:m(\beta)>0\}$. This agrees with the convention of \cite{Atlas}. Each internal bond occurs once, and every crossing bond contributes one field term at its inside endpoint under the plus boundary, including all contributions at edges and corners. Under the free boundary all crossing terms are absent. For each boundary condition separately, our box law therefore agrees with that of \cite{Atlas} after identifying the spin signs. Any weak subsequence used for the plus state gives the same origin mean by full convergence of $m_r$, and any free subsequence gives Lemma~\ref{base:free}.
+
+\begin{lemma}\label{base:torus}
+Let $G_L$ denote the zero-field two-point function on the periodic cube of side $L=2^{k+2}$, $k\ge0$, at $\beta>0$. Put $z_L=L^{-3}\sum_xG_L(x)$. For any nonempty set $D$ in this torus and every integer $1\le M\le L/2$,
+\begin{equation}\label{base:block}
+ \frac{1}{|D|^2}\sum_{x,y\in D}G_L(y-x)
+ \le z_L+\frac{1}{\beta}
+ \left(C\frac{M}{L}+\frac{L^2}{16(M+1)^2|D|}\right).
+\end{equation}
+Moreover $0\le\limsup_{L\to\infty}z_L\le m(\beta)$.
+\end{lemma}
+
+\begin{proof}
+We detail the Gaussian domination estimate \cite{FSS} in the block form of \cite{Atlas}. Write $D_L$ for the nonnegative graph Laplacian with counting measure inner product, so $(v,D_Lv)$ is the sum of squared differences over unordered bonds. For a real shift $h$ put
+\[
+ Z(h)=\sum_{\sigma}\exp\big(-\tfrac{\beta}{2}
+ (\sigma+h,D_L(\sigma+h))\big).
+\]
+At $h=0$ this differs from the Ising partition function by a constant factor. Cut the torus into equal slabs along two opposite bond planes. The crossing weights are products of the kernel $e^{-\beta(u-v)^2/2}$ on the shifted endpoint values. It is positive definite by expanding $e^{\beta uv}$ after removing the two one-variable factors. Reflection pairs the endpoints, so the sum is an inner product of the two half sums weighted by the internal bonds and the kernel vectors at the boundary. Cauchy--Schwarz gives $Z(h)^2\le Z(h_+)Z(h_-)$, where each new shift copies one slab by reflection.
+
+Maximize $Z$ among all assignments of values from the finite range of $h$. Both reflected copies of a maximizer still maximize. Starting at one site of a maximizing assignment, double a constant rectangular block along one axis by cutting just beyond its face and copying the half containing it. Each doubling is possible until that side has length $L$, since the previous length is at most $L/2$. Repeat on the other axes. A constant shift therefore maximizes, proving $Z(h)\le Z(0)$. The second derivative at zero along $th$ yields
+\[
+ \beta\,\E[(\sigma,D_Lh)^2]\le(h,D_Lh).
+\]
+For the unnormalized Fourier transform, applying this to real and imaginary parts of characters gives
+\[
+ \widehat G_L(p)\le\frac{1}{\beta\lambda(p)},\qquad
+ \lambda(p)=4\sum_i\sin^2(\pi p_i/L)
+ \ge16\norm{p}_\infty^2/L^2
+\]
+at nonzero centered integer momenta $p$. Indeed translation invariance diagonalizes the covariance with eigenvalue $\widehat G_L(p)$.
+
+Fourier inversion gives the left side of \eqref{base:block} as $L^{-3}\sum_p\widehat G_L(p)w(p)$ with
+$w(p)=|\,\sum_{x\in D}e^{2\pi\ii p\cdot x/L}|^2/|D|^2$. Here $w(0)=1$, $w\le1$ and $\sum_p w(p)=L^3/|D|$. The shell $\norm{p}_\infty=j$ contains at most $Cj^2$ points, so summing $L^{-3}/\lambda(p)$ through shells $1$ to $M$ costs at most $CM/L$. On the rest use the lower bound at $M+1$ and the sum of $w$. This proves \eqref{base:block}.
+
+For $L>2(r+1)$ the box and its neighboring layer embed without identifications. Conditioning on its exterior leaves the same internal and crossing bonds as in the lattice. Thus $G_L(x)\le m_r(\beta)$ for $x$ outside the box by the absolute conditional mean bound. Consequently
+\[
+ 0\le z_L\le |Q_r|/L^3+m_r(\beta).
+\]
+Let $L$ tend to infinity first and then $r$.
+\end{proof}
+
+Taking a singleton in \eqref{base:block} with $M=L/2$ gives $1\le z_L+C'/\beta$. Hence $m(\beta)>0$ for $\beta>C'$ and $\beta_c$ is finite. Conversely $z_L\to0$ for every $0<\beta<\beta_c$.
+
+\subsection{A cut inequality and the susceptibility bounds}
+
+\begin{lemma}\label{base:simon}
+For every $n,r\ge0$ and $\beta\ge0$,
+\begin{align*}
+ m_{r+n+1}(\beta)&\le P_n(\beta)m_r(\beta),\\
+ P_n(\beta)&=\tanh\beta
+ \sum_{\substack{x\in Q_n,\ y\notin Q_n\\x\sim y}}
+ \langle\sigma_0\sigma_x\rangle^{\mathrm f}_{Q_n,\beta}.
+\end{align*}
+In particular $P_n(\beta_c)\ge1$ and $\beta_c>0$.
+\end{lemma}
+
+\begin{proof}
+We prove the finite Simon inequality \cite{Simon} with the boundary factor of \cite{DCT}. On a finite graph with edge set $T$ and common coupling $\beta$, write $t=\tanh\beta$ and $H_T(U)=\sum_{\partial A=U}t^{|A|}$ over $A\subseteq T$, where $\partial$ records odd degrees. Use addition modulo two for vertex sets. Expanding $\prod_{xy\in T}(1+t\sigma_x\sigma_y)$ gives
+$\langle\sigma_a\sigma_z\rangle_T=H_T(a+z)/H_T(0)$.
+
+Let $a\in W$, $z\notin W$, and let $S$ consist of all internal edges of $W$. For a pair $(A,B)$ counted by $H_T(a+z)H_S(0)$, the symmetric difference $A\triangle B$ has a path from $a$ to $z$ by parity. Choose one deterministically from that difference. Let $xy$ be its first exit, $x\in W$, and $P$ the part before this edge. Send the pair to
+\[
+ \big(xy,\ (A\triangle P)\setminus\{xy\},\ B\triangle P\big).
+\]
+The new boundaries are $y+z$ and $a+x$. The recorded edge belongs only to $A$, and each edge of $P$ moves from one set to the other, so the original weight is $t$ times the new one. Reinserting the edge into the output symmetric difference recovers the original difference, hence the path and both inputs. Summing this injection and dividing by $H_T(0)H_S(0)$ yields
+\[
+ \langle\sigma_a\sigma_z\rangle_T\le
+ t\sum_{xy:\,x\in W,\,y\notin W}
+ \langle\sigma_a\sigma_x\rangle_S
+ \langle\sigma_y\sigma_z\rangle_T ,
+\]
+with separate labels for parallel edges.
+
+In $Q_{r+n+1}$ identify all exterior endpoints of boundary bonds with one ghost vertex $z$. By spin reversal a pair with $z$ equals the plus mean of the other spin, as seen by conditioning on $\sigma_z=1$. Take $W=Q_n$ and $a=0$. Each exit endpoint $y$ satisfies $y+Q_r\subseteq Q_{r+n+1}$, so its mean is bounded by $m_r(\beta)$. This proves the contraction. If $m(\beta)>0$, let $r\to\infty$ and divide by $m(\beta)$. The finite sum $P_n$ is continuous, so $P_n\ge1$ at the infimum of this nonempty set. Since $P_0=6\tanh\beta$, the infimum is positive.
+\end{proof}
+
+\begin{theorem}\label{base:bounds}
+For the critical free state $\nu=\nu_{\beta_c}$ there is a finite constant $C$ such that
+\[
+ n/6\le\chi(n)\le Cn^2 \qquad(n\ge1).
+\]
+\end{theorem}
+
+\begin{proof}
+Each inside endpoint in $P_j$ lies on $\norm{x}_\infty=j$ and occurs at most six times. The free pair is bounded above by $G(x)$, so each shell has mass at least $1/6$ by Lemma~\ref{base:simon}. Sum over $1\le j\le n$.
+
+For the upper bound fix $R\ge4n$ and write $g_{R,\beta}(u)=\langle\sigma_0\sigma_u\rangle^{\mathrm f}_{Q_R,\beta}$. Embed $Q_R$ into a torus with $L>2(R+1)$ and add the missing bonds. Lemma~\ref{base:gks} gives $g_{R,\beta}(u)\le G_L(u)$ for $u\in Q_R$. Take $D=Q_{2n}$, $b=4n+1$ and $M=\lfloor L/b\rfloor$. All displacements in $D-D$ belong to $Q_R$. Since $|D|=b^3$, \eqref{base:block} and the vanishing of $z_L$ as $L\to\infty$ give
+\[
+ |D|^{-2}\sum_{x,y\in D}g_{R,\beta}(y-x)\le C/(\beta b)
+ \qquad(0<\beta<\beta_c).
+\]
+First let $\beta\uparrow\beta_c$ by finite-volume continuity, then $R\to\infty$. Each $u\in Q_n$ occurs at least $|Q_n|$ times by taking $x\in Q_n$ and $y=x+u$. Positivity yields $|Q_n|\chi(n)\le C|D|^2/(\beta_c b)$, as required.
+\end{proof}
+
+\subsection{From a box average to a pointwise estimate}
+
+\begin{lemma}\label{base:mirror}
+For the site mirrors of Lemma~\ref{base:free} and $x,y$ in the same closed half-space,
+\[
+ G(\theta y-x)\le G(y-x).
+\]
+\end{lemma}
+
+\begin{proof}
+For a plane through the origin, condition on the plane spins in a centered free box as in Lemma~\ref{base:free}. The reflected pair has conditional mean equal to the product of the two original conditional means. The unreflected pair dominates this product by association in the half-box with the induced fields. Pass to the limit and translate. This is the site reflection comparison of the type used in \cite{MMS}.
+\end{proof}
+
+\begin{lemma}\label{base:box}
+If $r=\norm{x}_\infty>0$, then
+\[
+ G(x)\le 32768\,\chi(r)/r^3\lesssim 1/r .
+\]
+\end{lemma}
+
+\begin{proof}
+For $r<32$ use $G(x)\le\chi(r)$. Otherwise arrange the coordinates by symmetry to be nonnegative with first coordinate $r$. Set $b=\lfloor r/8\rfloor$. For each of the other two coordinates $v<b$ in turn, write $u$ for the current first coordinate. Reflect the pair $(u,v)$ in the plane of coordinate difference $u-v-b$, obtaining $(u-b,v+b)$. Since $u\ge2b$, the origin lies on the side of the new point. Lemma~\ref{base:mirror} shows that $G$ does not decrease. All three coordinates now lie between $b$ and $r$.
+
+Any coordinate can next be reduced to a nonnegative value of the same parity by reflecting about the integer midpoint. Again $G$ does not decrease. There are at least $b/2\ge r/32$ choices in each coordinate, giving at least $r^3/32768$ distinct sites of $Q_r$ with correlation at least $G(x)$. Sum and apply Theorem~\ref{base:bounds}.
+\end{proof}

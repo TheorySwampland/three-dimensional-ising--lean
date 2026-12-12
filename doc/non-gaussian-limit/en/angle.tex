@@ -1,0 +1,199 @@
+\section{Rotation invariance at every order}\label{sec:angle}
+
+\begin{theorem}\label{angle:rotation}
+For each $n$, $K_n$ is invariant under simultaneous orthogonal transformations of all its arguments on the set of distinct points. The joint moment distribution $S_n$ is Euclidean invariant on the full Schwartz space.
+\end{theorem}
+
+The angular argument exploits the gap between the short-distance exponent $3$ in \eqref{field:wick} and the first nonzero frequency $4$ allowed by a quarter turn. We use the gluing of angular strips from Qiu's two-point argument \cite{Qiu}, allowing the strip widths to vary. The insertion chains, ordered products and induction with two middle insertions follow the field manuscripts \cite{MSfield}. Here the selected scales give zero mass to collisions. We can work directly with the point vectors of this field and use a real Gram identity for the induction.
+
+\subsection{Angular continuation and the two-point function}
+
+Fix a coordinate plane and write $R_u$ for rotation through $u$ in this plane, with the sine and cosine continued to $\C$. Either axis in the plane can serve as time. Use the notation of Section~\ref{sec:cone} in the chosen frame, with time vector $e$, reflection $\theta$, vacuum $\Omega$ and holomorphic contractions $Q(z)$ for
+\[
+ m(z)=\Re z_0-|\Im z_1|-|\Im z_2|>0 .
+\]
+For real $y$ with $y_0>0$ we have the exact formula
+\begin{equation}\label{angle:margin}
+ m(R_{\ii b}y)=y_0(\cosh b-|\sinh b|)=y_0\exp(-|b|).
+\end{equation}
+Only one spatial coordinate acquires an imaginary part. Thus an interval of real angles on which a tuple is strictly time ordered gives a whole vertical strip on which the consecutive gaps have positive margin.
+
+\begin{lemma}\label{angle:strip}
+Fix $n\ge 2$. Suppose that for either choice of time and each strictly ordered tuple $x$, the function $\alpha\mapsto K_n(R_\alpha x)$ extends to a holomorphic function $F$ on some strip $|\Re u|<r$ with
+\begin{equation}\label{angle:height}
+ |F(\alpha+\ii b)|\le C_x(1+|b|)\exp(3|b|).
+\end{equation}
+Then $K_n$ is invariant under these rotations at every separated configuration.
+\end{lemma}
+
+\begin{proof}
+First require that all pair displacements project to nonzero vectors in the plane and that no two projected displacements are perpendicular. These conditions define a dense open set, since each excluded equality is a nontrivial polynomial equation. At every real angle one of the two axes orders the tuple strictly. Indeed, ties along both axes would give perpendicular projected displacements. Apply the hypothesis after rotating and permuting the tuple at each real center. The strips agree on overlaps by the identity theorem, since their real traces agree by permutation symmetry. This gives an entire function of period $\pi/2$ by cubic symmetry. A finite cover of one period makes \eqref{angle:height} uniform in $\alpha$.
+
+With $w=\exp(4\ii u)$ this function descends to a holomorphic function $g$ on $\C\setminus\{0\}$. At zero, $wg(w)\to0$ by \eqref{angle:height}, so the singularity of $g$ is removable. The same argument applies to $g(1/w)$ at zero. Hence $g$ is constant. Continuity of $K_n$ on the separated set removes the projection conditions.
+\end{proof}
+
+For distinct positive-time points $Y=(y_1,\ldots,y_k)$ let $v(Y)$ be the OS vector obtained by mollifying each field at its point and sending the radii to zero. For the empty tuple take $v(\varnothing)=\Omega=[1]$ and $K_0=1$. The reflected tuples are separated, so Section~\ref{sec:cone} gives the mixed inner product limits and hence the Cauchy property. With the first slot antilinear,
+\begin{equation}\label{angle:gram}
+ \langle v(Y),v(Z)\rangle=K_{k+l}(\theta Y,Z),
+ \qquad Q(d)v(Y)=v(Y+d)\quad(d\in\R^3,\ d_0>0),
+\end{equation}
+where $l$ is the length of $Z$ and translations act on all points. In particular $v$ is continuous on its domain, as follows by expanding the squared norm of a difference.
+
+Put $v_t=v((te/2))$ for $t>0$. For $d\in\R^3$ with $d_0>t$,
+\[
+ K_2(0,d)=\langle v_t,Q(d-te)v_t\rangle,\qquad
+ \norm{v_t}^2=K_2(0,te)\lesssim t^{-3}\quad(0<t\le1).
+\]
+The last bound follows from \eqref{field:wick} and continuity. The matrix elements are holomorphic for $m(d)>t$ and agree for different $t$ by uniqueness on the common real open set in the nested convex domains. For an ordered pair with gap $d$, take a real interval about zero where $(R_\alpha d)_0\ge\gamma>0$. At height $b$, choose $t=\min(1,\gamma/2)\exp(-|b|)$. By \eqref{angle:margin} the matrix element at $R_{\alpha+\ii b}d$ is bounded by $C_d\exp(3|b|)$. Lemma~\ref{angle:strip} proves the two-point case.
+
+\subsection{An insertion with a doubly exponential spectral tail}
+
+\begin{lemma}\label{angle:cutoff}
+For each $t>0$ there is a self-adjoint operator $A_t$ on the coordinate OS space such that
+\[
+ A_t v(Y)=v(te/2,Y+te).
+\]
+Set $A_{t,R}=A_t\one_{[-R,R]}(A_t)$ for $R>0$. There are numbers $1\le B_t\le C(1+t^{-3})$ with the following property. If the $k$ points of $Y$ have times and mutual distances at least $\rho>0$, then for $R^2/B_t\ge q_0(k,\rho)$,
+\begin{equation}\label{angle:tail}
+ \norm{(A_t-A_{t,R})v(Y)}
+ \le \sqrt{B_t}\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right).
+\end{equation}
+This includes the vacuum. The threshold is independent of $t$ and of the diameter of $Y$.
+\end{lemma}
+
+\begin{proof}
+The point vectors span a dense subspace. To see this, start with a positive-time product of compactly supported test functions. Multiply its tensor by a smooth cutoff taking values in $[0,1]$, vanishing within distance $\epsilon$ of the collision set and equal to one beyond $2\epsilon$. The resulting tensor gives a vector in the closed span by integrating $v(Y)$ against it on a compact separated set. A joint test with compact support in positive times defines an OS vector by uniform approximation with sums of product tests in a fixed compact positive-time box. For instance, on a slightly larger box use polynomial approximation and then multiply by a product of fixed smooth cutoffs. The squared norm is the integral of the reflected conjugate tensor times the original tensor against $S_{2k}$, so local finiteness justifies the approximation. For the cutoff tensor $f$, the squared norms of the test vector and the integral vector, and their mixed inner product, all equal
+\[
+ \int \overline{f(Y)} f(Z) K_{2k}(\theta Y,Z)\,\dd Y\,\dd Z .
+\]
+For the mixed inner product, mollify the points of $Y$ first and use uniform continuity of the kernel on a compact separated neighborhood of the reflected configurations. Thus the vectors agree. The squared norm of the discarded part tends to zero by dominated convergence since $S_{2k}$ gives no mass to collisions (Lemma~\ref{field:contact}). This proves density.
+
+On this span prescribe $Tv(Y)=v(te/2,Y+te)$. Translating the tuple in \eqref{angle:gram} by $te$ gives $\langle Tv(Y),v(Z)\rangle=\langle v(Y),Tv(Z)\rangle$. Thus any linear relation is carried into a vector orthogonal to the span, hence into zero. This defines a symmetric operator with invariant domain.
+
+The vector $T^Nv(Y)$ has a chain of $N$ points at $(j+1/2)te$, $0\le j<N$, followed by $Y+Nte$. In its squared norm the reflected chain completes a row of $2N$ points spaced by $t$. By the Wick bound at separated points, the sum of the covariance bounds from any one chain point to the others is at most
+\[
+ C\sum_{j=1}^{2N}\big((jt)^{-3}+(jt)^{-1}\big)
+ \le B_t\log(\mathrm{e}+N).
+\]
+The inverse-cube sum is bounded by $C t^{-3}$ and the harmonic sum by $C t^{-1}\log(\mathrm{e}+N)$, so $B_t$ can be chosen as stated. Each of the $2k$ exterior points is at least $\rho$ from the other exterior points and from the chain. Specifying the pairs touching exterior points costs at most $D_{k,\rho}(1+N)^{2k}$ including their weights. On the remaining chain, fix a vertex and sum over its partner. Deleting the pair cannot increase the row bound, so each step costs at most one row sum. Thus
+\begin{equation}\label{angle:power}
+ \norm{T^Nv(Y)}^2\le D_{k,\rho}(1+N)^{2k}
+       [B_t\log(\mathrm{e}+N)]^N .
+\end{equation}
+
+For each vector $v$ in the span the series $\sum_{N\ge0}(\ii s)^NT^Nv/N!$ converges in graph norm for the closure of $T$ for all complex $s$. Indeed \eqref{angle:power} also controls the series with one extra power. For real $s$ its derivative is $\ii\overline T$ applied to the sum, so its norm is constant by symmetry. Pairing against a vector of $\ker(T^*\mp\ii)$ gives a multiple of $\exp(\pm s)$, which is bounded on the real line only if the multiple vanishes. Density annihilates both deficiency spaces, proving self-adjointness of $A_t=\overline T$.
+
+Finally put $q=R^2/B_t$, $N=\lfloor\exp(q/16)\rfloor$ and $L=\log(\mathrm{e}+N+1)$. By the spectral theorem and \eqref{angle:power},
+\[
+ \norm{(A_t-A_{t,R})v(Y)}^2
+ \le R^{-2N}\norm{T^{N+1}v(Y)}^2
+ \le B_t D_{k,\rho}(N+2)^{2k}L(L/q)^N .
+\]
+For large enough $q$ we have $L/q\le1/8$ and $D_{k,\rho}(N+2)^{2k}L\le 2^N$. Taking square roots proves \eqref{angle:tail} with $c=(\log 2)/2$.
+\end{proof}
+
+\subsection{Ordered clusters}
+
+We record the quantitative continuation estimate used twice below. Let a holomorphic function $f$ on a neighborhood of $|x|\le a$, $0\le y\le T$, $z=x+\ii y$, have modulus at most $M$ throughout and at most $M\exp(-D)$ on the base, with $D>0$. Then
+\begin{equation}\label{angle:rectangle}
+ |f(z)|\le M\exp(-D h(x,y)),\qquad
+ h(x,y)=\cos(\lambda x)\frac{\sinh(\lambda(T-y))}{\sinh(\lambda T)},
+ \qquad \lambda=\frac{\pi}{2a}.
+\end{equation}
+Indeed $h$ is harmonic, zero on the other three sides and between zero and one on the base. Apply the maximum principle to $\log|f|+Dh$. The reflected rectangle works as well.
+
+Consequently, on a connected complex domain a global bound $M$ and a bound $M\exp(-D)$ on a real open cube give a bound $M\exp(-\eta D)$ on any fixed compact subset, with $\eta>0$ independent of $M,D$. Take small rectangles on both sides of each real interval in turn. On a smaller polydisk the product of the resulting lower bounds for $h$ is positive. Propagate this estimate along a finite chain of overlapping balls by the three-circle inequality on complex lines through their centers, then use compactness. In detail, a bound on a ball of radius $r$ propagates to radius $2r$ with half the exponent if the ball of radius $4r$ stays inside the domain. One can move the center by $r$ after each such step. Pairing with unit vectors proves the same assertion for Hilbert-valued functions.
+
+\begin{lemma}\label{angle:ordered}
+For $k\ge1$, $v(Y)$ on strictly time-ordered positive tuples extends holomorphically to $V_k(z)$ on
+\[
+ m(z_1)>0,\qquad m(z_{j+1}-z_j)>0\quad(1\le j<k).
+\]
+The density $K_k$ on strictly time-ordered tuples has a holomorphic extension in the consecutive gaps wherever all their margins are positive.
+\end{lemma}
+
+\begin{proof}
+For fixed $t>0$ use the insertion of Lemma~\ref{angle:cutoff} and strengthen the first margin to $>t/2$ and the others to $>t$. On this convex domain consider the bounded product
+\[
+ Q(z_1-te/2) A_{t,R}
+ \prod_{j=1}^{k-1}\big[Q(z_{j+1}-z_j-te) A_{t,R}\big]\Omega ,
+\]
+with increasing indices from left to right. It is holomorphic and has norm at most $R^k$. At real arguments the product with all cutoffs removed equals $v(z)$ by \eqref{angle:gram} and the insertion rule. In fact working from the right, the points just after insertion $j$ are $te/2+z_i-z_j$ for $i\ge j$. In telescoping the difference, keep the exact factors to the right of each error and bounded factors to its left. Every input to the error is then either the vacuum or a real tuple with times and separations uniformly positive on a small real cube. Thus the difference between cutoffs $2R$ and $R$ is bounded on this cube by
+\[
+ C_k R^k\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right)
+\]
+for sufficiently large $R$, by \eqref{angle:tail} with $\sqrt{B_t}\le R$. The global bound is $C_k R^k$. By the continuation estimate these differences are summable on compact subsets for $R=2^jR_0$. This gives a holomorphic limit with the stated real values. The limits for different $t$ agree on overlaps by uniqueness from real open sets, and their domains exhaust the tube. Set $z_1=e$ and build the other points by adding the gaps. Taking $\langle\Omega,V_k(z)\rangle$ proves the scalar assertion by translation invariance.
+\end{proof}
+
+\subsection{Two middle insertions}
+
+Assume $K_{2k}$ is invariant under plane rotations, with $k\ge1$. For a strictly ordered positive tuple $Y$ of length $k$, let $U(u)=V_k(R_uY)$ on a symmetric strip around the imaginary axis. Such a strip exists by \eqref{angle:margin}. For real $s$ in this strip, $\theta R_{-s}=R_s\theta$ gives
+\[
+ \langle U(-s),U(s)\rangle
+ =K_{2k}(R_s\theta Y,R_sY)=\norm{v(Y)}^2 .
+\]
+The left side extends holomorphically as $\langle U(-\overline u),U(u)\rangle$. At $u=\ii b$ the two arguments coincide. Applying this identity to the real tuple $R_\alpha Y$ whenever it remains positive and strictly ordered gives
+\begin{equation}\label{angle:norm}
+ \norm{V_k(R_{\alpha+\ii b}Y)}=\norm{v(R_\alpha Y)} .
+\end{equation}
+Thus the endpoint norms are controlled by order $2k$, even at arbitrarily large imaginary angles.
+
+Take a strictly ordered tuple $x=(x_1,\ldots,x_{2k+2})$. Write $p=x_{k+1}$, $q=x_{k+2}$, and put cuts at $c_L=(x_k+p)/2$ and $c_R=(q+x_{k+3})/2$. Define
+\begin{align*}
+ Y_L&=(\theta(x_k-c_L),\ldots,\theta(x_1-c_L)),\\
+ Y_R&=(x_{k+3}-c_R,\ldots,x_{2k+2}-c_R),\\
+ (d_1,d_2,d_3)&=(p-c_L,q-p,c_R-q).
+\end{align*}
+Choose $a,\gamma>0$ so that for $|\alpha|\le2a$ all time gaps of $R_\alpha x$, all times of $R_\alpha d_j$, and the first times and successive gaps of $R_{-\alpha}Y_L,R_\alpha Y_R$ are at least $\gamma$. By Lemma~\ref{angle:ordered} and \eqref{angle:margin}, $K_{2k+2}(R_\alpha x)$ extends to $F(u)$ on the corresponding open vertical strip. We need a bound independent of height except for the factor in \eqref{angle:height}.
+
+Fix $|\alpha_0|<a$ and target $u_*=\alpha_0+\ii b$. Set $B=|b|$, $T=B+1$, and choose
+\[
+ t=t_0\exp(-T),\qquad t_0=\min(1/2,\gamma/4).
+\]
+On $|\Re u-\alpha_0|\le a$, $|\Im u|\le T$, put
+\[
+ Q_j(u)=Q(R_ud_j-\beta_jte),\qquad
+ (\beta_1,\beta_2,\beta_3)=(1/2,1,1/2).
+\]
+These are contractions holomorphic on a neighborhood by \eqref{angle:margin}. Consider
+\begin{equation}\label{angle:middle}
+ \begin{aligned}
+ H_R(u)=\big\langle &V_k(R_{-\overline u}Y_L),\\
+ &Q_1(u)A_{t,R}Q_2(u)A_{t,R}Q_3(u)V_k(R_uY_R)\big\rangle .
+ \end{aligned}
+\end{equation}
+The reflected left cluster uses $-\overline u$ because $\theta\overline{R_{-\overline u}Y_L}=R_u\theta Y_L$. Antilinearity in the first slot gives holomorphy. By \eqref{angle:norm} and compactness of the real interval,
+\begin{equation}\label{angle:global}
+ |H_R(u)|+|H_{2R}(u)-H_R(u)|\le C_x R^2 .
+\end{equation}
+
+On the real base $u=\alpha$, move $Q_1^*$ to the left vector and absorb $Q_3$ into the right vector, obtaining $v_L,v_R$. For a real forward displacement $d$, $Q(d)^*=Q(-\theta d)$ by reflection and translation. Hence both new tuples have times and separations at least $\gamma/2$. Formula \eqref{angle:middle} becomes
+\[
+ \langle A_{t,R}v_L,Q_2(\alpha) A_{t,R}v_R\rangle .
+\]
+Replacing the two cutoff operators by $A_t$ gives exactly $F(\alpha)$. Indeed, in the reflected Gram tuple the two middle points are $-te/2$ and $R_\alpha d_2-te/2$. Translating by $R_\alpha p+te/2$ puts them at $R_\alpha p,R_\alpha q$ and sends the exterior clusters to the corresponding rotated points by the definitions of $d_1,d_3$. In particular $H_R(\alpha)\to F(\alpha)$. Subtracting the expressions at $2R$ and $R$ one factor at a time and applying \eqref{angle:tail} to the changed factor gives
+\begin{equation}\label{angle:base}
+ |H_{2R}(\alpha)-H_R(\alpha)|
+ \le C_x R^2\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right)
+\end{equation}
+for $R^2/B_t\ge\max(1,q_0(k,\gamma/2))$. The other cutoff has norm at most $2R$. Only real point vectors enter the spectral tail bound.
+
+Take $R_j^2=L B_t4^j$ with $L$ fixed sufficiently large for \eqref{angle:base} and $c\exp(L4^j/16)\ge\exp(4^j)$ for all $j\ge0$. For fixed $B$, \eqref{angle:global}, \eqref{angle:base} and the continuation estimate give locally uniform convergence of $H_{R_j}$ inside the full rectangle, including across the real interval. By uniqueness the limit is $F$. To estimate it at $u_*$, apply \eqref{angle:rectangle} to the half rectangle on the side of $b$. At that point the harmonic factor is
+\[
+ \eta_B=\frac{\sinh\lambda}{\sinh(\lambda(B+1))}
+ \ge (1-\exp(-2\lambda))\exp(-\lambda B),
+ \qquad \lambda=\frac{\pi}{2a}.
+\]
+Summing the successive differences and bounding the initial term by \eqref{angle:global} yields
+\[
+ |F(u_*)|\le C_x B_t
+ \left(1+\sum_{j\ge0}4^j\exp\big(-\eta_B\exp(4^j)\big)\right)
+ \lesssim_x B_t(1+\log(1/\eta_B)).
+\]
+Indeed, terms with $4^j<2(1+\log(1/\eta_B))$ are bounded by a geometric sum up to that threshold. Above it $\eta_B\exp(4^j)\ge\exp(4^j/2)$, giving a uniformly summable remainder. The doubly exponential spectral tail thus converts the exponentially small harmonic factor into a loss of only $O_x(1+B)$. Since $B_t\lesssim_x\exp(3B)$, this proves \eqref{angle:height} at order $2k+2$.
+
+\begin{proof}[Proof of Theorem~\ref{angle:rotation}]
+Lemma~\ref{angle:strip} now completes the induction from order two. Odd moments vanish by spin flip and the zeroth moment is constant. Coordinate plane rotations generate $\mathrm{SO}(3)$, and a coordinate reflection supplies the other component of $\mathrm{O}(3)$.
+
+For a smooth compactly supported joint test, multiply by a product of smooth radial factors in the pair displacements that vanish for distances $\le\epsilon$ and equal one for distances $\ge2\epsilon$, taking values in $[0,1]$. This cutoff commutes with every Euclidean motion. On its support away from collisions the integral against $K_n$ is invariant by change of variables and translation invariance. Lemma~\ref{field:contact} and local finiteness give convergence to the full pairing as $\epsilon\downarrow0$, for the test and its transform. Continuity in the Schwartz topology and density of compact smooth tests finish the proof.
+\end{proof}

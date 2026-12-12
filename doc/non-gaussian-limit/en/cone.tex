@@ -1,0 +1,188 @@
+\section{The coordinate spectral cone and analyticity at separated points}\label{sec:cone}
+
+The coordinate and diagonal mirrors play two different roles. In momentum space the diagonal mirrors supply a disk joining two branches of a Fourier transform. In configuration space they supply displacements that split equal projections. We develop the two arguments of \cite{MSfield} using positive spectral measures for finite families of observables and Fourier series on real tori. Neither argument presupposes continuous rotation symmetry.
+
+\subsection{A common family of observables}
+
+Write $e=e_0$ and let $u$ range over the coordinate and face diagonal unit normals, with either sign. Use an orthonormal frame to write $x=tu+y$, $y\in u^\perp\simeq\R^2$. Let $\tau_x$ shift test supports by $x$. For compact-test polynomials supported in $u\cdot x>0$ use the inner product
+\[
+ \langle A,B\rangle_u=\E_\mu[\overline{\theta_u A}\,B],
+\]
+where the reflection acts linearly on observables. Lemma~\ref{field:mirror} allows us to divide out the null space and complete to $\cH_u$. The translations $T_u(t,y)$ induced by $\tau_{tu+y}$ for $t\ge0$ are strongly continuous contractions. Indeed the transverse translations are isometries with inverses, and $f(t)=\norm{[\tau_{tu}A]}^2$ satisfies
+\[
+ f(t)^2\le f(0)f(2t),\qquad 0\le f(t)\le\E_\mu|A|^2 .
+\]
+The first inequality uses reflection and Cauchy--Schwarz. Iteration gives $f(t)\le f(0)$, including when $f(0)=0$. Continuity on polynomials follows from ordinary $L^2$ continuity. The normal translations are symmetric by reflection and positive since $T_u(t,0)=T_u(t/2,0)^2$.
+
+Fix any compact-test polynomial $B$, with all supports in the ball of radius $R$ about zero. Take the finite family $B_g=gB$ indexed by signed coordinate permutations. Define
+\[
+ C(x)_{gh}=\E_\mu[\overline{B_g}\,\tau_x B_h],
+ \qquad C(\theta_u x)=U_u C(x)U_u ,
+\]
+where $U_u$ permutes indices by left multiplication by $\theta_u$. The matrix $C$ is continuous and bounded. We write $C(t,y)$ in the frame at hand. For a common delay $a>2R$ and $t\ge0$,
+\begin{equation}\label{cone:packet}
+ U_u C(a+t,y)=\int e^{-tE+\ii p\cdot y}\,\dd M_u(E,p),
+ \qquad E\ge0 .
+\end{equation}
+Here $M_u$ is a finite positive matrix measure. For $v_g=[\tau_{au/2} B_g]$ we have
+\[
+ [U_u C(a+t,y)]_{gh}=\langle v_g,T_u(t,y)v_h\rangle_u .
+\]
+The spaces depend on $u$, but every frame uses the same ordinary correlation matrix $C$. The factor $U_u$ records the reflection of the first label. There is no need to commute it with $M_u$.
+
+We give the measure construction to explain how positivity is retained in both variables. For $v=\sum_g b_g v_g$ put $F(t,y)=\langle v,T_u(t,y)v\rangle_u$ and $D=T_u(1,0)$. The bounded self-adjoint spectral theorem gives $0\le D\le1$ and $T_u(t,0)=D^t$ for $t>0$, first by uniqueness of positive roots at rational times and then by continuity. This use of the bounded spectral theorem shortens the scalar moment argument. For $0\le j\le N$, put
+\[
+ W_{Nj}=\binom{N}{j} D^j(1-D)^{N-j}.
+\]
+The $W_{Nj}$ are positive, commute with transverse translations and sum to the identity. Hence $y\mapsto\langle v,W_{Nj}T_u(0,y)v\rangle_u$ is positive definite. By Bochner's theorem \cite{BochnerLean} let $\lambda_{Nj}$ be its positive Fourier measure in the convention of \eqref{cone:packet}. The measures
+\[
+ \sum_{j=0}^N\delta_{j/N}\otimes\lambda_{Nj}
+ \quad\text{on }[0,1]\times\R^2
+\]
+have the same transverse marginal by Fourier uniqueness, hence are tight. For every $t>0$ the Bernstein polynomials of $s^t$ converge uniformly on $[0,1]$. Thus any weak limit integrates $s^t e^{\ii p\cdot y}$ to $F(t,y)$, also for $t=0$ with $s^0=1$. Continuity at zero with $y=0$ rules out mass at $s=0$. Push forward by $E=-\log s$. Uniqueness follows by Fourier uniqueness at each integer time and polynomial density on $[0,1]$. Polarization now gives \eqref{cone:packet}, since all quadratic identities pass to the measures by uniqueness. The same construction applies to undelayed positive-half-space vectors.
+
+\subsection{Yukawa regularization in every frame}
+
+Use the Fourier phase $e^{-\ii k\cdot x}$ and multiply $C$ by $Y_m(x)=e^{-m|x|}/(4\pi|x|)$, $m>0$. For $\omega(k)=\sqrt{m^2+|k|^2}$ the transverse transform is
+\[
+ \widehat{Y_m}(t,k)=\frac{e^{-|t|\omega(k)}}{2\omega(k)} .
+\]
+Indeed $Y_m$ is the integral of the heat kernel $(4\pi s)^{-3/2}e^{-|x|^2/(4s)-m^2s}$ over $s>0$. Transforming the two transverse Gaussians leaves the integral of $(4\pi s)^{-1/2}e^{-t^2/(4s)-s\omega(k)^2}$, giving the displayed formula by the scalar Laplace integral \cite{GFFLean}. In particular the transverse transform $h(t,p)$ of $Y_m C$ satisfies
+\[
+ \norm{h(t,p)}\le \sup_x\norm{C(x)}\,e^{-m|t|}/(2m).
+\]
+For every real $p$, Fubini's theorem applied to \eqref{cone:packet} gives
+\begin{align}
+ U_u h(a+t,p)&=\int e^{-t\lambda}\,\dd L_{u,p}(\lambda),\quad t\ge0,\notag\\
+ L_{u,p}(J)&=\int \frac{e^{-a\omega(p-k)}}{2\omega(p-k)}
+ \one_J(E+\omega(p-k))\,\dd M_u(E,k).\label{cone:fiber}
+\end{align}
+These positive fibers have uniformly bounded mass and are supported on $[m,\infty)$. In particular there is no exceptional set of transverse momenta.
+
+Let $F_m(q,p)$ be the full transform of $Y_m C$, with normal frequency $q$. Abbreviate $U=U_u$, $L=L_{u,p}$. The time window $W(q,p)=\int_{-a}^a e^{-\ii qt}h(t,p)\,\dd t$ is entire in $q$. Since $h(-t,p)=Uh(t,p)U$, integration over the two tails yields
+\begin{equation}\label{cone:branch}
+ F_m(q,p)=W(q,p)
+ +e^{-\ii aq}U\int\frac{\dd L(\lambda)}{\lambda+\ii q}
+ +e^{\ii aq}\left(\int\frac{\dd L(\lambda)}{\lambda-\ii q}\right)U .
+\end{equation}
+The real formula defines separate holomorphic branches on the right and left half-planes. On either one,
+\begin{equation}\label{cone:growth}
+ \norm{F_m(q,p)}\le C_{B,m,a} e^{a|\Im q|}(1+|\Re q|^{-1}),
+\end{equation}
+uniformly in the other real frequencies. This uses $|\lambda\pm\ii q|\ge|\Re q|$.
+
+\subsection{A wedge and a common disk}
+
+\begin{lemma}\label{cone:wedge}
+In two orthogonal mirror directions with the third frequency fixed and real, the positive quadrant of $F_m$ extends holomorphically to
+\[
+ \Re q_1,\Re q_2>0,\qquad |\arg q_1|+|\arg q_2|<\pi/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $q_j=e^{z_j}$, fix $0<\alpha<\pi/2$ and damp each entry by
+\[
+ \exp\{-a\tan\alpha\,(e^{z_1}+e^{z_2})-z_1^2-z_2^2\}.
+\]
+With one variable real and the other shifted by $\ii t$, $|t|\le\alpha$, the damped function is bounded by $C_\alpha e^{-|\Re z|^2/2}$. Indeed $|\sin t|\le\tan\alpha\cos t$ absorbs the exponential in \eqref{cone:growth}, and the Gaussian absorbs the reciprocal. Let $g$ denote the damped real trace. Shifting one contour at a time gives $e^{-t\xi_j}\widehat g(\xi)$ as the Fourier transform of the shifted trace. The Gaussian bound kills the vertical ends. The shifted traces are measurable since their Taylor coefficients at real arguments are limits of real difference quotients and the strips have width $\pi/2$ on each side. The four choices $j=1,2$ and $t=\pm\alpha$ therefore give
+\[
+ |\widehat g(\xi)|\le C'_\alpha e^{-\alpha\max(|\xi_1|,|\xi_2|)} .
+\]
+Fourier inversion converges normally for $|\Im z_1|+|\Im z_2|<\alpha$. Divide by the nonvanishing damping factor. The functions for different $\alpha$ agree by uniqueness from the real plane. Taking principal logarithms proves the claim.
+\end{proof}
+
+\begin{theorem}\label{cone:theorem}
+Fix time $e=e_0$ and the original lattice axes $e_1,e_2$ in the transverse plane. The joint energy and momentum measures of all polynomial vectors are supported on the cone $\Gamma$ defined by
+\begin{equation}\label{cone:support}
+ E\ge\max(|p_1|,|p_2|).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $p_j\ne0$, set $b=|p_j|$ and $w=\operatorname{sgn}(p_j)e_j$. Use the two normals $(w\pm e)/\sqrt{2}$. Their frequencies are $(b\pm q)/\sqrt{2}$. For $q=x+\ii y$ with $|q|<b$, both real parts are positive and the sum of the absolute arguments is less than $\pi/2$ because $y^2<(b+x)(b-x)$. Lemma~\ref{cone:wedge} supplies one function on this entire disk. It agrees with \eqref{cone:branch} for coordinate time on both real intervals $(-b,0)$ and $(0,b)$ and hence on both half-disks.
+
+Near $q=\ii s$, $0<s<b$, subtract the window and the last term in \eqref{cone:branch}, which are regular there. Left multiplication by $e^{\ii aq}U_e$ then continues the first Cauchy integral from both sides by the same function. For any scalar quadratic form $\ell$ of $L_{e,p}$ the imaginary part of the difference at $-\epsilon+\ii s$ and $\epsilon+\ii s$ is
+\[
+ \int\frac{2\epsilon}{(\lambda-s)^2+\epsilon^2}\,\dd\ell(\lambda).
+\]
+It tends uniformly to zero on compact subintervals of $(0,b)$. Integrate in $s$ over such an interval. Each $\lambda$ at distance at least $\epsilon$ from its ends inside the interval contributes at least $\pi$ by integration from $\lambda-\epsilon$ to $\lambda+\epsilon$. Positivity gives $\ell((0,b))=0$. The floor $m$ excludes zero as well. Continuation from just one side would give no such jump estimate.
+
+By \eqref{cone:fiber}, $L_{e,p}(\dd\lambda)\,\dd^2p/(2\pi)^2$ is the convolution of $M_e$ with the positive shell
+\[
+ \delta_{\omega(k)}(\dd\lambda)\frac{e^{-a\omega(k)}}{2\omega(k)}
+ \frac{\dd^2 k}{(2\pi)^2}.
+\]
+It satisfies \eqref{cone:support} for every $m>0$. If the trace of $M_e$ charged $E<|p_j|-\delta$ for some $\delta>0$, take $m$ small enough that a positive portion of the shell has $\omega(k)+|k_j|<\delta$. All these sums violate \eqref{cone:support}, a contradiction. Finally for $B$ already supported in positive time, the delayed identity-label measure is its own undelayed measure multiplied by $e^{-aE}$ by uniqueness. This strictly positive factor leaves the support unchanged.
+\end{proof}
+
+\subsection{Holomorphic translations on the polynomial space}
+
+On $\cH=\cH_e$ write $Q(t,y)=T_e(t,y)$ and denote the commuting generators by $H,P_1,P_2$ with signs $-tH+\ii y\cdot P$. For $z\in\C^3$ put
+\[
+ m(z)=\Re z_0-|\Im z_1|-|\Im z_2|,\qquad
+ \chi_z(E,p)=\exp(-z_0E+\ii z_1p_1+\ii z_2p_2).
+\]
+On $m(z)>0$ the combined multiplier defines a holomorphic contraction $Q(z)$ with $Q(z+w)=Q(z)Q(w)$ for $m(w)>0$. It agrees with the real action
+\[
+ Q(t,y)[A]=[\tau_{te+y}A],\qquad t\ge0 ,
+\]
+where at $t=0$ we use the original real operators. In particular $Q$ fixes the vacuum $\Omega=[1]$.
+
+Here is a direct construction on this completion. For a polynomial vector $v$ with measure $\rho_v$ and real shifts $g_l=(t_l,y_l)$, $t_l\ge0$, reflection gives
+\[
+ \left\|\sum_l c_l Q(g_l)v\right\|^2
+ =\int\left|\sum_l c_l\chi_{g_l}\right|^2\,\dd\rho_v
+ \le\norm{v}^2\sup_{\Gamma}\left|\sum_l c_l\chi_{g_l}\right|^2 .
+\]
+By density this gives a contractive multiplicative calculus on the uniform closure of the linear span of the real multipliers on the cone. Now $|\chi_z|\le e^{-m(z)E}$, and each derivative of order $k$ costs at most $E^k$. Thus $z\mapsto\chi_z$ is holomorphic in the supremum norm in the open tube. Its image modulo that closed span vanishes on a real open set, hence throughout the convex tube. This proves the assertions. In particular the tube is available for products of fields of arbitrary degree.
+
+\subsection{From strict cuts to a density}
+
+\begin{theorem}\label{cone:analytic}
+On the open set of pairwise distinct configurations $x=(x_1,\ldots,x_n)$, $S_n$ has a real analytic density $K_n$. For a smooth nonnegative radial bump $\eta$ supported in the unit ball with integral one, set $\eta_\epsilon(x)=\epsilon^{-3}\eta(x/\epsilon)$. Then
+\[
+ K_n(x)=\lim_{\epsilon\downarrow0} f_\epsilon(x),\qquad
+ f_\epsilon(x)=\E_\mu\prod_{i=1}^n\Phi(\eta_\epsilon(\,\cdot-x_i)).
+\]
+The convergence is locally uniform. Near each such $x$, the $f_\epsilon$ for sufficiently small $\epsilon$ have a common complex neighborhood and a common bound there.
+\end{theorem}
+
+\begin{proof}
+Orders zero and one are constant. For $n\ge2$ let $d$ be the least pair distance. Suppose a mirror normal $u$ splits the labels into two nonempty sets $L,R$ with projection gap
+\[
+ \gamma=\min_{j\in R}u\cdot x_j-\max_{i\in L}u\cdot x_i>0 .
+\]
+Move the midpoint of the gap to height zero. Let $A$ be the reflection of the left product and $B$ the right product shifted by $-ru$, $r=\gamma/4$. Both are positive-half-space observables for $\epsilon<\rho/32$, $\rho=\min(d,\gamma)$. Translating the original right block by $tu$ gives the coefficient $\langle[A],T_u(r+t,0)[B]\rangle_u$ for $t>-r$. The positive energy representation extends it to $\Re t>-r$ with bound
+\begin{equation}\label{cone:cut}
+ \norm{[A]}\,\norm{[B]}\le C_n w(\rho/4)^{n/2}.
+\end{equation}
+Indeed each norm square involves two reflected copies. Within a copy the centers are at distance at least $d$, and across copies at least $\gamma/2$. Apply \eqref{field:wick} to the separated supports and use unit integral. The bound and a smaller disk persist uniformly for nearby real centers. For $u=e$ one can even translate the right block by $z$ with $m(z)>-r$ using $Q(re+z)$ and the same bound \eqref{cone:cut}. Translating the left block amounts to the opposite displacement by stationarity.
+
+We detail how to combine these one-variable bounds. Suppose directions $v_1,\ldots,v_D$ have uniform disks for all nearby real base points $y$. For small $c>0$ consider the periodic function
+\[
+ h(\theta)=f_\epsilon\left(y+c\sum_{j=1}^D v_j\sin\theta_j\right).
+\]
+With the other angles real, each coordinate has a strip $|\Im\theta_j|\le\sigma$ of uniform bounded continuation, by choosing $c\cosh\sigma$ inside the disk and all remaining displacements small. Contour shifts in each variable give $|\widehat h(k)|\le B e^{-\sigma\max_j |k_j|}$. The Fourier series converges normally for $\max_j|\Im\theta_j|<\sigma/D$ and recovers $h$ on the real torus by uniqueness. Local inversion of $c\sin\theta_j$ at zero gives a bounded joint germ in the coefficients of the $v_j$, uniform in $y,\epsilon$ after shrinking. It depends continuously on the real parameter $y$ by the integral formulas and normal convergence.
+
+When every coordinate separately orders all labels strictly, take for each axis the common translation and the translations of all nonempty proper suffixes in that order along the axis. Successive differences give single-label directions. These $3n$ directions form a basis, so the preceding construction gives the desired full germ.
+
+At a general separated $x$, let $V$ be the span of common translations and all strict cut directions along the corresponding normals. A basis chosen among them gives a uniform partial germ in $V_\C$ near zero for every nearby real base point. There are arbitrarily small $v\in V$ for which $x+v$ is strictly ordered on every axis. Indeed, if labels $i,j$ tie on axis $l$, they differ on some axis $k\ne l$. The normal $(e_l+e_k)/\sqrt{2}$ separates their projections. Cutting strictly between these values away from all projected levels moves one of the two labels in coordinate $l$. Thus $x+V$ lies in none of the finitely many tie hyperplanes.
+
+Choose such a $v$ so small that the partial germ gives a bounded continuation in $|\zeta|<5$ of
+\[
+ \zeta\longmapsto f_\epsilon(y+(1-\zeta)v)
+\]
+for all real $y$ near $x$. Fix any single physical coordinate direction $d_0$ in configuration space. Replace $y$ by $y+c\sin\theta\,d_0$ with $c>0$ small and $\theta$ real. The resulting functions are continuous in $\theta$ and bounded by a common $B$, so their Fourier coefficients $a_k(\zeta)$ in $\theta$ are holomorphic in $\zeta$ by integration. Near $\zeta=0$ there is also the full germ at $x+v$. Shrinking the neighborhood of $y$, then choosing $0<r_0<1$, $c$ and $\sigma>0$ small, ensures that
+\[
+ y+(1-\zeta)v+c\sin\theta\,d_0
+\]
+lies in that germ for $|\zeta|\le r_0$, $|\Im\theta|\le\sigma$. For real $\theta$ the two continuations agree for complex $\zeta$ by uniqueness from real $\zeta$. Consequently $|a_k|\le A e^{-\sigma|k|}$ on $|\zeta|=r_0$, whereas $|a_k|\le B$ on $|\zeta|=4$. The three-circle theorem gives
+\[
+ |a_k(1)|\le A^\alpha B^{1-\alpha}e^{-\alpha\sigma|k|},
+ \qquad \alpha=\frac{\log 4}{\log(4/r_0)}>0 .
+\]
+Fourier inversion and the local sine inverse give a uniform disk in direction $d_0$ at $y$. Apply the joint construction to all physical coordinate directions. This proves the uniform germ even when the initial strict cuts fail to span.
+
+Finally $f_\epsilon$ tends to $S_n$ distributionally by tensor mollification. On the complex neighborhoods just obtained, normal family compactness gives subsequential holomorphic limits. Their real restrictions agree as distributions, hence by continuity pointwise, and this determines the holomorphic germs uniquely. They therefore give the asserted limit and density. Once this density is known, smearing each argument against a unit bump of its own radius gives the same limit as all radii tend independently to zero, by uniform continuity on compact separated sets. In particular translations, permutations of the labels and signed coordinate permutations preserve $K_n$ pointwise, since they preserve both $S_n$ and Lebesgue measure.
+\end{proof}

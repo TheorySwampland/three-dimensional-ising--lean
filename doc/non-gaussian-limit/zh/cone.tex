@@ -1,0 +1,188 @@
+\section{坐标谱锥与分离点处的解析性}\label{sec:cone}
+
+坐标镜面与对角镜面在以下两个论证中各有用途。在动量空间中，对角镜面给出一个圆盘，将 Fourier 变换的两个分支连在一起。在构形空间中，沿对角镜面的法向移动一组点，可以分开原本重合的投影。下面用有限族可观测量的正谱测度和实环面上的 Fourier 级数展开文献~\cite{MSfield} 中的这两个论证。两者都不预设连续旋转对称性。
+
+\subsection{各坐标系共用的可观测量族}
+
+记 $e=e_0$，令 $u$ 遍历坐标镜面与面对角镜面的单位法向量，两个朝向均取。选取标准正交标架，将点写成 $x=tu+y$，其中 $y\in u^\perp\simeq\R^2$。用 $\tau_x$ 表示将测试函数的支撑平移 $x$。对由支撑紧含于 $u\cdot x>0$ 的测试函数生成的场多项式，取内积
+\[
+ \langle A,B\rangle_u=\E_\mu[\overline{\theta_u A}\,B],
+\]
+其中反射线性作用于可观测量。由引理~\ref{field:mirror}，可商去零范数子空间，再完备化得到 $\cH_u$。当 $t\ge0$ 时，$\tau_{tu+y}$ 诱导的平移 $T_u(t,y)$ 构成强连续压缩半群。事实上，横向平移是可逆等距算子，而 $f(t)=\norm{[\tau_{tu}A]}^2$ 满足
+\[
+ f(t)^2\le f(0)f(2t),\qquad 0\le f(t)\le\E_\mu|A|^2 .
+\]
+第一个不等式来自反射与 Cauchy--Schwarz 不等式。迭代即得 $f(t)\le f(0)$，这也包括 $f(0)=0$ 的情形。多项式上的连续性来自通常的 $L^2$ 连续性。由反射可知法向平移算子对称，又因 $T_u(t,0)=T_u(t/2,0)^2$，它们都是正算子。
+
+任取场多项式 $B$，其测试函数的支撑均含于以原点为心、半径为 $R$ 的球中。以带符号的坐标置换为指标，取有限族 $B_g=gB$。记
+\[
+ C(x)_{gh}=\E_\mu[\overline{B_g}\,\tau_x B_h],
+ \qquad C(\theta_u x)=U_u C(x)U_u ,
+\]
+其中 $U_u$ 按左乘 $\theta_u$ 的方式置换指标。矩阵 $C$ 连续有界，在所选标架下写成 $C(t,y)$。对所有标架取同一延迟量 $a>2R$，则当 $t\ge0$ 时有
+\begin{equation}\label{cone:packet}
+ U_u C(a+t,y)=\int e^{-tE+\ii p\cdot y}\,\dd M_u(E,p),
+ \qquad E\ge0 .
+\end{equation}
+这里 $M_u$ 是有限正矩阵测度。取 $v_g=[\tau_{au/2} B_g]$，则
+\[
+ [U_u C(a+t,y)]_{gh}=\langle v_g,T_u(t,y)v_h\rangle_u .
+\]
+空间随 $u$ 而变，各标架使用的普通关联矩阵 $C$ 却相同。因子 $U_u$ 记录第一个标号的反射，无须假设它与 $M_u$ 交换。
+
+为说明两个变量的联合表示如何保持正性，下面给出测度的构造。对 $v=\sum_g b_g v_g$，记 $F(t,y)=\langle v,T_u(t,y)v\rangle_u$，$D=T_u(1,0)$。由有界自伴算子的谱定理，$0\le D\le1$，且 $t>0$ 时 $T_u(t,0)=D^t$。后一等式先由正根的唯一性对有理数成立，再由连续性推广。这里使用有界自伴算子的谱定理，简化了标量矩问题的论证。对 $0\le j\le N$ 令
+\[
+ W_{Nj}=\binom{N}{j} D^j(1-D)^{N-j}.
+\]
+各 $W_{Nj}$ 均为正算子，与横向平移交换，且总和为恒等算子。故 $y\mapsto\langle v,W_{Nj}T_u(0,y)v\rangle_u$ 正定。由 Bochner 定理~\cite{BochnerLean}，按 \eqref{cone:packet} 的约定，记其正 Fourier 测度为 $\lambda_{Nj}$。考虑测度列
+\[
+ \sum_{j=0}^N\delta_{j/N}\otimes\lambda_{Nj}
+ \quad\text{定义在 }[0,1]\times\R^2\text{ 上。}
+\]
+由 Fourier 变换的唯一性，这些测度有相同的横向边缘测度，因而一致紧。对每个 $t>0$，函数 $s^t$ 的 Bernstein 多项式在 $[0,1]$ 上一致收敛。故对任一弱极限，$s^t e^{\ii p\cdot y}$ 的积分等于 $F(t,y)$，约定 $s^0=1$ 后这也适用于 $t=0$。取 $y=0$，由零时刻的连续性排除 $s=0$ 上的质量。再按 $E=-\log s$ 推前。在各整数时刻用 Fourier 变换的唯一性，再用多项式在 $[0,1]$ 上的稠密性，便得测度的唯一性。因此二次型的恒等式都传给测度，经极化即得 \eqref{cone:packet}。正半空间中未经延迟的向量也适用同一构造。
+
+\subsection{各标架下的 Yukawa 正则化}
+
+取 Fourier 相位 $e^{-\ii k\cdot x}$，将 $C$ 乘以 $Y_m(x)=e^{-m|x|}/(4\pi|x|)$，其中 $m>0$。令 $\omega(k)=\sqrt{m^2+|k|^2}$，则横向变换为
+\[
+ \widehat{Y_m}(t,k)=\frac{e^{-|t|\omega(k)}}{2\omega(k)} .
+\]
+事实上，将热核 $(4\pi s)^{-3/2}e^{-|x|^2/(4s)-m^2s}$ 对 $s>0$ 积分即得 $Y_m$。变换两个横向高斯因子后，只剩 $(4\pi s)^{-1/2}e^{-t^2/(4s)-s\omega(k)^2}$ 的积分，由标量 Laplace 积分公式~\cite{GFFLean} 即得上式。特别地，$Y_m C$ 的横向变换 $h(t,p)$ 满足
+\[
+ \norm{h(t,p)}\le \sup_x\norm{C(x)}\,e^{-m|t|}/(2m).
+\]
+对每个实动量 $p$，将 Fubini 定理用于 \eqref{cone:packet} 得
+\begin{align}
+ U_u h(a+t,p)&=\int e^{-t\lambda}\,\dd L_{u,p}(\lambda),\quad t\ge0,\notag\\
+ L_{u,p}(J)&=\int \frac{e^{-a\omega(p-k)}}{2\omega(p-k)}
+ \one_J(E+\omega(p-k))\,\dd M_u(E,k).\label{cone:fiber}
+\end{align}
+这些正的纤维测度总质量一致有界，且支撑含于 $[m,\infty)$。这里无需排除任何横向动量。
+
+记 $Y_m C$ 的全 Fourier 变换为 $F_m(q,p)$，其中 $q$ 是法向频率。简记 $U=U_u$，$L=L_{u,p}$。有限时间窗的贡献 $W(q,p)=\int_{-a}^a e^{-\ii qt}h(t,p)\,\dd t$ 是 $q$ 的整函数。由 $h(-t,p)=Uh(t,p)U$，对两端的尾部积分得
+\begin{equation}\label{cone:branch}
+ F_m(q,p)=W(q,p)
+ +e^{-\ii aq}U\int\frac{\dd L(\lambda)}{\lambda+\ii q}
+ +e^{\ii aq}\left(\int\frac{\dd L(\lambda)}{\lambda-\ii q}\right)U .
+\end{equation}
+这个实频率公式在右、左半平面上分别定义了全纯分支。在任一半平面内均有
+\begin{equation}\label{cone:growth}
+ \norm{F_m(q,p)}\le C_{B,m,a} e^{a|\Im q|}(1+|\Re q|^{-1}),
+\end{equation}
+估计对其余实频率一致。这里用到了 $|\lambda\pm\ii q|\ge|\Re q|$。
+
+\subsection{楔形域与公共圆盘}
+
+\begin{lemma}\label{cone:wedge}
+取两个相互正交的镜面法向，固定第三个频率为实数。则 $F_m$ 在正象限上的限制可全纯延拓至
+\[
+ \Re q_1,\Re q_2>0,\qquad |\arg q_1|+|\arg q_2|<\pi/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+写成 $q_j=e^{z_j}$，固定 $0<\alpha<\pi/2$，将各矩阵元乘以下列衰减因子
+\[
+ \exp\{-a\tan\alpha\,(e^{z_1}+e^{z_2})-z_1^2-z_2^2\}.
+\]
+保持一个变量为实数，将另一个变量平移 $\ii t$，$|t|\le\alpha$。乘积的模不超过 $C_\alpha e^{-|\Re z|^2/2}$。事实上，$|\sin t|\le\tan\alpha\cos t$ 使 \eqref{cone:growth} 中的指数增长得到抵消，倒数项则由高斯因子控制。用 $g$ 表示乘积在实平面上的限制。每次只移动一条积分路径，便知平移后函数的 Fourier 变换为 $e^{-t\xi_j}\widehat g(\xi)$。高斯界保证两端竖边的积分趋于零。平移后的函数可测，因为实点处的 Taylor 系数可由实差商取极限得到，而向两侧延伸的带宽各为 $\pi/2$。于是分别取 $j=1,2$ 与 $t=\pm\alpha$，得到
+\[
+ |\widehat g(\xi)|\le C'_\alpha e^{-\alpha\max(|\xi_1|,|\xi_2|)} .
+\]
+在 $|\Im z_1|+|\Im z_2|<\alpha$ 内，Fourier 反演积分在紧集上一致绝对收敛。除去处处非零的衰减因子。由实平面上的值唯一决定延拓，不同 $\alpha$ 给出的函数在公共定义域上一致。取对数主支即得结论。
+\end{proof}
+
+\begin{theorem}\label{cone:theorem}
+固定时间轴 $e=e_0$，横向取原格点的坐标轴 $e_1,e_2$。所有多项式向量的能量与动量联合测度均支撑于下式定义的谱锥 $\Gamma$ 上
+\begin{equation}\label{cone:support}
+ E\ge\max(|p_1|,|p_2|).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+固定 $p_j\ne0$，记 $b=|p_j|$，$w=\operatorname{sgn}(p_j)e_j$。选取两个法向 $(w\pm e)/\sqrt{2}$，相应频率为 $(b\pm q)/\sqrt{2}$。当 $q=x+\ii y$ 满足 $|q|<b$ 时，两者实部均为正，且因 $y^2<(b+x)(b-x)$，两辐角的绝对值之和小于 $\pi/2$。由引理~\ref{cone:wedge} 得到定义在整个圆盘上的同一个函数。它在实区间 $(-b,0)$ 与 $(0,b)$ 上均与坐标时间下的 \eqref{cone:branch} 一致，因而在两个半圆盘内也分别一致。
+
+在 $q=\ii s$，$0<s<b$ 的邻域中，减去 \eqref{cone:branch} 中的时间窗项和末项，它们在此均全纯。再左乘 $e^{\ii aq}U_e$，便得到从两侧延拓第一项 Cauchy 积分的同一个函数。对 $L_{e,p}$ 的任一标量二次型测度 $\ell$，相应积分在 $-\epsilon+\ii s$ 与 $\epsilon+\ii s$ 两点之差的虚部为
+\[
+ \int\frac{2\epsilon}{(\lambda-s)^2+\epsilon^2}\,\dd\ell(\lambda).
+\]
+在 $(0,b)$ 的任一紧子区间上，此差的虚部一致趋于零。在该区间上对 $s$ 积分。对区间内距两个端点均不小于 $\epsilon$ 的每个 $\lambda$，仅从 $\lambda-\epsilon$ 积至 $\lambda+\epsilon$ 就有至少 $\pi$ 的贡献。由正性可知 $\ell((0,b))=0$。下界 $m$ 也排除了零点质量。仅从一侧延拓无法给出这个跳跃估计。
+
+由 \eqref{cone:fiber}，$L_{e,p}(\dd\lambda)\,\dd^2p/(2\pi)^2$ 是 $M_e$ 与下列正壳层测度的卷积
+\[
+ \delta_{\omega(k)}(\dd\lambda)\frac{e^{-a\omega(k)}}{2\omega(k)}
+ \frac{\dd^2 k}{(2\pi)^2}.
+\]
+对每个 $m>0$，该卷积均满足 \eqref{cone:support}。若对某个 $\delta>0$，$M_e$ 的迹测度在 $E<|p_j|-\delta$ 上有正质量，则可取充分小的 $m$，使壳层上满足 $\omega(k)+|k_j|<\delta$ 的部分有正质量。这两部分中的点相加必违反 \eqref{cone:support}，矛盾。最后，若 $B$ 本已支撑于正时间一侧，则由唯一性，与恒等置换指标对应的延迟测度就是原测度乘以 $e^{-aE}$。此因子严格为正，故支撑不变。
+\end{proof}
+
+\subsection{多项式空间上的全纯平移}
+
+在 $\cH=\cH_e$ 上记 $Q(t,y)=T_e(t,y)$，取相互交换的生成元 $H,P_1,P_2$，符号约定为 $-tH+\ii y\cdot P$。对 $z\in\C^3$ 令
+\[
+ m(z)=\Re z_0-|\Im z_1|-|\Im z_2|,\qquad
+ \chi_z(E,p)=\exp(-z_0E+\ii z_1p_1+\ii z_2p_2).
+\]
+在 $m(z)>0$ 内，整个乘子定义了全纯压缩算子族 $Q(z)$，当 $m(w)>0$ 时满足 $Q(z+w)=Q(z)Q(w)$。在实参数下，它的作用为
+\[
+ Q(t,y)[A]=[\tau_{te+y}A],\qquad t\ge0 ,
+\]
+其中 $t=0$ 时取原来的实平移算子。特别地，$Q$ 保持真空向量 $\Omega=[1]$ 不变。
+
+下面直接在这一完备化空间上构造算子。设多项式向量 $v$ 的测度为 $\rho_v$，实平移为 $g_l=(t_l,y_l)$，$t_l\ge0$。由反射可得
+\[
+ \left\|\sum_l c_l Q(g_l)v\right\|^2
+ =\int\left|\sum_l c_l\chi_{g_l}\right|^2\,\dd\rho_v
+ \le\norm{v}^2\sup_{\Gamma}\left|\sum_l c_l\chi_{g_l}\right|^2 .
+\]
+由稠密性，在实平移乘子的线性张成空间关于一致范数的闭包上，就得到保持乘法的压缩函数演算。现有 $|\chi_z|\le e^{-m(z)E}$，每取 $k$ 阶导数至多引入因子 $E^k$。因而在开管域中，$z\mapsto\chi_z$ 关于上确界范数全纯。商去上述闭子空间后，它在一个实开集上为零，因而在整个凸管域内为零。这就证明了所述性质。特别地，这个管域适用于任意次数的场乘积。
+
+\subsection{由严格分割得到解析密度}
+
+\begin{theorem}\label{cone:analytic}
+在各点两两不同的构形 $x=(x_1,\ldots,x_n)$ 构成的开集上，$S_n$ 有实解析密度 $K_n$。取支撑于单位球内、积分为一的光滑非负径向函数 $\eta$，令 $\eta_\epsilon(x)=\epsilon^{-3}\eta(x/\epsilon)$。则
+\[
+ K_n(x)=\lim_{\epsilon\downarrow0} f_\epsilon(x),\qquad
+ f_\epsilon(x)=\E_\mu\prod_{i=1}^n\Phi(\eta_\epsilon(\,\cdot-x_i)).
+\]
+收敛局部一致。在每个这样的 $x$ 附近，充分小的 $\epsilon$ 所对应的 $f_\epsilon$ 可全纯延拓至同一个复邻域，并在其中有共同的界。
+\end{theorem}
+
+\begin{proof}
+零阶与一阶矩是常数。设 $n\ge2$，以 $d$ 表示最小点间距。设某个镜面法向 $u$ 将指标分成两个非空集合 $L,R$，其投影间隙为
+\[
+ \gamma=\min_{j\in R}u\cdot x_j-\max_{i\in L}u\cdot x_i>0 .
+\]
+将间隙中点移至高度零。令 $A$ 为左侧乘积的反射，$B$ 为右侧乘积经 $-ru$ 平移所得，其中 $r=\gamma/4$。记 $\rho=\min(d,\gamma)$，则 $\epsilon<\rho/32$ 时二者均为正半空间上的可观测量。将原右侧各点同时平移 $tu$，当 $t>-r$ 时所得矩为 $\langle[A],T_u(r+t,0)[B]\rangle_u$。由正能量表示，可将其延拓至 $\Re t>-r$，其模有上界
+\begin{equation}\label{cone:cut}
+ \norm{[A]}\,\norm{[B]}\le C_n w(\rho/4)^{n/2}.
+\end{equation}
+事实上，每个范数平方都涉及互为反射的两份点集。每份内部的中心间距至少为 $d$，两份之间至少为 $\gamma/2$。对彼此分离的支撑用 \eqref{field:wick}，再用各函数积分为一即得。对附近的实中心也可一致选取上界和稍小的圆盘。当 $u=e$ 时，用 $Q(re+z)$ 甚至可以将整个右侧平移满足 $m(z)>-r$ 的复向量 $z$，上界仍为 \eqref{cone:cut}。由平移不变性，移动左侧等价于将右侧反向移动。
+
+下面说明如何合并这些单变量估计。设对所有邻近的实基点 $y$，沿各方向 $v_1,\ldots,v_D$ 的延拓都有统一的圆盘与上界。取小的 $c>0$，考虑周期函数
+\[
+ h(\theta)=f_\epsilon\left(y+c\sum_{j=1}^D v_j\sin\theta_j\right).
+\]
+保持其余角度为实数，则每个变量都可在带状域 $|\Im\theta_j|\le\sigma$ 上作一致有界的延拓。只需使 $c\cosh\sigma$ 小于圆盘半径，且其余位移均充分小。对各变量分别移动积分路径，得 $|\widehat h(k)|\le B e^{-\sigma\max_j |k_j|}$。于是 Fourier 级数在 $\max_j|\Im\theta_j|<\sigma/D$ 内的紧集上一致绝对收敛，并由唯一性在实环面上还原 $h$。在零点附近局部反演 $c\sin\theta_j$，便得到关于各 $v_j$ 的系数的联合全纯函数芽。缩小邻域后，其界对 $y,\epsilon$ 一致。由积分公式与紧集上一致收敛可知，它连续依赖于实参数 $y$。
+
+若各坐标轴上的投影分别给出所有指标的严格次序，则沿每个坐标轴取整体平移，再按该轴上的次序取每个非空真后缀的整体平移。相邻方向之差给出单个指标的移动方向。这样得到的 $3n$ 个方向构成一组基，故上述构造给出所有变量的联合全纯函数芽。
+
+对一般的分离构形 $x$，令 $V$ 为整体平移方向与所有严格分割下沿相应法向的分组平移方向张成的空间。从中选取一组生成方向作为基，便对每个邻近实基点，在 $V_\C$ 的原点附近得到一致有界的部分全纯延拓。存在任意小的 $v\in V$，使 $x+v$ 在每个轴上的投影均严格有序。事实上，若指标 $i,j$ 在轴 $l$ 上的投影重合，则在某个轴 $k\ne l$ 上它们的投影不同。法向 $(e_l+e_k)/\sqrt{2}$ 能分开这两点的投影。在这两个投影值之间避开所有投影值作严格分割，沿法向平移其中一组，就能改变这两点之一的第 $l$ 个坐标。因此 $x+V$ 不含于任何一个投影重合超平面，这样的超平面只有有限个。
+
+取满足上述条件的 $v$ 充分小，使部分全纯延拓给出下列函数在 $|\zeta|<5$ 内的有界延拓
+\[
+ \zeta\longmapsto f_\epsilon(y+(1-\zeta)v)
+\]
+这里 $y$ 可取 $x$ 附近的任意实构形。固定构形空间中任一单坐标方向 $d_0$。取充分小的 $c>0$，对实数 $\theta$ 将 $y$ 换成 $y+c\sin\theta\,d_0$。所得函数关于 $\theta$ 连续，且有共同上界 $B$，故对 $\theta$ 积分得到的 Fourier 系数 $a_k(\zeta)$ 关于 $\zeta$ 全纯。在 $\zeta=0$ 附近还有 $x+v$ 处的联合全纯函数芽。缩小 $y$ 的取值范围，再取充分小的 $0<r_0<1$、$c$ 和 $\sigma>0$，就能保证
+\[
+ y+(1-\zeta)v+c\sin\theta\,d_0
+\]
+在 $|\zeta|\le r_0$、$|\Im\theta|\le\sigma$ 时落在该函数芽的定义域内。对实 $\theta$，两种延拓在实 $\zeta$ 上一致，故由唯一性也在复 $\zeta$ 上一致。因此在 $|\zeta|=r_0$ 上有 $|a_k|\le A e^{-\sigma|k|}$，在 $|\zeta|=4$ 上有 $|a_k|\le B$。由三圆定理，
+\[
+ |a_k(1)|\le A^\alpha B^{1-\alpha}e^{-\alpha\sigma|k|},
+ \qquad \alpha=\frac{\log 4}{\log(4/r_0)}>0 .
+\]
+由 Fourier 反演和正弦函数的局部反演，在 $y$ 处沿方向 $d_0$ 得到统一的延拓圆盘。对构形空间的全部坐标方向应用上述联合延拓构造。这样，即使最初严格分割给出的方向未能张成整个空间，仍可得到一致有界的联合全纯函数芽。
+
+最后，由张量积磨光可知 $f_\epsilon$ 在分布意义下趋于 $S_n$。在刚得到的复邻域内，由正规族紧性可取子列得到全纯极限。这些极限限制到实构形上时作为分布相同，故由连续性逐点相同，进而唯一确定全纯函数芽。因此得到所述极限与密度。有了这个密度，便可在各变量上用积分为一、半径各异的磨光函数作平均。由密度在分离构形的紧子集上的一致连续性，各半径独立趋于零时仍得到同一极限。特别地，平移、标号置换和带符号的坐标置换都保持 $S_n$ 和 Lebesgue 测度，因此相应的不变性对 $K_n$ 逐点成立。
+\end{proof}

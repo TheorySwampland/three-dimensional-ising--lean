@@ -1,0 +1,173 @@
+\section{The fourth cumulant on a finite support}\label{sec:fourth}
+
+The random-current identity \cite{Aiz} expresses the negative fourth cumulant in terms of connectivity in two currents. To bound the deficit from below, we add a sourceless current to each of them. This makes the first two moments of the number of common visits accessible. The difficulty is to retain enough information about connectivity in the original currents. We use the asymmetric intersection event and the choice among three partners from \cite{MSfourth}. That manuscript allows an auxiliary test on the visit sites. We need only a sum over a finite set and give the proof with three edge states, a search by distance and no conditioning on source events of possibly zero mass.
+
+\begin{theorem}\label{fourth:finite}
+Consider a finite zero-field ferromagnetic Ising graph on $D$, allowing loops and labeled parallel edges. For $S\subseteq D$ and $f\colon S\to[0,\infty)$, put
+\begin{align*}
+ Y&=\sum_{a\in S} f_a\sigma_a, &
+ G_D(a,b)&=\E_D(\sigma_a\sigma_b),\\
+ V&=\E_D Y^2, &
+ F_x&=\sum_{a\in S}f_aG_D(a,x),\\
+ \Delta&=3V^2-\E_D Y^4, &
+ B_S&=\sum_{x,y\in S}G_D(x,y)^2.
+\end{align*}
+Then
+\begin{equation}\label{fourth:bound}
+ \left(\sum_{x\in S} F_x^2\right)^2\le 9 B_S\Delta,
+ \qquad
+ V^4\le 9\left(\sum_{a\in S} f_a^2\right)^2 B_S\Delta .
+\end{equation}
+\end{theorem}
+
+\subsection{Switching with a protected set of edges}
+
+For an edge $e=uv$ of coupling $t_e\ge 0$, let $n_e$ take values $0,1,2$ with respective weights $1,\sinh t_e,\cosh t_e-1$. They group the exponential series according to zero, odd and positive even multiplicity. Write $w_D(n)$ for the product weight and $\partial n$ for the set of vertices of odd degree in the edges of state $1$, counting a loop twice. Write $ab=\{a\}\triangle\{b\}$, and use concatenation for addition by symmetric difference, so $aa=\varnothing$. Define
+\[
+ Z_D(P)=\sum_{\partial n=P}w_D(n),\qquad Z_D=Z_D(\varnothing)\ge 1,
+ \qquad \lambda_D^P(n)=\frac{\one_{\{\partial n=P\}}w_D(n)}{Z_D}.
+\]
+In the spin expansion the uniform average kills each term having an odd exponent at any vertex. Thus the expectation of a product of spins is $Z_D(P)/Z_D$ for the parity set $P$ of its labels. In particular $\lambda_D^{ab}$ has mass $G_D(a,b)$, and $\lambda_D^\varnothing$ is the vacuum probability measure. On induced subgraphs $R\subseteq D$ extend $G_R$ by zero if either label is absent, even for a repeated absent label. By Lemma~\ref{base:gks}, $0\le G_R\le G_D$.
+
+Let $U(n)$ be the set of nonzero edges and $K_x(n,m)$ the component of $x$ in $U=U(n)\cup U(m)$, including $x$ itself. Similarly write $K_x(n)$ for a single current. A component in the union contains an even number of source labels of each current, counted with multiplicity, by summing the degrees inside it. In particular a current with sources $ab$ connects $a$ to $b$, allowing a path of length zero. Write $[\,\cdot\,]_{P,Q}$ for integration against $\lambda_D^P\otimes\lambda_D^Q$, using events inside brackets for their indicators.
+
+\begin{lemma}\label{fourth:switch}
+Suppose a set $I$ of inspected edges and a function $L$ can be recovered from the union $U$ and the inspected entries of $n$. Precisely, keeping $U$ fixed and preserving $n$ on the original $I$ must reproduce both $I$ and $L$. If $C$ is the event that $x$ and $y$ are connected in $U\setminus I$, then
+\[
+ [\one_C L]_{P,Q}=[\one_C L]_{P\triangle xy,Q\triangle xy}.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition by $U,I,n|_I$. By the recovery hypothesis each nonempty class imposes no further constraint on the other entries beyond the union before sources are prescribed. On $C$ choose a simple path in $U\setminus I$ using only $U,I$. On any occupied union edge of coupling $t$, the summed weights for parity pairs $(0,0)$ and $(1,1)$ are $\cosh^2 t-1$ and $\sinh^2 t$, respectively. The first sum excludes the doubly vacant state, giving $\cosh^2 t-1=\sinh^2 t$. The two mixed pairs both have weight $\cosh t\sinh t$. Toggling both parities along the path therefore preserves the summed weight and changes the two boundaries exactly at $xy$. We only match the weights grouped by parity. No bijection of individual three-state assignments is needed. The empty path does nothing. Summing the classes proves the assertion.
+\end{proof}
+
+\subsection{Visits to one and two sites}
+
+A trial with labels $a,b$ consists of $(n,m)$ with measure $\lambda_D^{ab}\otimes\lambda_D^\varnothing$. A visit to $x$ means $x\in K_a(n,m)$. Switching $xb$ with $I=\varnothing$ gives, for any function $L$ of $U$,
+\begin{equation}\label{fourth:one}
+ [\one_{\{x\in K_a\}}L]_{ab,\varnothing}=[L]_{ax,xb},
+ \qquad [x\in K_a]_{ab,\varnothing}=G_D(a,x)G_D(x,b).
+\end{equation}
+Indeed $b$ belongs to $K_a$ before the switch, and the second current connects $x,b$ afterward.
+
+\begin{lemma}\label{fourth:two}
+Writing $G=G_D$ within the finite graph, we have
+\[
+ [x,y\in K_a]_{ab,\varnothing}
+ \le G(a,x)G(x,y)G(y,b)+G(a,y)G(y,x)G(x,b).
+\]
+\end{lemma}
+
+\begin{proof}
+Under the vacuum pair $[\cdot]_{\varnothing,\varnothing}$ remove $K_y$ and write $R=D\setminus K_y$. Denote expectation here by $\E_0$. Then
+\begin{equation}\label{fourth:deletion}
+ [x,y\in K_a]_{ab,\varnothing}
+ =G(a,x)G(x,b)-\E_0[G_R(a,x)G_R(x,b)].
+\end{equation}
+To see this, apply \eqref{fourth:one} with $L=\one_{\{y\notin K_a\}}$. In the resulting pair with sources $ax,xb$, the three labels are connected, so avoidance means all three lie outside $K_y$. For a fixed $K_y=J$, every crossing edge is vacant in both currents and both interior currents are sourceless with joint component $J$. These are exactly the same interior constraints as under the vacuum pair. The exterior sum changes from $Z_R^2$ to $Z_R(ax)Z_R(xb)$ if all labels survive, and contributes zero to avoidance otherwise. This proves the formula by subtraction.
+
+Setting $x=a$ and using \eqref{fourth:one} yields
+\[
+ G(a,b)-\E_0 G_R(a,b)=G(a,y)G(y,b),
+\]
+since $G_R(a,a)G_R(a,b)=G_R(a,b)$ even if $a$ is removed. Both decreases $G-G_R$ at $(a,x)$ and $(x,b)$ are nonnegative. Dropping their product in the expansion of the loss in \eqref{fourth:deletion} bounds it above by the sum of the individual expected decreases times the opposite original factors. Substituting the last identity gives the two terms claimed.
+\end{proof}
+
+\subsection{The cost of an additional vacuum current}
+
+Take two trials $(n,m)$ and $(r,s)$ with labels $(a,b)$ and $(c,d)$ and use the product measure $\mathcal{T}_{ab,cd}$. Put $K_1=K_a(n,m)$, $K_2=K_c(r,s)$ and define
+\[
+ H=\{K_a(n)\cap K_2\ne\varnothing\},\qquad
+ J=\{c\in K_a(n,r)\}.
+\]
+Thus $H$ tests the first current alone against the entire second trial, while $J$ uses the two currents carrying the specified pairs.
+
+\begin{lemma}\label{fourth:cost}
+For every ordered quadruple,
+\begin{align*}
+ \mathcal{T}_{ab,cd}(H)&\le 2\mathcal{T}_{ab,cd}(J)\\
+ &=G(a,b)G(c,d)+G(a,c)G(b,d)+G(a,d)G(b,c)\\
+ &\quad-\E_D(\sigma_a\sigma_b\sigma_c\sigma_d).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For the equality work first in $[\,\cdot\,]_{abcd,\varnothing}$. The component of $a$ contains one or three of the other label occurrences by parity. The sum of their membership indicators minus one is twice the indicator that both $b$ and $c$ belong. Switching $ab$ on membership of $b$ and exchanging the currents gives the product $G(a,b)G(c,d)$, or $\mathcal{T}_{ab,cd}(J)$ when membership of $c$ is also required. The other two products follow by permuting labels, and the mass subtracted is the four-spin expectation.
+
+For the inequality expose $K_a(n)=A$ and set $R=D\setminus A$. The exterior marginal of the measure restricted to $K_a(n)=A$ is $p_A\lambda_R^\varnothing$, where $p_A=0$ unless $a,b\in A$. Otherwise $p_A$ is the sum of interior weights with sources $ab$ and component $A$, multiplied by $Z_R/Z_D$, since no occupied edge of $n$ crosses the cut. In particular $\sum_A p_A=G(a,b)$.
+
+For $P,Q\in\{D,R\}$ let $C_{P,Q}$ be the mass under $\lambda_P^{cd}\otimes\lambda_Q^\varnothing$ that the joint component at $c$ stays in $R$, taken as zero unless $c,d\in R$. This convention is forced by confinement. In particular,
+\[
+ \mathcal{T}_{ab,cd}(H^{\mathrm c})=\sum_A p_A C_{D,D},
+ \qquad
+ \mathcal{T}_{ab,cd}(J^{\mathrm c})=\sum_A p_A C_{D,R}.
+\]
+Here each $C_{P,Q}$ uses $R=D\setminus A$ for the corresponding summand. In the first case the second trial must avoid $A$. In the second case $r$ is combined with the exterior of $n$. If this component stays in $R$, restoring the edges of $n$ inside $A$ cannot enlarge it. If it meets $A$, it connects to $a$ upon restoration.
+
+Partitioning by the exact component $I$ at $c$ gives
+\[
+ C_{P,Q}=\sum_{\substack{I\subseteq R\\c,d\in I}}
+ h_I\,\frac{Z_{P\setminus I}}{Z_P}\frac{Z_{Q\setminus I}}{Z_Q}.
+\]
+Here $h_I$ is the sum of product weights on $I$ with sources $cd,\varnothing$ and component $I$. Both currents must be vacant across the cut, leaving separate vacuum sums outside. The inequality $2uv\le u^2+v^2$ applied to the two ratios gives
+\[
+ 2 C_{D,R}\le C_{D,D}+C_{R,R}
+ =C_{D,D}+G_R(c,d)\le C_{D,D}+G(c,d).
+\]
+Subtracting from twice $G(c,d)$ and summing with weights $p_A$ proves the inequality.
+\end{proof}
+
+\subsection{A switch that preserves the first hit}
+
+Let $V_x=\{x\in K_1\cap K_2\}$ and $h_x(a,b,c,d)=\mathcal{T}_{ab,cd}(H\cap V_x)$. Switching within $K_1$ could destroy the intersection witnessed by $n$ alone. We protect the edges used to find that intersection.
+
+\begin{lemma}\label{fourth:partners}
+For any $a,b,c,d,x\in D$,
+\begin{multline*}
+ 2G(a,x)G(x,b)G(x,c)G(x,d)\\
+ \le h_x(a,b,c,d)+h_x(a,c,b,d)+h_x(a,d,b,c).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Use the product of four current measures with sources $ax,xb,xc,xd$ and call the currents $n,m,r,s$. For partner $b$ take the target $T_b=K_x(r,s)$. Search from $a$ in $U(n)$ by increasing distance. With $L_k$ the vertices at distance at most $k$, inspect all edges incident to $L_k$ whenever $L_k\cap T_b=\varnothing$. Stop at the first layer meeting $T_b$, before inspecting from that layer. This occurs by the time $x$ is reached. More generally, if no target is reached, stop when the search is exhausted. Denote the inspected edge set by $I_b$. It includes vacant edges. Agreement on its entries of $n$ reproduces the search, since $L_0=\{a\}$ and each next layer is determined by the entries inspected from the present one. In particular the hit on $T_b$ can be recovered, including when $a\in T_b$.
+
+Call $b$ eligible if $x$ is connected to $b$ in $(U(n)\cup U(m))\setminus I_b$. Define eligibility for the other two partners by permuting the last three currents and labels. At least two partners are eligible for every configuration in these source sectors. Indeed let $\tau_b,\tau_c,\tau_d$ be the first indices $k$ at which the unrestricted $L_k$ meets $K_x(m),K_x(r),K_x(s)$, respectively. All are finite since each contains $x$. For $b$ the search stops no later than $\min(\tau_c,\tau_d)$, since $T_b$ contains both corresponding components. Unless $\tau_b$ is strictly smaller than both other indices, every layer from which edges are inspected misses $K_x(m)$. Thus no edge of an $m$-path from $x$ to $b$ is inspected, as each such edge has both endpoints in $K_x(m)$. At most one index can be strictly earliest. This argument permits ties, repeated labels and paths of length zero.
+
+It remains to bound the mass of eligibility for $b$ by $h_x(a,b,c,d)$. Fix $r,s$ and take the observable
+\[
+ L=\one_{\{K_a(n)\cap T_b\ne\varnothing\}}
+   \one_{\{x\in K_a(n,m)\}} .
+\]
+It is one in the input sectors since $n$ connects $a$ to $x$. The first indicator is determined by the search and the second by the occupied union. Lemma~\ref{fourth:switch} thus switches $xb$ outside $I_b$ on eligibility, changing $ax,xb$ to $ab,\varnothing$ while retaining $L$. Dropping eligibility after the switch bounds the mass by $[L]_{ab,\varnothing}$. Finally integrate over $r,s$ with sources $xc,xd$. With $n,m$ fixed, $L$ depends on $r,s$ only through $U(r)\cup U(s)$. Hence \eqref{fourth:one} in reverse gives sources $cd,\varnothing$ with the additional visit $x\in K_c(r,s)$, on which $T_b=K_c(r,s)$. The resulting integral is exactly $h_x(a,b,c,d)$. Adding the three bounds in the original four-current measure proves the claim.
+\end{proof}
+
+\subsection{Weighted intersection count}
+
+\begin{proof}[Proof of Theorem~\ref{fourth:finite}]
+Sum over ordered labels, giving the two trials and their labels the finite nonnegative measure
+\[
+ \mathcal{M}=\sum_{a,b,c,d\in S}f_af_bf_cf_d\,
+ \delta_{(a,b,c,d)}\otimes\mathcal{T}_{ab,cd}.
+\]
+The three pair products in Lemma~\ref{fourth:cost} each sum to $V^2$ and the spin product sums to $\E_D Y^4$, so $\mathcal{M}(H)\le\Delta$. The three terms on the right in Lemma~\ref{fourth:partners} have equal sums by relabeling. Consequently
+\[
+ 2F_x^4\le 3\mathcal{M}(H\cap V_x).
+\]
+Each separate trial contributes the same two-site mass to a joint visit at $x,y$. By the product structure and Lemma~\ref{fourth:two},
+\[
+ \mathcal{M}(V_x\cap V_y)
+ =\left(\sum_{a,b\in S} f_af_b[x,y\in K_a]_{ab,\varnothing}\right)^2
+ \le \bigl(2F_x F_y G(x,y)\bigr)^2 .
+\]
+Use $w_x=F_x^{-2}$ where $F_x>0$ and $w_x=0$ elsewhere, and set $N=\sum_{x\in S}w_x\one_{V_x}$. Since $w_xF_x^4=F_x^2$ and $w_xF_x^2\le1$, the two estimates give
+\[
+ \frac{2}{3}\sum_{x\in S}F_x^2\le\int\one_H N\,\dd\mathcal{M},
+ \qquad
+ \int N^2\,\dd\mathcal{M}\le 4B_S .
+\]
+Cauchy--Schwarz bounds the square of the first integral by $\mathcal{M}(H)\int N^2\,\dd\mathcal{M}\le4\Delta B_S$. This gives the factor $9$. Applying Cauchy--Schwarz once more to $V=\sum_{a\in S} f_aF_a$ proves the second inequality of \eqref{fourth:bound}. Neither step requires $V>0$.
+\end{proof}
+
+To obtain \eqref{eq:fourth}, fix $S\subset\Z^3$ finite and $f\ge0$ on $S$. Apply the theorem in each free box $Q_r$ at criticality once $Q_r$ contains $S$. By Lemma~\ref{base:free}, the bounded local functions $Y^2,Y^4$ and each $\sigma_x\sigma_y$ for $x,y\in S$ have convergent expectations. The sums in \eqref{fourth:bound} run only over the fixed $S$, so both inequalities pass to $\nu$ with $G_D(x,y)$ replaced by $G(y-x)$.

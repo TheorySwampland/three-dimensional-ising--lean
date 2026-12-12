@@ -1,0 +1,267 @@
+\section{Inverse covariance and scale comparison}\label{sec:inverse}
+
+We work throughout with the critical free state. All lattice profiles are real and finitely supported unless specified otherwise. We adapt the separating-plane argument of \cite{MSfourth} to a finite cubic shell. The proof needs a bound on the energy of a prescribed potential and a comparison under site deletion. We obtain the first by real-space differences followed by exponential damping at criticality, and the second by restoring one edge at a time. The order matters. No lower bound on $G$ in terms of its box average will be used until the end of the argument.
+
+\subsection{Reflection and real-space differences}
+
+\begin{lemma}[Mirror comparison]\label{inverse:mirror}
+For a coordinate site plane, a coordinate bond plane or a plane $x_i\pm x_j=0$ with $i\ne j$, the pairing $\E_\nu[(\theta F)F]$ is nonnegative for real local observables on one closed side. Moreover $q$ is convex and nonincreasing, and
+\begin{equation}\label{inverse:mms}
+ q(\norm{x}_1)\le G(x)\le q(\norm{x}_\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For site mirrors, conditioning on the fixed sites gives the square of a conditional expectation in a symmetric free volume, as in Lemma~\ref{base:free}. For a bond mirror identify the negative half with the positive half by reflection. The product of the two half-volume weights is multiplied by
+\[
+ \prod_{x\text{ on the face}}\cosh(\beta_c)(1+\tanh(\beta_c)\sigma_x\sigma_{\theta x}).
+\]
+Expansion gives a sum of squares with nonnegative coefficients. Symmetric rectangular exhaustions give the same free limit by Lemma~\ref{base:free}.
+
+For heights $a,b\ge0$ and transverse displacement $z$, test the difference of two spins against the mirror at height $-d/2$, $d=0,1$. This gives
+\[
+ 2G(a+b+d,z)\le q(2a+d)+q(2b+d).
+\]
+Taking $b=a+1$ and $z=0$ proves convexity at both parities. Boundedness then gives monotonicity. Equal heights give the upper bound along any coordinate. For the other Messager--Miracle-Sol\'e inequality \cite{MMS,Hegerfeldt}, take $x=(a,b,c)\ge0$ by symmetry. Reflect $(a+b+c,0,0)$ first across $x_1-x_3=a+b$ and then across $x_1-x_2=a$. The successive images are $(a+b,0,c)$ and $x$. Each reflection toward the side containing the origin can only increase the correlation by Lemma~\ref{base:mirror}.
+\end{proof}
+
+\begin{lemma}[Sliding infrared bound]\label{inverse:sliding}
+Uniformly for integers $1\le k\le n$,
+\[
+ n q(n)\lesssim kq(k),\qquad
+ \frac{\chi(n)}{n^2}\lesssim\frac{\chi(k)}{k^2}.
+\]
+\end{lemma}
+\begin{proof}
+The second inequality is the critical case of the sliding bound of \cite[Theorem~5.6]{ADC}. We first prove the axial estimate by real-space differences. Write $Da(n)=a(n)-a(n+1)$ and $\Delta_v G(x)=G(x-v)-2G(x)+G(x+v)$. For a normal $p=e_i$ or $e_i\pm e_j$ set $h(x)=2x\cdot p/|p|^2$, so $\theta x=x-h(x)p$. We claim
+\begin{equation}\label{inverse:normal}
+ h(z)\ge16k\quad\Longrightarrow\quad k^2|\Delta_{2p}G(z)|\le q(k).
+\end{equation}
+For $h(x),h(y)\ge k$ put $a_{xy}(n)=G(y-\theta x+2np)$. This is the reflected pairing of the spins at $x+np,y+np$. Differencing both spins with step $2p$ gives $D^2a_{xy}(n)$, and differencing both twice gives $D^4a_{xy}(n)$. Thus $a=a_{xx}$ has $D^2a,D^4a\ge0$ and $0\le a\le q(k)$ by \eqref{inverse:mms}. Both $a$ and $D^2a$ are bounded convex sequences, hence nonincreasing. Consequently
+\[
+ k^2 D^2a(2k)\le k(Da(k)-Da(2k))\le kDa(k)\le a(0)-a(k).
+\]
+Cauchy--Schwarz for the reflected pairing gives $k^2|D^2a_{xy}(2k)|\le q(k)$. Taking $x=kp$ and $y=z-(5k+2)p$ proves \eqref{inverse:normal}.
+
+A transverse estimate follows from the identity
+\[
+ 2\Delta_v G(x)=\Delta_{w+v}G(x)+\Delta_{w-v}G(x)
+ -\Delta_wG(x+v)-\Delta_wG(x-v).
+\]
+Take $w=2e_i$, $v=2e_j$ for $i\ne j$. Changing signs if necessary and using \eqref{inverse:normal} on all four terms gives
+\begin{equation}\label{inverse:transverse}
+ |x_i|\ge16k+|x_j|\quad\Longrightarrow\quad
+ k^2|\Delta_{2e_j}G(x)|\le2q(k).
+\end{equation}
+
+For $z\in\Z^2$ write $b_z(n)=G(2n,z)$ and $M=\sup_{n\ge k}nq(n)$. This supremum is finite since $n^3q(n)\lesssim\chi(n)\lesssim n^2$ by \eqref{inverse:mms} on $Q_{\lfloor n/3\rfloor}$ and Theorem~\ref{base:bounds}. We estimate the drop $Db_z(4k)$ in two ways. First, $b_z(4k)\le q(k)$ and $|D^2b_z(n)|\le q(k)/k^2$ for $n\ge4k$ by \eqref{inverse:normal}. Summing the next $k$ drops, each at least $Db_z(4k)-q(k)/k$, gives $Db_z(4k)\le2q(k)/k$. Second, for $s=\norm{z}_\infty\ge64k$ put $j=\lfloor s/32\rfloor\ge s/64$. Throughout $0\le h\le8k$, the absolute second difference in height with step two is at most $2M/j^3$ by \eqref{inverse:transverse}. At height zero the second difference is $-2Db_z(0)$ by symmetry. Summing to height $8k$ now gives $Db_z(4k)\lesssim kM/s^3$.
+
+Split the plane at radius $Lk$, with $L\ge64$. A square shell of radius $s$ contains $8s$ points, so the two bounds give $O(L^2kq(k))+O(M/L)$ for the sum over any finite subset $T$. Fix $L$ sufficiently large that
+\[
+ \sum_{z\in T}Db_z(4k)\le D_0kq(k)+M/128=:P.
+\]
+For $t\ge4k$ let $S=\{1,\ldots,t\}^2$ and $U(n)=\sum_{x,y\in S}b_{y-x}(n)$. This sequence is convex for $n\ge1$ by reflecting the sum of spins on the square at height $n$ and taking differences as above. For fixed $x\in S$ the set $T=S-x$ is an admissible plane test. Thus $DU(n)\le DU(4k)\le t^2 P$ for $n\ge4k$. By \eqref{inverse:mms},
+\[
+ t^4(q(4t)-q(8t))\le U(t)-U(4t)\le4t^3P.
+\]
+Sum at $t,2t,4t,\ldots$ and use $q(n)\to0$ to obtain $tq(4t)\le8P$. For $n\ge16k$ take $t=\lfloor n/4\rfloor$, so $nq(n)\le64P$. For smaller $n\ge k$ use $nq(n)\le16kq(k)$. Absorbing $M/2$ proves the first assertion. Finally, each shell of radius $j>k$ has mass at most $26j^2q(j)\lesssim jkq(k)$. Sum these shells and retain the inner mass $\chi(k)$ to obtain the second assertion.
+\end{proof}
+
+\subsection{Fourier comparison at criticality}
+
+For $0<\rho<1$ define $G_\rho(x)=\rho^{\norm{x}_1}G(x)$ and set
+\[
+ S_\rho(\xi)=\sum_x G_\rho(x)e^{\ii x\cdot\xi},\qquad
+ \omega(t)=|1-e^{\ii t}|^2,\qquad \Omega(\xi)=\sum_i\omega(\xi_i).
+\]
+We use normalized Haar measure on the frequency torus of period $2\pi$ and write $\widehat u(\xi)=\sum_xu(x)e^{\ii x\cdot\xi}$. The coordinate comparison in the spirit of \cite[Section 5]{ADC} applies directly to this absolutely convergent series.
+
+\begin{lemma}\label{inverse:spectrum}
+If $r\ge1$ is an integer and $\rho^r\ge1/2$, then uniformly in $\xi$ and $\rho$,
+\[
+ \chi(r)\lesssim (1+r^2\Omega(\xi)) S_\rho(\xi).
+\]
+\end{lemma}
+\begin{proof}
+Fix the two transverse frequencies $\eta$. The even sequence
+\[
+ b(n)=\sum_{z\in\Z^2} G_\rho(n,z)\cos(\eta\cdot z)
+\]
+has positive semidefinite Hankel matrices $(b(i+j+d))_{i,j\ge0}$ for $d=0,1$. Indeed, set
+\[
+ W(z)=(1-\rho^2)\rho^{\norm{z}_1}\one_{\{z_1,z_2\ge0\}},
+ \qquad \sum_z W(z)W(z+y)=\rho^{\norm{y}_1}.
+\]
+The identity follows by two geometric sums. For finitely many real $c_i$, test the real and imaginary parts of the weights $c_i\rho^i W(z)e^{\ii\eta\cdot z}$ on layer $i$ against the mirror at $-d/2$. Add the two inequalities, multiply by $\rho^d$ and exhaust the transverse plane. Since $W\in\ell^1$, the overlap identity gives precisely the Hankel form.
+
+For completeness, put $(X^i,X^j)=b(i+j)$ on polynomials. Multiplication by $X$ is positive by the shifted form. For any polynomial $P$, $\norm{X^mP}^2$ is bounded in $m$ and log-convex by Cauchy--Schwarz between the adjacent powers. Thus $\norm{XP}\le\norm{P}$, including when $\norm{P}=0$. On the completed quotient this gives a positive contraction. Its spectral measure at $1$ gives $b(n)=\int_{[0,1]}\lambda^n\,\dd m(\lambda)$ for $n\ge0$. Inserting a further factor $\alpha^{|n|}$, $0<\alpha<1$, the longitudinal Fourier sum becomes
+\[
+ \int_{[0,1]}\frac{1-(\alpha\lambda)^2}
+ {(1-\alpha\lambda)^2+\alpha\lambda\,\omega(t)}\,\dd m(\lambda).
+\]
+This is nonnegative and nonincreasing in $\omega(t)$, and multiplying by $\omega(t)$ makes it nondecreasing. Since $b\in\ell^1$, all three properties pass to $S_\rho(t,\eta)$ as $\alpha\uparrow1$. They hold in every coordinate.
+
+We next test a diagonal frequency. Take $1\le k\le r$, $\omega(t)=4/k^2$ and a positive integer $A>4$ to be fixed. Let $u=\one_{Q_{2k}}$ and form the alternating sum of its eight translates
+\[
+ f(x)=\sum_{\varepsilon\in\{0,1\}^3}(-1)^{\norm{\varepsilon}_1}
+ u(x-Ak\varepsilon).
+\]
+Each translate contributes at least $k^3\chi(k)$ to its own quadratic form with kernel $G_\rho$, by counting $x$ and the displacement in $Q_k$ and using $\rho^{3k}\ge1/8$. Distinct translates have separation at least $(A-4)k$. Their cross terms have magnitude at most $C k^3\chi(k)/(A-4)$ by Lemma~\ref{inverse:sliding} and $k^3q(k)\lesssim\chi(k)$. Choose $A$ once so each such term is at most $k^3\chi(k)/16$. Then $\pair{f}{G_\rho f}\ge4k^3\chi(k)$.
+
+On the Fourier side, $|\widehat f|^2=|\widehat u|^2\prod_i\omega(Ak\xi_i)$. Replacing coordinate $i$ by $t$ to give $\xi'$, we have
+\[
+ S_\rho(\xi)\omega(Ak\xi_i)\le4A^2 S_\rho(\xi').
+\]
+For $\omega(\xi_i)\le4/k^2$ use $\omega(Ak\xi_i)\le A^2k^2\omega(\xi_i)$ and monotonicity of the product. Otherwise use $\omega\le4$ and monotonicity of the spectrum. Three replacements and Parseval give
+\[
+ 4k^3\chi(k)\le (4A^2)^3 S_\rho(t,t,t)\norm{u}_2^2,
+ \qquad \chi(k)\lesssim S_\rho(t,t,t).
+\]
+
+Finally choose the largest $k\le r$ with $k^2\max_i\omega(\xi_i)\le4$, which exists since $\omega\le4$. Then $S_\rho(t,t,t)\le S_\rho(\xi)$. If $k<r$, maximality gives $k^2\Omega(\xi)\ge1$. In both cases $\chi(r)\lesssim(r/k)^2\chi(k)$ by Lemma~\ref{inverse:sliding}, proving the claim.
+\end{proof}
+
+\begin{lemma}[Energy bound]\label{inverse:cost}
+The variational energy \eqref{eq:energy} is a positive definite quadratic form invariant under translations and reflections preserving the cubic lattice. For every integer $r\ge1$,
+\begin{align*}
+ \cE(v)&\lesssim C_r(v)/\chi(r),\\
+ C_r(v)&=\norm{v}_2^2+r^2\norm{\nabla v}_2^2,\qquad
+ \norm{\nabla v}_2^2=\sum_{x,i}|v(x+e_i)-v(x)|^2.
+\end{align*}
+Moreover $|\pair{u}{v}|^2\le\pair{u}{Gu}\cE(v)$.
+\end{lemma}
+\begin{proof}
+For $\rho^r\ge1/2$ the preceding lemma and completion of a square give
+\[
+ 2\Re(\overline{\widehat u}\widehat v)-S_\rho|\widehat u|^2
+ \le |\widehat v|^2/S_\rho
+ \lesssim (1+r^2\Omega)|\widehat v|^2/\chi(r).
+\]
+Integrate and let $\rho\uparrow1$ in the finite sum $\pair{u}{G_\rho u}$. Taking the supremum over $u$ proves the bound. Optimizing over scalar multiples of $u$ gives the last assertion, which for point masses implies strict positivity of both forms. In the completion for the covariance inner product, $u\mapsto\pair{u}{v}$ therefore has a Riesz representative depending linearly on $v$. Its squared norm is exactly the supremum in \eqref{eq:energy}, by density. This proves quadraticity, and changing variables in that supremum gives the invariances.
+\end{proof}
+
+\subsection{Variation in a signed field and deletion}
+
+We recall the finite ferromagnetic comparison of Ding, Song and Sun \cite[Corollary 1.3]{DSS}. We include the interpolation giving this input, following the proof formalized in \cite{DSSLean}, to make explicit why the direction of variation may change sign. Both the variation and the subsequent edge restoration allow signed test vectors.
+
+\begin{lemma}\label{inverse:variation}
+On a finite graph with nonnegative couplings, write $\E_g$ for expectation in a real field $g$ with weight factor $e^{g\cdot\sigma}$. Then
+\[
+ \Cov_g(\sigma_i,\sigma_j)\le\E_0[\sigma_i\sigma_j].
+\]
+For $Y=\sum_x a_x\sigma_x$ with arbitrary real coefficients,
+\begin{equation}\label{inverse:signed}
+ \Cov_0(\sigma_i\sigma_j,Y^2)
+ \le2\E_0[\sigma_iY]\E_0[\sigma_jY].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $m_o(g)=\E_g\sigma_o$. For $h\ge0$ we show
+\begin{equation}\label{inverse:influence}
+ m_o(g+h)-m_o(g-h)\le m_o(h)-m_o(-h).
+\end{equation}
+Induct on the vertex count, and for a fixed count on the size of $\supp h$. The empty increment is immediate. To pass from $h$ to $h+t\delta_v$ with $h_v=0$, $t>0$, denote by $m_o^\pm$ the means with $\sigma_v$ pinned to $\pm1$. The pinned difference $m_o^+(g+h)-m_o^-(g-h)$ is bounded by its value for $g=0$. Indeed, removing $v$ adds its nonnegative couplings to $h$ on the remaining vertices, so the outer induction applies. For $o=v$ the difference is exactly two.
+
+Put $a=m_v(g+h)$, $b=m_v(g-h)$, $z=m_v(h)$, $c=\tanh t$ and $\alpha=(1-c)/(1+zc)$. Field monotonicity by FKG and the inner induction give $0\le a-b\le2z$ and $0\le\alpha\le1$. A field shift $s$ at $v$ changes a mean $a$ there to $U(a,\tanh s)$, where $U(a,d)=(a+d)/(1+ad)$. We need a common $-1<d<1$ with
+\[
+ U(a,c)\le\alpha U(a,d)+1-\alpha,\qquad
+ U(b,-c)\ge\alpha U(b,d)-(1-\alpha).
+\]
+By exchanging $(a,b,d)$ with $(-b,-a,-d)$ assume $a+b\ge0$. Set $K=1+(a-b)c/2$, $A=1+ac$ and $d=(A-K)/(A+aK)\in[0,1)$. Then
+\[
+ A(1-d)=K(1+ad),\qquad (1-bc)(1+d)\le K(1+bd).
+\]
+Indeed $1-bc=2K-A$ and the second inequality reduces to $(a+b)d+(2+a-b)d^2\ge0$. Since $K\le1+zc$, substitution gives the required inequalities.
+
+At fixed fields away from $v$, $m_o$ is affine nondecreasing in $m_v$, with endpoints $m_o^\pm$ by conditioning and FKG. Thus the new difference at $o$ is at most the mixture with weights $\alpha,1-\alpha$ of the old difference at common background $g+(\operatorname{arctanh}d)\delta_v$ and the pinned difference. Bound each by its zero-background value using the two inductions. Their mixture is exactly the new zero-background difference since $U(z,c)=\alpha z+1-\alpha$ and $U(-z,-c)=-U(z,c)$. This proves \eqref{inverse:influence}.
+
+Pinning $j$ by taking $h=t\delta_j$ and $t\to\infty$ in \eqref{inverse:influence} bounds the pinned gap by its zero-field value. The covariance equals this gap at $g$ times $(1-m_j(g)^2)/2$, proving the comparison. Hence $s\mapsto\Cov_{sa}(\sigma_i,\sigma_j)$ has a maximum at zero. In its second derivative the two-point expectation contributes $\Cov_0(\sigma_i\sigma_j,Y^2)$, and the product of the means contributes $2\E_0[\sigma_iY]\E_0[\sigma_jY]$, by spin flip and differentiation of finite sums. This proves \eqref{inverse:signed}.
+\end{proof}
+
+\begin{lemma}[Deletion]\label{inverse:deletion}
+For any finite $D\subset\Z^3$ and $\supp v\subset D$,
+\[
+ 2\pair{u}{v}-\pair{u}{G_Du}\le\cE(v)
+ \quad\text{for every }u.
+\]
+Here and below a free kernel is extended by zero off its domain.
+\end{lemma}
+\begin{proof}
+First take any finite ferromagnetic graph $B$ containing $D$ as an induced subgraph. Keep the edges inside $D$ and those inside $B\setminus D$, initially with no edges between the parts. Start with coefficients $u$ on $D$ and zero elsewhere. Restore the crossing edges successively. Just before inserting $ij$ with $i\notin D$, replace the current spin sum $Y$ by
+\[
+ Y'=Y-\E[Y\sigma_i]\sigma_i .
+\]
+This reduces the variance by $\E[Y\sigma_i]^2$ and makes $\E[Y'\sigma_i]=0$. Inserting the edge with coupling $J$ changes the variance of $Y'$ by
+\[
+ \frac{\tanh J}{1+\tanh J\,\E[\sigma_i\sigma_j]}
+ \Cov(\sigma_i\sigma_j,(Y')^2)\le0
+\]
+by expanding the new weight and applying \eqref{inverse:signed}. Thus there is an extension $w_B$ agreeing with $u$ on $D$ and satisfying
+\begin{equation}\label{inverse:restore}
+ \pair{w_B}{G_B w_B}\le\pair{u}{G_Du}.
+\end{equation}
+Only exterior neighbors of $D$ have been adjusted.
+
+For $B=Q_n$ the support therefore stays in a fixed finite set $K$. For any such $K$ we have, uniformly over all $w$ supported there,
+\begin{equation}\label{inverse:relative}
+ (1-o(1))\pair{w}{Gw}\le\pair{w}{G_{Q_n}w}.
+\end{equation}
+Indeed $|w(x)|^2\le\cE(\delta_x)\pair{w}{Gw}$ by Lemma~\ref{inverse:cost}. Apply this to each product $w(x)w(y)$ in the kernel difference and use entrywise convergence on $K^2$. Now $2\pair{u}{v}-\cE(v)\le\pair{w_B}{Gw_B}$ by \eqref{eq:energy}. Equations \eqref{inverse:relative} and \eqref{inverse:restore} give the claim on letting $n\to\infty$.
+\end{proof}
+
+\subsection{A surface test and the reverse comparison}
+
+\begin{lemma}[Separating set]\label{inverse:surface}
+Let $S,A,B$ be finite sets such that $G_{Q_n\setminus S}=0$ on $A\times B$ for all sufficiently large $n$. If $w\ge0$ and $v=Gw$ on $S$, then
+\[
+ \sum_{x\in A,y\in B} w(x)G(y-x)w(y)\le\cE(v).
+\]
+\end{lemma}
+\begin{proof}
+Denote the sum by $I$. Apply \eqref{inverse:restore} to $D=Q_n\setminus S$ in $Q_n$ with coefficients $w$. The extension $z_n$ differs from $w$ only on $S$ for $n$ large. Entrywise free monotonicity and nonnegativity give
+\[
+ \pair{z_n}{G_{Q_n}z_n}\le\pair{w}{G_Dw}\le\pair{w}{Gw}-I.
+\]
+On the other hand, testing \eqref{eq:energy} with $w-z_n$ and using the prescribed values on $S$ gives
+\[
+ \cE(v)\ge2\pair{w-z_n}{Gw}-\pair{w-z_n}{G(w-z_n)}
+ =\pair{w}{Gw}-\pair{z_n}{Gz_n}.
+\]
+Apply \eqref{inverse:relative} on $\supp w\cup S$ and let $n\to\infty$.
+\end{proof}
+
+\begin{lemma}[Uniform scale comparison]\label{inverse:ratio}
+For integers $1\le t\le R$,
+\begin{align*}
+ \frac{R}{t}&\lesssim\frac{\chi(R)}{\chi(t)}\lesssim\left(\frac{R}{t}\right)^2,
+ &\left(\frac{t}{R}\right)^2&\lesssim\frac{q(R)}{q(t)}\lesssim\frac{t}{R},\\
+ \chi(R)&\asymp R^3q(R),
+ &\inf_{x\in Q_R}G(x)&\asymp q(R)>0.
+\end{align*}
+In particular $G(x)\asymp q(R)$ throughout the shell $\norm{x}_\infty=R$.
+\end{lemma}
+\begin{proof}
+For $R\ge32$ put $s=\lfloor R/16\rfloor$ and separate $A=Q_{s-1}$ from $B=Q_{2s}\setminus Q_s$ by the shell $S=\{x:\norm{x}_\infty=s\}$. Deleting $S$ disconnects the two sets since a nearest-neighbor step changes the radius by at most one. Hence their free correlation after deletion vanishes by independent spin flip in each component. Use the tent
+\[
+ w(x)=\prod_{i=1}^3(1-|x_i|/\lfloor R/2\rfloor)_+ .
+\]
+On $A\cup B$ it is at least $1/8$. Both sets have size $\gtrsim R^3$, and the $\ell^1$ distance across them is at most $9s\le R$. Thus the sum in Lemma~\ref{inverse:surface} is at least $cR^6q(R)$ by \eqref{inverse:mms}.
+
+For a matching potential set
+\[
+ F(x)=\sum_{z\in Q_R}G(z)w(x-z),\qquad
+ v(x)=F(x)\left(1-\frac{|\norm{x}_\infty-s|}{t}\right)_+ .
+\]
+On $S$ every relevant displacement lies in $Q_R$, so $v=Gw$ there. Globally $|F|\le\chi(R)$ and each unit difference of $F$ costs at most $3\chi(R)/R$ by differencing the tent. Hence unit differences of $v$ are bounded by $4\chi(R)/t$. The band $|\norm{x}_\infty-s|\le t$ has $O(R^2t)$ sites by summing shell sizes, including when $t>s$. Each difference is supported on the union of this band and one translate. Therefore $C_t(v)\lesssim R^2t\chi(R)^2$. Lemmas~\ref{inverse:surface} and \ref{inverse:cost} yield
+\begin{equation}\label{inverse:band}
+ R^6q(R)\le C R^2\chi(R)^2\,t/\chi(t).
+\end{equation}
+
+Write $a(n)=\chi(n)/n$. For $n\ge R$ we have
+\[
+ \chi(2n)-\chi(n)\le125n^3q(n)
+ \le125 C\chi(n)\frac{a(n)}{a(t)}
+\]
+by \eqref{inverse:mms} and \eqref{inverse:band}. If $a(t)\ge250C a(R)$ then $a(2R)\le3a(R)/4$, and the same condition persists at every doubling. This contradicts $a(n)\ge1/6$ from Theorem~\ref{base:bounds}. Thus $a(t)\lesssim a(R)$, allowing also the finitely many smaller radii by enlarging the constant.
+
+Choose a fixed integer $L$ large enough that this last estimate gives $\chi(LR)\ge2\chi(R)$ for all $R\ge1$. Then $\chi(R)\le\chi(LR)-\chi(R)\le(2L+1)^3R^3q(R)$. Together with the opposite bound used in Lemma~\ref{inverse:sliding}, this proves comparability and positivity. The two susceptibility ratios now give both axial ratios. Finally $G(x)\ge q(3R)\gtrsim q(R)$ on $Q_R$ by \eqref{inverse:mms}, and the axis itself gives the opposite bound for the infimum.
+\end{proof}

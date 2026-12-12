@@ -1,0 +1,283 @@
+\section{帐篷函数的修正与易感率增长}\label{sec:energy}
+
+下面证明 \eqref{eq:growth}。关于格点与镜面的连通性同逆协方差之间的联系，文献~\cite{MSfourth} 采用了平衡电荷和连续空间中的谱方法。这里我们在格点上完成比较。一方面，由定理~\ref{fold:tail} 的前缀估计构造修正函数。另一方面，利用帐篷函数的精确细分给出修正代价的下界。
+
+记 $\tau_a v(x)=v(x-a)$，$Y(s)=s^3/\chi(s)$。对每个整数 $s\ge1$，乘积型帐篷函数 $T_s(x)=\prod_{i=1}^{3}(1-|x_i|/s)_+$ 满足
+\begin{equation}\label{energy:tent}
+  \frac{s^3}{64}\le\norm{T_s}_2^2\le27s^3,\qquad
+  \norm{\nabla T_s}_2^2\le81s,\qquad
+  cY(s)\le\cE(T_s)\le CY(s).
+\end{equation}
+事实上，在 $Q_{\lfloor s/2\rfloor}$ 上有 $T_s\ge1/8$，而每个坐标方向的一阶差分的绝对值至多为 $1/s$，支撑包含于 $Q_s$。能量上界来自引理~\ref{inverse:cost}。为得下界，在 \eqref{eq:energy} 中以 $T_s$ 的常数倍为试探函数，得到
+\[
+  \norm{T_s}_2^4\le\cE(T_s)\pair{T_s}{GT_s},
+  \qquad \pair{T_s}{GT_s}\le27s^3\chi(2s).
+\]
+第二个不等式只需对每一行在位移盒 $Q_{2s}$ 内求和。引理~\ref{inverse:sliding} 给出 $\chi(2s)\lesssim\chi(s)$。
+
+\begin{definition}\label{energy:correct}
+设 $\eta>0$。若对每个坐标 $i$ 及每个满足 $2a_i\ge3s$ 的中心 $a\in\Z^3$，帐篷函数 $v=\tau_aT_s$ 都具有如下性质，则称尺度 $s$ 可在误差 $\eta$ 内修正。对一切充分大的 $R$，可以选取 $u=u_R(A)$ 使得
+\[
+  \supp u\subset H_R\setminus A,\qquad
+  \E_R^{\mathrm{fold}}\cE(v-u)\le\eta Y(s).
+\]
+这里的镜面为 $x_i=0$，$R$ 的下限可依赖于 $i$ 和 $a$。
+\end{definition}
+
+\subsection{带指定放大倍数的历史低记录}
+
+沿用前缀估计中的半径 $r_j=t d^{16(N-j)}$，$0\le j\le N$，并记 $s=r_0$。我们需要同时控制这列半径之内和之外的易感率。
+
+\begin{lemma}\label{energy:low}
+假设 \eqref{eq:growth} 不成立。固定整数 $m\ge1$，令 $C_0=(2m^4)^2$。对任意整数 $d\ge2$、实数 $L>1$ 和整数 $N_0\ge1$，存在整数 $1\le t<d^{16}$ 和 $N\ge N_0$，使得取 $W=d^{24}L$ 时有
+\begin{align}
+  \chi(sm^4)&\le 4m^7\chi(s),\label{energy:outer}\\
+  \chi(s)&\le C_0 W^j\chi(r_j)\qquad(0\le j\le N).\label{energy:inner}
+\end{align}
+\end{lemma}
+\begin{proof}
+选取 $0<\epsilon<1/4$ 使 $d^{16\epsilon}\le L$，令 $p=3/2+\epsilon$。由 $\chi(k)^2/k^{3+\epsilon}$ 有界可知 $\chi(k)/k^p\to0$。因此存在任意大的正整数 $k$，使后一比值在 $1,\ldots,k$ 中于 $k$ 处取到最小值。选取这样的 $k\ge m^4d^{16N_0}$。将 $k/m^4$ 按 $d^{16}$ 进制只保留首位，即取
+\[
+  d^{16N}\le k/m^4<d^{16(N+1)},\qquad
+  t=\left\lfloor\frac{k}{m^4d^{16N}}\right\rfloor .
+\]
+于是 $sm^4\le k<2sm^4$。由单调性和最小值性质，
+\[
+ \chi(sm^4)\le\chi(k)\le(2m^4)^p\chi(s)\le4m^7\chi(s),
+\]
+其中用到了 $p<7/4$。同理，$\chi(s)\le\chi(k)\le(2m^4)^p d^{16jp}\chi(r_j)$，从而得到 \eqref{energy:inner}。取整产生的因子 $2$ 与 $d$ 无关。
+\end{proof}
+
+\subsection{跨尺度能量估计}
+
+在接下来的构造中假设 \eqref{energy:inner} 成立，且 $C_0\ge1$，$1\le L\le2$。记 $S=\chi(s)$，$W=d^{24}L$，并回顾 $C_r(v)=\norm{v}_2^2+r^2\norm{\nabla v}_2^2$。
+
+\begin{lemma}\label{energy:sum}
+对任意有限支撑函数 $f_1,\ldots,f_N$，有
+\[
+  \cE\left(\sum_{j=1}^{N} f_j\right)
+  \lesssim \frac{1}{S}\sum_{j=1}^{N} W^j C_{r_j}(f_j).
+\]
+隐常数只依赖于 $C_0$ 和所取的态。特别地，对各层求和不会额外产生因子 $N$。
+\end{lemma}
+\begin{proof}
+设 $1\le r\le b\le h$，令 $M_b$ 表示对 $Q_b$ 中的平移取平均。由平移不变性和盒的对称性，$M_b$ 关于 $\cE$ 自伴。我们有
+\[
+  C_b(M_b u)\lesssim C_r(u),\qquad
+  C_b(v-M_b v)\lesssim (b/h)^2 C_h(v).
+\]
+事实上，对平均值取坐标差分后只剩两个面的平均值之差再除以 $2b+1$。对第二式，沿三个坐标逐步作差并求和，得到 $\norm{v-M_bv}_2\le\sqrt{3}b\norm{\nabla v}_2$，而差的梯度范数至多为 $2\norm{\nabla v}_2$。将配对拆成
+\[
+  \cE(u,v)=\cE(M_bu,v)+\cE(u,v-M_bv).
+\]
+由 Cauchy--Schwarz 不等式和能量的代价估计得到
+\[
+  |\cE(u,v)|^2\lesssim C_r(u)C_h(v)
+  \left(\frac{1}{\chi(b)\chi(h)}
+  +\frac{(b/h)^2}{\chi(r)\chi(b)}\right).
+\]
+
+当 $i\le j$ 时，取 $u=f_j$，$v=f_i$，$k=j-i$，$r=r_j$，$h=r_i=r d^{16k}$，$b=r d^{4k}$。第~\ref{sec:inverse}~节的线性比值估计给出 $S/\chi(b)\lesssim d^{-4k} S/\chi(r)$。将括号中的量乘以 $S^2$，再用 \eqref{energy:inner}，可得其上界为常数倍的
+\[
+ d^{-4k}W^j(W^i+d^{-24k}W^j)
+ =d^{-4k}(1+L^k)W^{i+j}\le 2\cdot4^{-k}W^{i+j}.
+\]
+令 $D_j=W^j C_{r_j}(f_j)$，则配对的绝对值至多为常数倍的 $2^{-|i-j|}\sqrt{D_iD_j}/S$。利用 $2\sqrt{D_iD_j}\le D_i+D_j$ 以及几何核的行和至多为 $3$，求和即得结论。
+\end{proof}
+
+\subsection{用平方帐篷函数构造修正}
+
+\begin{lemma}\label{energy:cheap}
+假设定理~\ref{fold:tail} 的前缀尾估计对参数 $d,\alpha,C,\rho$ 成立。给定 $C_0\ge1$ 和 $\eta>0$，存在 $1<L\le2$ 和 $N_0\ge1$，使得对每一列满足 $1\le t<d^{16}$、$N\ge N_0$ 及 \eqref{energy:inner} 的半径，尺度 $s=r_0$ 都可在误差 $\eta$ 内修正。
+\end{lemma}
+\begin{proof}
+按定义~\ref{energy:correct} 固定 $i,a$，令 $v=\tau_a T_s$。暂取 $1\le n\le N$。在扩大后的盒 $\Lambda=a+Q_{s+\lfloor s/4\rfloor}$ 内，对 $0\le k\le N$ 定义
+\[
+ U_k=\{w\in A\cap \Lambda\mid k<n\ \text{或}\ P_k(w,A)<\alpha k\}.
+\]
+对所有 $w\in \Lambda$，有 $4w_i\ge s$，且 $|\Lambda|\le125s^3$。由折叠恒等式的对角情形以及轴向单调性和轴向估计给出的 $G_{Q_R}(w,\theta w)\le q(2w_i)\lesssim S/s^3$，可得单点附着概率 $\Prob_R^{\mathrm{fold}}(w\in A)\lesssim S/s^3$。当 $k\ge n$ 时再用前缀尾估计，得到对一切充分大的 $R$ 有
+\begin{equation}\label{energy:card}
+  \E_R^{\mathrm{fold}}|U_k|\lesssim S\gamma_k,\qquad
+  \gamma_k=\begin{cases}1& k<n,\\ \rho^k& k\ge n.\end{cases}
+\end{equation}
+这里同时估计的格点和指标都只有有限多个。
+
+对 $1\le j\le N$，令
+\[
+ B_{r,U}(x)=\min\left(1,\frac{64}{\chi(r)}
+              \sum_{w\in U}T_{8r}(x-w)^2\right),\qquad
+ b_j=B_{r_j,U_{j-1}} .
+\]
+即使各个支撑有重叠，取平方也能使代价的上界只随中心个数线性增长。事实上，记 $z(x)=(8T_{8r}(x-w)/\sqrt{\chi(r)})_{w\in U}$。则 $B_{r,U}(x)^2\le\norm{z(x)}_2^2$，且 $z\mapsto\min(1,\norm{z}_2^2)$ 的利普希茨常数至多为 $2$。对格点和边求和，并使用 \eqref{energy:tent}，得到
+\begin{equation}\label{energy:cover}
+ C_r(B_{r,U})\lesssim\frac{|U|}{\chi(r)}C_r(T_{8r})
+ \lesssim |U|Y(r).
+\end{equation}
+
+我们断言，对 $x\in a+Q_s$ 有
+\begin{equation}\label{energy:saturation}
+ P_N(x,A)\ge\alpha n\quad\Longrightarrow\quad
+ \sum_{j=1}^N b_j(x)\ge\alpha n .
+\end{equation}
+首先，若 $\norm{y-x}_\infty\le r=r_j$，则
+\[
+ \min(1,L_{y,r}(A))\le B_{r,A\cap \Lambda}(x).
+\]
+在 $y$ 处计入的格点距 $y$ 至多 $3r$，因而距 $x$ 至多 $4r$。由 $16r\le s$，该点属于 $\Lambda$。以此点为中心、半径为 $8r$ 的帐篷函数在 $x$ 处至少等于 $1/8$，这就解释了因子 $64$。
+
+设 $\sum_j b_j(x)<\alpha n$。对 $j$ 归纳可知，每个 $b_j(x)$ 都与保留 $A\cap \Lambda$ 内全部中心时的值相同。对 $j\le n$，这由定义成立。若 $j>n$，则每个可能有贡献的中心 $w\in A\cap \Lambda$ 对所有 $\ell<j$ 都满足 $\norm{w-x}_\infty\le8r_j\le r_\ell$。由前面的比较与归纳假设，
+\[
+ P_{j-1}(w,A)\le\sum_{\ell<j} b_\ell(x)<\alpha n\le\alpha(j-1).
+\]
+故 $w\in U_{j-1}$，归纳完成。此时在比较式中取 $y=x$ 即得 $P_N(x,A)<\alpha n$，从而证明了 \eqref{energy:saturation}。
+
+为使总和达到目标值 $T=\alpha n$ 时即停止添加，令
+\[
+ p_j=\sum_{\ell=1}^j b_\ell,\quad p_0=0,\quad
+ h_j=\min\{b_j,(T-p_{j-1})_+\},\quad
+ F=\frac{1}{T}\sum_{j=1}^N v h_j .
+\]
+由于 $h_j=\min(T,p_j)-\min(T,p_{j-1})$，有 $0\le F\le v$，且在 $p_N\ge T$ 处有 $F=v$。估计 $v h_j$ 的代价时还须计入先前各层的梯度。记一条边上的差分为 $\Delta$，则
+\[
+ |\Delta h_j|^2\le|\Delta b_j|^2+|\Delta p_{j-1}|^2
+\]
+这是因为取最小值关于最大范数是 $1$-利普希茨的。利用 $|\Delta v|\le1/s$、$0\le h_j\le b_j$ 和 $r_j\le s$，由乘积差分公式得到
+\[
+ C_{r_j}(vh_j)\le 7 C_{r_j}(b_j)+2r_j^2\norm{\nabla p_{j-1}}_2^2 .
+\]
+权重 $\lambda_j=W^jr_j^2$ 满足 $\lambda_j/\lambda_{j-1}=L/d^8\le1/4$。记 $e_j=\lambda_j\norm{\nabla p_j}_2^2/2$，展开 $p_j=p_{j-1}+b_j$ 得到
+\[
+ \lambda_j\norm{\nabla p_{j-1}}_2^2+e_j-e_{j-1}
+ \le\lambda_j\norm{\nabla b_j}_2^2 .
+\]
+求和并利用 $e_0=0$，可知各乘积的加权总代价至多为各 $b_j$ 的加权总代价的九倍。由引理~\ref{energy:sum} 和 \eqref{energy:cover}，
+\[
+ \cE(F)\lesssim\frac{1}{T^2 S}
+       \sum_{j=1}^N W^j Y(r_j)|U_{j-1}|.
+\]
+由 $r_j^3 W^{2j}=s^3 L^{2j}$ 及 \eqref{energy:inner}，有 $W^j Y(r_j)\le C_0Y(s)L^{2j}$。固定 $\rho<\xi<1$，并要求 $L^2\rho\le\xi$，$L^{2n}\le2$。由 \eqref{energy:card}，
+\[
+ \E_R^{\mathrm{fold}}\cE(F)
+ \lesssim\frac{Y(s)}{(\alpha n)^2}
+       \sum_{j=1}^N L^{2j}\gamma_{j-1}
+ \le\frac{Y(s)}{(\alpha n)^2}\left(2n+\frac{4}{1-\xi}\right).
+\]
+
+最后取 $u=(v-F)\one_{A^c}$，当 $R$ 充分大时其支撑包含于 $H_R\setminus A$。余项 $g=(v-F)\one_A$ 的绝对值至多为一，由 \eqref{energy:saturation} 和 $n\le N$ 知其支撑包含于 $U_N$。于是 $\cE(g)\lesssim C_1(g)\le13\norm{g}_2^2\le13|U_N|$。取 $j=N$ 将 \eqref{energy:inner} 平方，得到
+\[
+  S\le C_0^2\frac{\chi(t)^2}{t^3}Y(s)L^{2N}.
+\]
+在 $1\le t<d^{16}$ 内，因子 $\chi(t)^2/t^3$ 有界。于是由 \eqref{energy:card} 可得 $\E_R^{\mathrm{fold}}\cE(g)\lesssim Y(s)(L^2\rho)^N$。利用 $\cE(v-u)\le2\cE(F)+2\cE(g)$，得到
+\[
+ \E_R^{\mathrm{fold}}\cE(v-u)\le (K/n+J\xi^N)Y(s)
+\]
+其中 $K,J$ 均与 $n,L,t,N,i,a$ 无关。先取充分大的 $n$ 使 $K/n\le\eta/2$。再取充分接近一的 $1<L\le2$，使对 $L$ 的两个要求都成立。最后取 $N_0\ge n$ 使 $J\xi^{N_0}\le\eta/2$。
+\end{proof}
+
+\subsection{逆协方差的反射不等式}
+
+\begin{lemma}\label{energy:reflection}
+在支撑包含于 $H$ 的有限支撑函数上，双线性型 $(u,v)\mapsto-\cE(u,\theta v)$ 半正定。设这样的 $v$ 有支撑包含于 $H_R\setminus A$ 的逼近函数 $u_R(A)$，且对一切充分大的 $R$ 有 $\E_R^{\mathrm{fold}}\cE(v-u_R(A))\le e$。则对 $0<\lambda\le1$ 有
+\[
+ |\cE(v,\theta v)|\le10\lambda\cE(v)+10e/\lambda .
+\]
+\end{lemma}
+\begin{proof}
+对 $v+\theta v$，在 \eqref{eq:energy} 中可将每个试探函数与其反射取平均。这样配对值不变，而由凸性，协方差项不会增大。将所得偶函数写为 $w+\theta w$，其中 $w$ 支撑在闭半空间内，在镜面上取原值的一半。将试探函数换成 $w-\theta w$，同时将势换成 $v-\theta v$，线性项仍为 $4\pair{w}{v}$。由反射正性，协方差项减少了 $4\pair{w}{G\theta w}\ge0$。故 $\cE(v+\theta v)\le\cE(v-\theta v)$，这就证明了所需符号。对称性来自反射不变性。类似地，将试探函数与其反射的相反数取平均，得到
+\[
+ \cE(v-\theta v)=
+ \sup_{\supp w\subset H}\{4\pair{w}{v}-D(w)\},\qquad
+ D(w)=\pair{w-\theta w}{G(w-\theta w)} .
+\]
+此时试探函数在镜面上为零，故由它在开半空间上的限制唯一确定。
+
+固定这样的 $w$，记 $u=u_R(A)$，$g=v-u$。在 $g$ 的奇反射公式中取试探函数 $2\lambda w$，再用 $\cE(g-\theta g)\le4\cE(g)$，得到
+\[
+ 2\pair{w}{g}\le\lambda D(w)+\lambda^{-1}\cE(g).
+\]
+又有 $\cE(u)\le(1+\lambda)\cE(v)+(1+\lambda^{-1})\cE(g)$。结合引理~\ref{inverse:deletion}，得到
+\begin{align*}
+ 2\pair{w}{v}
+ &\le\pair{w}{G_{H_R\setminus A}w}+\cE(u)+2\pair{w}{g}\\
+ &\le\pair{w}{G_{H_R\setminus A}w}+(1+\lambda)\cE(v)
+       +\lambda D(w)+3\lambda^{-1}\cE(g).
+\end{align*}
+先取平均，再固定 $w$ 令 $R$ 趋于无穷。由引理~\ref{fold:identity}，第一项的平均值趋于 $\pair{w}{Gw}-\pair{w}{G\theta w}=D(w)/2$。于是
+\[
+ 4\pair{w}{v}-(1+2\lambda)D(w)
+ \le 2(1+\lambda)\cE(v)+6e/\lambda .
+\]
+以 $w/(1+2\lambda)$ 代替 $w$，两边乘以 $1+2\lambda$ 再取上确界。左边变为 $\cE(v-\theta v)=2\cE(v)+2|\cE(v,\theta v)|$。减去 $2\cE(v)$ 并利用 $\lambda\le1$ 即得所求估计。
+\end{proof}
+
+\subsection{精确细分下的刚性}
+
+记 $J_s(z)=\cE(T_s,\tau_{sz}T_s)$，$\kappa_s=\sum_{z\in Q_2}J_s(z)$。如果远距离相互作用可以忽略，那么在一定的放大范围内，各尺度的能量将由同一个 $\kappa_s$ 决定。下面定量说明由此产生的三次增长与二次增长之间的矛盾。
+
+\begin{lemma}\label{energy:far}
+存在正整数 $m,B$ 和 $\varepsilon>0$，使得对每个满足 \eqref{energy:outer} 的 $s\ge1$，都存在 $z\in Q_B\setminus Q_2$ 满足
+\[
+ |J_s(z)|\ge\varepsilon Y(s).
+\]
+\end{lemma}
+\begin{proof}
+对任意整数 $l\ge1$ 有精确细分公式
+\[
+ T_{sl}=\sum_{p\in Q_l} T_l(p)\tau_{sp}T_s .
+\]
+在一维，较大的帐篷函数在 $s$ 的相邻两个整数倍之间是线性的，且在端点取规定的值。逐坐标线性插值后相乘即得该式。由平移不变性，
+\[
+ \cE(T_{sl})=\sum_{z\in Q_{2l}} J_s(z)\pair{T_l}{\tau_zT_l}.
+\]
+设 $e\ge0$。若在 $Q_{2l}\setminus Q_2$ 上有 $|J_s(z)|\le e$，则存在绝对常数 $D>0$ 使
+\begin{equation}\label{energy:tile}
+ \left|\cE(T_{sl})-\kappa_s\norm{T_l}_2^2\right|
+ \le D\left(l\cE(T_s)+l^6 e\right).
+\end{equation}
+事实上，远距离项至多涉及 $|Q_l|^2$ 个有序对，各自的权重至多为一。对 $z\in Q_2$，有 $|J_s(z)|\le\cE(T_s)$，且
+\[
+ \norm{T_l}_2^2-\pair{T_l}{\tau_z T_l}
+ =\tfrac{1}{2}\norm{T_l-\tau_zT_l}_2^2\le 27l^3(6/l)^2 .
+\]
+这里差的支撑至多含 $2|Q_l|$ 个点，而每个位移最多需要六步。正是上述抵消使误差仅随 $l$ 线性增长。
+
+由线性比值估计，固定 $K$ 使所有正整数 $b,h$ 都满足 $Y(bh)\le K b^2 Y(h)$。取 \eqref{energy:tent} 中的 $c,C$，依次选取整数 $b,m\ge1$，使
+\[
+ CK+c/2<\frac{bc}{2\cdot64\cdot27},\qquad
+ 8D(C+1)b\le cm .
+\]
+置 $l_0=m^4$，$B=2bl_0$，$\varepsilon=(bl_0)^{-6}$。记 $U=Y(s)$，$V=Y(sl_0)$。由 \eqref{energy:outer}，有 $m^5 U\le4V$。若所述远距离配对的绝对值都小于 $\varepsilon U$，则对 $l=l_0$ 和 $l=bl_0$，\eqref{energy:tile} 的右端均不超过
+\[
+ D(Cbl_0+1)U\le cV/2 .
+\]
+在 $l_0$ 处可得 $\kappa_s\norm{T_{l_0}}_2^2\ge cV/2$，特别地 $\kappa_s>0$。在 $bl_0$ 处，利用 \eqref{energy:tent} 中范数的上下界，得到
+\[
+ \frac{b^3cV}{2\cdot64\cdot27}
+ \le\kappa_s\norm{T_{bl_0}}_2^2
+ \le CK b^2 V+cV/2 .
+\]
+这与 $b$ 的选取矛盾。
+\end{proof}
+
+\begin{lemma}\label{energy:obstacle}
+存在整数 $m\ge1$ 和 $\eta>0$，使得满足 \eqref{energy:outer} 的正偶数 $s$ 都无法在误差 $\eta$ 内修正。
+\end{lemma}
+\begin{proof}
+取引理~\ref{energy:far} 中的 $m,\varepsilon$ 和 \eqref{energy:tent} 中的 $C$，令
+\[
+ \lambda=\min\{1,\varepsilon/(40C)\},\qquad \eta=\varepsilon\lambda/40 .
+\]
+若可以修正，则由引理~\ref{energy:reflection} 和 \eqref{energy:tent}，对定义~\ref{energy:correct} 中的每个中心和镜面都有 $|\cE(v,\theta v)|\le\varepsilon Y(s)/2$。取引理~\ref{energy:far} 给出的 $z$。由于 $s$ 为偶数，平移 $-sz/2$ 后两个中心是互为相反数的格点。向量 $z$ 至少有一个坐标的绝对值不小于三。将两中心记作 $a,-a$，选取次序使该坐标满足 $2a_i\ge3s$，并取相应镜面。此时 $a$ 与 $a'=\theta(-a)$ 到镜面的距离相同。由 $\theta\tau_{a'}T_s=\tau_{-a}T_s$，对引理~\ref{energy:reflection} 中的半正定型用 Cauchy--Schwarz 不等式，得到
+\[
+ |J_s(z)|=|\cE(\tau_a T_s,\theta\tau_{a'}T_s)|
+ \le\varepsilon Y(s)/2 ,
+\]
+与 $z$ 的选取矛盾。
+\end{proof}
+
+\begin{theorem}\label{energy:growth}
+对每个临界自由边界态，存在 $0<\delta<1$ 使 $\chi(s)^2/s^{3+\delta}$ 在正整数上无界。
+\end{theorem}
+\begin{proof}
+反设结论不成立。取引理~\ref{energy:obstacle} 中的 $m,\eta$，固定 $C_0=(2m^4)^2$。定理~\ref{fold:tail} 给出了 $d$ 为偶数的前缀尾估计。此时由引理~\ref{energy:cheap} 确定 $L>1$ 和 $N_0\ge1$。对这些参数应用引理~\ref{energy:low}，所得 $s=t d^{16N}$ 为偶数。由 \eqref{energy:inner} 和引理~\ref{energy:cheap} 可在误差 $\eta$ 内修正，而 \eqref{energy:outer} 和引理~\ref{energy:obstacle} 排除了这种可能。
+\end{proof}

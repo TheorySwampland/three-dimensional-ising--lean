@@ -1,0 +1,232 @@
+\section{折叠流与附着点附近的质量}\label{sec:fold}
+
+反射论证要用到两种随机流实验。折叠一个随机流得到随机删点集，可以精确算出删点对协方差的平均影响。借助普通双流，又能估计一个已删点附近有多少质量被删去。下面沿用~\cite{MSfourth} 的比较和标记思路，采用~\cite{DCP} 的反射切换法。本节只需对普通双流构造极限泛函，且只在假设 \eqref{eq:growth} 不成立时这样做。
+
+\subsection{格点镜面上的切换}
+
+固定坐标 $i$，令 $\theta$ 将该坐标变号，记 $H=\{u:u_i>0\}$，$D=Q_R$，$H_R=D\cap H$，$\Pi=D\cap\{u:u_i=0\}$。在 $H_R\cup\Pi$ 上把完全位于 $\Pi$ 内的边的耦合减半，其余耦合不变。记该图的随机流权重和为 $Z_+$，源集参数沿用第~\ref{sec:fourth} 节的约定。对 $S,T\subseteq H_R$ 有
+\begin{equation}\label{fold:glue}
+ Z_D(S\cup\theta T)=\sum_{p\subseteq\Pi} Z_+(S\cup p)Z_+(T\cup p).
+\end{equation}
+事实上，自旋权重等于两个闭半盒的权重之积。将两者分别按自旋单项式展开，把负半盒反射过来，再对镜面自旋取平均。只有两侧的镜面单项式具有相同指标 $p$ 时才有贡献。镜面外任意删点后，用相应的两个半图仍有此式。
+
+取 $S=T=\varnothing$ 并除以 $Z_D$，即得到折叠流的分布 $\Prob_R^{\mathrm{fold}}$。它描述闭半盒上的两个随机流，两者有共同的镜面源集 $p$，对 $p$ 求和。令 $A$ 为占据边并图中所有与 $\Pi$ 连通的点，称为附着点，其中包括 $\Pi$ 本身。删点图上的关联一律作零延拓。
+
+\begin{lemma}[折叠协方差]\label{fold:identity}
+对 $x,y\in H_R$ 有
+\begin{align*}
+ \Prob_R^{\mathrm{fold}}(x\in A)&=G_D(x,\theta x),\\
+ \E_R^{\mathrm{fold}} G_{H_R\setminus A}(x,y)&=G_D(x,y)-G_D(x,\theta y).
+\end{align*}
+镜面外对称删点后，两式对保留下来的端点仍成立。
+\end{lemma}
+\begin{proof}
+在 \eqref{fold:glue} 中取 $S=\{x\}\triangle\{y\}$，$T=\varnothing$。对每个使 $y$ 附着的占据边并图，仅根据该图选一条从 $y$ 到镜面点 $v$ 的路。由引理~\ref{fourth:switch}，可在并图不变的条件下同时翻转两色源集在 $y,v$ 的奇偶性。变换 $p\mapsto p\triangle\{v\}$ 置换了镜面指标。切换后得到全部权重 $Z_D(\{x,\theta y\})$，因为第二色在内部只有源点 $y$，由奇偶性必与镜面连通。
+
+在剩下的权重中，$y$ 未附着，由不接触镜面的分量中的奇偶性知 $x$ 也未附着。揭示所有与 $\Pi$ 相交的分量及其相邻的空边。余下两色各占一份 $H_R\setminus A$。在第一色中插入源对，恰使这里的无源权重乘以 $G_{H_R\setminus A}(x,y)$。零延拓自动去掉揭示时已碰到任一端点的无源记录。除以 $Z_D$ 得第二式，取对角元即得第一式。
+\end{proof}
+
+\subsection{揭示与标记相交的分量}
+
+在任意有限区域 $D$ 上取两个独立的无源流。令 $U$ 为与 $W\subseteq D$ 相交的所有分量之并，孤立的标记点也计入。记 $T=D\setminus U$，并令
+\[
+ H_{D,W}(u,v)=\E^{0,0}_D G_T(u,v).
+\]
+记 $\mathcal I_D^{uv}[\cdot]=[\cdot]_{uv,\varnothing}$ 为按源集 $\{u\}\triangle\{v\},\varnothing$ 的双流权重求和后除以 $Z_D^2$ 所得的泛函，若缺少端点则取零。它的总质量是 $G_D(u,v)$。记源分量为 $K=K_u$，其中也含 $v$。对 $K$ 的任意函数 $F$ 有
+\begin{equation}\label{fold:remove}
+ \mathcal I_D^{uv}[\one_{\{K\cap W=\varnothing\}}F(K)]
+ =\E_D^{0,0}\mathcal I_T^{uv}[F(K)].
+\end{equation}
+事实上，当 $K$ 避开标记时，揭示的分量均无源。其内部两色随机流的权重与无源实验相同，跨越分界的边在两色中均为空。剩余的无源因子 $Z_T^2$ 恰与右端的归一化因子相消。特别地，取 $F=1$ 得到 $H_{D,W}(u,v)$。
+
+回到 $D=Q_R$，取 $W\subseteq H_R$，在定义 $H_{D,W}$ 的期望中插入 $\one_{\{U\subseteq H_R\}}$，所得记为 $H^+_{D,W}$。令 $m_D(W)=\sum_{w\in W}G_D(w,\theta w)$。
+\begin{lemma}\label{fold:compare}
+对 $x\in H_R$，$b=\theta x$，有
+\begin{align*}
+ \Prob_D^{0,0}(U\nsubseteq H_R)&\le 2m_D(W),\\
+ \Prob_R^{\mathrm{fold}}(x\in A,\ A\cap W=\varnothing)
+ &\le H^+_{D,W}(x,b)+2G_D(x,b)m_D(W).
+\end{align*}
+\end{lemma}
+\begin{proof}
+对每个 $W\subseteq U\subseteq H_R$，记 $c_U$ 为 $U$ 上无源双流的未归一化权重和，要求并图的每个分量都与 $W$ 相交。三个实验都有这一因子。对 $W$ 无点附着的折叠流、从 $W$ 出发未离开 $H_R$ 的普通双流，以及定义在 $H_R$ 上的普通双流，外部因子依次为
+\[
+ h_U=\frac{Z_{D\setminus(U\cup\theta U)}}{Z_D},\qquad
+ v_U=\left(\frac{Z_{D\setminus U}}{Z_D}\right)^2,\qquad
+ w_U=\left(\frac{Z_{H_R\setminus U}}{Z_{H_R}}\right)^2 .
+\]
+第一个因子由 \eqref{fold:glue} 拼接外部得到。因此三者分别乘 $c_U$ 求和，得到 $\Prob_R^{\mathrm{fold}}(A\cap W=\varnothing)$、$\Prob_D^{0,0}(U\subseteq H_R)$ 和 $1$。
+
+固定 $S\subseteq B$，比值 $Z_{B\setminus S}/Z_B$ 随 $B$ 扩大而递减。逐条恢复缺失的边。对于耦合为 $J$ 的边 $uv$，配分函数乘以 $\cosh J+\sinh J\,G_{\mathrm{old}}(u,v)$，此因子由 GKS 随区域扩大而递增。额外恢复的边贡献的因子至少为一。取 $S=\theta U$，依次考察 $\theta H_R\subseteq D\setminus U\subseteq D$，由反射对称性得
+\[
+ v_U\le h_U\le\sqrt{v_Uw_U}.
+\]
+只有一个标记 $w$ 时，由上界、Cauchy--Schwarz 不等式和引理~\ref{fold:identity} 得 $(1-G_D(w,\theta w))^2\le\Prob_D^{0,0}(U\subseteq H_R)$。对各标记的逸出概率求和即得第一式。
+
+对第二式，在外部用同一引理，左端即为 $c_U h_U G_{D\setminus(U\cup\theta U)}(x,b)$ 之和。将 $h_U$ 写成 $v_U+(h_U-v_U)$。第一项把图扩大到 $D\setminus U$，第二项扩大到 $D$。第一项求和得 $H^+_{D,W}(x,b)$，多出的质量 $\sum_U c_U(h_U-v_U)$ 不超过普通双流的逸出概率。
+\end{proof}
+
+\subsection{紧性与远端点的移动}
+
+本节以下假设 \eqref{eq:growth} 不成立。取 $\delta=1/2$ 得 $\chi(l)^2\lesssim l^{7/2}$，因而由盒平均界，非零点上有 $G(z)^2\lesssim \norm{z}_\infty^{-5/2}$。由切换，两个无源流连通 $w,z$ 的概率为 $G_D(w,z)^2$。先固定有限集 $W$，取充分大的 $l$ 使 $W\subseteq Q_l$。从 $W$ 出发离开 $Q_l$ 的路径必经过下一层壳。因此对有限的 $D\supset W$ 一致地有
+\[
+ \Prob_D^{0,0}(U\nsubseteq Q_l)
+ \le\sum_{w\in W}\sum_{z\in Q_{l+1}\setminus Q_l}G(z-w)^2
+ =O_W(l^{-1/2}).
+\]
+最后一步用了该壳有 $24(l+1)^2+2$ 个点，且相对于固定的 $W$，$l$ 已充分大。
+
+因此沿任意自由边界耗尽，$H_{D,W}$ 都有同一个平移协变的极限 $H_W$。事实上，限制到 $U\subseteq Q_l$ 后，每项都形如
+\[
+ c_U (Z_{D\setminus U}/Z_D)^2 G_{D\setminus U}(u,v).
+\]
+随区域按包含关系扩大，比值递减而关联递增，故各自的极限均与耗尽方式无关。余图上有限多个关联的乘积也可同样处理。由 \eqref{fold:remove} 和容斥原理，对仅依赖有限多个点是否属于 $K$ 的函数，$\mathcal I_D^{uv}$ 均收敛。将所得正泛函记为 $\mathcal I^{uv}$，无需构造极限路径。下文余图关联的期望均指上述极限，若在固定有限集中另取独立于随机流的随机标记，则也对标记取平均。
+
+\begin{lemma}\label{fold:move}
+设 $1\le s\le4x_i$，$b=\theta x$，$g=G(b-x)$，$h=\norm{z}_\infty\le s/64$，取有限集 $W\subseteq H$，假设每个 $w\in W$ 都满足 $8w_i\ge s$。则
+\[
+ |H_W(x,b-z)-H_W(x,b)|
+ \lesssim g\left(\sqrt{h/s}+\sum_{w\in W}G(\theta w-w)\right).
+\]
+\end{lemma}
+\begin{proof}
+对 $u\in H_R$，定义以 $p,q\subseteq\Pi$ 为指标的向量，其分量为
+\[
+ a_u(p,q)= Z_+(\{u\}\cup p) Z_+(q)/Z_D .
+\]
+由 \eqref{fold:glue} 得 $\pair{a_u}{a_v}=G_D(u,\theta v)$。在 $a_x(p,q)$ 的二重求和中，仅保留两色占用边的并集不使 $W$ 连到 $\Pi$ 的项，所得向量逐分量满足 $0\le a_{x,W}\le a_x$。此时
+\[
+ H^+_{D,W}(x,\theta v)=\pair{a_{x,W}}{a_v}.
+\]
+事实上，从正半盒出发是否逸出，只须看到首次接触镜面为止。若未逸出，揭示的分量就不含源点，因为 $x$ 的分量必接触镜面。等价地，先按 $U\subseteq H_R$ 分组，提出共同因子 $c_U$，再拼接两个外部，只在正侧删去 $U$。若 $x\in U$，这一项为零。否则该项等于
+\[
+ c_U\,\frac{Z_{D\setminus U}(\{x,\theta v\})Z_{D\setminus U}}{Z_D^2}
+ =c_U v_U G_{D\setminus U}(x,\theta v).
+\]
+对 $U$ 求和便得到所需的受限期望。这里负侧保持完整，和引理~\ref{fold:compare} 中的两侧对称删点有别。
+
+令 $v=\theta(b-z)$。由 Cauchy--Schwarz 不等式，受限期望之差的绝对值至多为
+\[
+ G_D(x,b)^{1/2}
+ \bigl(G_D(v,\theta v)+G_D(x,b)-2G_D(x,\theta v)\bigr)^{1/2}.
+\]
+由引理~\ref{fold:compare} 和 GKS，去掉每一项的限制所付出的误差至多为相应全盒关联的 $2m_D(W)$ 倍。现在取极限。记 $a=x_i$，由 MMS，三个极限关联都在 $q(2a+3h)$ 与 $q(2a-2h)$ 之间。由凸性，该区间内每步的降幅不超过从 $a$ 开始到区间左端的平均降幅，故至多为 $q(a)/(a-2h)$。由 $a-2h\ge s/8$ 及第~\ref{sec:inverse} 节的 $q(a)\lesssim q(2a)=g$，括号内为 $O(gh/s)$，结论随之成立。
+\end{proof}
+
+\subsection{前 $k$ 个环层的质量下尾}
+
+对整数 $r\ge1$，记
+\begin{align*}
+ T_r(u)&=\prod_{h=1}^3(1-|u_h|/r)_+,\qquad B_{x,r}=x+2re_1+Q_r,\\
+ w_{x,r}(u)&=T_r(u-x-2re_1)/\chi(r),\qquad
+ L_{x,r}(K)=\sum_{u\in K} w_{x,r}(u).
+\end{align*}
+方向 $e_1$ 固定，与镜面的选择无关。对整数 $t\ge1$、$N\ge0$、$d\ge2$，令
+\[
+ r_j=t d^{16(N-j)}\quad(0\le j\le N),\qquad
+ P_k(x,K)=\sum_{j=1}^k\min\{1,L_{x,r_j}(K)\}.
+\]
+
+\begin{theorem}\label{fold:tail}
+若 \eqref{eq:growth} 不成立，则存在偶数 $d\ge2$、$\alpha,C>0$ 及 $0<\rho<1$，使得对上述任意 $t,N$、$0\le k\le N$、坐标 $i$ 及满足 $s=r_0\le4x_i$ 的点 $x$，当 $R$ 充分大时有
+\[
+ \Prob_R^{\mathrm{fold}}\bigl(x\in A,\ P_k(x,A)<\alpha k\bigr)
+ \le C\,\frac{\chi(s)}{s^3}\rho^k .
+\]
+对 $R$ 的下限可依赖于已固定的观测参数。
+\end{theorem}
+
+\begin{proof}
+本证明中简记 $|u|=\norm{u}_\infty$，$w_r=w_{x,r}$，$L_r=L_{x,r}$。先列出对 $d$ 一致的估计。一维帐篷函数之和为 $r$，故 $\sum T_r=r^3$。在 $B_{x,r}$ 上，到 $x$ 的距离介于 $r$ 与 $3r$ 之间。由第~\ref{sec:inverse} 节的估计，在此区域上 $G(u-x)\asymp q(r)\asymp\chi(r)/r^3$，且 $l\ge r$ 时 $q(l)/q(r)\lesssim r/l$。因此
+\begin{equation}\label{fold:mass}
+ \sum_u w_r(u)G(u-x)\asymp1,\qquad
+ \sup_v\sum_u w_r(u)G(u-v)\lesssim1.
+\end{equation}
+第二个界在 $v+Q_r$ 内用 $\chi(r)$ 求和，在其外用 $G(u-v)\le q(r)$。又有 $\chi(4r)\lesssim\chi(r)$，且当 $l\ge r$、$y\in B_{x,r}$ 时，
+\begin{equation}\label{fold:cross}
+ \sum_u w_l(u)G(u-x)G(y-u)\lesssim (r/l)G(y-x).
+\end{equation}
+这是因为在 $B_{x,l}$ 上 $G(u-x)\lesssim (r/l)G(y-x)$，再用 \eqref{fold:mass} 的第二个界即可。
+
+\textbf{标记实验。}
+令 $n=\lfloor k/2\rfloor$，$D_0=d^{16}$，只使用 $1\le j\le n$ 对应的半径 $l_j=r_{n+j}=sD_0^{-n-j}$。各步独立，每步以 $1/2$ 的概率不放标记，否则在该环层的各点上独立地以概率 $1-e^{-w_{l_j}(u)}$ 放置标记。这一步避开给定集合 $K$ 的概率为
+\[
+ f_j(K)=\tfrac{1}{2}(1+e^{-L_{l_j}(K)})\ge e^{-\min\{1,L_{l_j}(K)\}}.
+\]
+令 $M_j$ 为前 $j$ 步全部标记的集合，$F_j=\prod_{a=1}^j f_a$，$F_0=1$。沿用引理~\ref{fold:move} 的 $b,g$，记
+\[
+ h_j(y)=\E H_{M_j}(y,b),\qquad p_j=h_j(x)=\mathcal I^{xb}[F_j].
+\]
+于是 $p_0=g$，$p_{j-1}/2\le p_j\le p_{j-1}$。当 $|z|\le s/128$ 时，每个可能的标记点 $u$ 都满足 $(u-z)_i\ge s/8$，平移后的反射关联为 $O(q(s))$。第 $a$ 步在 $u$ 处放标记的概率至多是 $w_{l_a}(u)$，且 $\sum_u w_{l_a}(u)\asymp 1/q(l_a)$，由此得
+\begin{equation}\label{fold:budget}
+ \E\sum_{v\in M_j-z}G(\theta v-v)
+ \lesssim\sum_{a=1}^j q(s)/q(l_a)
+ \lesssim\sum_{a=1}^j l_a/s .
+\end{equation}
+
+对普通无源双流，记从 $M_j$ 揭示分量后的余图为 $T_j$，令 $I_y=\one_{\{y\in K\}}$。由 \eqref{fold:remove}、\eqref{fourth:one} 和引理~\ref{fourth:two}，
+\begin{equation}\label{fold:visit}
+ V_j(y)=\mathcal I^{xb}[F_j I_y]=\E[G_{T_j}(x,y)G_{T_j}(y,b)]
+ \le G(y-x)h_j(y),
+\end{equation}
+\begin{equation}\label{fold:two}
+ \mathcal I^{xb}[F_j I_y I_v]
+ \le G(y-x)G(v-y)h_j(v)+G(v-x)G(y-v)h_j(y).
+\end{equation}
+此处及下文都可先在有限盒内揭示分量，再按上文取极限。
+
+\textbf{移动近端点。}
+我们断言，对 $0\le j<n$，
+\begin{equation}\label{fold:flat}
+ |h_j(x+z)-p_j|\le p_j/2\qquad (|z|\le4l_{j+1}).
+\end{equation}
+假设直至 $j-1$ 均已成立。由平移不变性有
+\begin{align*}
+ h_j(x+z)&=\E H_{M_j-z}(x,b-z),\\
+ \E H_{M_j-z}(x,b)&=\mathcal I^{xb}\left[\prod_{a=1}^j f_a(K+z)\right].
+\end{align*}
+因为 $4l_{j+1}\le s/128$，由引理~\ref{fold:move} 和 \eqref{fold:budget}，将远端点移回 $b$ 的误差至多为
+\[
+ Cg\left(\sqrt{|z|/s}+\sum_{a=1}^j l_a/s\right).
+\]
+对标记，将 $\prod_{a=1}^j f_a(K+z)$ 与 $F_j(K)$ 逐项作差，在改变的第 $a$ 步之前保留原来的因子，之后的因子均用一来控制。由于 $|z|\le l_a$，平移前后的权重都支撑在 $x+Q_{4l_a}$ 内。乘积帐篷函数的 Lipschitz 常数至多为 $3/l_a$，所以第 $a$ 步的误差满足
+\[
+ \frac{3|z|}{l_a\chi(l_a)}
+ \sum_{u\in x+Q_{4l_a}} V_{a-1}(u)
+ \lesssim p_{a-1}|z|/l_a.
+\]
+其中用到了 $e^{-u}$ 在 $u\ge0$ 上的 Lipschitz 界、\eqref{fold:visit}、归纳假设以及 $\chi$ 的倍增界。由 $p_j\ge 2^{-j}g>0$ 和 $p_{a-1}/p_j\le 2^{j+1-a}$ 可知，总误差除以 $p_j$ 后，至多是下式的常数倍
+\[
+ 2^j\left(D_0^{-(n+j+1)/2}+D_0^{-n-1}\right)
+ +\sum_{a=1}^j(2/D_0)^{j+1-a}.
+\]
+由于 $j<n$，上式随 $d$ 增大一致趋于零。求和为空时同一估计给出归纳起点。跳过前 $n$ 层得到因子 $D_0^{-n/2}$，正好可以抵消除以 $p_j$ 时可能损失的因子 $2^j$。
+
+\textbf{短程关联的损失。}
+对 $j<n$，令 $r=l_{j+1}$，取 $y\in B_{x,r}$。我们需要为 \eqref{fold:visit} 中在同一余图上计算的关联乘积给出平均下界。在有限盒 $D$ 中，随着余图 $T$ 缩小，考察
+\[
+ (G_D(x,y)-G_T(x,y))G_T(y,b).
+\]
+每一步先给定该步的全部新标记，再按固定顺序逐个揭示其所在分量。揭示标记 $u$ 时，上式的增量至多为原来的 $G_T(y,b)$ 与 $G_T(x,y)$ 降幅之积。给定已有记录，余下的双流仍服从自由边界下的无源分布，故由 \eqref{fourth:deletion} 后的单点删除公式，条件平均降幅为 $G_T(x,u)G_T(u,y)$，已删去的点也给出零。第 $a$ 步中，长程因子用该步开始时的值控制，另两个短程因子用全格点关联控制。新标记独立于前面各步，边缘概率至多为 $w_{l_a}(u)$。从初值零开始求和并取极限，得到
+\begin{align*}
+ G(y-x)h_j(y)-V_j(y)
+ &\le\sum_{a=1}^j h_{a-1}(y)\sum_u w_{l_a}(u)G(u-x)G(y-u)\\
+ &\lesssim G(y-x)p_j\sum_{a=1}^j(2/D_0)^{j+1-a}.
+\end{align*}
+这里用了 \eqref{fold:cross} 和 \eqref{fold:flat}。选定充分大的偶数 $d$，使 \eqref{fold:flat} 成立，且上面的损失不超过 $G(y-x)p_j/4$。于是 $V_j(y)\ge G(y-x)p_j/4$。
+
+\textbf{收缩及向折叠流的传递。}
+由这个下界和 \eqref{fold:mass}，在概率泛函 $\mathcal I^{xb}[F_j\,\cdot\,]/p_j$ 下，$L_r(K)$ 的均值至少为某个常数 $c>0$。其二阶矩至多为
+\[
+ \frac{2}{p_j}\sum_{y,v} w_r(y)w_r(v)G(y-x)G(v-y)h_j(v)\lesssim1.
+\]
+其中用了 \eqref{fold:two}、\eqref{fold:flat} 和 \eqref{fold:mass}。由 Cauchy--Schwarz 不等式，事件 $L_r(K)\ge c/2$ 的概率有一致的正下界。该事件上 $1-f_{j+1}\ge(1-e^{-c/2})/2$，故对某个 $1/2\le\eta<1$ 有 $p_{j+1}\le\eta p_j$，从而 $p_n\le g\eta^n$。
+
+将引理~\ref{fold:compare} 对 $M_n$ 取平均，去掉右端不逸出的限制。普通双流项收敛到 $p_n$，误差项由 \eqref{fold:budget} 为 $O(gD_0^{-n-1})$。所以当 $R$ 充分大时，
+\[
+ \E_R^{\mathrm{fold}}[\one_{\{x\in A\}}e^{-P_k(x,A)}]
+ \le \E_R^{\mathrm{fold}}[\one_{\{x\in A\}}F_n(A)]
+ \lesssim g\eta^n .
+\]
+此式也涵盖不作标记实验的情形。由于 $g=q(2x_i)\lesssim\chi(s)/s^3$，乘以 $e^{\alpha k}$，取充分小的 $\alpha>0$ 使 $\rho=e^\alpha\sqrt{\eta}<1$，即得结论。
+\end{proof}

@@ -1,0 +1,232 @@
+\section{Folding and the mass near an attached site}\label{sec:fold}
+
+The reflection argument needs two different current experiments. Folding one current gives a random deletion whose mean effect on the covariance is known exactly. A pair of ordinary currents allows us to estimate how much gets deleted near a given deleted site. We develop the comparison and marking argument of \cite{MSfourth}, using the reflected switch of \cite{DCP}. Only the ordinary experiment will require a limiting functional in this section, and only under the negation of \eqref{eq:growth}.
+
+\subsection{Switching at a site plane}
+
+Fix a coordinate $i$, let $\theta$ change the sign of that coordinate, and write $H=\{u:u_i>0\}$, $D=Q_R$, $H_R=D\cap H$, $\Pi=D\cap\{u:u_i=0\}$. On $H_R\cup\Pi$ give edges within $\Pi$ half their coupling and keep all other couplings unchanged. Write $Z_+$ for the current sum on this graph, with source argument as in Section~\ref{sec:fourth}. For $S,T\subseteq H_R$ we have
+\begin{equation}\label{fold:glue}
+ Z_D(S\cup\theta T)=\sum_{p\subseteq\Pi} Z_+(S\cup p)Z_+(T\cup p).
+\end{equation}
+Indeed the spin weight factors into the weights of the two closed halves. Expand each in spin monomials, reflect the negative half, and average the plane spins. Matching the two plane monomials is precisely the condition that both have index $p$. This also works with arbitrary deletions off the plane, using the corresponding half graphs.
+
+Take $S=T=\varnothing$ and divide by $Z_D$. This defines the folded law $\Prob_R^{\mathrm{fold}}$ on pairs of currents on the closed half with common plane sources $p$, summed over $p$. Let $A$ consist of all vertices connected to $\Pi$ in the occupied union, including $\Pi$ itself. All correlations on deleted graphs are extended by zero.
+
+\begin{lemma}[Folded covariance]\label{fold:identity}
+For $x,y\in H_R$,
+\begin{align*}
+ \Prob_R^{\mathrm{fold}}(x\in A)&=G_D(x,\theta x),\\
+ \E_R^{\mathrm{fold}} G_{H_R\setminus A}(x,y)&=G_D(x,y)-G_D(x,\theta y).
+\end{align*}
+Both identities hold after symmetric deletion off the plane for surviving endpoints.
+\end{lemma}
+\begin{proof}
+Use $S=\{x\}\triangle\{y\}$, $T=\varnothing$ in \eqref{fold:glue}. For each occupied union with $y$ attached, choose a path from $y$ to a plane site $v$ using only this union. Lemma~\ref{fourth:switch} toggles $y,v$ in both source sets at fixed union. The change $p\mapsto p\triangle\{v\}$ permutes the plane indices. The resulting sum is the full weight $Z_D(\{x,\theta y\})$, since the second color with sole interior source $y$ must reach the plane by parity.
+
+In the remaining sum neither $y$ nor $x$ is attached, by parity in each component off the plane. Reveal every component meeting $\Pi$, including its incident vacant edges. The unrevealed region consists of two copies of $H_R\setminus A$. Inserting the source pair in the first multiplies the vacuum weight there by $G_{H_R\setminus A}(x,y)$. Zero extension discards all vacuum records touching an endpoint. Dividing by $Z_D$ proves the second identity, whose diagonal gives the first.
+\end{proof}
+
+\subsection{Revealing the components of the marks}
+
+On any finite domain $D$ use two independent sourceless currents and let $U$ be the union of components meeting $W\subseteq D$, including isolated marks. Write $T=D\setminus U$ and
+\[
+ H_{D,W}(u,v)=\E^{0,0}_D G_T(u,v).
+\]
+Write $\mathcal I_D^{uv}[\cdot]=[\cdot]_{uv,\varnothing}$ for summation over two currents with sources $\{u\}\triangle\{v\},\varnothing$, divided by $Z_D^2$, with value zero for missing endpoints. Its total mass is $G_D(u,v)$. Write $K=K_u$ for the source component, which contains $v$. For any function $F$ of $K$,
+\begin{equation}\label{fold:remove}
+ \mathcal I_D^{uv}[\one_{\{K\cap W=\varnothing\}}F(K)]
+ =\E_D^{0,0}\mathcal I_T^{uv}[F(K)].
+\end{equation}
+Indeed on avoidance the disclosed components have no sources. Their two internal currents have the same weights as in the vacuum experiment, and both colors vanish across the cut. The remaining vacuum factor $Z_T^2$ cancels the normalization on the right. In particular $F=1$ gives $H_{D,W}(u,v)$.
+
+Return to $D=Q_R$ with $W\subseteq H_R$ and insert $\one_{\{U\subseteq H_R\}}$ in the expectation defining $H_{D,W}$ to obtain $H^+_{D,W}$. Put $m_D(W)=\sum_{w\in W}G_D(w,\theta w)$.
+\begin{lemma}\label{fold:compare}
+For $x\in H_R$, $b=\theta x$,
+\begin{align*}
+ \Prob_D^{0,0}(U\nsubseteq H_R)&\le 2m_D(W),\\
+ \Prob_R^{\mathrm{fold}}(x\in A,\ A\cap W=\varnothing)
+ &\le H^+_{D,W}(x,b)+2G_D(x,b)m_D(W).
+\end{align*}
+\end{lemma}
+\begin{proof}
+For each $W\subseteq U\subseteq H_R$ let $c_U$ be the unnormalized vacuum pair weight on $U$ requiring every union component to meet $W$. The same factor occurs in three experiments. The exterior factors for the folded pair avoiding attachment of $W$, the ordinary pair confined from $W$ to $H_R$, and the ordinary pair on $H_R$ are respectively
+\[
+ h_U=\frac{Z_{D\setminus(U\cup\theta U)}}{Z_D},\qquad
+ v_U=\left(\frac{Z_{D\setminus U}}{Z_D}\right)^2,\qquad
+ w_U=\left(\frac{Z_{H_R\setminus U}}{Z_{H_R}}\right)^2 .
+\]
+The first follows by gluing the exterior in \eqref{fold:glue}. Thus the sums against $c_U$ give $\Prob_R^{\mathrm{fold}}(A\cap W=\varnothing)$, $\Prob_D^{0,0}(U\subseteq H_R)$ and $1$.
+
+For fixed $S\subseteq B$, the ratio $Z_{B\setminus S}/Z_B$ decreases as $B$ grows. Restore the missing edges one by one. Each gain is $\cosh J+\sinh J\,G_{\mathrm{old}}(u,v)$ for an edge $uv$ of coupling $J$, hence increases by GKS. Extra edges contribute gains at least one. Apply this to $S=\theta U$ in $\theta H_R\subseteq D\setminus U\subseteq D$, and use reflection to obtain
+\[
+ v_U\le h_U\le\sqrt{v_Uw_U}.
+\]
+For one mark $w$ the upper bound and Cauchy--Schwarz give $(1-G_D(w,\theta w))^2\le\Prob_D^{0,0}(U\subseteq H_R)$ by Lemma~\ref{fold:identity}. Sum the escape bounds over marks.
+
+For the second claim sum $c_U h_U G_{D\setminus(U\cup\theta U)}(x,b)$ by the same lemma in the exterior. Replace $h_U$ by $v_U+(h_U-v_U)$. Enlarge the graph to $D\setminus U$ in the first term and to $D$ in the second. The first sum gives $H^+_{D,W}(x,b)$, and the excess mass $\sum_U c_U(h_U-v_U)$ is bounded by the ordinary escape probability.
+\end{proof}
+
+\subsection{Tightness and movement of the far endpoint}
+
+Assume for the rest of this section that \eqref{eq:growth} fails. Taking $\delta=1/2$ gives $\chi(l)^2\lesssim l^{7/2}$, so the box-average bound gives $G(z)^2\lesssim \norm{z}_\infty^{-5/2}$ off zero. By switching, two vacuum currents connect $w,z$ with probability $G_D(w,z)^2$. Fix a finite $W$ and take $l$ large enough that $W\subseteq Q_l$. A path from $W$ leaving $Q_l$ crosses the next shell. Hence uniformly over finite $D\supset W$,
+\[
+ \Prob_D^{0,0}(U\nsubseteq Q_l)
+ \le\sum_{w\in W}\sum_{z\in Q_{l+1}\setminus Q_l}G(z-w)^2
+ =O_W(l^{-1/2}).
+\]
+The last estimate uses the $24(l+1)^2+2$ sites on that shell for $l$ large compared with $W$.
+
+Thus $H_{D,W}$ has a translation covariant limit $H_W$ along any free exhaustion. Indeed, on restricting to $U\subseteq Q_l$ each term is
+\[
+ c_U (Z_{D\setminus U}/Z_D)^2 G_{D\setminus U}(u,v).
+\]
+The ratio decreases and the correlation increases along inclusion, so each has a limit independent of the exhaustion. The same argument works for products of finitely many remaining correlations. By \eqref{fold:remove} and inclusion-exclusion, $\mathcal I_D^{uv}$ converges on every function of membership in $K$ of finitely many sites. Denote the resulting positive functional by $\mathcal I^{uv}$. We need no limiting path construction. Below, expectations of remaining correlations mean these limits, also averaged over any independent marks in a fixed finite set.
+
+\begin{lemma}\label{fold:move}
+Let $1\le s\le4x_i$, $b=\theta x$, $g=G(b-x)$, $h=\norm{z}_\infty\le s/64$ and $W\subseteq H$ finite with $8w_i\ge s$ for every $w\in W$. Then
+\[
+ |H_W(x,b-z)-H_W(x,b)|
+ \lesssim g\left(\sqrt{h/s}+\sum_{w\in W}G(\theta w-w)\right).
+\]
+\end{lemma}
+\begin{proof}
+For $u\in H_R$ define the vector indexed by $p,q\subseteq\Pi$ with entries
+\[
+ a_u(p,q)= Z_+(\{u\}\cup p) Z_+(q)/Z_D .
+\]
+Equation \eqref{fold:glue} gives $\pair{a_u}{a_v}=G_D(u,\theta v)$. In the double sum for $a_x(p,q)$ restrict the occupied union of the two colors so that $W$ does not reach $\Pi$, obtaining $0\le a_{x,W}\le a_x$ entrywise. Then
+\[
+ H^+_{D,W}(x,\theta v)=\pair{a_{x,W}}{a_v}.
+\]
+Indeed confinement is decided in the positive half up to first contact with the plane. On confinement the disclosed components contain no source, since the component of $x$ reaches the plane. Equivalently, summing first over $U\subseteq H_R$ leaves the common factor $c_U$ and glues the two exteriors with $U$ removed only on the positive side. If $x\in U$ this gives zero. Otherwise the term is
+\[
+ c_U\,\frac{Z_{D\setminus U}(\{x,\theta v\})Z_{D\setminus U}}{Z_D^2}
+ =c_U v_U G_{D\setminus U}(x,\theta v).
+\]
+Summing over $U$ gives the restricted expectation. The negative side here is intact, in contrast to the symmetric deletion in Lemma~\ref{fold:compare}.
+
+Set $v=\theta(b-z)$. By Cauchy--Schwarz the restricted difference is bounded by
+\[
+ G_D(x,b)^{1/2}
+ \bigl(G_D(v,\theta v)+G_D(x,b)-2G_D(x,\theta v)\bigr)^{1/2}.
+\]
+Removing either restriction costs at most $2m_D(W)$ times the respective unrestricted full-box correlation by Lemma~\ref{fold:compare} and GKS. Now pass to the limit. With $a=x_i$, MMS bounds the three limiting correlations between $q(2a+3h)$ and $q(2a-2h)$. By convexity the drop per step on this interval is at most $q(a)/(a-2h)$, by averaging the preceding drops starting at $a$. Since $a-2h\ge s/8$ and $q(a)\lesssim q(2a)=g$ by Section~\ref{sec:inverse}, the bracket is $O(gh/s)$. This gives the estimate.
+\end{proof}
+
+\subsection{A lower tail for the first $k$ annuli}
+
+For integers $r\ge1$ put
+\begin{align*}
+ T_r(u)&=\prod_{h=1}^3(1-|u_h|/r)_+,\qquad B_{x,r}=x+2re_1+Q_r,\\
+ w_{x,r}(u)&=T_r(u-x-2re_1)/\chi(r),\qquad
+ L_{x,r}(K)=\sum_{u\in K} w_{x,r}(u).
+\end{align*}
+The direction $e_1$ is fixed independently of the mirror. For $t\ge1$, $N\ge0$ integers and $d\ge2$ an integer, set
+\[
+ r_j=t d^{16(N-j)}\quad(0\le j\le N),\qquad
+ P_k(x,K)=\sum_{j=1}^k\min\{1,L_{x,r_j}(K)\}.
+\]
+
+\begin{theorem}\label{fold:tail}
+Under the negation of \eqref{eq:growth} there are an even integer $d\ge2$, $\alpha,C>0$ and $0<\rho<1$ such that for every $t,N$ as above, $0\le k\le N$, coordinate $i$ and site $x$ with $s=r_0\le4x_i$, all sufficiently large $R$ satisfy
+\[
+ \Prob_R^{\mathrm{fold}}\bigl(x\in A,\ P_k(x,A)<\alpha k\bigr)
+ \le C\,\frac{\chi(s)}{s^3}\rho^k .
+\]
+The threshold for $R$ may depend on the fixed observations.
+\end{theorem}
+
+\begin{proof}
+Write $|u|=\norm{u}_\infty$ locally, $w_r=w_{x,r}$ and $L_r=L_{x,r}$. We record the bounds used below, uniform in $d$. The one-dimensional hat sums to $r$, so $\sum T_r=r^3$. On $B_{x,r}$ the distance from $x$ is between $r$ and $3r$. The estimates of Section~\ref{sec:inverse} give $G(u-x)\asymp q(r)\asymp\chi(r)/r^3$ there, and $q(l)/q(r)\lesssim r/l$ for $l\ge r$. Consequently
+\begin{equation}\label{fold:mass}
+ \sum_u w_r(u)G(u-x)\asymp1,\qquad
+ \sup_v\sum_u w_r(u)G(u-v)\lesssim1.
+\end{equation}
+For the second bound sum inside $v+Q_r$ using $\chi(r)$, and elsewhere use $G(u-v)\le q(r)$. Also $\chi(4r)\lesssim\chi(r)$, and for $l\ge r$, $y\in B_{x,r}$,
+\begin{equation}\label{fold:cross}
+ \sum_u w_l(u)G(u-x)G(y-u)\lesssim (r/l)G(y-x).
+\end{equation}
+Indeed $G(u-x)\lesssim (r/l)G(y-x)$ on $B_{x,l}$, leaving the second bound in \eqref{fold:mass}.
+
+\textit{The marking experiment.}
+Let $n=\lfloor k/2\rfloor$, $D_0=d^{16}$, and use only the radii $l_j=r_{n+j}=sD_0^{-n-j}$ for $1\le j\le n$. Independently at each step, leave the annulus empty with probability $1/2$. Otherwise mark its sites independently with probabilities $1-e^{-w_{l_j}(u)}$. The probability of missing a fixed $K$ in that step is
+\[
+ f_j(K)=\tfrac{1}{2}(1+e^{-L_{l_j}(K)})\ge e^{-\min\{1,L_{l_j}(K)\}}.
+\]
+Let $M_j$ collect all marks through step $j$, $F_j=\prod_{a=1}^j f_a$, $F_0=1$. With $b,g$ as in Lemma~\ref{fold:move}, put
+\[
+ h_j(y)=\E H_{M_j}(y,b),\qquad p_j=h_j(x)=\mathcal I^{xb}[F_j].
+\]
+Thus $p_0=g$ and $p_{j-1}/2\le p_j\le p_{j-1}$. For $|z|\le s/128$, every possible mark $u$ satisfies $(u-z)_i\ge s/8$. Its reflected correlation is $O(q(s))$. The marking probability at $u$ in step $a$ is at most $w_{l_a}(u)$ and $\sum_u w_{l_a}(u)\asymp 1/q(l_a)$, which gives
+\begin{equation}\label{fold:budget}
+ \E\sum_{v\in M_j-z}G(\theta v-v)
+ \lesssim\sum_{a=1}^j q(s)/q(l_a)
+ \lesssim\sum_{a=1}^j l_a/s .
+\end{equation}
+
+Let $T_j$ be the graph remaining after disclosure from $M_j$ in the ordinary vacuum pair. Write $I_y=\one_{\{y\in K\}}$. By \eqref{fold:remove}, \eqref{fourth:one} and Lemma~\ref{fourth:two},
+\begin{equation}\label{fold:visit}
+ V_j(y)=\mathcal I^{xb}[F_j I_y]=\E[G_{T_j}(x,y)G_{T_j}(y,b)]
+ \le G(y-x)h_j(y),
+\end{equation}
+\begin{equation}\label{fold:two}
+ \mathcal I^{xb}[F_j I_y I_v]
+ \le G(y-x)G(v-y)h_j(v)+G(v-x)G(y-v)h_j(y).
+\end{equation}
+Here and below one can first disclose in finite volume and then use the limits established above.
+
+\textit{Moving the near endpoint.}
+We claim that for $0\le j<n$,
+\begin{equation}\label{fold:flat}
+ |h_j(x+z)-p_j|\le p_j/2\qquad (|z|\le4l_{j+1}).
+\end{equation}
+Assume this through $j-1$. Translation by $-z$ gives
+\begin{align*}
+ h_j(x+z)&=\E H_{M_j-z}(x,b-z),\\
+ \E H_{M_j-z}(x,b)&=\mathcal I^{xb}\left[\prod_{a=1}^j f_a(K+z)\right].
+\end{align*}
+Since $4l_{j+1}\le s/128$, moving $b-z$ back to $b$ costs at most
+\[
+ Cg\left(\sqrt{|z|/s}+\sum_{a=1}^j l_a/s\right)
+\]
+by Lemma~\ref{fold:move} and \eqref{fold:budget}. For the marks, telescope the difference between the products $\prod_{a=1}^j f_a(K+z)$ and $F_j(K)$, retaining the original factors before the changed step $a$ and bounding subsequent factors by one. Since $|z|\le l_a$, both translated and original weights are supported in $x+Q_{4l_a}$. The product tent has Lipschitz constant $3/l_a$, so the cost at step $a$ is at most
+\[
+ \frac{3|z|}{l_a\chi(l_a)}
+ \sum_{u\in x+Q_{4l_a}} V_{a-1}(u)
+ \lesssim p_{a-1}|z|/l_a
+\]
+by the Lipschitz bound for $e^{-u}$ on $u\ge0$, \eqref{fold:visit}, the induction hypothesis and doubling of $\chi$. Since $p_j\ge 2^{-j}g>0$ and $p_{a-1}/p_j\le 2^{j+1-a}$, after division by $p_j$ the total error is bounded by a constant times
+\[
+ 2^j\left(D_0^{-(n+j+1)/2}+D_0^{-n-1}\right)
+ +\sum_{a=1}^j(2/D_0)^{j+1-a}.
+\]
+This tends uniformly to zero as $d$ grows, since $j<n$. The same estimate with empty sums starts the induction. The factor $D_0^{-n/2}$ from skipping the first $n$ annuli compensates for the possible loss $2^j$ in the denominator.
+
+\textit{Loss in the short correlation.}
+For $j<n$ put $r=l_{j+1}$ and take $y\in B_{x,r}$. We need a lower bound in \eqref{fold:visit} with both correlations evaluated in the same graph. In a finite ambient box $D$ track
+\[
+ (G_D(x,y)-G_T(x,y))G_T(y,b)
+\]
+as the remaining graph $T$ shrinks. At each step condition on the full new set of marks and disclose their components in a fixed order. On disclosing a mark $u$ the increase is at most the old $G_T(y,b)$ times the drop of $G_T(x,y)$. Conditional on the record, the remaining pair is free and sourceless, so the mean drop is $G_T(x,u)G_T(u,y)$ by the single-site deletion formula following \eqref{fourth:deletion}, also zero for an already removed site. During step $a$ bound the long factor by its value at the start of the step and both short factors by their full-lattice values. The new marks are independent of the previous steps and have marginal probabilities at most $w_{l_a}(u)$. Starting at zero, summing and passing to the limit gives
+\begin{align*}
+ G(y-x)h_j(y)-V_j(y)
+ &\le\sum_{a=1}^j h_{a-1}(y)\sum_u w_{l_a}(u)G(u-x)G(y-u)\\
+ &\lesssim G(y-x)p_j\sum_{a=1}^j(2/D_0)^{j+1-a}
+\end{align*}
+by \eqref{fold:cross} and \eqref{fold:flat}. Choose $d$ even and sufficiently large for \eqref{fold:flat} and for this last loss to be at most $G(y-x)p_j/4$. Then $V_j(y)\ge G(y-x)p_j/4$.
+
+\textit{Contraction and transfer.}
+Under the probability functional $\mathcal I^{xb}[F_j\,\cdot\,]/p_j$, the mean of $L_r(K)$ is at least a constant $c>0$ by this lower bound and \eqref{fold:mass}. Its second moment is bounded by
+\[
+ \frac{2}{p_j}\sum_{y,v} w_r(y)w_r(v)G(y-x)G(v-y)h_j(v)\lesssim1
+\]
+by \eqref{fold:two}, \eqref{fold:flat} and \eqref{fold:mass}. By Cauchy--Schwarz the probability of $L_r(K)\ge c/2$ is bounded below uniformly. There $1-f_{j+1}\ge(1-e^{-c/2})/2$. Thus $p_{j+1}\le\eta p_j$ for some $1/2\le\eta<1$, and $p_n\le g\eta^n$.
+
+Average Lemma~\ref{fold:compare} over $M_n$, dropping the confinement restriction on the right. The ordinary term converges to $p_n$, and the error is $O(gD_0^{-n-1})$ by \eqref{fold:budget}. Hence for sufficiently large $R$,
+\[
+ \E_R^{\mathrm{fold}}[\one_{\{x\in A\}}e^{-P_k(x,A)}]
+ \le \E_R^{\mathrm{fold}}[\one_{\{x\in A\}}F_n(A)]
+ \lesssim g\eta^n .
+\]
+This also covers the empty experiment. Since $g=q(2x_i)\lesssim\chi(s)/s^3$, multiplication by $e^{\alpha k}$ gives the result with $\rho=e^\alpha\sqrt{\eta}<1$ for sufficiently small $\alpha>0$.
+\end{proof}

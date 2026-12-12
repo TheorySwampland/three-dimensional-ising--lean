@@ -1,0 +1,144 @@
+% Shared typography. The source also builds on a standard TeX Live installation.
+\usepackage{iftex}
+\RequireXeTeX
+\usepackage[no-math]{fontspec}
+\ifdefined\ChineseEdition
+  \usepackage[scheme=plain,fontset=fandol]{ctex}
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+  \renewcommand{\tablename}{表}
+  \linespread{1.19}
+\else
+  \usepackage[american]{babel}
+  \linespread{1.065}
+\fi
+\setmainfont{texgyrepagella}[
+  Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,
+  BoldFont=*-bold,BoldItalicFont=*-bolditalic,Ligatures=TeX]
+\setsansfont{texgyreheros}[
+  Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,
+  BoldFont=*-bold,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[noOT1]{newpxmath}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{etoolbox}
+\IfFileExists{yurie-thm.sty}{\usepackage{yurie-thm}}{
+  \newtheoremstyle{Research}{\parskip}{\parskip}{\itshape}{}{\bfseries}{.}{ }{}
+  \theoremstyle{Research}
+  \newtheorem{definition}{Definition}[section]
+  \newtheorem{lemma}[definition]{Lemma}
+  \newtheorem{theorem}[definition]{Theorem}
+  \newtheorem{statement}[definition]{Statement}
+  \newtheoremstyle{Note}{\parskip}{\parskip}{\normalfont}{}{\bfseries}{.}{ }{}
+  \theoremstyle{Note}
+  \newtheorem*{remark}{Remark}
+  \newtheorem*{fact}{Fact}
+}
+\ifdefined\ChineseEdition
+  \patchcmd{\theorem}{{Theorem}}{{定理}}{}{}
+  \patchcmd{\lemma}{{Lemma}}{{引理}}{}{}
+  \patchcmd{\definition}{{Definition}}{{定义}}{}{}
+  \patchcmd{\remark}{{Remark}}{{注}}{}{}
+  \patchcmd{\fact}{{Fact}}{{事实}}{}{}
+  \renewcommand{\proofname}{证明}
+\fi
+\usepackage{geometry}
+\ifdefined\ShortNote
+  \geometry{textwidth=151mm,textheight=243mm,hcentering,top=26mm,headheight=15pt,headsep=7mm,footskip=12mm}
+\else
+  \geometry{textwidth=149mm,textheight=237mm,hcentering,top=30mm,headheight=16pt,headsep=7mm,footskip=12mm}
+\fi
+\usepackage{fancyhdr,booktabs,tabularx,enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{link}{HTML}{225B72}
+\definecolor{accent}{HTML}{016E69}
+\definecolor{muted}{HTML}{51616C}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{needspace}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{3.1ex plus 1ex minus .4ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .4ex}{.9ex}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\usepackage{titletoc}
+\titlecontents{section}[2.25em]{\addvspace{1.5pt}\small}{\contentslabel{2.25em}}{\hspace*{-2.25em}}{\titlerule*[.65em]{.}\contentspage}
+\usepackage{hyperref}
+\hypersetup{
+  unicode=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={LaTeX},
+  colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,bookmarksopen=false,breaklinks=true}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\ifdefined\ShortNote
+  \pagestyle{empty}
+\else
+  \fancyhead[LE,RO]{\small\thepage}
+  \ifdefined\ChineseEdition
+    \fancyhead[RE]{\small\color{muted}三维临界 Ising 模型}
+    \fancyhead[LO]{\small\color{muted}磁化场的非高斯子列极限}
+  \else
+    \fancyhead[RE]{\small\color{muted}The critical Ising model in three dimensions}
+    \fancyhead[LO]{\small\color{muted}A non-Gaussian limit of the magnetization field}
+  \fi
+\fi
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2.8pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{1.65em}
+\setlength{\jot}{4pt}
+\setlist{nosep,leftmargin=*,topsep=4pt,itemsep=2pt}
+\setlist[enumerate,1]{label=\textnormal{(\roman*)}}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\ArticleTitle}[1]{%
+  \thispagestyle{plain}
+  \begin{center}
+    {\fontsize{19.5}{25.5}\selectfont\bfseries\color{ink}#1\par}
+  \end{center}}
+\newenvironment{Summary}{%
+  \begin{list}{}{\setlength{\leftmargin}{1.4em}\setlength{\rightmargin}{1.4em}}%
+  \item\relax\small\noindent
+  \ifdefined\ChineseEdition\textbf{摘要}\quad\else\textsc{Abstract.}\enspace\fi
+}{\end{list}}
+\newcommand{\NoteTitle}[2]{%
+  \begin{center}
+    {\small\bfseries\color{accent}#1\par}
+    \vspace{6pt}
+    {\fontsize{18}{23.5}\selectfont\bfseries\color{ink}#2\par}
+  \end{center}
+  \vspace{3pt}}

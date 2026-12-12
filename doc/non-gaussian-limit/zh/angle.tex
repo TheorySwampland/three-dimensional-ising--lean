@@ -1,0 +1,199 @@
+\section{各阶矩的旋转不变性}\label{sec:angle}
+
+\begin{theorem}\label{angle:rotation}
+对每个 $n$，在各点两两互异的构形上，对所有变元同时施行同一正交变换保持 $K_n$ 不变。联合矩分布 $S_n$ 在整个 Schwartz 空间上具有欧氏不变性。
+\end{theorem}
+
+角变量论证利用两个指数之间的间隙。式 \eqref{field:wick} 中的短距指数是 $3$，而四分之一转对称性允许的最低非零频率是 $4$。我们沿用 Qiu 在二点问题中粘合角条带的方法~\cite{Qiu}，并允许条带宽度随位置而变。插入链、有序乘积和保留两个中间插入的归纳法来自场论手稿~\cite{MSfield}。在这里，所选尺度使碰撞集的质量为零，因而可以直接使用该场的点向量，并用实构形上的 Gram 恒等式完成归纳。
+
+\subsection{角变量延拓与二点函数}
+
+固定一个坐标平面，记平面内转角为 $u$ 的旋转为 $R_u$，其中正弦与余弦延拓到 $\C$。平面内的两条坐标轴都可以用作时间轴。在选定的标架下沿用第~\ref{sec:cone} 节的记号，时间单位向量为 $e$，反射为 $\theta$，真空为 $\Omega$，全纯压缩算子 $Q(z)$ 的定义域为
+\[
+ m(z)=\Re z_0-|\Im z_1|-|\Im z_2|>0 .
+\]
+对满足 $y_0>0$ 的实向量 $y$，有精确公式
+\begin{equation}\label{angle:margin}
+ m(R_{\ii b}y)=y_0(\cosh b-|\sinh b|)=y_0\exp(-|b|).
+\end{equation}
+这是因为只有一个空间坐标会出现虚部。因此，只要在一个实角区间内各点的时间坐标严格递增，在相应的整条竖直条带内，相邻点之差的余量就都为正。
+
+\begin{lemma}\label{angle:strip}
+固定 $n\ge 2$。假设对上述任一时间轴和每个时间严格递增的构形 $x$，函数 $\alpha\mapsto K_n(R_\alpha x)$ 都可延拓为某个条带 $|\Re u|<r$ 上的全纯函数 $F$，且
+\begin{equation}\label{angle:height}
+ |F(\alpha+\ii b)|\le C_x(1+|b|)\exp(3|b|).
+\end{equation}
+则 $K_n$ 在所有分离构形上都具有该平面内的旋转不变性。
+\end{lemma}
+
+\begin{proof}
+先要求每对点的位移在该平面上的投影都非零，且任意两个这样的投影都不正交。这些条件给出一个稠密开集，因为所排除的等式都是非平凡的多项式方程。对每个实角，至少有一条轴能将各点严格排序，否则两条轴上分别出现的重合投影就给出两个互相垂直的平面位移。在每个实角中心先将构形旋转、重排，再用假设。由置换对称性，各条带上的延拓在实轴重叠处取值相同，故由恒等定理在整个重叠部分相同。这样得到一个整函数，由立方对称性知其周期为 $\pi/2$。取一个周期的有限覆盖，便可使 \eqref{angle:height} 中的常数与 $\alpha$ 无关。
+
+令 $w=\exp(4\ii u)$，便得到 $\C\setminus\{0\}$ 上的单值全纯函数 $g$。当 $w\to0$ 时，由 \eqref{angle:height} 得 $wg(w)\to0$，故 $g$ 在零点的奇点可去。对 $g(1/w)$ 在零点作同样的论证，便知 $g$ 为常数。最后由 $K_n$ 在分离构形上的连续性去掉投影条件。
+\end{proof}
+
+对两两互异的正时间点 $Y=(y_1,\ldots,y_k)$，在每个点处将场光滑化，再令半径趋于零，记所得 OS 向量为 $v(Y)$。约定 $v(\varnothing)=\Omega=[1]$，$K_0=1$。反射后参与内积的点仍两两分离，故由第~\ref{sec:cone} 节可得混合内积的极限，从而得到 Cauchy 性。取内积第一变元为反线性的，则
+\begin{equation}\label{angle:gram}
+ \langle v(Y),v(Z)\rangle=K_{k+l}(\theta Y,Z),
+ \qquad Q(d)v(Y)=v(Y+d)\quad(d\in\R^3,\ d_0>0),
+\end{equation}
+其中 $l$ 是 $Z$ 的长度，平移同时作用于各点。特别地，展开向量之差的范数平方即知 $v$ 在其定义域上连续。
+
+对 $t>0$，置 $v_t=v((te/2))$。对满足 $d_0>t$ 的实向量 $d$，有
+\[
+ K_2(0,d)=\langle v_t,Q(d-te)v_t\rangle,\qquad
+ \norm{v_t}^2=K_2(0,te)\lesssim t^{-3}\quad(0<t\le1).
+\]
+最后一个估计由 \eqref{field:wick} 和连续性推出。矩阵元在 $m(d)>t$ 上全纯。不同 $t$ 的定义域是相互嵌套的凸集，矩阵元在公共实开集上相同，故延拓一致。对间隔为 $d$ 的有序点对，取零附近的一个实区间，使 $(R_\alpha d)_0\ge\gamma>0$。在高度 $b$ 处取 $t=\min(1,\gamma/2)\exp(-|b|)$。由 \eqref{angle:margin}，在 $R_{\alpha+\ii b}d$ 处矩阵元的模至多为 $C_d\exp(3|b|)$。应用引理~\ref{angle:strip} 即得二点情形。
+
+\subsection{具有双指数谱尾的插入算子}
+
+\begin{lemma}\label{angle:cutoff}
+对每个 $t>0$，在相应坐标轴的 OS 空间上存在自伴算子 $A_t$，满足
+\[
+ A_t v(Y)=v(te/2,Y+te).
+\]
+对 $R>0$ 置 $A_{t,R}=A_t\one_{[-R,R]}(A_t)$。存在 $1\le B_t\le C(1+t^{-3})$ 使下述估计成立。若 $Y$ 的 $k$ 个点的时间坐标和两两距离都至少为 $\rho>0$，则当 $R^2/B_t\ge q_0(k,\rho)$ 时，
+\begin{equation}\label{angle:tail}
+ \norm{(A_t-A_{t,R})v(Y)}
+ \le \sqrt{B_t}\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right).
+\end{equation}
+此处包括真空向量的情形。阈值与 $t$ 及 $Y$ 的直径无关。
+\end{lemma}
+
+\begin{proof}
+点向量的线性张成空间稠密。为此，从支撑紧且位于正时间半空间的测试函数的乘积出发。给相应的张量乘上取值在 $[0,1]$ 内的光滑截断函数，使其在距碰撞集 $\epsilon$ 以内为零，在 $2\epsilon$ 以外为一。用所得张量对 $v(Y)$ 在分离的紧集上积分，便得到点向量闭线性包中的向量。具体而言，正时间内的紧支撑联合测试函数可在一个固定的正时间紧盒内用乘积测试函数的有限和一致逼近，从而定义 OS 向量。例如可在稍大的正时间紧盒上用多项式逼近，再乘上固定的一点光滑截断函数之积。其范数平方是反射共轭张量与原张量之积对 $S_{2k}$ 的积分，故局部有限性保证逼近有效。对截断后的张量 $f$，测试函数所定义的向量和上述积分向量的范数平方以及两者的混合内积均等于
+\[
+ \int \overline{f(Y)} f(Z) K_{2k}(\theta Y,Z)\,\dd Y\,\dd Z .
+\]
+为计算混合内积，先将 $Y$ 中各点光滑化，再利用核在反射构形的一个分离紧邻域上的一致连续性。因此两个向量相同。由引理~\ref{field:contact}，$S_{2k}$ 在碰撞集上质量为零，故由控制收敛定理，截去部分的范数平方趋于零。稠密性得证。
+
+在该线性包上规定 $Tv(Y)=v(te/2,Y+te)$。将 \eqref{angle:gram} 中相应的构形平移 $te$，得到 $\langle Tv(Y),v(Z)\rangle=\langle v(Y),Tv(Z)\rangle$。故任一线性关系都映为与该线性包正交的向量，即零向量。由此定义了一个具有不变定义域的对称算子。
+
+向量 $T^Nv(Y)$ 对应一条含 $N$ 个点的链，各点为 $(j+1/2)te$，$0\le j<N$，链后接 $Y+Nte$。在范数平方中，反射链和原链合成间距为 $t$ 的 $2N$ 个点。由分离点上的 Wick 界，从任一链点到其余链点的协方差上界之和至多为
+\[
+ C\sum_{j=1}^{2N}\big((jt)^{-3}+(jt)^{-1}\big)
+ \le B_t\log(\mathrm{e}+N).
+\]
+立方倒数项之和至多为 $C t^{-3}$，一次倒数项之和至多为 $C t^{-1}\log(\mathrm{e}+N)$，故 $B_t$ 可按引理所述选取。每个外侧点与其余外侧点及链的距离均至少为 $\rho$。指定涉及这 $2k$ 个外侧点的配对，连同权重计入，总代价至多为 $D_{k,\rho}(1+N)^{2k}$。在剩余的链上固定一个顶点，对其配对点求和。删除这一对不会增大行和上界，故每一步至多耗费一个行和因子。于是
+\begin{equation}\label{angle:power}
+ \norm{T^Nv(Y)}^2\le D_{k,\rho}(1+N)^{2k}
+       [B_t\log(\mathrm{e}+N)]^N .
+\end{equation}
+
+对线性包中的每个向量 $v$，级数 $\sum_{N\ge0}(\ii s)^NT^Nv/N!$ 对所有复数 $s$ 都在 $T$ 的闭包的图范数下收敛，因为 \eqref{angle:power} 也控制多作用一次 $T$ 的级数。对实数 $s$，级数和的导数等于对其作用 $\ii\overline T$，故由对称性知其范数不变。与 $\ker(T^*\mp\ii)$ 中的向量配对，得到 $\exp(\pm s)$ 的常数倍，在整条实轴上有界迫使该常数为零。由稠密性，两个亏空间均为零，故 $A_t=\overline T$ 自伴。
+
+最后，置 $q=R^2/B_t$，$N=\lfloor\exp(q/16)\rfloor$，$L=\log(\mathrm{e}+N+1)$。由谱定理和 \eqref{angle:power}，
+\[
+ \norm{(A_t-A_{t,R})v(Y)}^2
+ \le R^{-2N}\norm{T^{N+1}v(Y)}^2
+ \le B_t D_{k,\rho}(N+2)^{2k}L(L/q)^N .
+\]
+当 $q$ 充分大时，$L/q\le1/8$ 且 $D_{k,\rho}(N+2)^{2k}L\le 2^N$。取平方根即得 \eqref{angle:tail}，其中 $c=(\log 2)/2$。
+\end{proof}
+
+\subsection{有序点簇}
+
+先给出下文两次用到的定量延拓估计。记 $z=x+\ii y$。设函数 $f$ 在矩形 $|x|\le a$，$0\le y\le T$ 的一个邻域内全纯，在矩形上的模至多为 $M$，在底边上至多为 $M\exp(-D)$，其中 $D>0$。则
+\begin{equation}\label{angle:rectangle}
+ |f(z)|\le M\exp(-D h(x,y)),\qquad
+ h(x,y)=\cos(\lambda x)\frac{\sinh(\lambda(T-y))}{\sinh(\lambda T)},
+ \qquad \lambda=\frac{\pi}{2a}.
+\end{equation}
+事实上，$h$ 是调和函数，在其余三条边上为零，在底边上介于零与一之间。对 $\log|f|+Dh$ 用最大值原理即可。关于实轴反射后的矩形也有同样的估计。
+
+因此，在连通复域内，若全域上界为 $M$，某个实开立方体上的上界为 $M\exp(-D)$，则在任意固定紧子集上有上界 $M\exp(-\eta D)$，其中 $\eta>0$ 与 $M,D$ 无关。依次对每个实区间在两侧取小矩形，在较小的多圆盘上，各步所得 $h$ 的下界之积为正。再沿有限个相交的球，在过球心的复直线上用三圆不等式传递估计，最后用紧性。具体地，若半径 $4r$ 的球仍在域内，则从半径 $r$ 扩至 $2r$ 只需将指数减半，每步之后球心可移动 $r$。与单位向量配对，便得到 Hilbert 空间值函数的同一结论。
+
+\begin{lemma}\label{angle:ordered}
+对 $k\ge1$，正时间严格有序构形上的 $v(Y)$ 可全纯延拓为 $V_k(z)$，其定义域为
+\[
+ m(z_1)>0,\qquad m(z_{j+1}-z_j)>0\quad(1\le j<k).
+\]
+严格时间有序构形上的密度 $K_k$ 作为相邻点之差的函数，可全纯延拓到所有这些差的余量均为正的区域。
+\end{lemma}
+
+\begin{proof}
+固定 $t>0$，使用引理~\ref{angle:cutoff} 的插入算子，要求首个余量大于 $t/2$，其余余量均大于 $t$。在这个凸域内考虑有界乘积
+\[
+ Q(z_1-te/2) A_{t,R}
+ \prod_{j=1}^{k-1}\big[Q(z_{j+1}-z_j-te) A_{t,R}\big]\Omega ,
+\]
+指标从左至右递增。该乘积全纯，范数至多为 $R^k$。在实构形上，由 \eqref{angle:gram} 和插入公式，去掉全部截止后的乘积等于 $v(z)$。事实上，从右侧开始运算，刚完成第 $j$ 个插入时，各点为 $te/2+z_i-z_j$，$i\ge j$。逐项展开误差时，每个误差因子右侧保留原算子，左侧保留有界截止算子。于是作用于误差因子之前的向量或为真空，或对应实点簇，其时间和分离距离在一个小实立方体上有统一正下界。故在该立方体上，截止值 $2R$ 与 $R$ 所得向量之差的范数至多为
+\[
+ C_k R^k\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right)
+\]
+这里取 $R$ 充分大，使 $\sqrt{B_t}\le R$，并用了 \eqref{angle:tail}。全域上界为 $C_k R^k$。由延拓估计，取 $R=2^jR_0$ 时这些差在紧子集上绝对一致可求和，故得到在实构形上具有指定取值的全纯极限。不同 $t$ 对应的极限由实开集上的唯一性在重叠部分相同，其定义域穷尽所需管域。令 $z_1=e$，逐次加入相邻点之差得到其余各点，再取内积 $\langle\Omega,V_k(z)\rangle$，由平移不变性即得标量结论。
+\end{proof}
+
+\subsection{两个中间插入}
+
+设 $k\ge1$ 且 $K_{2k}$ 在平面旋转下不变。对长度为 $k$ 的正时间严格有序点簇 $Y$，在关于虚轴对称的条带上置 $U(u)=V_k(R_uY)$。由 \eqref{angle:margin} 知这样的条带存在。对条带内的实数 $s$，由 $\theta R_{-s}=R_s\theta$ 得
+\[
+ \langle U(-s),U(s)\rangle
+ =K_{2k}(R_s\theta Y,R_sY)=\norm{v(Y)}^2 .
+\]
+左侧的全纯延拓为 $\langle U(-\overline u),U(u)\rangle$。在 $u=\ii b$ 处两个变元相同。只要实点簇 $R_\alpha Y$ 仍为正时间且严格有序，对它应用这一恒等式便得
+\begin{equation}\label{angle:norm}
+ \norm{V_k(R_{\alpha+\ii b}Y)}=\norm{v(R_\alpha Y)} .
+\end{equation}
+因此，即使虚角任意大，端点向量的范数也只需用 $2k$ 阶矩控制。
+
+取严格有序构形 $x=(x_1,\ldots,x_{2k+2})$。记 $p=x_{k+1}$，$q=x_{k+2}$，在 $c_L=(x_k+p)/2$ 和 $c_R=(q+x_{k+3})/2$ 处作切分。定义
+\begin{align*}
+ Y_L&=(\theta(x_k-c_L),\ldots,\theta(x_1-c_L)),\\
+ Y_R&=(x_{k+3}-c_R,\ldots,x_{2k+2}-c_R),\\
+ (d_1,d_2,d_3)&=(p-c_L,q-p,c_R-q).
+\end{align*}
+选取 $a,\gamma>0$，使得当 $|\alpha|\le2a$ 时，$R_\alpha x$ 的相邻时间差、各 $R_\alpha d_j$ 的时间坐标以及 $R_{-\alpha}Y_L,R_\alpha Y_R$ 的首个时间和相邻时间差均至少为 $\gamma$。由引理~\ref{angle:ordered} 和 \eqref{angle:margin}，$K_{2k+2}(R_\alpha x)$ 在相应竖直开条带上有全纯延拓 $F(u)$。下文将证明，除 \eqref{angle:height} 中给出的因子外，估计常数与高度无关。
+
+固定 $|\alpha_0|<a$ 和目标点 $u_*=\alpha_0+\ii b$。置 $B=|b|$，$T=B+1$，并取
+\[
+ t=t_0\exp(-T),\qquad t_0=\min(1/2,\gamma/4).
+\]
+在 $|\Re u-\alpha_0|\le a$，$|\Im u|\le T$ 上置
+\[
+ Q_j(u)=Q(R_ud_j-\beta_jte),\qquad
+ (\beta_1,\beta_2,\beta_3)=(1/2,1,1/2).
+\]
+由 \eqref{angle:margin}，这些压缩算子在矩形的一个邻域内全纯。考虑矩阵元
+\begin{equation}\label{angle:middle}
+ \begin{aligned}
+ H_R(u)=\big\langle &V_k(R_{-\overline u}Y_L),\\
+ &Q_1(u)A_{t,R}Q_2(u)A_{t,R}Q_3(u)V_k(R_uY_R)\big\rangle .
+ \end{aligned}
+\end{equation}
+左侧反射点簇的转角为 $-\overline u$，因为 $\theta\overline{R_{-\overline u}Y_L}=R_u\theta Y_L$。第一变元的反线性保证全纯性。由 \eqref{angle:norm} 和实区间的紧性，
+\begin{equation}\label{angle:global}
+ |H_R(u)|+|H_{2R}(u)-H_R(u)|\le C_x R^2 .
+\end{equation}
+
+在实底边 $u=\alpha$ 上，将 $Q_1^*$ 作用于左向量，将 $Q_3$ 作用于右向量，所得向量记为 $v_L,v_R$。由反射和平移，对实的正向位移 $d$ 有 $Q(d)^*=Q(-\theta d)$。因此两个新点簇的时间和分离距离均至少为 $\gamma/2$。式 \eqref{angle:middle} 化为
+\[
+ \langle A_{t,R}v_L,Q_2(\alpha) A_{t,R}v_R\rangle .
+\]
+将两个截止算子换成 $A_t$ 后恰得 $F(\alpha)$。事实上，反射内积构形中的两个中间点是 $-te/2$ 和 $R_\alpha d_2-te/2$。平移 $R_\alpha p+te/2$ 后，它们落在 $R_\alpha p,R_\alpha q$ 上，而由 $d_1,d_3$ 的定义，外侧点簇也都落在原构形旋转后的相应位置。因此 $H_R(\alpha)\to F(\alpha)$。将截止值 $2R$ 和 $R$ 的表达式逐因子相减，对改动的因子用 \eqref{angle:tail}，得到
+\begin{equation}\label{angle:base}
+ |H_{2R}(\alpha)-H_R(\alpha)|
+ \le C_x R^2\exp\left(-c\exp\left(\frac{R^2}{16B_t}\right)\right)
+\end{equation}
+其中 $R^2/B_t\ge\max(1,q_0(k,\gamma/2))$。另一个截止算子的范数至多为 $2R$。这里谱尾估计仅用于实点向量。
+
+令 $R_j^2=L B_t4^j$，固定充分大的 $L$，使 \eqref{angle:base} 适用，且对一切 $j\ge0$ 有 $c\exp(L4^j/16)\ge\exp(4^j)$。固定 $B$ 时，由 \eqref{angle:global}、\eqref{angle:base} 和延拓估计，$H_{R_j}$ 在整个矩形内部局部一致收敛，包括跨过实轴的邻域。由唯一性，极限就是 $F$。为估计它在 $u_*$ 处的值，在 $b$ 所在一侧的半矩形上使用 \eqref{angle:rectangle}。目标点处的调和因子为
+\[
+ \eta_B=\frac{\sinh\lambda}{\sinh(\lambda(B+1))}
+ \ge (1-\exp(-2\lambda))\exp(-\lambda B),
+ \qquad \lambda=\frac{\pi}{2a}.
+\]
+对相邻两项的差求和，并用 \eqref{angle:global} 估计首项，得到
+\[
+ |F(u_*)|\le C_x B_t
+ \left(1+\sum_{j\ge0}4^j\exp\big(-\eta_B\exp(4^j)\big)\right)
+ \lesssim_x B_t(1+\log(1/\eta_B)).
+\]
+事实上，对 $4^j<2(1+\log(1/\eta_B))$ 的各项，用截至该阈值的几何级数估计。其余各项满足 $\eta_B\exp(4^j)\ge\exp(4^j/2)$，故余和有统一上界。这样，凭借双指数谱尾，指数小的调和因子只造成 $O_x(1+B)$ 的损失。再由 $B_t\lesssim_x\exp(3B)$，即得 $2k+2$ 阶的估计 \eqref{angle:height}。
+
+\begin{proof}[定理~\ref{angle:rotation} 的证明]
+由引理~\ref{angle:strip}，从二阶开始的归纳完成。自旋翻转对称性使奇数阶矩为零，零阶矩为常数。坐标平面内的旋转生成 $\mathrm{SO}(3)$，再加一次坐标反射便得到 $\mathrm{O}(3)$ 的另一个连通分支。
+
+对紧支撑光滑联合测试函数，乘上关于各对点位移的光滑径向截断因子的乘积。每个因子取值于 $[0,1]$，在距离不超过 $\epsilon$ 时为零，在距离至少为 $2\epsilon$ 时为一。这个截断与所有欧氏运动可交换。截断后支撑避开碰撞集，由变量替换和平移不变性，对 $K_n$ 的积分保持不变。由引理~\ref{field:contact} 和局部有限性，当 $\epsilon\downarrow0$ 时，原测试函数和变换后的测试函数都恢复与完整分布的配对。再用 Schwartz 拓扑下的连续性和紧支撑光滑测试函数的稠密性即得结论。
+\end{proof}

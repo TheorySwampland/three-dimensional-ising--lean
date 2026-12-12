@@ -1,0 +1,267 @@
+\section{逆协方差与尺度比较}\label{sec:inverse}
+
+本节始终取临界自由边界态。除非另有说明，格点函数均为实值且有有限支撑。我们把手稿~\cite{MSfourth} 中分隔平面的论证改用于有限立方盒的边界。证明需要两项估计，一是给定势的能量上界，二是删点前后的比较。对前者，我们直接在临界点做实空间差分，再引入指数阻尼。对后者，我们逐边恢复被删去的相互作用。证明的先后次序很重要，直到最后一步才得到用盒平均控制 $G$ 的下界。
+
+\subsection{反射与实空间差分}
+
+\begin{lemma}[反射比较]\label{inverse:mirror}
+对过格点的坐标平面、过键中点的坐标平面以及 $x_i\pm x_j=0$（$i\ne j$），任一闭半空间上的实局部可观测量均满足 $\E_\nu[(\theta F)F]\ge0$。此外，$q$ 为单调不增的凸序列，且
+\begin{equation}\label{inverse:mms}
+ q(\norm{x}_1)\le G(x)\le q(\norm{x}_\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+对过格点的反射面，在对称的自由边界有限体积中，给定不动点上的自旋后便得到条件期望的平方，见引理~\ref{base:free}。对过键中点的反射面，用反射把负半边与正半边等同。此时除两半边各自的权重外，还有因子
+\[
+ \prod_{x\text{ 在边界面上}}\cosh(\beta_c)(1+\tanh(\beta_c)\sigma_x\sigma_{\theta x}).
+\]
+展开后得到各项系数非负的平方和。由引理~\ref{base:free}，对称长方体穷竭给出相同的自由边界极限。
+
+取高度 $a,b\ge0$、横向位移为 $z$ 的两点，对两自旋之差应用高度为 $-d/2$ 的反射，其中 $d=0,1$，得到
+\[
+ 2G(a+b+d,z)\le q(2a+d)+q(2b+d).
+\]
+取 $b=a+1$、$z=0$ 即得奇偶两种情形的凸性，再由有界性推出单调性。取相等高度，可得沿任一坐标的上界。为证另一侧的 Messager--Miracle-Sol\'e 不等式~\cite{MMS,Hegerfeldt}，由对称性设 $x=(a,b,c)\ge0$。将 $(a+b+c,0,0)$ 先关于 $x_1-x_3=a+b$ 反射，再关于 $x_1-x_2=a$ 反射，所得两点依次为 $(a+b,0,c)$ 和 $x$。由引理~\ref{base:mirror} 的格点反射比较，每次朝原点所在一侧反射均使关联不减。
+\end{proof}
+
+\begin{lemma}[滑动红外界]\label{inverse:sliding}
+对一切整数 $1\le k\le n$，一致地有
+\[
+ n q(n)\lesssim kq(k),\qquad
+ \frac{\chi(n)}{n^2}\lesssim\frac{\chi(k)}{k^2}.
+\]
+\end{lemma}
+\begin{proof}
+第二式是文献~\cite[定理~5.6]{ADC} 中滑动红外界在临界点的特例。这里先用实空间差分证明轴向估计。记 $Da(n)=a(n)-a(n+1)$，$\Delta_v G(x)=G(x-v)-2G(x)+G(x+v)$。对法向量 $p=e_i$ 或 $e_i\pm e_j$，令 $h(x)=2x\cdot p/|p|^2$，于是 $\theta x=x-h(x)p$。先证
+\begin{equation}\label{inverse:normal}
+ h(z)\ge16k\quad\Longrightarrow\quad k^2|\Delta_{2p}G(z)|\le q(k).
+\end{equation}
+设 $h(x),h(y)\ge k$，令 $a_{xy}(n)=G(y-\theta x+2np)$。这是 $x+np,y+np$ 处两自旋的反射配对。将两边自旋都沿 $2p$ 作一次差分得到 $D^2a_{xy}(n)$，都作两次差分得到 $D^4a_{xy}(n)$。因此 $a=a_{xx}$ 满足 $D^2a,D^4a\ge0$，且由 \eqref{inverse:mms} 有 $0\le a\le q(k)$。序列 $a$ 与 $D^2a$ 都有界且凸，因而单调不增。故
+\[
+ k^2 D^2a(2k)\le k(Da(k)-Da(2k))\le kDa(k)\le a(0)-a(k).
+\]
+对反射配对用 Cauchy--Schwarz 不等式即得 $k^2|D^2a_{xy}(2k)|\le q(k)$。取 $x=kp$ 和 $y=z-(5k+2)p$ 便得 \eqref{inverse:normal}。
+
+横向估计来自恒等式
+\[
+ 2\Delta_v G(x)=\Delta_{w+v}G(x)+\Delta_{w-v}G(x)
+ -\Delta_wG(x+v)-\Delta_wG(x-v).
+\]
+取 $w=2e_i$、$v=2e_j$，其中 $i\ne j$。必要时改变坐标符号，对四项分别用 \eqref{inverse:normal}，即得
+\begin{equation}\label{inverse:transverse}
+ |x_i|\ge16k+|x_j|\quad\Longrightarrow\quad
+ k^2|\Delta_{2e_j}G(x)|\le2q(k).
+\end{equation}
+
+对 $z\in\Z^2$ 记 $b_z(n)=G(2n,z)$，$M=\sup_{n\ge k}nq(n)$。在 $Q_{\lfloor n/3\rfloor}$ 上用 \eqref{inverse:mms}，再用定理~\ref{base:bounds} 的上界，得 $n^3q(n)\lesssim\chi(n)\lesssim n^2$，故该上确界有限。下面用两种方法估计差值 $Db_z(4k)$。首先 $b_z(4k)\le q(k)$，且由 \eqref{inverse:normal}，当 $n\ge4k$ 时 $|D^2b_z(n)|\le q(k)/k^2$。从 $4k$ 起的 $k$ 个差值均至少为 $Db_z(4k)-q(k)/k$，求和得 $Db_z(4k)\le2q(k)/k$。其次，当 $s=\norm{z}_\infty\ge64k$ 时取 $j=\lfloor s/32\rfloor\ge s/64$。由 \eqref{inverse:transverse}，在高度 $0\le h\le8k$ 处，沿高度方向步长为二的二阶差分绝对值至多为 $2M/j^3$。由对称性，高度零处的二阶差分是 $-2Db_z(0)$。累加至高度 $8k$ 即得 $Db_z(4k)\lesssim kM/s^3$。
+
+以半径 $Lk$ 划分平面，其中 $L\ge64$。半径 $s$ 的方形环层有 $8s$ 个点，故对任意有限子集 $T$，两部分之和至多为 $O(L^2kq(k))+O(M/L)$。固定充分大的 $L$，使得
+\[
+ \sum_{z\in T}Db_z(4k)\le D_0kq(k)+M/128=:P.
+\]
+对 $t\ge4k$，令 $S=\{1,\ldots,t\}^2$，$U(n)=\sum_{x,y\in S}b_{y-x}(n)$。将高度 $n$ 处正方形上的自旋和反射配对，并如上作差分，得 $U$ 在 $n\ge1$ 时为凸序列。对每个固定的 $x\in S$，在平面求和估计中可取 $T=S-x$。故 $n\ge4k$ 时 $DU(n)\le DU(4k)\le t^2P$。由 \eqref{inverse:mms}，
+\[
+ t^4(q(4t)-q(8t))\le U(t)-U(4t)\le4t^3P.
+\]
+在 $t,2t,4t,\ldots$ 上求和，并用 $q(n)\to0$，得 $tq(4t)\le8P$。当 $n\ge16k$ 时取 $t=\lfloor n/4\rfloor$，则 $nq(n)\le64P$。当 $k\le n<16k$ 时用 $nq(n)\le16kq(k)$。将 $M/2$ 移到左侧便得第一式。最后，半径 $j>k$ 的环层质量至多为 $26j^2q(j)\lesssim jkq(k)$。对这些环层求和并保留内盒质量 $\chi(k)$，即得第二式。
+\end{proof}
+
+\subsection{临界点的Fourier比较}
+
+对 $0<\rho<1$，定义 $G_\rho(x)=\rho^{\norm{x}_1}G(x)$，并记
+\[
+ S_\rho(\xi)=\sum_x G_\rho(x)e^{\ii x\cdot\xi},\qquad
+ \omega(t)=|1-e^{\ii t}|^2,\qquad \Omega(\xi)=\sum_i\omega(\xi_i).
+\]
+在周期为 $2\pi$ 的频率环面上取归一化 Haar 测度，记 $\widehat u(\xi)=\sum_xu(x)e^{\ii x\cdot\xi}$。沿用 \cite[第 5 节]{ADC} 的逐坐标比较思路，可直接处理这一绝对收敛的级数。
+
+\begin{lemma}\label{inverse:spectrum}
+若整数 $r\ge1$ 且 $\rho^r\ge1/2$，则对 $\xi$ 和 $\rho$ 一致地有
+\[
+ \chi(r)\lesssim (1+r^2\Omega(\xi)) S_\rho(\xi).
+\]
+\end{lemma}
+\begin{proof}
+固定两个横向频率 $\eta$。偶序列
+\[
+ b(n)=\sum_{z\in\Z^2} G_\rho(n,z)\cos(\eta\cdot z)
+\]
+的两个 Hankel 矩阵 $(b(i+j+d))_{i,j\ge0}$（$d=0,1$）均半正定。事实上，令
+\[
+ W(z)=(1-\rho^2)\rho^{\norm{z}_1}\one_{\{z_1,z_2\ge0\}},
+ \qquad \sum_z W(z)W(z+y)=\rho^{\norm{y}_1}.
+\]
+等式由两个几何级数求和得到。给定有限列实数 $c_i$，在第 $i$ 层取权重 $c_i\rho^i W(z)e^{\ii\eta\cdot z}$，分别对实部与虚部使用高度为 $-d/2$ 的反射正性。将两式相加，乘以 $\rho^d$，再穷竭横向平面。因 $W\in\ell^1$，上面的重叠恒等式恰好给出所需的 Hankel 二次型。
+
+为说明矩表示，在多项式空间上置 $(X^i,X^j)=b(i+j)$。由移位后的二次型，乘以 $X$ 的算子为正。对任意多项式 $P$，序列 $\norm{X^mP}^2$ 有界，且由相邻两侧幂次之间的 Cauchy--Schwarz 不等式可知它对数凸。因此 $\norm{XP}\le\norm{P}$，这也包括 $\norm{P}=0$ 的情形。商去零空间再完备化，便得到正压缩算子。取其在常数多项式 $1$ 处的谱测度，得 $b(n)=\int_{[0,1]}\lambda^n\,\dd m(\lambda)$，其中 $n\ge0$。再乘上因子 $\alpha^{|n|}$，$0<\alpha<1$，纵向Fourier和便为
+\[
+ \int_{[0,1]}\frac{1-(\alpha\lambda)^2}
+ {(1-\alpha\lambda)^2+\alpha\lambda\,\omega(t)}\,\dd m(\lambda).
+\]
+此式非负且随 $\omega(t)$ 单调不增，乘上 $\omega(t)$ 后则单调不减。由 $b\in\ell^1$，令 $\alpha\uparrow1$ 可知 $S_\rho(t,\eta)$ 也有这三条性质。它们对每个坐标都成立。
+
+下面估计对角线上的频率。取 $1\le k\le r$、$\omega(t)=4/k^2$，并取待定整数 $A>4$。令 $u=\one_{Q_{2k}}$，将它的八个平移交替相加，得
+\[
+ f(x)=\sum_{\varepsilon\in\{0,1\}^3}(-1)^{\norm{\varepsilon}_1}
+ u(x-Ak\varepsilon).
+\]
+每个平移与自身关于核 $G_\rho$ 的配对至少为 $k^3\chi(k)$，因为可将起点与位移都限在 $Q_k$ 中，并用 $\rho^{3k}\ge1/8$。不同平移相距至少 $(A-4)k$。由引理~\ref{inverse:sliding} 和 $k^3q(k)\lesssim\chi(k)$，每个交叉项的绝对值至多为 $C k^3\chi(k)/(A-4)$。固定充分大的 $A$，使此上界不超过 $k^3\chi(k)/16$，即有 $\pair{f}{G_\rho f}\ge4k^3\chi(k)$。
+
+另一方面，$|\widehat f|^2=|\widehat u|^2\prod_i\omega(Ak\xi_i)$。将 $\xi$ 的第 $i$ 个坐标换为 $t$ 得到 $\xi'$，则
+\[
+ S_\rho(\xi)\omega(Ak\xi_i)\le4A^2 S_\rho(\xi').
+\]
+当 $\omega(\xi_i)\le4/k^2$ 时，用 $\omega(Ak\xi_i)\le A^2k^2\omega(\xi_i)$ 及乘积的单调性。其余情形用 $\omega\le4$ 及频谱的单调性。依次替换三个坐标并用 Parseval 等式，得到
+\[
+ 4k^3\chi(k)\le (4A^2)^3 S_\rho(t,t,t)\norm{u}_2^2,
+ \qquad \chi(k)\lesssim S_\rho(t,t,t).
+\]
+
+最后，在 $k\le r$ 中取满足 $k^2\max_i\omega(\xi_i)\le4$ 的最大整数，因 $\omega\le4$，这样的整数存在。此时 $S_\rho(t,t,t)\le S_\rho(\xi)$。若 $k<r$，由最大性有 $k^2\Omega(\xi)\ge1$。两种情形均用引理~\ref{inverse:sliding} 给出的 $\chi(r)\lesssim(r/k)^2\chi(k)$ 即得结论。
+\end{proof}
+
+\begin{lemma}[能量界]\label{inverse:cost}
+变分能量 \eqref{eq:energy} 是正定二次型，在平移及保持立方格的反射下不变。对一切整数 $r\ge1$，
+\begin{align*}
+ \cE(v)&\lesssim C_r(v)/\chi(r),\\
+ C_r(v)&=\norm{v}_2^2+r^2\norm{\nabla v}_2^2,\qquad
+ \norm{\nabla v}_2^2=\sum_{x,i}|v(x+e_i)-v(x)|^2.
+\end{align*}
+此外，$|\pair{u}{v}|^2\le\pair{u}{Gu}\cE(v)$。
+\end{lemma}
+\begin{proof}
+当 $\rho^r\ge1/2$ 时，由上一引理和配方法得
+\[
+ 2\Re(\overline{\widehat u}\widehat v)-S_\rho|\widehat u|^2
+ \le |\widehat v|^2/S_\rho
+ \lesssim (1+r^2\Omega)|\widehat v|^2/\chi(r).
+\]
+积分后在有限和 $\pair{u}{G_\rho u}$ 中令 $\rho\uparrow1$。再对 $u$ 取上确界，即得能量界。在 $u$ 的数乘中取最优值得到最后一式，代入单点函数便知两个型均正定。于是，在协方差内积的完备化空间中，$u\mapsto\pair{u}{v}$ 有线性依赖于 $v$ 的 Riesz 表示向量。由稠密性，该向量的范数平方正是 \eqref{eq:energy} 中的上确界。这就证明了二次性，在上确界中作变量代换即得不变性。
+\end{proof}
+
+\subsection{变号外场下的变分与删点}
+
+下面回顾 Ding、Song 与 Sun 的有限铁磁系统比较定理 \cite[推论 1.3]{DSS}。为说明变分方向为何可以变号，我们依照~\cite{DSSLean} 所形式化的证明给出插值步骤。随后的变分与逐边恢复都不要求测试向量同号。
+
+\begin{lemma}\label{inverse:variation}
+在耦合非负的有限图上，记 $\E_g$ 为实外场 $g$ 下的期望，外场权重为 $e^{g\cdot\sigma}$。则
+\[
+ \Cov_g(\sigma_i,\sigma_j)\le\E_0[\sigma_i\sigma_j].
+\]
+对任意实系数的 $Y=\sum_x a_x\sigma_x$，有
+\begin{equation}\label{inverse:signed}
+ \Cov_0(\sigma_i\sigma_j,Y^2)
+ \le2\E_0[\sigma_iY]\E_0[\sigma_jY].
+\end{equation}
+\end{lemma}
+\begin{proof}
+记 $m_o(g)=\E_g\sigma_o$。对 $h\ge0$，先证
+\begin{equation}\label{inverse:influence}
+ m_o(g+h)-m_o(g-h)\le m_o(h)-m_o(-h).
+\end{equation}
+先对顶点数归纳，在顶点数固定时再对 $\supp h$ 的大小归纳。增量为零时等式成立。设 $h_v=0$、$t>0$，考虑从 $h$ 到 $h+t\delta_v$ 的一步。记固定 $\sigma_v=\pm1$ 时的均值为 $m_o^\pm$。差 $m_o^+(g+h)-m_o^-(g-h)$ 不超过 $g=0$ 时的值。事实上，删去 $v$ 后，只需把与它相连的非负耦合加到其余顶点上的 $h$ 中，即可用外层归纳假设。当 $o=v$ 时该差恒为二。
+
+置 $a=m_v(g+h)$、$b=m_v(g-h)$、$z=m_v(h)$、$c=\tanh t$ 及 $\alpha=(1-c)/(1+zc)$。由 FKG 给出的外场单调性及内层归纳假设，$0\le a-b\le2z$ 且 $0\le\alpha\le1$。将 $v$ 处外场增加 $s$，该点均值从 $a$ 变为 $U(a,\tanh s)$，其中 $U(a,d)=(a+d)/(1+ad)$。我们需要同一个 $-1<d<1$ 满足
+\[
+ U(a,c)\le\alpha U(a,d)+1-\alpha,\qquad
+ U(b,-c)\ge\alpha U(b,d)-(1-\alpha).
+\]
+将 $(a,b,d)$ 换为 $(-b,-a,-d)$ 后可设 $a+b\ge0$。取 $K=1+(a-b)c/2$、$A=1+ac$ 及 $d=(A-K)/(A+aK)\in[0,1)$。于是
+\[
+ A(1-d)=K(1+ad),\qquad (1-bc)(1+d)\le K(1+bd).
+\]
+事实上 $1-bc=2K-A$，第二式化为 $(a+b)d+(2+a-b)d^2\ge0$。再用 $K\le1+zc$，代入即得所需两式。
+
+固定 $v$ 以外的外场后，由条件期望和 FKG，$m_o$ 是 $m_v$ 的单调不减仿射函数，端点值为 $m_o^\pm$。因此，更新后在 $o$ 处的均值差不超过下列两项按 $\alpha,1-\alpha$ 所作的加权平均，即共同背景场为 $g+(\operatorname{arctanh}d)\delta_v$ 时的原均值差，以及固定自旋时的均值差。用两层归纳假设分别以零背景场下的相应差值为上界。因 $U(z,c)=\alpha z+1-\alpha$ 且 $U(-z,-c)=-U(z,c)$，这两个上界的加权平均恰是更新后零背景场下的均值差，故 \eqref{inverse:influence} 成立。
+
+在 \eqref{inverse:influence} 中取 $h=t\delta_j$ 并令 $t\to\infty$，便知固定 $j$ 处自旋所得的均值差不超过零场下的值。协方差等于外场 $g$ 下的这个差乘以 $(1-m_j(g)^2)/2$，故比较成立。于是 $s\mapsto\Cov_{sa}(\sigma_i,\sigma_j)$ 在零处取最大值。由自旋翻转对称性并对有限和求导，二点期望在零处的二阶导数为 $\Cov_0(\sigma_i\sigma_j,Y^2)$，均值乘积的二阶导数为 $2\E_0[\sigma_iY]\E_0[\sigma_jY]$，故有 \eqref{inverse:signed}。
+\end{proof}
+
+\begin{lemma}[删点]\label{inverse:deletion}
+对任意有限集 $D\subset\Z^3$ 及满足 $\supp v\subset D$ 的势，有
+\[
+ 2\pair{u}{v}-\pair{u}{G_Du}\le\cE(v)
+ \quad\text{对一切 }u\text{ 成立。}
+\]
+这里及下文均将自由边界核在定义域外补零。
+\end{lemma}
+\begin{proof}
+先在任意包含 $D$ 的有限铁磁图 $B$ 中考虑 $D$ 所诱导的子图。保留 $D$ 与 $B\setminus D$ 各自内部的边，暂去两者之间的边。初始系数在 $D$ 上为 $u$，其余为零。逐条恢复跨边。在加入 $ij$（$i\notin D$）之前，按当时的期望将自旋和 $Y$ 改为
+\[
+ Y'=Y-\E[Y\sigma_i]\sigma_i .
+\]
+这使方差减少 $\E[Y\sigma_i]^2$，并使 $\E[Y'\sigma_i]=0$。加入耦合为 $J$ 的边后，$Y'$ 的方差改变量为
+\[
+ \frac{\tanh J}{1+\tanh J\,\E[\sigma_i\sigma_j]}
+ \Cov(\sigma_i\sigma_j,(Y')^2)\le0
+\]
+这是因为可展开新边的权重并用 \eqref{inverse:signed}。因此存在与 $u$ 在 $D$ 上一致的延拓 $w_B$，满足
+\begin{equation}\label{inverse:restore}
+ \pair{w_B}{G_B w_B}\le\pair{u}{G_Du}.
+\end{equation}
+整个过程中只有 $D$ 的外邻点处的系数受到调整。
+
+当 $B=Q_n$ 时，延拓的支撑始终落在某一固定有限集 $K$ 中。对任意这样的 $K$ 以及支撑在其中的所有 $w$，一致地有
+\begin{equation}\label{inverse:relative}
+ (1-o(1))\pair{w}{Gw}\le\pair{w}{G_{Q_n}w}.
+\end{equation}
+事实上，由引理~\ref{inverse:cost} 有 $|w(x)|^2\le\cE(\delta_x)\pair{w}{Gw}$。在核之差中对每个乘积 $w(x)w(y)$ 用此界，再用 $K^2$ 上的逐项收敛即可。由 \eqref{eq:energy} 有 $2\pair{u}{v}-\cE(v)\le\pair{w_B}{Gw_B}$。结合 \eqref{inverse:relative} 和 \eqref{inverse:restore}，令 $n\to\infty$ 即得结论。
+\end{proof}
+
+\subsection{分隔面测试与反向比较}
+
+\begin{lemma}[分隔集]\label{inverse:surface}
+设 $S,A,B$ 为有限集，且对一切充分大的 $n$，$G_{Q_n\setminus S}$ 在 $A\times B$ 上为零。若 $w\ge0$ 且 $v$ 在 $S$ 上等于 $Gw$，则
+\[
+ \sum_{x\in A,y\in B} w(x)G(y-x)w(y)\le\cE(v).
+\]
+\end{lemma}
+\begin{proof}
+记左边的和为 $I$。在 $Q_n$ 中对 $D=Q_n\setminus S$ 及系数 $w$ 用 \eqref{inverse:restore}。当 $n$ 充分大时，延拓 $z_n$ 仅在 $S$ 上可能与 $w$ 不同。由自由边界关联的逐项单调性及非负性，
+\[
+ \pair{z_n}{G_{Q_n}z_n}\le\pair{w}{G_Dw}\le\pair{w}{Gw}-I.
+\]
+另一方面，在 \eqref{eq:energy} 中以 $w-z_n$ 测试，并用 $S$ 上给定的势值，得到
+\[
+ \cE(v)\ge2\pair{w-z_n}{Gw}-\pair{w-z_n}{G(w-z_n)}
+ =\pair{w}{Gw}-\pair{z_n}{Gz_n}.
+\]
+在 $\supp w\cup S$ 上用 \eqref{inverse:relative} 并令 $n\to\infty$ 即可。
+\end{proof}
+
+\begin{lemma}[一致尺度比较]\label{inverse:ratio}
+对整数 $1\le t\le R$，有
+\begin{align*}
+ \frac{R}{t}&\lesssim\frac{\chi(R)}{\chi(t)}\lesssim\left(\frac{R}{t}\right)^2,
+ &\left(\frac{t}{R}\right)^2&\lesssim\frac{q(R)}{q(t)}\lesssim\frac{t}{R},\\
+ \chi(R)&\asymp R^3q(R),
+ &\inf_{x\in Q_R}G(x)&\asymp q(R)>0.
+\end{align*}
+特别地，在整个环层 $\norm{x}_\infty=R$ 上有 $G(x)\asymp q(R)$。
+\end{lemma}
+\begin{proof}
+对 $R\ge32$，令 $s=\lfloor R/16\rfloor$，取环层 $S=\{x:\norm{x}_\infty=s\}$ 分隔 $A=Q_{s-1}$ 与 $B=Q_{2s}\setminus Q_s$。最近邻一步使半径至多改变一，故删去 $S$ 后两集断开。在各连通分支上独立翻转自旋可知，删点后两集间的自由边界关联为零。取帐篷函数
+\[
+ w(x)=\prod_{i=1}^3(1-|x_i|/\lfloor R/2\rfloor)_+ .
+\]
+它在 $A\cup B$ 上至少为 $1/8$。两集的点数均 $\gtrsim R^3$，分别取自两集的两点间的 $\ell^1$ 距离至多为 $9s\le R$。由 \eqref{inverse:mms}，引理~\ref{inverse:surface} 中的和至少为 $cR^6q(R)$。
+
+为使势在分隔面上取所需的值，令
+\[
+ F(x)=\sum_{z\in Q_R}G(z)w(x-z),\qquad
+ v(x)=F(x)\left(1-\frac{|\norm{x}_\infty-s|}{t}\right)_+ .
+\]
+在 $S$ 上，有贡献的位移均在 $Q_R$ 中，故 $v=Gw$。在全格上 $|F|\le\chi(R)$，对帐篷函数作差可知 $F$ 的单位步长差分绝对值至多为 $3\chi(R)/R$。因此 $v$ 的单位步长差分绝对值至多为 $4\chi(R)/t$。将各环层点数相加，所得带状区域 $|\norm{x}_\infty-s|\le t$ 的点数为 $O(R^2t)$，这也包括 $t>s$ 的情形。每个差分的支撑都在该区域及其一个平移的并集中。故 $C_t(v)\lesssim R^2t\chi(R)^2$。由引理~\ref{inverse:surface} 和 \ref{inverse:cost} 得
+\begin{equation}\label{inverse:band}
+ R^6q(R)\le C R^2\chi(R)^2\,t/\chi(t).
+\end{equation}
+
+记 $a(n)=\chi(n)/n$。对 $n\ge R$，有
+\[
+ \chi(2n)-\chi(n)\le125n^3q(n)
+ \le125 C\chi(n)\frac{a(n)}{a(t)}
+\]
+其中用了 \eqref{inverse:mms} 和 \eqref{inverse:band}。若 $a(t)\ge250C a(R)$，则 $a(2R)\le3a(R)/4$，且每次加倍后同一条件依然成立。这与定理~\ref{base:bounds} 的 $a(n)\ge1/6$ 矛盾。因此 $a(t)\lesssim a(R)$，增大常数即可涵盖余下有限多个小半径。
+
+取充分大的固定整数 $L$，使上一步的估计对所有 $R\ge1$ 都给出 $\chi(LR)\ge2\chi(R)$。于是 $\chi(R)\le\chi(LR)-\chi(R)\le(2L+1)^3R^3q(R)$。结合引理~\ref{inverse:sliding} 证明中所用的反向估计，可得可比性与严格正性。现由易感率比值的上下界即得轴向关联比值的上下界。最后由 \eqref{inverse:mms}，在 $Q_R$ 上有 $G(x)\ge q(3R)\gtrsim q(R)$，而轴上的点给出下确界的反向估计。
+\end{proof}
