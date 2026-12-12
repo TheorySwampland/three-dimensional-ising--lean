@@ -7,3 +7,9 @@
 初始化独立单元，核对评估、原稿和已核验 A、B。运行 `cd output && uv run --no-project share.py` 生成仅供本机使用的 Lake 覆盖。用 `./check-module --stdin` 对缓存做导入检查。已复核 `CriticalState.exists_fourthTangent_of_deficit` 的子列接口以及 `CriticalState.hasSupervolumeSusceptibility` 和 `CriticalState.hasFourthCumulantBound` 的传递公理，均只见标准三项。净新增 Lean 0 行。
 
 下一步在选列上保留泡界，证明小窗亏损及四点单调性并接到同一场律。尚无新增主定理核验结论。
+
+## 2026-12-12 02:23–02:28
+
+[Selection](../output/PositiveFourth/Selection.lean) 在 B 的记录尺度上保留同列泡和界。[Window](../output/PositiveFourth/Window.lean) 从任意非负非零实 Schwartz 函数中取得直径至多一的小窗。窗口可远离原点，位移单射直接将每行放入 $Q_N$。[Bound](../output/PositiveFourth/Bound.lean) 给出加权格点估计。[Deficit](../output/PositiveFourth/Deficit.lean) 统一四点记号与题面分拆定义。[Limit](../output/PositiveFourth/Limit.lean) 在同一极限律上得到 $V(p)^4\le M(-\kappa_4(p))$，其中 $p$ 为非零小窗且 $V(p)>0$。
+
+五个模块合计 355 行，经 `./check-module` 单线程增量编译。对选列、构窗、有限估计、极限估计和严格性运行 `#print axioms`，均为 `propext`、`Classical.choice`、`Quot.sound`。下一步从格点带标号的四点不等式与 Schwartz 的绝对求和证明逐项比较。
