@@ -10,6 +10,8 @@
 
 ## 与双语稿的对应
 
+两版的 `model.tex` 以 `eq:gaussian` 固定测试和场单位，方差定标定理的标签为 `main:gaussian`。其证明见 `gaussian.tex` 的 `sec:gaussian`。`gaussian:lower` 对应 `gaussian_secondMoment_lower`，`gaussian:multiple` 对应 `FourthTangent.changeUnit` 及 `changeProbe`。`eq:star-pair` 对应 `positiveReflectedPairing`。`field:polynomial` 对应 `polynomialCluster`，经 `polynomialCluster_smul` 得到 `eq:star-cluster`。反射正性在 Lean 中直接由换单位后的格点矩收敛与时间镜面传给极限律，稿内也可把各次系数按次数缩放后应用原场的反射正性。
+
 | 稿内文件与标签 | Lean 入口 | 对应内容 |
 | --- | --- | --- |
 | `model.tex`，`sec:model` 与 `main:field` | [Convergence](AtlasTangent/Convergence.lean) 的 `criticalBeta_eq`、`cylinder_eq`、`freeBoundary_iff`、`fieldMeasurableSpace_eq` | 旧题的布尔边界与新题的归纳类型。加边界定义的临界点是定义相等，有限自由盒中的事件指示乘权重与按事件求和一致。两边都用 Schwartz 强对偶的 Borel 结构。 |

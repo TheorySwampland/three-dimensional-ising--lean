@@ -31,7 +31,7 @@ jq -s '{schemaVersion:"1.2.0",packages:(.[0].packages + .[1].packages)}' \
     source/package-overrides.json '<public-overrides>' > .lake/package-overrides.json
 ```
 
-开发时 `./check-module AtlasTangent/Clustering.lean` 只检查给定模块，要求其依赖已构建。本机共享队列启用时，编译与核验命令逐项使用协调端给出的 `lockf` 前缀。并行会话不得在同一共享依赖上发起多份全量构建。
+开发时 `./check-module AtlasTangent/Clustering.lean` 只检查给定模块，要求其依赖已构建。本机共享队列启用时，确需运行的短编译和验收命令逐项使用协调端最新给出的 `lockf`、`nice -n 12` 与单线程前缀，不嵌套同一把锁。当前两条声明已经验收，无需重跑。
 
 ## 构建
 
