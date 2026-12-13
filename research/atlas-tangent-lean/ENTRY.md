@@ -24,3 +24,7 @@
 ## 交付
 
 在 `output/` 交付可构建的源码、依赖、复现说明及题面映射。写明完整 Lean 类型、参数、假设和公理依赖。分别用 Comparator 对照两份原题。由 Owner 审核题意，Lean 检查证明。
+
+## 旧路径
+
+`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。
