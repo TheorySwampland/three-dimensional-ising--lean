@@ -18,10 +18,10 @@
 
 [bstatement]: https://github.com/ACACIA0047/research-atlas-cache/blob/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper/statement.tex
 [bfield]: https://github.com/ACACIA0047/research-atlas-cache/blob/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper/field.tex
-[bubble]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Bubble.lean
-[binder]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Binder.lean
-[selcontact]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonzeroQFT/SelectionContact.lean
-[bound]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Lattice.lean
-[pairing]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Current/Pairing.lean
-[detection]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Detection.lean
-[pt]: https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/ProbeTransfer.lean
+[bubble]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Bubble.lean
+[binder]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Binder.lean
+[selcontact]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonzeroQFT/SelectionContact.lean
+[bound]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Lattice.lean
+[pairing]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Current/Pairing.lean
+[detection]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/Detection.lean
+[pt]: https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output/NonGaussianQFT/ProbeTransfer.lean

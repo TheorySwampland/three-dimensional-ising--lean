@@ -8,7 +8,7 @@
 
 ### 已有材料
 
-先读[输入与版本](input/README.md)和[当前状态](work/STATE.md)。复用 [A、B@d683008](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output) 及 [PositiveFourth@90bf29f](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45/research/positive-fourth-lean/output)。[选列桥](output/AtlasTangent/Selection.lean)从 `CriticalState.exists_fourthTangent_of_deficit` 取回抽取映射，[共同入口](output/AtlasTangent/Common.lean)为 `AtlasTangent.exists_common`。证明以 [Lake 锁文件](output/lake-manifest.json) 中的版本为准。
+先读[输入与版本](input/README.md)和[当前状态](work/STATE.md)。复用 [A、B@d683008](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output) 及 [PositiveFourth@90bf29f](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45/research/positive-fourth-lean/output)。[选列桥](output/AtlasTangent/Selection.lean)从 `CriticalState.exists_fourthTangent_of_deficit` 取回抽取映射，[共同入口](output/AtlasTangent/Common.lean)为 `AtlasTangent.exists_common`。证明以 [Lake 锁文件](output/lake-manifest.json) 中的版本为准。
 
 ### 资源和权限
 

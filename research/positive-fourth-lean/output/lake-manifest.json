@@ -3,7 +3,7 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean.git",
+      "url": "https://github.com/ACACIA0047/three-dimensional-ising--lean.git",
       "type": "git",
       "subDir": "research/nonzero-qft/output",
       "scope": "",

@@ -22,6 +22,6 @@ $μ$ 中心化。每个归一化探针可换一次正场单位，更换被测试
 
 ## 固定输入
 
-[同仓 d683008](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)的 `output` 树为 `9d687af16f8c8f0f916eea3874adf0326449415b`。[题面与定义](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit)保持原状。A、B 和非高斯边缘原命题的量词均不足以直接推出逐测试的严格性。使用底层估计与同列抽取接口。详见 [Lake 锁文件](../output/lake-manifest.json)。
+[同仓 d683008](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)的 `output` 树为 `9d687af16f8c8f0f916eea3874adf0326449415b`。[题面与定义](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit)保持原状。A、B 和非高斯边缘原命题的量词均不足以直接推出逐测试的严格性。使用底层估计与同列抽取接口。详见 [Lake 锁文件](../output/lake-manifest.json)。
 
 参阅[上游核对](UPSTREAM.md)与[依赖、许可文件和 SHA-256](dependency.json)。

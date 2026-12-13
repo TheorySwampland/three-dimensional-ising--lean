@@ -1,6 +1,6 @@
 # From one probe to the positive cone
 
-本单元对应 2026-12-11 的 [Theorem field](../input/paper/statement.tex#L16-L25) 及其[证明](../input/paper/field.tex)。表中行号指 [b70dac2 的原件](https://github.com/ACACIA0047/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)。A、B 的模块名相对于 [d683008 的输出目录](https://github.com/ACACIA0047/ising-3d-scaling-limit-lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)。
+本单元对应 2026-12-11 的 [Theorem field](../input/paper/statement.tex#L16-L25) 及其[证明](../input/paper/field.tex)。表中行号指 [b70dac2 的原件](https://github.com/ACACIA0047/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)。A、B 的模块名相对于 [d683008 的输出目录](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)。
 
 ## 证明
 
