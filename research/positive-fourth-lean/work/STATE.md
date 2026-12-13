@@ -57,7 +57,7 @@
 | NonGaussianQFT | [B](../output/comparator-b.json) | [JSON](verification/comparator-b.json) | accepted |
 | NonGaussianLimit | [边缘](../output/comparator-marginal.json) | [JSON](verification/comparator-marginal.json) | accepted |
 
-上述结论针对原名推论。逐测试严格性的新增定理单独导出核验。题面提交为 `3cb1ac6f220125060ea5463d13f57245c1469758`。三次执行共用既有编译缓存，报告中的 `sandboxed` 均为 `false`。目录写保护独立于 Comparator 内建沙箱。协调端调整资源后，后续重核验逐命令使用 `research-task/.state/lock/lean.lock` 和 `LEAN_NUM_THREADS=1`。本阶段证明源码新增 0 行。
+上述结论针对原名推论。逐测试严格性的新增定理单独导出核验。题面提交为 `3cb1ac6f220125060ea5463d13f57245c1469758`。三次执行共用既有编译缓存，报告中的 `sandboxed` 均为 `false`。目录写保护独立于 Comparator 内建沙箱。协调端调整资源后，后续重核验逐命令使用 `ising.lock` 和 `LEAN_NUM_THREADS=1`。本阶段证明源码新增 0 行。
 
 ## 2026-12-12 03:24–03:32
 
