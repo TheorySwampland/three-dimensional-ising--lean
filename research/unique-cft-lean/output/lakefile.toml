@@ -12,7 +12,7 @@ path = "../../../../constructive-qft-comparator"
 
 [[lean_lib]]
 name = "UniqueCFT"
-globs = ["UniqueCFT.+"]
+globs = ["UniqueCFT", "UniqueCFT.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
 leanOptions.warningAsError = true
