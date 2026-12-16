@@ -1,0 +1,8 @@
+'UniqueCFT.exists_conformal_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_conformal_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_scale_covariant_qft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audited 36770 local theorems in 4269 project modules and 17352 total imports.
