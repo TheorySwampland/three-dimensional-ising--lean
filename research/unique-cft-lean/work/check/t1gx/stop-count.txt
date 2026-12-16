@@ -1,0 +1,7 @@
+8224 modules in main import closure, 690503 lines after paired-step optimization
+8963 total library files, 746001 lines
+6324 existing traces, 6383 objects in stopped snapshot, counts only
+417 explicitly built UniqueCFT modules in unique-build.log
+0 library sources newer than their own incremental objects
+changed from frozen source: ['UniqueCFT/Conformal/Deformation/PathSpatial.lean']
+No accepted result for exists_unique_cft_limit.

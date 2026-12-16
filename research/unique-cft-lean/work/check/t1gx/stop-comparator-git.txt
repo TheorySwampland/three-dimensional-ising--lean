@@ -1,0 +1,52 @@
+ M PROBLEM.out.md
+ M QFTInfra/OsterwalderSchraderAxiom/README.md
+ M QFTInfra/WickRotationReconstruction/README.md
+ M QFTModel/Ising3D/QuantumFieldTheory/NonGaussianity/Challenge.lean
+ M QFTModel/Ising3D/QuantumFieldTheory/NonGaussianity/README.md
+ M QFTModel/Ising3D/QuantumFieldTheory/NonGaussianity/README.zh.md
+ M QFTModel/Ising3D/QuantumFieldTheory/NonGaussianity/STATUS.toml
+ M QFTModel/Ising3D/QuantumFieldTheory/ScalingLimit/Challenge.lean
+ M QFTModel/Ising3D/QuantumFieldTheory/ScalingLimit/README.md
+ M QFTModel/Ising3D/QuantumFieldTheory/ScalingLimit/README.zh.md
+ D QFTModel/Ising3D/QuantumFieldTheory/ScalingLimit/REVIEW.toml
+ M QFTModel/Ising3D/QuantumFieldTheory/ScalingLimit/STATUS.toml
+ M QFTModel/Ising3D/README.md
+ M QFTModel/Ising3D/README.zh.md
+ M QFTModel/Ising3D/StatisticalMechanics/README.md
+ M QFTModel/Ising3D/StatisticalMechanics/README.zh.md
+ M TODO.state.md
+ M dev/layout/README.md
+ M topic/ising-scaling-limit/README.md
+ M topic/ising-scaling-limit/README.zh.md
+?? QFTModel/Ising3D/QuantumFieldTheory/Challenge.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/Definition/NonGaussianField.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/Definition/SeparatedKernel.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/EuclideanField/Challenge.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/EuclideanField/README.md
+?? QFTModel/Ising3D/QuantumFieldTheory/EuclideanField/README.zh.md
+?? QFTModel/Ising3D/QuantumFieldTheory/EuclideanField/STATUS.toml
+?? QFTModel/Ising3D/QuantumFieldTheory/README.md
+?? QFTModel/Ising3D/QuantumFieldTheory/README.zh.md
+?? QFTModel/Ising3D/QuantumFieldTheory/REVIEW.toml
+?? QFTModel/Ising3D/QuantumFieldTheory/STATUS.toml
+?? QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/Challenge.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/Definition.lean
+?? QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/README.md
+?? QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/README.zh.md
+?? QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/STATUS.toml
+?? archive/Ising3D/README.md
+?? archive/Ising3D/README.zh.md
+?? archive/Ising3D/ScalingLimit/Auxiliary/Convergence.lean
+?? archive/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean
+?? archive/Ising3D/ScalingLimit/Auxiliary/Reconstruction.lean
+?? archive/Ising3D/ScalingLimit/Auxiliary/Scaling.lean
+?? archive/Ising3D/ScalingLimit/Challenge.lean
+?? archive/Ising3D/ScalingLimit/Foundation/ContinuumField.lean
+?? archive/Ising3D/ScalingLimit/Foundation/Lattice.lean
+?? archive/Ising3D/ScalingLimit/Foundation/Limit.lean
+?? archive/Ising3D/ScalingLimit/Foundation/Magnetization.lean
+?? archive/Ising3D/ScalingLimit/README.md
+?? archive/Ising3D/ScalingLimit/README.zh.md
+?? archive/Ising3D/ScalingLimit/REVIEW.toml
+?? archive/Ising3D/ScalingLimit/STATUS.toml
+?? archive/README.md

@@ -1,0 +1,11 @@
+Auxiliary only failure sandboxed False
+resolve_dependencies success
+Lean default failure {'proc': {'stdout': '', 'stderr': ''}}
+export_solution success
+export_challenge success
+['QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.scale_covariant_limit_is_conformal']
+compare_statements success
+check_axioms success
+build_solution success
+build_challenge success
+Interrupted for Owner's reboot checkpoint before kernel completion. Not an acceptance or a disproof.

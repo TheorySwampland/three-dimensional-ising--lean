@@ -1,0 +1,5 @@
+  PID  PPID  ELAPSED      TIME COMMAND
+59092 54863 03:53:22  61:18.20 /Users/Reiko/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/leanchecker --silent --from-export /var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/tmp.JS3ECWoK
+1483304821 .lake/resume-conformal.export
+1483304821 .lake/interrupted/conformal.export
+Owner requested a reboot checkpoint. The old auxiliary check has no resumable kernel state. Its solution export was saved before the interrupt.
