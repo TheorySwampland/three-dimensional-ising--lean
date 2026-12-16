@@ -1,0 +1,60 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Replay the exported general-normalization theorems in a fresh Lean kernel."""
+from __future__ import annotations
+
+import hashlib
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TARGETS = (
+    "exists_nonzero_qft_limit",
+    "every_subsequential_limit_is_qft",
+    "exists_non_gaussian_qft_limit",
+    "every_subsequential_limit_is_non_gaussian_qft",
+    "unique_non_gaussian_reconstruction",
+    "reconstruction_unique",
+    "weak_limit_scale",
+    "NonGaussianLimit.not_gaussian",
+    "NonGaussianLimit.separated_fourth",
+    "square_bubble",
+    "four_point_comparison",
+    "four_point_eq_of_repeat",
+    "fourth_cumulant_gap",
+    "exists_nonzero_qft_limit_all_tests",
+    "exists_non_gaussian_qft_limit_all_tests",
+    "variance_multiplier",
+    "cumulant_scale",
+    "truncated_fourth_scale",
+    "exists_qft_iff_variance",
+    "exists_non_gaussian_qft_iff_variance",
+    "every_limit_qft_iff_variance",
+    "every_limit_non_gaussian_qft_iff_variance",
+    "exists_common_variance_subsequence",
+    "Window.transfer",
+)
+
+
+def main() -> None:
+    os.chdir(ROOT)
+    names = [f"IsingI.{suffix}" for suffix in TARGETS]
+    prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+    env = ["lake", "--no-cache", "env"]
+    for name in names:
+        print(name, flush=True)
+    with tempfile.NamedTemporaryFile(dir=ROOT / ".lake", suffix=".ndjson") as file:
+        subprocess.run([*env, prefix / "bin/leanexport", "IsingI", "--", *names],
+                       check=True, stdout=file)
+        file.seek(0)
+        digest = hashlib.sha256()
+        for block in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(block)
+        print(f"Export SHA-256 {digest.hexdigest()}", flush=True)
+        subprocess.run([prefix / "bin/leanchecker", "--from-export", file.name], check=True)
+    print(f"Kernel replay succeeded for {len(names)} named results.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
