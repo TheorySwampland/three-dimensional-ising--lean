@@ -1,0 +1,63 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Copy the local import closure of an entry to a private verification directory."""
+from pathlib import Path
+import sys, hashlib, shutil, re, subprocess, os, tempfile, argparse
+root=Path(__file__).resolve().parent.parent/'output'
+os.chdir(root)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('label')
+parser.add_argument('entry',nargs='+')
+parser.add_argument('--config',action='append',default=[])
+parser.add_argument('--base',type=Path,default=root)
+args=parser.parse_args()
+if not re.fullmatch('[a-zA-Z0-9_-]+',args.label):
+    raise ValueError(args.label)
+log=root.parent/'work/check'
+manifest=log/(args.label+'.sha256')
+if manifest.exists():
+    raise FileExistsError(manifest)
+deps=re.compile(r'^(?:(?:public|private|meta)\s+)*import\s+(UniqueCFT(?:\.[\w.]+)?)',re.M)
+files={}
+def visit(name):
+    if not re.fullmatch(r'UniqueCFT(?:\.\w+)*',name):
+        raise ValueError(name)
+    f=Path(name.replace('.','/')+'.lean')
+    if f in files:
+        return
+    files[f]=f.read_bytes()
+    for d in deps.findall(files[f].decode()):
+        visit(d)
+for m in args.entry:
+    visit(m)
+print('Local proof files:',len(files))
+build=root/'.lake/build'
+print('Lake traces in base:',sum((args.base/'.lake/build/lib/lean'/f.with_suffix('.trace')).is_file() for f in files))
+stale=[]
+for f in files:
+    obj=build/'lib/lean'/f.with_suffix('.olean')
+    if not obj.is_file() or obj.stat().st_mtime_ns < f.stat().st_mtime_ns:
+        stale.append(str(f))
+print('Newer than object or missing:',len(stale),stale[:10])
+stage=root/'.lake/snapshot'
+stage.mkdir(parents=True,exist_ok=True)
+dest=Path(tempfile.mkdtemp(dir=stage,prefix=args.label+'-'))
+print('Snapshot:',dest,flush=True)
+for f in ['lakefile.toml','lake-manifest.json','lean-toolchain',*args.config]:
+    path=Path(f)
+    if path.parent!=Path('.'):
+        raise ValueError(path)
+    files[path]=path.read_bytes()
+for f,b in files.items():
+    (dest/f).parent.mkdir(parents=True,exist_ok=True)
+    (dest/f).write_bytes(b)
+    shutil.copystat(f,dest/f)
+(dest/'.lake').mkdir()
+for f in ['.lake/package-overrides.json','check','layer']:
+    shutil.copy2(f,dest/f)
+subprocess.run(['cp','-cR',str(args.base/'.lake/build'),str(dest/'.lake/build')],check=True)
+if not all(f.read_bytes()==b for f,b in files.items()):
+    raise RuntimeError('The input graph changed during the copy')
+manifest.write_text(''.join(hashlib.sha256(b).hexdigest()+'  '+str(f)+'\n' for f,b in sorted(files.items())))
+(root/'.lake'/('freeze-'+args.label)).write_text(str(dest)+'\n')
+subprocess.run(['shasum','-a','256','-c','-s',str(manifest)],cwd=dest,check=True)
+print('Frozen sources match.',flush=True)

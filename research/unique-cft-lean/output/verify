@@ -1,0 +1,100 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Build a set of proof modules with Lake and audit their combined environment."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+BUILD = ROOT / ".lake/build/lib/lean"
+REPORT = ROOT.parent / "work/check"
+HEADER = re.compile(r"^(?:(?:public|meta|private)\s+)*import\s+(UniqueCFT\.[\w.]+)", re.M)
+
+
+def sha256(file: Path) -> str:
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checked", action="store_true",
+                        help="During development, include only locally checked modules and their closed imports.")
+    parser.add_argument("--label", default="library", help="Local verification report name.")
+    parser.add_argument("--snapshot", action="store_true",
+                        help="Build an isolated source snapshot while development continues.")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", args.label):
+        parser.error("Report label must contain only ASCII letters, digits, _ or -")
+    os.chdir(ROOT)
+    REPORT.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault("LEAN_NUM_THREADS", "2")
+    subprocess.run(["./layer"], check=True)
+    files = {".".join(p.with_suffix("").parts): p
+             for p in [Path("UniqueCFT.lean"), *sorted(Path("UniqueCFT").rglob("*.lean"))]}
+    total = len(files)
+    deps = {name: set(HEADER.findall(p.read_text())) for name, p in files.items()}
+    if args.checked:
+        def current(p: Path) -> bool:
+            olean = BUILD / p.with_suffix(".olean")
+            return olean.is_file() and olean.stat().st_mtime_ns >= p.stat().st_mtime_ns
+        deps = {m: deps[m] for m, p in files.items() if current(p)}
+        while any(d - deps.keys() for d in deps.values()):
+            deps = {m: d for m, d in deps.items() if not d - deps.keys()}
+        if "UniqueCFT" not in deps or "UniqueCFT.Comparator" not in deps:
+            raise SystemExit("Build +UniqueCFT and +UniqueCFT.Comparator before a partial audit.")
+    names = sorted(deps.keys() - set().union(*deps.values()))
+    sources = sorted([files[m] for m in deps] + [Path("Verify.lean"), Path("lakefile.toml"),
+                       Path("lake-manifest.json"), Path("lean-toolchain")])
+    if args.snapshot:
+        stage = ROOT / ".lake" / "snapshot"
+        stage.mkdir(parents=True, exist_ok=True)
+        snapshot = Path(tempfile.mkdtemp(dir=stage, prefix=args.label + "-"))
+        print(f"Snapshot in {snapshot}", flush=True)
+        for file in sources + [Path("check"), Path("layer"), Path("verify"), Path(".lake/package-overrides.json")]:
+            dest = snapshot / file
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(file, dest)
+        build = ROOT / ".lake" / "build"
+        if sys.platform == "darwin":
+            subprocess.run(["cp", "-cR", str(build), str(snapshot/".lake/build")], check=True)
+        elif sys.platform.startswith("linux"):
+            subprocess.run(["cp", "-a", "--reflink=auto", str(build), str(snapshot/".lake/build")], check=True)
+        os.chdir(snapshot)
+        subprocess.run(["./layer"], check=True)
+    initial = {p: sha256(p) for p in sources}
+    print(f"Building {len(names)} entry points covering {len(deps)}/{total} modules", flush=True)
+    audit = Path(".lake") / f"Verify-{args.label}.lean"
+    audit.write_text("".join(f"import {m}\n" for m in names if m not in
+                             {"UniqueCFT", "UniqueCFT.Comparator"}) + Path("Verify.lean").read_text())
+    if args.checked:
+        targets = ["+" + m for m in names]
+    else:
+        targets = ["UniqueCFT"]
+    subprocess.run(["lake", "--no-cache", "--log-level=error", "build", *targets], check=True)
+    result = subprocess.run(["./check", str(audit), "-DwarningAsError=true"],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    print(result.stdout, end="", flush=True)
+    result.check_returncode()
+    changed = [str(p) for p, h in initial.items() if not p.exists() or sha256(p) != h]
+    if not args.checked:
+        changed.extend(str(p) for p in Path("UniqueCFT").rglob("*.lean") if p not in initial)
+    if changed:
+        raise SystemExit("Sources changed during this check. Verify again after they stabilize.\n"
+                         + "\n".join(changed))
+    output = REPORT / args.label
+    output.with_suffix(".sha256").write_text("".join(f"{h}  {p}\n" for p, h in initial.items()))
+    if args.snapshot:
+        (ROOT / ".lake" / ("verified-" + args.label)).write_text(str(snapshot) + "\n")
+    output.with_suffix(".txt").write_text("\n".join(names) + "\n")
+    output.with_suffix(".log").write_text(f"Included {len(deps)} of {total} modules.\n" + result.stdout)
+
+
+if __name__ == "__main__":
+    main()

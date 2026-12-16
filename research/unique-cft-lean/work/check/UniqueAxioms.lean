@@ -1,0 +1,5 @@
+import UniqueCFT.Comparator.Unique
+
+#check QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit
+#print axioms UniqueCFT.unique_cft_limit
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit
