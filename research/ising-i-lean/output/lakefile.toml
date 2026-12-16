@@ -76,7 +76,7 @@ leanOptions.relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "IsingI"
-globs = ["IsingI.+"]
+globs = ["IsingI", "IsingI.+"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
 leanOptions.warningAsError = true
