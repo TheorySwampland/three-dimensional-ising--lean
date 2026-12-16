@@ -54,6 +54,20 @@ theorem box_spatial (ht : t < X.count) (n : ℕ) (D : Finset Site)
     (fun i => (X.part_ae F _ ht.le n i).trans (ae_restrict_of_ae (h₀ i)))
     (fun i => (X.part_ae F _ ht n i).trans (ae_restrict_of_ae (h₁ i))) hc₀ hc₁
 
+/-- When the active signal is the true input, its pairing can be
+transported before instantiating the two restricted sensor spaces.
+The exterior report and both model signals can be chosen freely. -/
+private theorem input_spatial {B F Y : Type*} [MeasurableSpace Y]
+    [NormedAddCommGroup B] [InnerProductSpace ℝ B]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {S D : Finset Site} (a u : ↥S → B) (b₀ b₁ g : ↥S → F)
+    {m : Measure Y} {ξ η : Spin.Pattern D → Y → ℝ}
+    (h : (boxExperiment D u u g g g).Spatial m ξ η) :
+    let e := boxExperiment D a u b₀ b₁ g
+    Probe.Pairing m (interiorSignal e.L e.U) (interiorSignal e.L e.U) ξ ξ ∧
+      ∀ σ, Measurable (ξ σ) :=
+  ⟨h.first,h.first_measurable⟩
+
 /-- The same construction for the actual input. It may include a
 deterministic mask and need not coincide with either model. -/
 theorem box_input_pairing (t n : ℕ) (D : Finset Site)
@@ -73,7 +87,8 @@ theorem box_input_pairing (t n : ℕ) (D : Finset Site)
   have h := boxExperiment_spatial (P := G.sampler n) (b₀ := X.input F V A n)
     (b₁ := X.input F V A n) D (X.input F Vᶜ A n) (X.input F Vᶜ A n) (X.input F V A n)
     hr rfl hT hρ hd measurable_zero measurable_zero (X.piece F V n).subtypeₗᵢ ha' ha' hc hc
-  exact ⟨h.first, h.first_measurable⟩
+  exact input_spatial (X.part F Vᶜ t n) (X.input F Vᶜ A n)
+    (X.part F V t n) (X.part F V (t+1) n) (X.input F V A n) h
 
 end UniqueCFT.Observation.Deformation.SpatialPath
 end
