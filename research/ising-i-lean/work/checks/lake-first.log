@@ -1,0 +1,139 @@
+⚠ [6792/7130] Replayed SchwartzNuclear.HermiteFunctions
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:25: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:991:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:35: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1477:23: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+
+Hint: Replace the deprecated name:
+  P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵degree_sub_lt_̲l̲e̲f̲t̲
+⚠ [6795/7130] Replayed SchwartzNuclear.HermiteFunctions
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:304:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:304:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:304:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:847:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:847:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:857:25: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:857:29: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:857:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:847:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:991:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:1001:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:1001:35: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:1001:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: vendor/gaussian-field/SchwartzNuclear/HermiteFunctions.lean:1480:23: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+
+Hint: Replace the deprecated name:
+  P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵degree_sub_lt_̲l̲e̲f̲t̲
+✖ [6797/7130] Running SchwartzNuclear.SchwartzHermiteExpansion
+error: SchwartzNuclear/SchwartzHermiteExpansion.lean: could not disambiguate the module `SchwartzNuclear.HermiteFunctions`; multiple packages provide distinct definitions:
+  GaussianField (hash: a3c8288de71b31ca)
+  nonzero_qft@0.1.0 (hash: 6331ae7708f9bade)
+✖ [6799/7130] Running SchwartzNuclear.SchwartzHermiteExpansion
+error: vendor/gaussian-field/SchwartzNuclear/SchwartzHermiteExpansion.lean: could not disambiguate the module `SchwartzNuclear.HermiteFunctions`; multiple packages provide distinct definitions:
+  GaussianField (hash: a3c8288de71b31ca)
+  nonzero_qft@0.1.0 (hash: 6331ae7708f9bade)
+✖ [6810/7130] Running Nuclear.NuclearSpace
+error: Nuclear/NuclearSpace.lean: could not disambiguate the module `Nuclear.DyninMityagin`; multiple packages provide distinct definitions:
+  GaussianField (hash: 470f37dea751cd73)
+  nonzero_qft@0.1.0 (hash: ebb43c555e6c8b0c)
+✖ [6812/7130] Running Nuclear.NuclearSpace
+error: vendor/gaussian-field/Nuclear/NuclearSpace.lean: could not disambiguate the module `Nuclear.DyninMityagin`; multiple packages provide distinct definitions:
+  GaussianField (hash: 470f37dea751cd73)
+  nonzero_qft@0.1.0 (hash: ebb43c555e6c8b0c)
+✖ [6814/7130] Running Nuclear.NuclearTensorProduct
+error: Nuclear/NuclearTensorProduct.lean: could not disambiguate the module `Nuclear.DyninMityagin`; multiple packages provide distinct definitions:
+  GaussianField (hash: 470f37dea751cd73)
+  nonzero_qft@0.1.0 (hash: ebb43c555e6c8b0c)
+✖ [6816/7130] Running Nuclear.NuclearTensorProduct
+error: vendor/gaussian-field/Nuclear/NuclearTensorProduct.lean: could not disambiguate the module `Nuclear.DyninMityagin`; multiple packages provide distinct definitions:
+  GaussianField (hash: 470f37dea751cd73)
+  nonzero_qft@0.1.0 (hash: ebb43c555e6c8b0c)
+✖ [6822/7130] Running SchwartzNuclear.SchwartzSlicing
+error: SchwartzNuclear/SchwartzSlicing.lean: could not disambiguate the module `SchwartzNuclear.ParametricCalculus`; multiple packages provide distinct definitions:
+  GaussianField (hash: 973720f078121713)
+  nonzero_qft@0.1.0 (hash: ef1097028c9d8acc)
+✖ [6824/7130] Running SchwartzNuclear.SchwartzSlicing
+error: vendor/gaussian-field/SchwartzNuclear/SchwartzSlicing.lean: could not disambiguate the module `SchwartzNuclear.ParametricCalculus`; multiple packages provide distinct definitions:
+  GaussianField (hash: 973720f078121713)
+  nonzero_qft@0.1.0 (hash: ef1097028c9d8acc)
+✔ [6862/7130] Built IsingI.Definition (987ms)
+⊘ [6863/7130] Canceled IsingI.Definition:irArts
+✔ [6864/7224] Built ConstructiveQFT.OsterwalderSchraderAxiom.ScalarField (1.8s)
+⊘ [6865/7224] Canceled ConstructiveQFT.OsterwalderSchraderAxiom.ScalarField:irArts
+⊘ [8092/8380] Canceled positive_fourth:extraDep
+⊘ [19881/20237] Canceled research_atlas_comparator:extraDep
+⊘ [19897/20237] Canceled OSReconstruction:extraDep
+Some required targets logged failures:
+- SchwartzNuclear.SchwartzHermiteExpansion
+- SchwartzNuclear.SchwartzHermiteExpansion
+- Nuclear.NuclearSpace
+- Nuclear.NuclearSpace
+- Nuclear.NuclearTensorProduct
+- Nuclear.NuclearTensorProduct
+- SchwartzNuclear.SchwartzSlicing
+- SchwartzNuclear.SchwartzSlicing
+error: build failed

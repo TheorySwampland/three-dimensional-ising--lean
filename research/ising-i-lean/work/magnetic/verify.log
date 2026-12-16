@@ -1,0 +1,17 @@
+IsingI.Magnetic.small_field (ν : CriticalState) :
+  ∃ c,
+    0 < c ∧
+      ∀ (R : ℕ),
+        0 < R →
+          ∀ (D : Finset Site) (x : ↥D),
+            DSS.mean (Wall.J D)
+                (fun x => c * (√(↑R ^ 3 * boxSusceptibility ν R))⁻¹ / (Record.bubble ν R / Record.mass ν R)) x ≤
+              √(axialCorrelation ν R) / 4
+'IsingI.Magnetic.small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.homogeneous_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.tendsto_boxMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.finite_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.finite_small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.response_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.exists_differential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.homogeneous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

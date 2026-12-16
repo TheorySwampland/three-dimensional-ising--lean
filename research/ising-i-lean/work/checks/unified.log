@@ -1,0 +1,1514 @@
+✔ [6730/6937] Built IsingI.Definition (1.3s)
+✔ [6789/6971] Built NonzeroQFT.Griffiths (1.5s)
+⚠ [6793/6971] Replayed SchwartzNuclear.HermiteFunctions
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:25: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:991:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:35: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1477:23: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+
+Hint: Replace the deprecated name:
+  P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵degree_sub_lt_̲l̲e̲f̲t̲
+⚠ [6795/6971] Replayed SchwartzNuclear.SchwartzHermiteExpansion
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:587:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:970:19: `enorm_pow` has been deprecated: Use `eNorm_pow` instead
+
+Hint: Replace the deprecated name:
+  e̵n̵o̵r̵m̵_̵p̵o̵w̵e̲N̲o̲r̲m̲_̲p̲o̲w̲
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:970:30: `Real.enorm_eq_ofReal` has been deprecated: Use `Real.eNorm_eq_ofReal` instead
+
+Hint: Replace the deprecated name:
+  en̵N̲orm_eq_ofReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:975:8: `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` has been deprecated: Use `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal` instead
+
+Hint: Replace the deprecated name:
+  eLpNorm_eq_lintegral_rpow_en̵N̲orm_toReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:977:8: `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` has been deprecated: Use `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal` instead
+
+Hint: Replace the deprecated name:
+  eLpNorm_eq_lintegral_rpow_en̵N̲orm_toReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1015:29: `coe_nnnorm` has been deprecated: Use `coe_nnNorm` instead
+
+Hint: Replace the deprecated name:
+  coe_nnn̵N̲orm
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1050:49: `nnnorm_mul` has been deprecated: Use `nnNorm_mul` instead
+
+Hint: Replace the deprecated name:
+  nnn̵N̲orm_mul
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1076:12: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ENNReal}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1015:29: This simp argument is unused:
+  coe_nnnorm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6803/6971] Replayed Nuclear.NuclearTensorProduct
+warning: Nuclear/NuclearTensorProduct.lean:157:27: `WithSeminorms.topologicalAddGroup` has been deprecated: Use `WithSeminorms.isTopologicalAddGroup` instead
+
+Hint: Replace the deprecated name:
+  t̵i̲s̲T̲opologicalAddGroup
+warning: Nuclear/NuclearTensorProduct.lean:195:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:223:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:224:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:225:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:229:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:449:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:456:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:457:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:567:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:568:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:569:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:571:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:1029:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Nuclear/NuclearTensorProduct.lean:1062:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [6807/6971] Replayed SchwartzNuclear.SchwartzSlicing
+warning: SchwartzNuclear/SchwartzSlicing.lean:694:56: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [6813/6971] Replayed SchwartzNuclear.HermiteTensorProduct
+warning: SchwartzNuclear/HermiteTensorProduct.lean:79:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+warning: SchwartzNuclear/HermiteTensorProduct.lean:223:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/HermiteTensorProduct.lean:571:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+warning: SchwartzNuclear/HermiteTensorProduct.lean:604:40: `ContinuousLinearEquiv.symm_equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.symm_ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂) (h₂ : f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁),
+    (ContinuousLinearEquiv.ofContinuousLinearMap f₁ f₂ h₁ h₂).symm =
+      ContinuousLinearEquiv.ofContinuousLinearMap f₂ f₁ h₂ h₁
+instead of
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : Function.LeftInverse ⇑f₂ ⇑f₁) (h₂ : Function.RightInverse ⇑f₂ ⇑f₁),
+    (ContinuousLinearEquiv.equivOfInverse f₁ f₂ h₁ h₂).symm = ContinuousLinearEquiv.equivOfInverse f₂ f₁ h₂ h₁
+warning: SchwartzNuclear/HermiteTensorProduct.lean:605:4: `ContinuousLinearEquiv.equivOfInverse_apply` has been deprecated: Use `ContinuousLinearEquiv.coe_ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂) (h₂ : f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁),
+    ⇑(ContinuousLinearEquiv.ofContinuousLinearMap f₁ f₂ h₁ h₂) = ⇑f₁
+instead of
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : Function.LeftInverse ⇑f₂ ⇑f₁) (h₂ : Function.RightInverse ⇑f₂ ⇑f₁) (x : M₁),
+    (ContinuousLinearEquiv.equivOfInverse f₁ f₂ h₁ h₂) x = f₁ x
+warning: SchwartzNuclear/HermiteTensorProduct.lean:1954:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SchwartzNuclear/HermiteTensorProduct.lean:2299:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/HermiteTensorProduct.lean:2602:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+✔ [6815/6975] Built ConstructiveQFT.OsterwalderSchraderAxiom.ScalarField (2.6s)
+✔ [6817/6975] Built NonzeroQFT.WickFactorial (1.3s)
+✔ [6818/6975] Built NonzeroQFT.CurrentExpansion (1.4s)
+✔ [6819/6975] Built NonzeroQFT.SelectionIntegral (869ms)
+✔ [6820/6975] Built ConstructiveQFT.OsterwalderSchraderAxiom.LinearGrowth (864ms)
+✔ [6825/6977] Built NonzeroQFT.OSTensor (1.5s)
+✔ [6827/6979] Built ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Lattice (955ms)
+✔ [6829/6981] Built NonzeroQFT.CurrentSwitching (863ms)
+✔ [6831/6981] Built NonzeroQFT.OSEnvelope (1.2s)
+✔ [6832/6981] Built NonzeroQFT.SelectionSlab (1.0s)
+✔ [6833/6981] Built NonzeroQFT.OSClusterTensor (1.4s)
+✔ [6834/6981] Built NonzeroQFT.SelectionCubeOrder (1.2s)
+✔ [6835/6981] Built NonzeroQFT.GriffithsRestriction (915ms)
+✔ [6836/6981] Built NonzeroQFT.SpinCylinder (1.3s)
+✔ [6840/6983] Built NonzeroQFT.FreeSpin (3.0s)
+✔ [6845/6983] Built ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Magnetization (1.1s)
+✔ [6847/6987] Built NonzeroQFT.SelectionSpinCovariance (898ms)
+✔ [6849/6987] Built NonzeroQFT.WickPairing (1.1s)
+✔ [6850/6987] Built NonzeroQFT.FreeObservable (2.6s)
+✔ [6851/6987] Built NonzeroQFT.FreeState (5.1s)
+✔ [6852/6987] Built NonzeroQFT.NuclearEnergy (1.1s)
+✔ [6853/6987] Built NonzeroQFT.SelectionSupport (976ms)
+✔ [6854/6987] Built NonzeroQFT.SelectionBump (1.1s)
+✔ [6855/6987] Built NonzeroQFT.MagnetizationDecay (1.1s)
+✔ [6858/6987] Built NonzeroQFT.MagnetizationSum (1.0s)
+✔ [6865/6987] Built ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.Limit (1.0s)
+✔ [6866/6987] Built NonzeroQFT.OSJointSampling (1.1s)
+✔ [6867/6987] Built NonzeroQFT.FreeTupleMoment (1000ms)
+✔ [6868/6987] Built NonzeroQFT.SelectionMoment (1.2s)
+✔ [6869/6987] Built NonzeroQFT.TileDecay (1.4s)
+✔ [6875/6987] Built NonzeroQFT.NuclearSeries (1.1s)
+✔ [6877/6987] Built NonzeroQFT.GriffithsBox (3.3s)
+✔ [6878/6987] Built NonzeroQFT.MagnetizationContinuity (1.0s)
+✔ [6879/6989] Built NonzeroQFT.Compactness (1.0s)
+✔ [6882/7001] Built NonzeroQFT.SelectionPairLimit (973ms)
+✔ [6885/7001] Built NonzeroQFT.WickBox (1.1s)
+✔ [6887/7001] Built ConstructiveQFT.Model.Ising3D.ScalingLimit.Foundation.ContinuumField (1.3s)
+✔ [6888/7001] Built NonzeroQFT.MomentBound (966ms)
+✔ [6890/7001] Built NonzeroQFT.NuclearEncoding (1.1s)
+✔ [6893/7001] Built NonzeroQFT.MomentTruncation (1.1s)
+✔ [6895/7001] Built NonzeroQFT.Magnetization (2.2s)
+✔ [6896/7001] Built NonzeroQFT.CurrentPairing (1.4s)
+✔ [6897/7001] Built NonzeroQFT.SelectionWitness (1.1s)
+✔ [6898/7001] Built NonzeroQFT.SelectionPlateau (1.5s)
+✔ [6899/7001] Built NonzeroQFT.SelectionInput (1.3s)
+✔ [6900/7001] Built NonzeroQFT.OSTensorPower (1.1s)
+✔ [6901/7001] Built NonzeroQFT.OSSymmetry (1.1s)
+✔ [6902/7001] Built NonzeroQFT.OSCutoff (1.0s)
+✔ [6911/7001] Built NonzeroQFT.OSClip (1.2s)
+✔ [6913/7003] Built NonzeroQFT.NuclearRealization (1.2s)
+✔ [6914/7003] Built NonzeroQFT.Moment (1.1s)
+✔ [6915/7003] Built NonzeroQFT.CurrentStep (1.2s)
+✔ [6916/7003] Built NonzeroQFT.Tile (1.3s)
+✔ [6917/7003] Built NonzeroQFT.SelectionMMS (1.1s)
+✔ [6918/7003] Built NonzeroQFT.OSReality (1.1s)
+✔ [6919/7003] Built NonzeroQFT.OSClusterProduct (1.3s)
+✔ [6920/7003] Built NonzeroQFT.SelectionSymmetry (3.4s)
+✔ [6921/7003] Built NonzeroQFT.OSPositivity (1.5s)
+✔ [6928/7009] Built NonzeroQFT.OSCutoffSymmetry (1.1s)
+✔ [6933/7009] Built NonzeroQFT.OSAnalysis (1.2s)
+✔ [6935/7009] Built NonzeroQFT.SelectionContactBump (1.2s)
+✔ [6936/7009] Built NonzeroQFT.Hermite (1.2s)
+✔ [6937/7009] Built NonzeroQFT.MomentMarginal (1.0s)
+✔ [6938/7009] Built NonzeroQFT.SelectionGrowth (938ms)
+✔ [6939/7015] Built NonzeroQFT.SelectionTranslateSupport (1.2s)
+✔ [6940/7015] Built NonzeroQFT.OSMicroscopicCluster (1.1s)
+✔ [6944/7017] Built NonzeroQFT.SelectionBound (1.2s)
+✔ [6949/7017] Built NonzeroQFT.SelectionAssociationWeight (990ms)
+✔ [6951/7019] Built NonzeroQFT.ContactWickMass (720ms)
+✔ [6952/7019] Built NonzeroQFT.OSGrowth (1.2s)
+✔ [6954/7021] Built NonzeroQFT.OSCutoffProduct (6.9s)
+✔ [6957/7021] Built NonzeroQFT.SelectionGibbs (993ms)
+✔ [6958/7021] Built NonzeroQFT.MomentCutoff (961ms)
+✔ [6960/7021] Built NonzeroQFT.SelectionAssociationFinite (1.0s)
+✔ [6962/7021] Built NonzeroQFT.ContactWickRadius (1.1s)
+✔ [6963/7021] Built NonzeroQFT.OSCorrelationPositivity (935ms)
+✔ [6964/7021] Built NonzeroQFT.ContactWickCount (1.2s)
+✔ [6969/7027] Built NonzeroQFT.ContactWickSubset (597ms)
+✔ [6971/7027] Built NonzeroQFT.WickDecay (998ms)
+✔ [6972/7027] Built NonzeroQFT.OS (1.1s)
+✔ [6973/7027] Built NonzeroQFT.MomentWeighted (897ms)
+✔ [6974/7027] Built NonzeroQFT.SelectionContactSum (1.1s)
+✔ [6975/7027] Built NonzeroQFT.SelectionInfraredProbe (1.2s)
+✔ [6977/7033] Built NonzeroQFT.SelectionCovarianceFKG (1.2s)
+✔ [6983/7033] Built NonzeroQFT.SelectionVariance (1.3s)
+✔ [6987/7035] Built NonzeroQFT.SelectionAssociation (1.0s)
+✔ [6989/7035] Built NonzeroQFT.OSClusterDomination (1.3s)
+✔ [6990/7035] Built NonzeroQFT.ContactWickUnion (781ms)
+✔ [6992/7035] Built NonzeroQFT.OddMoment (1.2s)
+✔ [6993/7035] Built NonzeroQFT.ContactWickTensor (796ms)
+✔ [6994/7035] Built NonzeroQFT.SelectionInfrared (1.2s)
+✔ [6997/7037] Built NonzeroQFT.BalancedContactWitness (955ms)
+✔ [7001/7037] Built NonzeroQFT.SelectionBlock (1.2s)
+✔ [7002/7037] Built NonzeroQFT.BalancedScale (883ms)
+✔ [7003/7041] Built NonzeroQFT.OSMomentClip (1.1s)
+✔ [7007/7041] Built NonzeroQFT.Center (992ms)
+✔ [7008/7041] Built NonzeroQFT.SelectionCrossCovariance (1.2s)
+✔ [7011/7041] Built NonzeroQFT.SelectionBlockSum (1.3s)
+✔ [7013/7041] Built NonzeroQFT.OSClusterUnclip (1.5s)
+✔ [7015/7041] Built NonzeroQFT.OSJointConvergence (1.3s)
+✔ [7016/7049] Built NonzeroQFT.OSCutoffClip (1.8s)
+✔ [7018/7049] Built NonzeroQFT.HermiteCompactness (962ms)
+✔ [7020/7049] Built NonzeroQFT.WickGrowth (1.1s)
+✔ [7022/7049] Built NonzeroQFT.ContactControl (1.0s)
+✔ [7024/7049] Built NonzeroQFT.SelectionContact (1.1s)
+✔ [7027/7049] Built NonzeroQFT.EuclideanPullback (1.0s)
+✔ [7029/7049] Built NonzeroQFT.AngularDensityUniqueness (952ms)
+✔ [7030/7051] Built NonzeroQFT.BalancedContactSelection (952ms)
+✔ [7033/7055] Built AtlasTangent.ClipBound (1.2s)
+✔ [7035/7057] Built NonzeroQFT.AngularVolume (1.1s)
+✔ [7037/7057] Built NonzeroQFT.ContactKernel (1.5s)
+✔ [7038/7057] Built NonzeroQFT.JointMeasureRMK (1.3s)
+✔ [7041/7063] Built NonzeroQFT.JointMeasureCutoff (1.2s)
+✔ [7043/7063] Built NonzeroQFT.JointMeasureLocalDensity (1.0s)
+✔ [7044/7063] Built NonzeroQFT.AngularDensity (1.2s)
+✔ [7045/7065] Built NonzeroQFT.ContactWickPointwise (970ms)
+✔ [7051/7065] Built NonzeroQFT.ContactWickEstimate (1.2s)
+✔ [7053/7065] Built NonzeroQFT.JointMeasure (1.2s)
+✔ [7055/7073] Built NonzeroQFT.JointMeasureRadonNikodym (1.2s)
+✔ [7057/7073] Built NonzeroQFT.JointMeasureRiemann (1.1s)
+✔ [7059/7073] Built NonzeroQFT.SelectionMirrorComparison (908ms)
+✔ [7061/7077] Built NonzeroQFT.SelectionMirrorCount (1.1s)
+✔ [7063/7077] Built NonzeroQFT.JointMeasureBound (1.1s)
+✔ [7065/7095] Built NonzeroQFT.SelectionMirrorBalance (1.0s)
+✔ [7067/7095] Built NonzeroQFT.MirrorSplit (1.2s)
+✔ [7069/7097] Built NonzeroQFT.SelectionMirrorGeometry (1.0s)
+✔ [7071/7097] Built NonzeroQFT.ContactWick (4.4s)
+✔ [7073/7099] Built NonzeroQFT.ContactSeparation (877ms)
+✔ [7075/7099] Built NonzeroQFT.MirrorBox (1.1s)
+✔ [7076/7099] Built NonzeroQFT.BalancedContactMass (994ms)
+✔ [7078/7099] Built NonzeroQFT.MirrorGeometry (1.1s)
+✔ [7081/7105] Built NonzeroQFT.ContactRotationGeometry (1.0s)
+✔ [7083/7109] Built NonzeroQFT.SelectionMirrorFinite (1.2s)
+✔ [7085/7109] Built NonzeroQFT.ContactRotationCutoff (1.2s)
+✔ [7087/7115] Built NonzeroQFT.OSWeightedLimit (1.2s)
+✔ [7089/7115] Built NonzeroQFT.EuclideanLatticeTranslation (974ms)
+✔ [7091/7115] Built NonzeroQFT.SelectionMirrorLimit (1.1s)
+✔ [7093/7121] Built NonzeroQFT.EuclideanCutoff (1.1s)
+✔ [7095/7127] Built NonzeroQFT.SelectionSusceptibility (786ms)
+✔ [7099/7131] Built NonzeroQFT.EuclideanTranslationTest (1.3s)
+✔ [7101/7131] Built NonzeroQFT.EuclideanDominatedTest (950ms)
+✔ [7102/7131] Built NonzeroQFT.ContactSeparatedKernel (1.1s)
+✔ [7104/7133] Built NonzeroQFT.EuclideanLatticeOrthogonal (4.7s)
+✔ [7107/7133] Built NonzeroQFT.OSClusterApprox (1.2s)
+✔ [7108/7133] Built NonzeroQFT.EuclideanCompactDensity (992ms)
+✔ [7111/7133] Built NonzeroQFT.ContactRotationSeparated (896ms)
+✔ [7112/7133] Built NonzeroQFT.EuclideanRotation (1.1s)
+✔ [7113/7133] Built NonzeroQFT.SeparatedCoefficient (1.2s)
+✔ [7117/7135] Built NonzeroQFT.EuclideanLattice (1.0s)
+✔ [7119/7139] Built NonzeroQFT.MomentNormalization (1.0s)
+✔ [7120/7139] Built NonzeroQFT.JointMeasureDensity (1.1s)
+✔ [7122/7139] Built NonzeroQFT.Euclidean (1000ms)
+✔ [7125/7141] Built NonzeroQFT.OSLattice (974ms)
+✔ [7127/7149] Built NonzeroQFT.EuclideanProduct (1.3s)
+✔ [7129/7151] Built NonzeroQFT.OSClusterExtension (1.5s)
+✔ [7131/7151] Built NonzeroQFT.ContactMeasure (1.2s)
+✔ [7133/7151] Built NonzeroQFT.MirrorLimit (951ms)
+✔ [7135/7151] Built NonzeroQFT.ContactRotationProduct (1.0s)
+✔ [7137/7159] Built NonzeroQFT.ReflectionSplit (1.0s)
+✔ [7139/7159] Built NonzeroQFT.OSProductLimit (962ms)
+✔ [7140/7159] Built NonzeroQFT.ProbeLimit (1.0s)
+✔ [7143/7165] Built NonzeroQFT.SelectionScale (671ms)
+✔ [7145/7165] Built NonzeroQFT.ContactRotation (1.4s)
+✔ [7147/7169] Built NonzeroQFT.ReflectionLimit (937ms)
+✔ [7149/7169] Built NonzeroQFT.Selection (991ms)
+✔ [7151/7169] Built NonzeroQFT.BalancedLower (962ms)
+✔ [7153/7169] Built NonzeroQFT.ReflectionBox (873ms)
+✔ [7155/7171] Built NonzeroQFT.BalancedInfrared (1.0s)
+✔ [7157/7179] Built NonzeroQFT.OSInfrared (871ms)
+✔ [7159/7179] Built NonzeroQFT.BalancedSusceptibility (1.1s)
+✔ [7161/7203] Built NonzeroQFT.AngularCutoff (1.2s)
+✔ [7179/7209] Built NonzeroQFT.SelectedLimit (909ms)
+✔ [7181/7209] Built NonzeroQFT.BalancedLowerPointwise (930ms)
+✔ [7185/7209] Built NonzeroQFT.InsertionTailMarkov (908ms)
+✔ [7187/7209] Built NonzeroQFT.InsertionTailOrder (936ms)
+✔ [7189/7209] Built NonzeroQFT.AngularStripGlue (909ms)
+✔ [7191/7209] Built NonzeroQFT.BalancedInfraredOS (936ms)
+✔ [7193/7217] Built NonzeroQFT.BalancedContact (992ms)
+✔ [7195/7219] Built NonzeroQFT.AngularRectangle (1.2s)
+✔ [7197/7223] Built NonzeroQFT.MirrorSignedGeometry (1.0s)
+✔ [7199/7231] Built NonzeroQFT.InsertionTail (1.4s)
+✔ [7201/7231] Built NonzeroQFT.MirrorPolynomial (1.1s)
+✔ [7203/7233] Built NonzeroQFT.HankelSpectrumMonotone (698ms)
+✔ [7205/7239] Built NonzeroQFT.AngularInsertion (1.3s)
+✔ [7207/7239] Built NonzeroQFT.MirrorField (1.1s)
+✔ [7209/7239] Built NonzeroQFT.HankelGram (934ms)
+✔ [7210/7239] Built NonzeroQFT.HankelSpectrumMeasure (1.4s)
+✔ [7211/7245] Built NonzeroQFT.AngularCutoffScale (1.0s)
+✔ [7215/7249] Built NonzeroQFT.HankelLaplaceEnergy (847ms)
+✔ [7217/7255] Built NonzeroQFT.HankelPacket (1.0s)
+✔ [7218/7255] Built NonzeroQFT.HankelLaplaceHolomorphic (965ms)
+✔ [7220/7255] Built NonzeroQFT.HankelSpectrum (882ms)
+✔ [7223/7255] Built NonzeroQFT.HankelLaplaceUnique (1.0s)
+✔ [7226/7255] Built NonzeroQFT.AngularInsertionHeight (1.6s)
+✔ [7227/7255] Built NonzeroQFT.HankelContinuity (998ms)
+✔ [7228/7255] Built NonzeroQFT.HankelPolarization (1.2s)
+✔ [7230/7255] Built NonzeroQFT.HankelNormal (1.0s)
+✔ [7235/7255] Built NonzeroQFT.HankelBound (1.1s)
+✔ [7237/7259] Built NonzeroQFT.HankelPositive (1.0s)
+✔ [7239/7259] Built NonzeroQFT.HankelLaplace (1.0s)
+✔ [7240/7267] Built NonzeroQFT.HankelTangent (849ms)
+✔ [7244/7277] Built NonzeroQFT.AngularHeightGrowth (1.1s)
+✔ [7249/7277] Built NonzeroQFT.InsertionOSKernel (990ms)
+✔ [7250/7277] Built NonzeroQFT.HankelHalfPlane (926ms)
+✔ [7253/7277] Built NonzeroQFT.InsertionOSGram (984ms)
+✔ [7255/7277] Built NonzeroQFT.HankelMirrorVolume (919ms)
+✔ [7257/7277] Built NonzeroQFT.AngularMiddleWindow (939ms)
+✔ [7259/7287] Built NonzeroQFT.HankelSeparatedBall (1.2s)
+✔ [7263/7289] Built NonzeroQFT.InsertionOSWord (1.1s)
+✔ [7265/7291] Built NonzeroQFT.HankelCluster (1.1s)
+✔ [7267/7291] Built NonzeroQFT.InsertionRowGeometry (1.3s)
+✔ [7269/7295] Built NonzeroQFT.InsertionOSSpace (1.1s)
+✔ [7271/7295] Built NonzeroQFT.RegularityNativeMirror (904ms)
+✔ [7273/7295] Built NonzeroQFT.HankelBump (1.1s)
+✔ [7275/7295] Built NonzeroQFT.InsertionOSPolynomial (1.0s)
+✔ [7277/7295] Built NonzeroQFT.SpectralPacketSupport (1.4s)
+✔ [7278/7295] Built NonzeroQFT.InsertionPointProbe (988ms)
+✔ [7280/7307] Built NonzeroQFT.RegularityMoment (851ms)
+✔ [7284/7315] Built NonzeroQFT.HankelSeparatedBound (1.6s)
+✔ [7288/7321] Built NonzeroQFT.InsertionPointMoment (1.0s)
+✔ [7294/7321] Built NonzeroQFT.InsertionOSLabel (1.2s)
+✔ [7296/7321] Built NonzeroQFT.HankelMollification (1.2s)
+✔ [7301/7321] Built NonzeroQFT.InsertionPoint (1.1s)
+✔ [7303/7325] Built NonzeroQFT.InsertionPointOrbitGeometry (1.0s)
+✔ [7305/7329] Built NonzeroQFT.RegularityCauchy (1.0s)
+✔ [7307/7329] Built NonzeroQFT.InsertionOSClosure (945ms)
+✔ [7309/7329] Built NonzeroQFT.InsertionDenseGram (1.2s)
+✔ [7311/7329] Built NonzeroQFT.InsertionFiniteWick (1.1s)
+✔ [7313/7337] Built NonzeroQFT.RegularityCut (1.1s)
+✔ [7315/7337] Built NonzeroQFT.InsertionWick (973ms)
+✔ [7317/7337] Built NonzeroQFT.InsertionPairing (1.3s)
+✔ [7319/7337] Built NonzeroQFT.InsertionOSBump (1.1s)
+✔ [7321/7337] Built NonzeroQFT.JointMeasureDensityUnique (1.1s)
+✔ [7323/7351] Built NonzeroQFT.InsertionRowLattice (1.1s)
+✔ [7325/7359] Built NonzeroQFT.InsertionChain (1.0s)
+✔ [7332/7359] Built NonzeroQFT.InsertionOS (1.2s)
+✔ [7335/7359] Built NonzeroQFT.InsertionRowCovariance (1.2s)
+✔ [7337/7359] Built NonzeroQFT.InsertionEndpointBump (1.0s)
+✔ [7339/7359] Built NonzeroQFT.InsertionEndpointPair (1.0s)
+✔ [7341/7363] Built NonzeroQFT.InsertionPointOrbitProbe (926ms)
+✔ [7343/7363] Built NonzeroQFT.InsertionSeries (1.0s)
+✔ [7345/7363] Built NonzeroQFT.InsertionRowSmeared (1.4s)
+✔ [7347/7363] Built NonzeroQFT.InsertionEndpointGeometry (1.1s)
+✔ [7348/7369] Built NonzeroQFT.InsertionPointOrbit (1.2s)
+✔ [7351/7377] Built NonzeroQFT.InsertionRowSum (1.1s)
+✔ [7353/7377] Built NonzeroQFT.InsertionAnalyticDerivative (958ms)
+✔ [7355/7377] Built NonzeroQFT.InsertionAnalyticGrowth (1.2s)
+✔ [7357/7378] Built NonzeroQFT.InsertionAnalyticPairing (891ms)
+✔ [7360/7378] Built NonzeroQFT.InsertionAnalyticConservation (1.1s)
+✔ [7362/7384] Built NonzeroQFT.InsertionAnalyticOperator (1.4s)
+✔ [7372/7390] Built NonzeroQFT.InsertionAnalytic (901ms)
+✔ [7374/7390] Built NonzeroQFT.InsertionRowBound (1.2s)
+✔ [7376/7396] Built NonzeroQFT.InsertionAnalyticClosure (1.1s)
+✔ [7378/7396] Built NonzeroQFT.InsertionBound (1.1s)
+⚠ [7384/7396] Built Hilbert6.Spectral.Basic (2.5s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Basic.lean:456:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [7388/7402] Built NonzeroQFT.InsertionGraph (1.0s)
+✔ [7390/7406] Built NonzeroQFT.InsertionOSPointBound (1.0s)
+✔ [7491/7552] Built NonzeroQFT.InsertionSubspace (1.3s)
+✔ [7493/7552] Built Hilbert6.Spectral.BorelClasses (1.5s)
+✔ [7512/7552] Built NonzeroQFT.InsertionSpectrumMomentTransfer (1.0s)
+✔ [7514/7552] Built Hilbert6.Spectral.Forms (2.5s)
+✔ [7516/7560] Built Hilbert6.Spectral.Unbounded.Basic (1.0s)
+✔ [7518/7560] Built NonzeroQFT.SpectralPacketGram (1.2s)
+⚠ [7520/7560] Built Hilbert6.Spectral.Spectrum (2.5s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Spectrum.lean:323:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [star_eq_adjoint, adjoint_one, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Spectrum.lean:342:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [7522/7560] Built Hilbert6.Spectral.ProjectionValuedMeasure (2.4s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:205:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:292:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hk]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:302:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hl]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:303:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hk]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:313:29: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hklt] at hx
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [7524/7560] Built NonzeroQFT.SpectralPacketEnergy (936ms)
+✔ [7526/7560] Built Hilbert6.Spectral.Unbounded.Spectrum (1.7s)
+⚠ [7527/7562] Built Hilbert6.Spectral.ContinuousCalculus (3.7s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:112:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:237:46: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:439:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:476:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:484:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [7530/7562] Built NonzeroQFT.TranslationWord (1.8s)
+⚠ [7531/7566] Built Hilbert6.Spectral.OperatorIntegral (3.8s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/OperatorIntegral.lean:649:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E, Set.mem_preimage, Equiv.symm_apply_apply, Equiv.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/OperatorIntegral.lean:878:16: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [7534/7574] Built NonzeroQFT.SpectralPacketOrbit (1.3s)
+✔ [7536/7574] Built Hilbert6.Spectral.Unbounded.DirectSum (2.7s)
+✔ [7538/7574] Built NonzeroQFT.TranslationHilbert (1.2s)
+✔ [7540/7574] Built Hilbert6.Spectral.BorelCalculus (3.3s)
+✔ [7542/7575] Built NonzeroQFT.SpectralPacketCorrelation (1.1s)
+✔ [7545/7575] Built NonzeroQFT.SpectralPacketBernstein (908ms)
+✔ [7547/7579] Built NonzeroQFT.SpectralPacketNative (1.9s)
+✔ [7549/7579] Built Hilbert6.Spectral.Unbounded.Integral (3.2s)
+⚠ [7550/7581] Built Hilbert6.Spectral.SpectralTheorem (3.4s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:548:51: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:609:56: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:617:37: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+✔ [7553/7589] Built NonzeroQFT.SpectralPacketScalar (1.2s)
+✔ [7557/7591] Built Bochner.PositiveDefinite (1.3s)
+✔ [7561/7593] Built NonzeroQFT.SpectralPacketActual (968ms)
+✔ [7565/7597] Built NonzeroQFT.SpectralPacketBernsteinLimit (1.3s)
+✔ [7567/7597] Built Bochner.FejerPD (1.8s)
+✔ [7568/7603] Built NonzeroQFT.SpectralPacketIdentity (1.2s)
+✔ [7571/7603] Built NonzeroQFT.SpectralPacketGrid (1.2s)
+✔ [7573/7607] Built NonzeroQFT.SpectralPacketCompactness (1.2s)
+⚠ [7575/7607] Built Hilbert6.Spectral.Unbounded.Normal (6.1s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:204:9: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:291:33: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:305:8: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:975:55: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:1065:47: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+✔ [7577/7607] Built NonzeroQFT.SpectralPacketProduct (1.6s)
+✔ [7579/7609] Built Bochner.Main (2.6s)
+✔ [7581/7619] Built NonzeroQFT.SpectralPacketUncompact (1.1s)
+✔ [7583/7619] Built NonzeroQFT.SpectralPacketUnique (1.1s)
+✔ [7587/7619] Built NonzeroQFT.SpectralPacketBochner (1.3s)
+✔ [7589/7619] Built NonzeroQFT.SpectralPacketEnergyUnique (1.2s)
+⚠ [7591/7619] Built Hilbert6.Spectral.Unbounded.AbstractCalculus (2.4s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/AbstractCalculus.lean:942:63: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+✔ [7593/7619] Built NonzeroQFT.SpectralYukawaMeasure (1.0s)
+✔ [7595/7619] Built NonzeroQFT.SpectralPacketJoint (1.1s)
+✔ [7597/7629] Built NonzeroQFT.SpectralSupport (1.0s)
+✔ [7599/7631] Built NonzeroQFT.SpectralPacketHalfSpace (1.3s)
+✔ [7603/7631] Built NonzeroQFT.SpectralPacketTimeWeight (975ms)
+⚠ [7605/7631] Built Hilbert6.Spectral.Unbounded.Cayley (3.1s)
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:473:56: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:501:40: `Set.injOn_subtype_val` has been deprecated: Use `Set.injOn_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  Set.injOn_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:575:31: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:577:27: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:649:62: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:653:5: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:722:47: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:766:62: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:833:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:846:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1000:5: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1007:33: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1083:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1086:47: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+✔ [7607/7635] Built NonzeroQFT.SpectralJumpKernel (954ms)
+✔ [7609/7637] Built NonzeroQFT.SpectralWedgeGlue (1.0s)
+✔ [7611/7637] Built Hilbert6.Spectral.Unbounded.FunctionalCalculus (945ms)
+✔ [7613/7637] Built NonzeroQFT.SpectralPacketUndelay (1.0s)
+✔ [7615/7637] Built NonzeroQFT.SpectralBranchLaplace (1.3s)
+✔ [7617/7645] Built NonzeroQFT.SpectralWedgeDecay (1.3s)
+✔ [7619/7645] Built NonzeroQFT.SpectralWedgeFourierPlane (1.3s)
+✔ [7621/7645] Built NonzeroQFT.SpectralBranchCenter (1.4s)
+✔ [7623/7647] Built Hilbert6.Spectral.Unbounded.Composition (1.8s)
+✔ [7625/7647] Built NonzeroQFT.TranslationEnergy (1.5s)
+✔ [7631/7653] Built NonzeroQFT.SpectralBranch (1.2s)
+✔ [7634/7665] Built NonzeroQFT.InsertionSpectrumCutoff (1.2s)
+✔ [7636/7665] Built NonzeroQFT.SpectralWedgeFourier (1.4s)
+✔ [7639/7665] Built NonzeroQFT.SpectralWedgeContour (1.1s)
+✔ [7641/7665] Built NonzeroQFT.SpectralWedgeDamping (1.6s)
+✔ [7643/7665] Built NonzeroQFT.InsertionSpectrumTail (1.1s)
+✔ [7645/7665] Built NonzeroQFT.SpectralWedgeSliceMeasurable (2.5s)
+✔ [7647/7665] Built NonzeroQFT.SpectralDisk (1.2s)
+✔ [7649/7681] Built NonzeroQFT.SpectralWedgePlancherel (1.6s)
+✔ [7659/7683] Built NonzeroQFT.SpectralWedgeShift (1.3s)
+✔ [7663/7691] Built NonzeroQFT.InsertionPointOperator (1.4s)
+✔ [7665/7691] Built NonzeroQFT.SpectralPacketFourierPhase (967ms)
+✔ [7666/7691] Built NonzeroQFT.SpectralPacketMatrixMeasure (1.6s)
+✔ [7669/7691] Built NonzeroQFT.SpectralWedgeShiftInverse (1.4s)
+✔ [7671/7691] Built NonzeroQFT.SpectralPacketFourierGram (1.3s)
+✔ [7673/7691] Built NonzeroQFT.SpectralPacketFourierWindow (1.6s)
+✔ [7675/7705] Built NonzeroQFT.SpectralBranchPolarize (1.5s)
+✔ [7687/7723] Built NonzeroQFT.SpectralWedgeShiftedLine (1.4s)
+✔ [7689/7723] Built NonzeroQFT.SpectralPacketFourierPositive (1.1s)
+✔ [7691/7727] Built NonzeroQFT.SpectralYukawaHeatPlane (1.1s)
+✔ [7693/7727] Built NonzeroQFT.SpectralYukawaTransverse (1.2s)
+✔ [7694/7729] Built NonzeroQFT.SpectralWedgeChart (1.1s)
+✔ [7697/7729] Built NonzeroQFT.SpectralYukawaLaplace (1.7s)
+✔ [7699/7733] Built NonzeroQFT.SpectralPacketFourierLaplace (1.2s)
+✔ [7701/7733] Built NonzeroQFT.SpectralPacketFourier (1.0s)
+✔ [7703/7737] Built NonzeroQFT.SpectralPacketCovariance (968ms)
+✔ [7705/7737] Built NonzeroQFT.SpectralYukawa (1.2s)
+✔ [7706/7737] Built NonzeroQFT.SpectralWedge (966ms)
+✔ [7709/7741] Built NonzeroQFT.SpectralYukawaHeatWeight (1.1s)
+✔ [7711/7741] Built NonzeroQFT.SpectralPacketFrameFourier (1.3s)
+✔ [7712/7741] Built NonzeroQFT.SpectralPacketFourierNative (1.1s)
+✔ [7715/7741] Built NonzeroQFT.SpectralBranchFourierYukawa (1.2s)
+✔ [7716/7741] Built NonzeroQFT.SpectralBranchAssembly (1.1s)
+✔ [7719/7741] Built NonzeroQFT.SpectralYukawaFourier (1.1s)
+✔ [7721/7741] Built NonzeroQFT.SpectralYukawaConvolution (1.3s)
+✔ [7723/7753] Built NonzeroQFT.SpectralYukawaInversion (1.1s)
+✔ [7725/7759] Built NonzeroQFT.SpectralConeFromFibers (983ms)
+✔ [7727/7759] Built NonzeroQFT.SpectralPacketFrame (2.2s)
+✔ [7729/7759] Built NonzeroQFT.SpectralPacketFourierYukawaGram (1.1s)
+✔ [7731/7771] Built NonzeroQFT.SpectralJumpIntegral (1.1s)
+✔ [7733/7773] Built NonzeroQFT.SpectralYukawaFiberFourier (1.2s)
+✔ [7735/7775] Built NonzeroQFT.SpectralJump (1.2s)
+✔ [7737/7779] Built NonzeroQFT.SpectralPacketFourierYukawa (2.1s)
+✔ [7739/7779] Built NonzeroQFT.AngularGeneration (1.5s)
+✔ [7741/7779] Built NonzeroQFT.TranslationMultiplierBound (1.1s)
+✔ [7742/7783] Built NonzeroQFT.SpectralJumpDelay (968ms)
+✔ [7745/7791] Built NonzeroQFT.TranslationCalculus (1.1s)
+✔ [7747/7791] Built NonzeroQFT.AngularTube (902ms)
+✔ [7748/7791] Built NonzeroQFT.SpectralPacketFourierEnergy (2.1s)
+✔ [7751/7791] Built NonzeroQFT.SpectralJumpDisk (1.2s)
+✔ [7753/7795] Built NonzeroQFT.TranslationWeakHolomorphy (1.1s)
+✔ [7755/7795] Built NonzeroQFT.SpectralMultiplier (1.6s)
+✔ [7756/7801] Built NonzeroQFT.SpectralJumpPolarization (1.2s)
+✔ [7759/7801] Built NonzeroQFT.OrderedProductTelescope (1.1s)
+✔ [7760/7801] Built NonzeroQFT.SpectralBranchYukawa (2.3s)
+✔ [7763/7805] Built NonzeroQFT.SpectralTubeIntegral (1.8s)
+✔ [7765/7805] Built NonzeroQFT.SpectralJumpPolarizationTrace (1.3s)
+✔ [7767/7805] Built NonzeroQFT.TranslationContinuity (1.8s)
+✔ [7769/7805] Built NonzeroQFT.OrderedProduct (1.4s)
+✔ [7770/7805] Built NonzeroQFT.SpectralBranchFrame (1.4s)
+✔ [7773/7807] Built NonzeroQFT.TranslationSymbol (1.1s)
+✔ [7775/7807] Built NonzeroQFT.AngularEndpoint (1.3s)
+✔ [7777/7807] Built NonzeroQFT.SpectralJumpPacketFiber (1.3s)
+✔ [7778/7807] Built NonzeroQFT.SpectralBranchNativeWedge (1.5s)
+✔ [7781/7807] Built NonzeroQFT.TranslationSymbolDerivative (1.2s)
+✔ [7783/7807] Built NonzeroQFT.AngularOrdering (1.6s)
+✔ [7785/7809] Built NonzeroQFT.TranslationWeakTube (1.3s)
+✔ [7787/7827] Built NonzeroQFT.AngularSortedStripEndpoint (1.1s)
+✔ [7794/7833] Built NonzeroQFT.SpectralJumpPacket (1.1s)
+✔ [7797/7833] Built NonzeroQFT.AngularPeriod (848ms)
+✔ [7799/7839] Built NonzeroQFT.AngularLattice (1.1s)
+✔ [7803/7839] Built NonzeroQFT.AngularRigidity (1.1s)
+✔ [7804/7853] Built NonzeroQFT.SpectralJumpPacketCone (1.2s)
+✔ [7807/7853] Built NonzeroQFT.AngularTransfer (1.2s)
+✔ [7809/7853] Built NonzeroQFT.AngularStripBound (1.1s)
+✔ [7811/7857] Built NonzeroQFT.AngularGeneric (1.6s)
+✔ [7815/7857] Built NonzeroQFT.TranslationEnergyCone (1.4s)
+✔ [7817/7857] Built NonzeroQFT.AngularAEOrbit (1.5s)
+✔ [7818/7857] Built NonzeroQFT.Angular (1.6s)
+✔ [7821/7857] Built NonzeroQFT.RegularityHolomorphicLimit (1.6s)
+✔ [7823/7857] Built NonzeroQFT.OrderedProductGeometry (1.6s)
+✔ [7825/7863] Built NonzeroQFT.TranslationCone (2.0s)
+✔ [7827/7865] Built NonzeroQFT.AngularAERepresentative (1.5s)
+✔ [7829/7871] Built NonzeroQFT.RegularityCoordinate (1.7s)
+✔ [7831/7871] Built NonzeroQFT.RegularityOrder (1.4s)
+✔ [7832/7875] Built NonzeroQFT.AngularGenericTrace (1.3s)
+✔ [7835/7875] Built NonzeroQFT.RegularityBump (1.7s)
+✔ [7837/7875] Built NonzeroQFT.RegularityLebesgue (1.6s)
+✔ [7838/7875] Built NonzeroQFT.TranslationOperator (4.0s)
+✔ [7840/7881] Built NonzeroQFT.AngularStripTrace (1.3s)
+✔ [7843/7881] Built NonzeroQFT.RegularityChart (1.6s)
+✔ [7845/7881] Built NonzeroQFT.RegularitySuffixBasis (1.5s)
+✔ [7846/7881] Built NonzeroQFT.TranslationAdjoint (1.0s)
+✔ [7849/7885] Built NonzeroQFT.RegularityDensity (2.3s)
+✔ [7853/7885] Built NonzeroQFT.TranslationVacuum (1.9s)
+✔ [7854/7885] Built NonzeroQFT.TwoPointTubeStrip (1.1s)
+✔ [7857/7891] Built NonzeroQFT.RegularityFourierBound (1.5s)
+✔ [7861/7891] Built NonzeroQFT.RegularitySine (1.2s)
+✔ [7862/7891] Built NonzeroQFT.Regularity (1.1s)
+✔ [7863/7895] Built NonzeroQFT.InsertionRealMidpoint (1.1s)
+✔ [7867/7895] Built NonzeroQFT.TwoPointTubeChart (1.1s)
+✔ [7868/7899] Built NonzeroQFT.RegularityAnalyticPullback (1.0s)
+✔ [7871/7899] Built NonzeroQFT.RegularityBasis (1.3s)
+✔ [7872/7901] Built NonzeroQFT.RegularityDirection (1.0s)
+✔ [7873/7903] Built NonzeroQFT.RegularityCutChart (1.2s)
+✔ [7877/7903] Built NonzeroQFT.OrderedProductRealGram (1.3s)
+✔ [7879/7903] Built NonzeroQFT.RegularityTorus (4.1s)
+✔ [7881/7903] Built NonzeroQFT.TwoPointTubeGeometry (990ms)
+✔ [7883/7903] Built NonzeroQFT.RegularityReachability (1.2s)
+✔ [7885/7903] Built NonzeroQFT.RegularityNativeCut (1.0s)
+✔ [7887/7915] Built NonzeroQFT.RegularityAnalytic (985ms)
+✔ [7889/7915] Built NonzeroQFT.RegularityUniformAnalytic (1.0s)
+✔ [7890/7917] Built NonzeroQFT.AngularOrderingMargin (1.1s)
+✔ [7893/7917] Built NonzeroQFT.RegularityDiskBasis (1.4s)
+✔ [7895/7917] Built NonzeroQFT.SpectralPacketMatrixEnergy (986ms)
+✔ [7897/7929] Built NonzeroQFT.AngularOrderingRotation (1.1s)
+✔ [7899/7929] Built NonzeroQFT.RegularityPartialChart (1.3s)
+✔ [7901/7929] Built NonzeroQFT.SpectralPacketRepresentation (1.2s)
+✔ [7905/7929] Built NonzeroQFT.AngularClusterNormData (1.1s)
+✔ [7907/7943] Built NonzeroQFT.AngularClusterNormTube (1.2s)
+✔ [7913/7943] Built NonzeroQFT.RegularitySectionContinuity (1.1s)
+✔ [7914/7943] Built NonzeroQFT.SpectralPacketNativeFrame (1.2s)
+✔ [7917/7943] Built NonzeroQFT.RegularityThreeCircle (1.4s)
+✔ [7919/7945] Built NonzeroQFT.JointMeasureAngularSymmetry (1.5s)
+✔ [7921/7951] Built NonzeroQFT.RegularityTwoPointFrame (1.3s)
+✔ [7923/7953] Built NonzeroQFT.RegularityPropagation (1.3s)
+✔ [7925/7953] Built NonzeroQFT.AngularAELimit (1.1s)
+✔ [7927/7955] Built NonzeroQFT.InsertionDenseCollisionWords (1.2s)
+✔ [7929/7955] Built NonzeroQFT.InsertionDenseCollisionMeasure (1.1s)
+✔ [7930/7955] Built NonzeroQFT.InsertionDenseSeparation (1.0s)
+✔ [7931/7967] Built NonzeroQFT.RegularityReachableLine (1.9s)
+✔ [7935/7967] Built NonzeroQFT.AngularAEComparison (1.2s)
+✔ [7937/7967] Built NonzeroQFT.InsertionDenseSupport (1.5s)
+✔ [7939/7967] Built NonzeroQFT.InsertionDenseCollision (1.4s)
+✔ [7941/7977] Built NonzeroQFT.InsertionDensePartition (1.9s)
+✔ [7943/7977] Built NonzeroQFT.RegularityPhysicalChart (1.7s)
+✔ [7945/7977] Built NonzeroQFT.RegularityAngular (1.3s)
+✔ [7947/7977] Built NonzeroQFT.InsertionDenseCollisionDifference (1.2s)
+✔ [7949/7977] Built NonzeroQFT.InsertionDenseWeights (1.2s)
+✔ [7951/7979] Built NonzeroQFT.InsertionRealTranslation (1.4s)
+✔ [7953/7979] Built NonzeroQFT.RegularityInnerTrace (1.7s)
+✔ [7955/7979] Built NonzeroQFT.InsertionRealFrame (1.4s)
+✔ [7957/7979] Built NonzeroQFT.InsertionDense (1.8s)
+✔ [7959/7983] Built NonzeroQFT.OrderedProductError (1.4s)
+✔ [7961/7985] Built NonzeroQFT.InsertionRealStep (1.4s)
+✔ [7963/7993] Built NonzeroQFT.RegularitySeparated (1.6s)
+✔ [7967/7993] Built NonzeroQFT.InsertionDenseOperator (1.4s)
+✔ [7969/7999] Built NonzeroQFT.OrderedProductPhysical (1.2s)
+✔ [7971/7999] Built NonzeroQFT.OrderedTubePropagationRectangle (1.1s)
+✔ [7973/7999] Built NonzeroQFT.OrderedTubePropagationSegment (1.4s)
+✔ [7974/8011] Built NonzeroQFT.AngularInduction (1.3s)
+✔ [7977/8011] Built NonzeroQFT.OrderedTubePropagationLimit (1.4s)
+✔ [7978/8011] Built NonzeroQFT.InsertionActual (1.5s)
+✔ [7981/8013] Built NonzeroQFT.AngularSortedStrip (1.4s)
+✔ [7983/8013] Built NonzeroQFT.OrderedProductSuffix (1.6s)
+✔ [7984/8013] Built NonzeroQFT.AngularSortedStripGram (1.4s)
+✔ [7985/8013] Built NonzeroQFT.OrderedTubePropagation (1.5s)
+✔ [7989/8023] Built NonzeroQFT.AngularPhysicalBoundsData (1.4s)
+✔ [7991/8023] Built NonzeroQFT.OrderedProductCoordinates (1.3s)
+✔ [7993/8023] Built NonzeroQFT.OrderedProductGlue (1.4s)
+✔ [7995/8023] Built NonzeroQFT.AngularClusterNorm (1.4s)
+✔ [7997/8023] Built NonzeroQFT.AngularPhysicalBoundsTail (1.3s)
+✔ [7998/8027] Built NonzeroQFT.OrderedProductGlueCoordinates (1.3s)
+✔ [8001/8033] Built NonzeroQFT.AngularLinkOperator (2.1s)
+✔ [8003/8037] Built NonzeroQFT.OrderedProductNormal (1.3s)
+✔ [8005/8037] Built NonzeroQFT.AngularMiddleGeometry (1.3s)
+✔ [8007/8041] Built NonzeroQFT.AngularMiddleLimit (1.6s)
+✔ [8009/8041] Built NonzeroQFT.AngularLinkOperatorReal (1.2s)
+✔ [8011/8041] Built NonzeroQFT.AngularMiddleSpectrum (1.1s)
+✔ [8013/8041] Built NonzeroQFT.OrderedProductPointLimit (1.3s)
+✔ [8015/8041] Built NonzeroQFT.AngularPhysicalBoundsNormal (1.3s)
+✔ [8017/8045] Built NonzeroQFT.AngularPhysicalBoundsFold (1.4s)
+✔ [8019/8045] Built NonzeroQFT.AngularMiddleTail (1.2s)
+✔ [8021/8045] Built NonzeroQFT.AngularMiddleTrace (1.2s)
+✔ [8023/8047] Built NonzeroQFT.OrderedProductRealReference (1.2s)
+✔ [8025/8055] Built NonzeroQFT.AngularPhysicalBounds (1.3s)
+✔ [8027/8071] Built NonzeroQFT.AngularMiddlePhysical (1.2s)
+✔ [8029/8071] Built NonzeroQFT.TwoPointTubeMass (1.7s)
+✔ [8031/8072] Built NonzeroQFT.RegularityDirectionBasis (930ms)
+✔ [8034/8072] Built NonzeroQFT.RegularityPairBasis (1.1s)
+✔ [8035/8072] Built NonzeroQFT.OrderedProductActual (1.4s)
+✔ [8038/8072] Built NonzeroQFT.AngularPhysicalBoundsFoldTrace (1.1s)
+✔ [8040/8074] Built NonzeroQFT.TwoPointTubePair (1.4s)
+✔ [8042/8074] Built NonzeroQFT.RegularityTwoPoint (1.0s)
+✔ [8044/8074] Built NonzeroQFT.AngularClusterNormActual (1.0s)
+✔ [8046/8075] Built NonzeroQFT.AngularPhysicalBoundsHeight (1.1s)
+✔ [8049/8081] Built NonzeroQFT.OrderedProductMoment (1.3s)
+✔ [8051/8081] Built PositiveFourth.Spin (1.0s)
+✔ [8052/8087] Built NonzeroQFT.AngularMiddleProfile (1.2s)
+✔ [8055/8087] Built NonzeroQFT.TwoPointTubeTrace (1.6s)
+✔ [8057/8087] Built NonGaussianQFT.Connected (1.1s)
+✔ [8059/8087] Built NonGaussianQFT.Lattice (926ms)
+✔ [8060/8087] Built PositiveFourth.Window (1.1s)
+✔ [8062/8087] Built NonzeroQFT.TwoPointTubeSymmetry (976ms)
+✔ [8065/8091] Built PositiveFourth.Deficit (957ms)
+✔ [8067/8091] Built NonzeroQFT.TwoPointTubeAngular (1.9s)
+✔ [8069/8093] Built PositiveFourth.Bound (1.1s)
+✔ [8071/8099] Built NonGaussianQFT.Current.Basic (944ms)
+✔ [8073/8099] Built NonzeroQFT.TwoPointTubeRotation (1.1s)
+✔ [8074/8099] Built NonGaussianQFT.Current.ClusterBlock (790ms)
+✔ [8076/8099] Built PositiveFourth.Expansion (2.7s)
+✔ [8079/8107] Built NonGaussianQFT.Current.Trial (865ms)
+✔ [8081/8109] Built NonGaussianQFT.Current.Connectivity (1.0s)
+✔ [8083/8109] Built NonGaussianQFT.Current.Split (1.1s)
+✔ [8085/8109] Built NonzeroQFT.AngularHigher (1.1s)
+✔ [8087/8109] Built NonzeroQFT.BalancedLowerSimonExpansion (977ms)
+✔ [8089/8115] Built NonGaussianQFT.Current.Cumulant (809ms)
+✔ [8091/8117] Built NonGaussianQFT.Current.Cluster (864ms)
+✔ [8093/8121] Built NonzeroQFT.AngularMiddleActual (1.0s)
+✔ [8095/8121] Built NonGaussianQFT.Current.Expansion (985ms)
+✔ [8097/8125] Built NonGaussianQFT.Current.SwitchEdge (1.2s)
+✔ [8099/8125] Built NonzeroQFT.BalancedRotation (1.0s)
+✔ [8100/8125] Built NonGaussianQFT.Current.Explore (995ms)
+✔ [8102/8129] Built NonGaussianQFT.Current.CostAvoid (909ms)
+✔ [8105/8129] Built NonGaussianQFT.Current.Weighted (823ms)
+✔ [8106/8137] Built NonGaussianQFT.Current.Switch (882ms)
+✔ [8109/8137] Built NonzeroQFT.BalancedLimit (1.0s)
+✔ [8110/8137] Built NonGaussianQFT.Current.Cost (1.0s)
+✔ [8113/8139] Built NonGaussianQFT.Current.SecondMoment (1.6s)
+✔ [8115/8139] Built NonGaussianQFT.Current.LabelSum (956ms)
+✔ [8117/8141] Built NonGaussianQFT.Current.HitSwitch (816ms)
+✔ [8119/8143] Built NonGaussianQFT.Current.PairingVisit (858ms)
+✔ [8121/8145] Built AtlasTangent.CompactCluster (1.0s)
+✔ [8123/8145] Built NonGaussianQFT.Binder (1.2s)
+✔ [8124/8145] Built NonGaussianQFT.Current.Pairing (924ms)
+✔ [8125/8147] Built NonGaussianQFT.Current.VisitDeletion (981ms)
+✔ [8129/8147] Built NonGaussianQFT.Bubble (1.4s)
+✔ [8131/8147] Built NonGaussianQFT.Current.Hit (923ms)
+✔ [8133/8147] Built NonGaussianQFT.GaussianMoment (1.0s)
+✔ [8135/8147] Built AtlasTangent.ClipDensity (1.3s)
+✔ [8136/8147] Built NonGaussianQFT.RecordScale (917ms)
+✔ [8138/8153] Built NonGaussianQFT.Current.VisitWeights (1.1s)
+✔ [8141/8156] Built NonGaussianQFT.Current.Visit (1.1s)
+✔ [8144/8156] Built NonGaussianQFT.Separation (1.8s)
+✔ [8146/8156] Built NonzeroQFT.AtlasUpperCubeGeometry (976ms)
+✔ [8147/8246] Built NonGaussianQFT.Current.Fourth (914ms)
+✔ [8150/8246] Built NonzeroQFT.PublishedInfrared (1.1s)
+✔ [8642/8736] Built NonzeroQFT.TorusBoxConditionalInjectivity (991ms)
+✔ [9384/9562] Built NonzeroQFT.AtlasUpperCubeLimit (1.2s)
+✔ [19456/19510] Built NonzeroQFT.TorusBoundaryComparisonSpin (1.1s)
+✔ [19458/19510] Built NonzeroQFT.TorusBoundaryComparisonData (1.2s)
+⚠ [19459/19510] Built Code.FrontierA.IsingReflectionKernel (1.4s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingReflectionKernel.lean:176:51: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingReflectionKernel.lean:176:61: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+✔ [19460/19510] Built Code.Foundations.ConfigSpace (3.8s)
+✔ [19462/19510] Built Code.FrontierA.IsingInfraredReduction (3.9s)
+✔ [19465/19510] Built Code.Lattice.HypercubicLattice (4.0s)
+✔ [19467/19510] Built Code.FrontierA.IsingInfraredContinuumGreen (1.8s)
+✔ [19470/19512] Built Code.Ising.Gibbs (1.9s)
+✔ [19472/19514] Built NonzeroQFT.TorusBoundaryComparisonEnergy (3.2s)
+✔ [19474/19526] Built Code.Lattice.BoxSurfaceVolume (1.8s)
+⚠ [19476/19526] Built Code.FrontierA.IsingTorusGaussianDomination (2.3s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:301:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:302:46: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:301:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:302:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:351:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [19478/19528] Built NonzeroQFT.TorusBoundaryComparison (1.1s)
+✔ [19480/19528] Built Code.Lattice.BoundaryConditions (1.9s)
+✔ [19482/19528] Built Code.Foundations.WeakConvergence (1.7s)
+⚠ [19483/19528] Built Code.FrontierA.IsingInfraredMomentumShell (2.2s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredMomentumShell.lean:24:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+✔ [19484/19540] Built Code.FrontierA.IsingTorusCharacter (2.4s)
+⚠ [19488/19540] Built Code.FrontierA.IsingTorusReflection (2.5s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:159:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:182:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:540:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [19489/19540] Built NonzeroQFT.TorusBoxConditionalEnergy (2.0s)
+✔ [19491/19540] Built Code.Foundations.Prokhorov (1.7s)
+✔ [19494/19546] Built NonzeroQFT.TorusBoxConditionalSum (654ms)
+⚠ [19496/19546] Built Code.FrontierA.IsingInfraredSpatial (1.9s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredSpatial.lean:101:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [19497/19546] Built Code.FrontierA.IsingTorusCharacterCoordinates (1.0s)
+⚠ [19500/19546] Built Code.FrontierA.IsingTorusDissemination (2.5s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:212:27: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:223:27: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:224:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:226:5: Variable name `hxs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:280:15: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:294:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:312:4: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [19501/19546] Built Code.Ising.InfiniteVolume (1.9s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/Ising/InfiniteVolume.lean:238:6: `MeasureTheory.Measure.finsetSum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.finsetSum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵f̵i̵n̵s̵e̵t̵S̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/Ising/InfiniteVolume.lean:239:13: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+✔ [19503/19548] Built NonzeroQFT.TorusBoxFreeComparison (1.8s)
+⚠ [19504/19556] Built Code.FrontierA.IsingDyadicGreenGrid (2.0s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:116:19: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:129:19: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:174:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [19508/19556] Built Code.FrontierA.IsingInfraredBlockAverage (2.2s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:37:0: automatically included section variable(s) unused in theorem `StatMech.FrontierA.finiteTorusBlockCharacterWeight_nonneg`:
+  [Fintype Gamma]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Gamma] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:213:0: automatically included section variable(s) unused in theorem `StatMech.FrontierA.finiteTorusBlockCharacterWeight_zero`:
+  [Fintype Gamma]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Gamma] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:251:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:229:5: Variable name `hreal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hreal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [19509/19556] Built Code.FrontierA.IsingTorusStationarity (1.9s)
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusStationarity.lean:126:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [19510/19556] Built NonzeroQFT.AtlasBoxCore (3.8s)
+⚠ [19511/19556] Built Code.FrontierA.IsingDyadicGreenLowMomentum (2.0s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenLowMomentum.lean:29:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenLowMomentum.lean:138:44: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hp0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [19516/19560] Built NonzeroQFT.PlusBoxLimitPositive (871ms)
+✔ [19518/19560] Built NonzeroQFT.PlusBoxLimitRestrictionConfig (1.3s)
+⚠ [19519/19568] Built Code.FrontierA.IsingDyadicGreenRiemann (1.9s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenRiemann.lean:27:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenRiemann.lean:35:43: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [IsingDyadicTorus, isingDyadicSide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [19522/19574] Built NonzeroQFT.TorusZeroMode (899ms)
+✔ [19524/19574] Built Code.FrontierA.IsingTorusAxisBlockAverage (2.1s)
+✔ [19526/19574] Built NonzeroQFT.AtlasBoxEdge (1.0s)
+✔ [19528/19582] Built NonzeroQFT.TorusBoxAverage (975ms)
+✔ [19530/19582] Built NonGaussianQFT.ProbeRescaling (1.1s)
+✔ [19532/19582] Built NonGaussianQFT.Grid.Basic (1.3s)
+⚠ [19534/19582] Built Code.FrontierA.IsingTorusBlockQuantitative (2.5s)
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:182:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:183:29: Variable name `hMhalf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hMhalf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:35: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [19536/19582] Built NonzeroQFT.AtlasBoxPlus (2.2s)
+✔ [19538/19582] Built NonGaussianQFT.ProbeTransfer (1.2s)
+✔ [19540/19582] Built NonGaussianQFT.Grid.LimitBox (1.2s)
+✔ [19542/19582] Built NonzeroQFT.TorusLowTemperatureDyadic (1.9s)
+✔ [19543/19582] Built NonzeroQFT.AtlasUpperCubeFinite (1.9s)
+✔ [19545/19582] Built NonzeroQFT.PlusBoxLimitRestrictionBonds (1.7s)
+✔ [19548/19582] Built NonzeroQFT.TorusBoxConditionalEdges (1.9s)
+✔ [19550/19582] Built NonGaussianQFT.Thermodynamic (1.5s)
+✔ [19551/19582] Built NonzeroQFT.TorusBoxConditionalBonds (1.6s)
+✔ [19554/19582] Built NonzeroQFT.TorusBoxFreePair (1.7s)
+✔ [19555/19584] Built NonzeroQFT.AtlasUpperCubeTransfer (1.9s)
+✔ [19558/19594] Built NonGaussianQFT.Grid.FoldGeometry (1.2s)
+✔ [19560/19598] Built NonzeroQFT.TorusBoxConditionalSplit (2.4s)
+✔ [19562/19598] Built NonGaussianQFT.Fold.Basic (1.0s)
+✔ [19564/19598] Built NonzeroQFT.PlusBoxLimitRestriction (5.1s)
+✔ [19566/19606] Built NonGaussianQFT.Fold.GlueAction (865ms)
+✔ [19568/19606] Built NonGaussianQFT.Current.MarkBasic (1.1s)
+✔ [19570/19606] Built NonzeroQFT.TorusBoxConditionalFactor (2.1s)
+✔ [19572/19606] Built NonGaussianQFT.Fold.Glue (1.1s)
+✔ [19574/19606] Built NonzeroQFT.PlusBoxLimit (2.2s)
+✔ [19576/19610] Built NonGaussianQFT.Current.Mark (1.1s)
+✔ [19578/19614] Built NonGaussianQFT.Fold.Switch (1.2s)
+✔ [19580/19614] Built NonGaussianQFT.Grid.Domain (1.7s)
+✔ [19581/19614] Built NonzeroQFT.TorusBoxConditional (2.6s)
+✔ [19584/19614] Built NonGaussianQFT.Current.Avoid (1.2s)
+✔ [19586/19614] Built NonGaussianQFT.Current.MarkCongr (1.1s)
+✔ [19588/19614] Built NonGaussianQFT.Grid.MarkBasic (1.4s)
+✔ [19589/19626] Built NonGaussianQFT.Grid.FoldAction (7.1s)
+✔ [19592/19626] Built NonzeroQFT.TorusBoxConditionalAtlas (2.1s)
+✔ [19593/19626] Built NonGaussianQFT.Fold.Law (1.1s)
+✔ [19596/19626] Built NonGaussianQFT.Grid.MarkDomain (1.1s)
+✔ [19598/19628] Built NonGaussianQFT.Current.Ratio (1.1s)
+✔ [19599/19628] Built NonGaussianQFT.Grid.Fold (1.1s)
+✔ [19602/19632] Built NonzeroQFT.AtlasUpperCubePair (2.4s)
+✔ [19603/19632] Built NonzeroQFT.TorusSubcriticalZero (2.5s)
+✔ [19606/19634] Built NonGaussianQFT.Grid.TightShell (1.8s)
+✔ [19608/19642] Built NonGaussianQFT.Grid.Translate (1.1s)
+✔ [19609/19642] Built NonGaussianQFT.Grid.AttachBasic (1.3s)
+✔ [19612/19642] Built NonGaussianQFT.Fold.Domain (1.4s)
+✔ [19614/19642] Built NonGaussianQFT.Grid.Limit (1.2s)
+✔ [19616/19648] Built NonGaussianQFT.Current.SurvivalVisit (1.3s)
+✔ [19618/19648] Built NonzeroQFT.AtlasUpperCube (2.3s)
+✔ [19620/19648] Built NonGaussianQFT.Grid.Mark (1.1s)
+✔ [19622/19648] Built NonGaussianQFT.Fold.Move (1.2s)
+✔ [19624/19648] Built NonGaussianQFT.Fold.Disclosure (1.4s)
+✔ [19626/19658] Built NonGaussianQFT.Energy.Basic (1.4s)
+✔ [19628/19658] Built NonGaussianQFT.Grid.Tight (1.3s)
+✔ [19629/19658] Built NonGaussianQFT.Fold.Compare (1.2s)
+✔ [19630/19658] Built NonGaussianQFT.Detection (2.6s)
+✔ [19634/19658] Built NonGaussianQFT.Grid.SourceObs (1.3s)
+✔ [19636/19658] Built NonGaussianQFT.Energy.Tent (1.5s)
+✔ [19637/19658] Built NonGaussianQFT.Current.Survival (1.2s)
+✔ [19638/19658] Built NonGaussianQFT.Grid.Survival (1.3s)
+✔ [19642/19658] Built NonGaussianQFT.Grid.CompareBox (1.5s)
+✔ [19644/19658] Built NonGaussianQFT.Reduction (2.2s)
+✔ [19646/19662] Built NonGaussianQFT.Grid.Compare (1.2s)
+✔ [19648/19666] Built NonGaussianQFT.Grid.SourceFinite (2.2s)
+✔ [19650/19666] Built NonGaussianQFT.Annulus.Mark (1.3s)
+✔ [19652/19666] Built NonGaussianQFT.Power (2.0s)
+✔ [19654/19666] Built NonGaussianQFT.Energy.FormVariation (1.3s)
+✔ [19656/19668] Built NonGaussianQFT.Grid.Source (1.1s)
+✔ [19658/19668] Built NonGaussianQFT.Energy.Covariance (1.2s)
+✔ [19660/19668] Built NonGaussianQFT.Energy.Form (1.3s)
+✔ [19662/19690] Built NonGaussianQFT.Annulus.VisitBasic (1.1s)
+✔ [19664/19690] Built NonGaussianQFT.Deletion.DSSBasic (914ms)
+✔ [19666/19696] Built NonGaussianQFT.Deletion.DualEstimate (1.4s)
+✔ [19668/19698] Built NonGaussianQFT.Deletion.DSSGibbsMeasure (1.3s)
+✔ [19670/19702] Built NonGaussianQFT.Energy.TentCost (1.3s)
+✔ [19672/19702] Built NonzeroQFT.BalancedLowerSimon (2.4s)
+✔ [19674/19710] Built NonGaussianQFT.Scale.SurfaceBand (1.4s)
+✔ [19676/19718] Built NonzeroQFT.BalancedLowerSimonGhost (3.8s)
+✔ [19678/19718] Built NonzeroQFT.BalancedLowerSimonCut (1.2s)
+✔ [19680/19718] Built NonGaussianQFT.Deletion.DSSInterpolation (6.4s)
+✔ [19682/19718] Built NonzeroQFT.BalancedLowerSimonToggle (750ms)
+✔ [19684/19718] Built NonzeroQFT.BalancedLowerSimonGhostGeometry (1.4s)
+✔ [19686/19732] Built NonzeroQFT.BalancedLowerThreshold (1.1s)
+✔ [19687/19732] Built NonzeroQFT.BalancedLowerSimonPlusForce (1.6s)
+✔ [19689/19732] Built NonGaussianQFT.Deletion.DSSFieldUpdate (1.3s)
+✔ [19692/19736] Built NonzeroQFT.BalancedLowerSimonSwitch (1.3s)
+✔ [19694/19736] Built NonzeroQFT.TorusLowTemperatureCore (1.2s)
+✔ [19696/19736] Built NonGaussianQFT.Deletion.DSSInfluence (1.6s)
+✔ [19697/19736] Built NonzeroQFT.TorusLowTemperature (1.9s)
+✔ [19700/19740] Built NonGaussianQFT.Fourier.Basic (1.0s)
+✔ [19702/19740] Built NonzeroQFT.BalancedLowerSimonNormalize (828ms)
+✔ [19703/19744] Built NonGaussianQFT.Deletion.DSSVariation (942ms)
+✔ [19704/19744] Built NonzeroQFT.TorusLowTemperatureActual (1.7s)
+✔ [19707/19746] Built NonzeroQFT.BalancedLowerSimonPlusComparison (4.9s)
+✔ [19710/19746] Built NonGaussianQFT.Fourier.Corners (1.1s)
+✔ [19711/19746] Built NonGaussianQFT.Deletion.DSS (990ms)
+✔ [19713/19746] Built NonGaussianQFT.Fourier.HankelPoisson (1.2s)
+✔ [19716/19746] Built NonGaussianQFT.Fourier.Box (1.3s)
+✔ [19718/19748] Built NonGaussianQFT.Fourier.Comparison (1.1s)
+✔ [19720/19748] Built NonGaussianQFT.Fourier.Parseval (1.5s)
+✔ [19721/19748] Built NonzeroQFT.BalancedLowerSimonPlus (1.6s)
+✔ [19724/19754] Built NonGaussianQFT.Deletion.FiniteEdge (918ms)
+✔ [19726/19754] Built NonGaussianQFT.Fourier.Hankel (1.4s)
+✔ [19727/19754] Built NonGaussianQFT.Fourier.Damping (999ms)
+✔ [19730/19764] Built NonGaussianQFT.Fourier.AROne (898ms)
+✔ [19732/19764] Built NonGaussianQFT.Deletion.Finite (917ms)
+✔ [19734/19766] Built NonzeroQFT.BalancedLowerActual (1.9s)
+✔ [19736/19766] Built NonGaussianQFT.Mirror.Finite (1.4s)
+✔ [19738/19766] Built NonGaussianQFT.Deletion.DualLocal (935ms)
+✔ [19739/19766] Built NonGaussianQFT.Fourier.TransverseLimit (2.4s)
+✔ [19742/19770] Built NonGaussianQFT.Energy.Reflection (2.4s)
+✔ [19744/19770] Built NonGaussianQFT.Fourier.Radius (1.4s)
+✔ [19745/19770] Built NonGaussianQFT.Deletion.Dual (1.1s)
+✔ [19746/19770] Built NonGaussianQFT.Scale.RatioShell (2.2s)
+✔ [19749/19770] Built NonGaussianQFT.Fourier.TransversePlane (1.1s)
+✔ [19752/19770] Built NonGaussianQFT.Sliding.Shell (1.9s)
+✔ [19753/19770] Built NonGaussianQFT.Mirror.Bond (999ms)
+✔ [19756/19782] Built NonGaussianQFT.Deletion.Surface (1.1s)
+✔ [19758/19796] Built NonGaussianQFT.Scale.RatioPoint (1.1s)
+✔ [19760/19796] Built NonGaussianQFT.Fourier.Transverse (1.1s)
+✔ [19762/19796] Built NonGaussianQFT.Mirror.MMS (1.3s)
+✔ [19764/19800] Built NonGaussianQFT.Sliding.Pairing (1.2s)
+✔ [19766/19800] Built NonGaussianQFT.Scale.Surface (1.3s)
+✔ [19768/19800] Built NonGaussianQFT.Sliding.Sum (1.1s)
+✔ [19770/19812] Built NonGaussianQFT.Fourier.Diagonal (1.1s)
+✔ [19772/19814] Built NonGaussianQFT.Sliding.Difference (1.2s)
+✔ [19774/19844] Built NonGaussianQFT.Scale.Ratio (959ms)
+✔ [19776/19846] Built NonGaussianQFT.Annulus.VisitFinite (969ms)
+✔ [19778/19848] Built NonGaussianQFT.Sliding.Normal (1.2s)
+✔ [19780/19848] Built NonGaussianQFT.Fold.Identity (1.2s)
+✔ [19781/19854] Built NonGaussianQFT.Annulus.VisitGrid (1.0s)
+✔ [19784/19854] Built NonGaussianQFT.Sliding.Geometry (1.3s)
+✔ [19786/19864] Built NonGaussianQFT.Grid.Attach (1.1s)
+✔ [19788/19864] Built NonGaussianQFT.Cutoff.OrthogonalSum (1.1s)
+✔ [19790/19868] Built NonGaussianQFT.Energy.SmoothBox (1.4s)
+✔ [19792/19870] Built NonGaussianQFT.Annulus.VisitLimit (1.1s)
+✔ [19794/19870] Built NonGaussianQFT.Sliding.Plane (1.6s)
+✔ [19796/19876] Built NonGaussianQFT.Annulus.Visit (1.1s)
+✔ [19798/19876] Built NonGaussianQFT.Energy.Smooth (1.3s)
+✔ [19800/19878] Built NonGaussianQFT.Sliding.Square (1.2s)
+✔ [19802/19878] Built NonGaussianQFT.Grid.AttachVariance (1.0s)
+✔ [19803/19890] Built NonGaussianQFT.Energy.InverseReflection (1.2s)
+✔ [19806/19890] Built NonGaussianQFT.Sliding.Actual (968ms)
+✔ [19808/19890] Built NonGaussianQFT.Energy.RigidityTent (1.0s)
+✔ [19810/19902] Built NonGaussianQFT.Energy.TentRefinement (1.1s)
+✔ [19812/19906] Built NonGaussianQFT.Energy.Correction (1.1s)
+✔ [19814/19920] Built NonGaussianQFT.Fourier.Energy (1.1s)
+✔ [19816/19920] Built NonGaussianQFT.Energy.TilingSum (1.3s)
+✔ [19818/19922] Built NonzeroQFT.InsertionOSEndpointEnvelope (1.1s)
+✔ [19820/19922] Built NonGaussianQFT.Annulus.Basic (1.2s)
+✔ [19822/19924] Built PositiveFourth.UnitOS (1.4s)
+✔ [19824/19924] Built NonGaussianQFT.Energy.Tiling (1.2s)
+✔ [19825/19924] Built ConstructiveQFT.Model.Ising3D.Definition (1.1s)
+✔ [19826/19924] Built NonGaussianQFT.Scale.LowRecord (1.1s)
+✔ [19827/19924] Built NonGaussianQFT.Cutoff.Parameter (1.1s)
+✔ [19828/19924] Built NonGaussianQFT.Cutoff.Record (1.0s)
+✔ [19829/19924] Built NonGaussianQFT.Cutoff.Basic (1.1s)
+✔ [19830/19924] Built NonGaussianQFT.Cutoff.Orthogonal (1.2s)
+✔ [19831/19924] Built NonGaussianQFT.Annulus.MovePin (1.1s)
+✔ [19832/19924] Built NonGaussianQFT.Annulus.MassGeometry (1.2s)
+✔ [19834/19928] Built NonGaussianQFT.Annulus.Geometric (1.4s)
+✔ [19844/19931] Built NonGaussianQFT.Annulus.Step (1.3s)
+✔ [19847/19931] Built PositiveFourth.UnitMoment (1.1s)
+✔ [19848/19931] Built AtlasTangent.Gaussian (1.2s)
