@@ -1,0 +1,18 @@
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_6 λλ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_6._costExport: ok  7517 allocations  12ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing λλλλλλλλλλλλλλλλλλλλλλλλλλλλLhh(some _private.KernelPair.0.UniqueCFT.Observation.Deformation.SpatialPath.input_spatial)19
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costExport: ok  495434 allocations  137ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_1 (some SeminormedAddCommGroup.toIsTopologicalAddGroup)2
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_1._costExport: ok  261 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4 λ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4._costExport: ok  7349 allocations  1ms
+_private.KernelPair.0.UniqueCFT.Observation.Deformation.SpatialPath.input_spatial λλλλλλλλλλλλλλλλλλλ(some And.intro)4
+_private.KernelPair.0.UniqueCFT.Observation.Deformation.SpatialPath.input_spatial._costExport: ok  31793 allocations  3ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2 (some Nat.instAtLeastTwoHAddOfNat)2
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2._costExport: ok  430 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3 (some IsSemitopologicalSemiring.toContinuousAdd)4
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3._costExport: ok  1308 allocations  1ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5 λλ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5._costExport: ok  7546 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_spatial λλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλ(some UniqueCFT.Observation.Deformation.boxExperiment_spatial)41
+UniqueCFT.Observation.Deformation.SpatialPath.box_spatial._costExport: ok  423703 allocations  29ms

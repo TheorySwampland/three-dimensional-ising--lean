@@ -1,0 +1,3 @@
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing λλλλλλλλλλλλλλλλλλλλλλλλλλλλLhh(some _private.KernelPair.0.UniqueCFT.Observation.Deformation.SpatialPath.input_spatial)19
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costOriginal: ok  495471 allocations  92ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costExport: ok  495434 allocations  37ms

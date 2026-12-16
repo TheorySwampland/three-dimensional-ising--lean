@@ -1,0 +1,21 @@
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4 λ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4._costOriginal: ok  7386 allocations  17ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4._costExport: ok  7349 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5 λλ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5._costOriginal: ok  7546 allocations  2ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5._costExport: ok  7546 allocations  1ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3 (some IsSemitopologicalSemiring.toContinuousAdd)4
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3._costOriginal: ok  1308 allocations  5ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3._costExport: ok  1308 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2 (some Nat.instAtLeastTwoHAddOfNat)2
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2._costOriginal: ok  430 allocations  2ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2._costExport: ok  430 allocations  0ms
+UniqueCFT.Observation.instFiniteDimensionalRealSubtypeAEEqFunRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace λλλλλλ(some LinearMap.finiteDimensional_range)10
+UniqueCFT.Observation.instFiniteDimensionalRealSubtypeAEEqFunRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace._costOriginal: ok  283499 allocations  33ms
+UniqueCFT.Observation.instFiniteDimensionalRealSubtypeAEEqFunRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace._costExport: ok  283499 allocations  17ms
+UniqueCFT.Observation.instBorelSpaceSubtypeAEEqFunRealRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace λλλλλ(some BorelSpace.mk)4
+UniqueCFT.Observation.instBorelSpaceSubtypeAEEqFunRealRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace._costOriginal: ok  76152 allocations  5ms
+UniqueCFT.Observation.instBorelSpaceSubtypeAEEqFunRealRestrictMemAddSubgroupLpOfNatENNRealSubmoduleRestrictedSpace._costExport: ok  76152 allocations  5ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing λλλλλλλλλλλλλλλλλλλλλλλλλλλλLhh(some And.intro)4
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costOriginal: budget  11936712 allocations  768ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costExport: budget  3371 allocations  1ms

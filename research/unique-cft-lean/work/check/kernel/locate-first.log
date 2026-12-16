@@ -1,0 +1,3 @@
+dyld[9741]: Library not loaded: @rpath/libleanshared.dylib
+  Referenced from: <4C4C4475-5555-3144-A1CB-2619CC577FA3> /Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/output/.lake/diagnostic/locate (built for macOS 99.0 which is newer than running OS)
+  Reason: no LC_RPATH's found

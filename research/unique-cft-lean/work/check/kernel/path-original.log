@@ -1,0 +1,16 @@
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_6 λλ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_6._costExport: ok  7517 allocations  12ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing λλλλλλλλλλλλλλλλλλλλλλλλλλλλLhh(some And.intro)4
+UniqueCFT.Observation.Deformation.SpatialPath.box_input_pairing._costExport: budget  123594764 allocations  6603ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_1 (some SeminormedAddCommGroup.toIsTopologicalAddGroup)2
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_1._costExport: budget  46 allocations  1ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4 λ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_4._costExport: budget  181 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2 (some Nat.instAtLeastTwoHAddOfNat)2
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_2._costExport: budget  49 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3 (some IsSemitopologicalSemiring.toContinuousAdd)4
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_3._costExport: budget  88 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5 λλ(some AddSubgroupClass.toAddSubmonoidClass)5
+UniqueCFT.Observation.Deformation.SpatialPath.cutExperiment._proof_5._costExport: budget  203 allocations  0ms
+UniqueCFT.Observation.Deformation.SpatialPath.box_spatial λλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλλ(some UniqueCFT.Observation.Deformation.boxExperiment_spatial)41
+UniqueCFT.Observation.Deformation.SpatialPath.box_spatial._costExport: budget  1929 allocations  1ms
