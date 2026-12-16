@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-2}
+case "${1:-}" in
+  --path) exec lake --no-cache env printenv LEAN_PATH ;;
+  "") lake --no-cache --rehash build IsingI
+      set -- Verify.lean ;;
+esac
+exec lake --no-cache env lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true "$@"

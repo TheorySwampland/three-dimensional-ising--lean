@@ -1,0 +1,85 @@
+name = "ising_i"
+version = "0.1.0"
+defaultTargets = ["IsingI"]
+
+[[require]]
+name = "OSReconstruction"
+path = "../../../../osterwalder-schrader-reconstruction--lean"
+
+[[require]]
+name = "constructive_qft_comparator"
+path = "../../../../constructive-qft-comparator"
+
+# Build the earlier Ising libraries from this checkout. GaussianField,
+# supplied by OSReconstruction, is the single provider of Hermite analysis.
+[[lean_lib]]
+name = "ConstructiveQFT"
+srcDir = "../../atlas-tangent-lean/output/vendor/cqc"
+globs = ["ConstructiveQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "ResearchAtlas"
+srcDir = "../../atlas-tangent-lean/input/atlas/lean"
+globs = ["ResearchAtlas.Atlas0013ThreeDimensionalIsingLimit.Definition"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "DouglasBochner"
+srcDir = "../../nonzero-qft/output/vendor/bochner"
+roots = ["Bochner"]
+globs = ["Bochner.+"]
+
+[[lean_lib]]
+name = "Hilbert6Spectral"
+srcDir = "../../nonzero-qft/output/vendor/hilbert6"
+roots = ["Hilbert6.Spectral"]
+globs = ["Hilbert6.Spectral.+"]
+
+[[lean_lib]]
+name = "AtlasIsing"
+srcDir = "../../nonzero-qft/output/vendor/atlas"
+roots = ["Code"]
+globs = ["Code.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NonzeroQFT"
+srcDir = "../../nonzero-qft/output"
+globs = ["NonzeroQFT", "NonzeroQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "NonGaussianQFT"
+srcDir = "../../nonzero-qft/output"
+globs = ["NonGaussianQFT", "NonGaussianQFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "PositiveFourth"
+srcDir = "../../positive-fourth-lean/output"
+globs = ["PositiveFourth", "PositiveFourth.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "AtlasTangent"
+srcDir = "../../atlas-tangent-lean/output"
+globs = ["AtlasTangent.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "IsingI"
+globs = ["IsingI.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true
+
+[[lean_lib]]
+name = "Reference"
