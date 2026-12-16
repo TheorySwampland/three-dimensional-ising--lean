@@ -1,0 +1,8 @@
+{
+  "challenge_module": "QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.Challenge",
+  "solution_module": "UniqueCFT.Comparator.Exponent",
+  "theorem_names": [
+    "QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.spin_exponent_above_free"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
