@@ -1,0 +1,794 @@
+⚠ [6932/7041] Replayed SchwartzNuclear.HermiteFunctions
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:304:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:39: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:25: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:857:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:847:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:991:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:35: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1001:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SchwartzNuclear/HermiteFunctions.lean:1477:23: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+
+Hint: Replace the deprecated name:
+  P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵degree_sub_lt_̲l̲e̲f̲t̲
+⚠ [6934/7041] Replayed SchwartzNuclear.SchwartzHermiteExpansion
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:587:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:970:19: `enorm_pow` has been deprecated: Use `eNorm_pow` instead
+
+Hint: Replace the deprecated name:
+  e̵n̵o̵r̵m̵_̵p̵o̵w̵e̲N̲o̲r̲m̲_̲p̲o̲w̲
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:970:30: `Real.enorm_eq_ofReal` has been deprecated: Use `Real.eNorm_eq_ofReal` instead
+
+Hint: Replace the deprecated name:
+  en̵N̲orm_eq_ofReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:975:8: `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` has been deprecated: Use `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal` instead
+
+Hint: Replace the deprecated name:
+  eLpNorm_eq_lintegral_rpow_en̵N̲orm_toReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:977:8: `MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal` has been deprecated: Use `MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal` instead
+
+Hint: Replace the deprecated name:
+  eLpNorm_eq_lintegral_rpow_en̵N̲orm_toReal
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1015:29: `coe_nnnorm` has been deprecated: Use `coe_nnNorm` instead
+
+Hint: Replace the deprecated name:
+  coe_nnn̵N̲orm
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1050:49: `nnnorm_mul` has been deprecated: Use `nnNorm_mul` instead
+
+Hint: Replace the deprecated name:
+  nnn̵N̲orm_mul
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1076:12: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ENNReal}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: SchwartzNuclear/SchwartzHermiteExpansion.lean:1015:29: This simp argument is unused:
+  coe_nnnorm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6943/7041] Replayed Nuclear.NuclearTensorProduct
+warning: Nuclear/NuclearTensorProduct.lean:157:27: `WithSeminorms.topologicalAddGroup` has been deprecated: Use `WithSeminorms.isTopologicalAddGroup` instead
+
+Hint: Replace the deprecated name:
+  t̵i̲s̲T̲opologicalAddGroup
+warning: Nuclear/NuclearTensorProduct.lean:195:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:223:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:224:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:225:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:229:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:449:55: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:456:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:457:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Nuclear/NuclearTensorProduct.lean:567:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:568:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:569:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:571:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Nuclear/NuclearTensorProduct.lean:1029:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Nuclear/NuclearTensorProduct.lean:1062:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [6947/7041] Replayed SchwartzNuclear.SchwartzSlicing
+warning: SchwartzNuclear/SchwartzSlicing.lean:694:56: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [6953/7041] Replayed SchwartzNuclear.HermiteTensorProduct
+warning: SchwartzNuclear/HermiteTensorProduct.lean:79:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+warning: SchwartzNuclear/HermiteTensorProduct.lean:223:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/HermiteTensorProduct.lean:571:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+warning: SchwartzNuclear/HermiteTensorProduct.lean:604:40: `ContinuousLinearEquiv.symm_equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.symm_ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂) (h₂ : f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁),
+    (ContinuousLinearEquiv.ofContinuousLinearMap f₁ f₂ h₁ h₂).symm =
+      ContinuousLinearEquiv.ofContinuousLinearMap f₂ f₁ h₂ h₁
+instead of
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : Function.LeftInverse ⇑f₂ ⇑f₁) (h₂ : Function.RightInverse ⇑f₂ ⇑f₁),
+    (ContinuousLinearEquiv.equivOfInverse f₁ f₂ h₁ h₂).symm = ContinuousLinearEquiv.equivOfInverse f₂ f₁ h₂ h₁
+warning: SchwartzNuclear/HermiteTensorProduct.lean:605:4: `ContinuousLinearEquiv.equivOfInverse_apply` has been deprecated: Use `ContinuousLinearEquiv.coe_ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂) (h₂ : f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁),
+    ⇑(ContinuousLinearEquiv.ofContinuousLinearMap f₁ f₂ h₁ h₂) = ⇑f₁
+instead of
+  ∀ {R₁ : Type u_1} {R₂ : Type u_2} [inst : Semiring R₁] [inst_1 : Semiring R₂] {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁}
+    [inst_2 : RingHomInvPair σ₁₂ σ₂₁] [inst_3 : RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4} [inst_4 : TopologicalSpace M₁]
+    [inst_5 : AddCommMonoid M₁] {M₂ : Type u_5} [inst_6 : TopologicalSpace M₂] [inst_7 : AddCommMonoid M₂]
+    [inst_8 : Module R₁ M₁] [inst_9 : Module R₂ M₂] (f₁ : M₁ →SL[σ₁₂] M₂) (f₂ : M₂ →SL[σ₂₁] M₁)
+    (h₁ : Function.LeftInverse ⇑f₂ ⇑f₁) (h₂ : Function.RightInverse ⇑f₂ ⇑f₁) (x : M₁),
+    (ContinuousLinearEquiv.equivOfInverse f₁ f₂ h₁ h₂) x = f₁ x
+warning: SchwartzNuclear/HermiteTensorProduct.lean:1954:51: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SchwartzNuclear/HermiteTensorProduct.lean:2299:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: SchwartzNuclear/HermiteTensorProduct.lean:2602:2: `ContinuousLinearEquiv.equivOfInverse` has been deprecated: Use `ContinuousLinearEquiv.ofContinuousLinearMap` instead
+
+Note: The updated constant has a different type:
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      f₁ ∘SL f₂ = ContinuousLinearMap.id R₂ M₂ →
+                                        f₂ ∘SL f₁ = ContinuousLinearMap.id R₁ M₁ → M₁ ≃SL[σ₁₂] M₂
+instead of
+  {R₁ : Type u_1} →
+    {R₂ : Type u_2} →
+      [inst : Semiring R₁] →
+        [inst_1 : Semiring R₂] →
+          {σ₁₂ : R₁ →+* R₂} →
+            {σ₂₁ : R₂ →+* R₁} →
+              [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+                [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                  {M₁ : Type u_4} →
+                    [inst_4 : TopologicalSpace M₁] →
+                      [inst_5 : AddCommMonoid M₁] →
+                        {M₂ : Type u_5} →
+                          [inst_6 : TopologicalSpace M₂] →
+                            [inst_7 : AddCommMonoid M₂] →
+                              [inst_8 : Module R₁ M₁] →
+                                [inst_9 : Module R₂ M₂] →
+                                  (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                    (f₂ : M₂ →SL[σ₂₁] M₁) →
+                                      Function.LeftInverse ⇑f₂ ⇑f₁ → Function.RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+⚠ [7388/7448] Replayed Hilbert6.Spectral.Basic
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Basic.lean:456:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [7514/7631] Replayed Hilbert6.Spectral.Spectrum
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Spectrum.lean:323:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [star_eq_adjoint, adjoint_one, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Spectrum.lean:342:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [7516/7631] Replayed Hilbert6.Spectral.ContinuousCalculus
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:112:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:237:46: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:439:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:476:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ContinuousCalculus.lean:484:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [7522/7631] Replayed Hilbert6.Spectral.ProjectionValuedMeasure
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:205:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:292:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hk]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:302:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hl]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:303:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hk]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/ProjectionValuedMeasure.lean:313:29: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E', hklt] at hx
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [7524/7631] Replayed Hilbert6.Spectral.OperatorIntegral
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/OperatorIntegral.lean:649:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [E, Set.mem_preimage, Equiv.symm_apply_apply, Equiv.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/OperatorIntegral.lean:878:16: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [7526/7631] Replayed Hilbert6.Spectral.SpectralTheorem
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:548:51: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:609:56: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/SpectralTheorem.lean:617:37: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+⚠ [7536/7631] Replayed Hilbert6.Spectral.Unbounded.Normal
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:204:9: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:291:33: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:305:8: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:975:55: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Normal.lean:1065:47: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+⚠ [7538/7631] Replayed Hilbert6.Spectral.Unbounded.AbstractCalculus
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/AbstractCalculus.lean:942:63: `continuous_subtype_val` has been deprecated: Use `continuous_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  continuous_subtype_̵v̵V̲al
+⚠ [7540/7631] Replayed Hilbert6.Spectral.Unbounded.Cayley
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:473:56: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:501:40: `Set.injOn_subtype_val` has been deprecated: Use `Set.injOn_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  Set.injOn_subtype_̵v̵V̲al
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:575:31: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:577:27: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:649:62: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:653:5: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:722:47: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:766:62: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:833:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:846:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1000:5: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1007:33: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1083:30: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+warning: ../../nonzero-qft/output/vendor/hilbert6/Hilbert6/Spectral/Unbounded/Cayley.lean:1086:47: `measurable_subtype_coe` has been deprecated: Use `measurable_subtypeVal` instead
+
+Hint: Replace the deprecated name:
+  measurable_subtype_̵c̵o̵e̵V̲a̲l̲
+✔ [8450/8694] Built UniqueCFT.Limit.DilationMesh (992ms)
+⚠ [19458/19618] Replayed Code.FrontierA.IsingReflectionKernel
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingReflectionKernel.lean:176:51: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingReflectionKernel.lean:176:61: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [19518/19858] Replayed Code.FrontierA.IsingTorusGaussianDomination
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:301:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:302:46: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:301:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:302:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusGaussianDomination.lean:351:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [19524/19858] Replayed Code.FrontierA.IsingDyadicGreenGrid
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:116:19: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:129:19: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenGrid.lean:174:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [19530/19858] Replayed Code.FrontierA.IsingInfraredMomentumShell
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredMomentumShell.lean:24:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [19532/19858] Replayed Code.FrontierA.IsingDyadicGreenLowMomentum
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenLowMomentum.lean:29:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenLowMomentum.lean:138:44: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hp0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [19534/19858] Replayed Code.FrontierA.IsingDyadicGreenRiemann
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenRiemann.lean:27:5: Ambiguous namespace `Lattice`: it is interpreted as `_root_.StatMech.Lattice` because this `open` occurs inside `namespace StatMech.FrontierA`, while `_root_.Lattice` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.StatMech.Lattice`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingDyadicGreenRiemann.lean:35:43: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [IsingDyadicTorus, isingDyadicSide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [19536/19858] Replayed Code.FrontierA.IsingInfraredSpatial
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredSpatial.lean:101:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [19538/19858] Replayed Code.FrontierA.IsingInfraredBlockAverage
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:37:0: automatically included section variable(s) unused in theorem `StatMech.FrontierA.finiteTorusBlockCharacterWeight_nonneg`:
+  [Fintype Gamma]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Gamma] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:213:0: automatically included section variable(s) unused in theorem `StatMech.FrontierA.finiteTorusBlockCharacterWeight_zero`:
+  [Fintype Gamma]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Gamma] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:251:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingInfraredBlockAverage.lean:229:5: Variable name `hreal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hreal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [19542/19858] Replayed Code.FrontierA.IsingTorusReflection
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:159:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:182:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusReflection.lean:540:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [19544/19858] Replayed Code.FrontierA.IsingTorusDissemination
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:212:27: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:223:27: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:224:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:226:5: Variable name `hxs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hxs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:280:15: Variable name `hspos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hspos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:294:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusDissemination.lean:312:4: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+ℹ [19546/19858] Replayed Code.FrontierA.IsingTorusStationarity
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusStationarity.lean:126:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [19548/19858] Replayed Code.FrontierA.IsingTorusBlockQuantitative
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:182:5: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:183:29: Variable name `hMhalf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hMhalf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:35: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../nonzero-qft/output/vendor/atlas/Code/FrontierA/IsingTorusBlockQuantitative.lean:382:31: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [19560/19858] Replayed Code.Ising.InfiniteVolume
+warning: ../../nonzero-qft/output/vendor/atlas/Code/Ising/InfiniteVolume.lean:238:6: `MeasureTheory.Measure.finsetSum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.finsetSum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵f̵i̵n̵s̵e̵t̵S̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: ../../nonzero-qft/output/vendor/atlas/Code/Ising/InfiniteVolume.lean:239:13: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+✔ [19958/19967] Built UniqueCFT.Analysis.Multiplicative (853ms)
+✔ [19960/19967] Built UniqueCFT.Limit.Unit (5.2s)
+✔ [19962/19967] Built UniqueCFT.Limit.TestChange (1.7s)
+✔ [19964/19967] Built UniqueCFT.Limit.Dilation (1.8s)
+✔ [19966/19967] Built UniqueCFT.Comparator.Dimension (827ms)
+Build completed successfully (19967 jobs).

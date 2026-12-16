@@ -1,0 +1,4 @@
+  PID  PPID  ELAPSED      TIME  %CPU    RSS STAT COMMAND
+71580 68605 01:51:49   0:55.80   0.0   1056 S    /Users/Reiko/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lake --no-cache comparator --config comparator-conformal.json --inadvisably-no-sandbox --json
+74006 71580 01:48:41  36:12.14  13.2 2425488 U    /Users/Reiko/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/leanchecker --silent --from-export /var/folders/zg/lpzdr3617ml95cty5xbfsk1w0000gn/T/tmp.YxuKzqrS
+Stopped at Owner handoff threshold before verdict. Local export copy in .lake/interrupted/conformal.export.

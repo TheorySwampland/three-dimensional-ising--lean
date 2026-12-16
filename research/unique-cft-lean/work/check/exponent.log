@@ -1,0 +1,7 @@
+✔ [22160/22251] Built UniqueCFT.Model.ExponentTransfer (947ms)
+✔ [22242/22251] Built UniqueCFT.Lattice.TwoPoint.Profile (1.9s)
+✔ [22244/22251] Built UniqueCFT.Model.ExponentComparison (2.2s)
+✔ [22246/22251] Built UniqueCFT.Model.ExponentBounds (1.8s)
+✔ [22248/22251] Built UniqueCFT.Model.Exponent (1.7s)
+✔ [22250/22251] Built UniqueCFT.Comparator.Exponent (1.7s)
+Build completed successfully (22251 jobs).
