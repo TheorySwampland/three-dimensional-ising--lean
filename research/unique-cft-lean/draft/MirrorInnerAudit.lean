@@ -1,0 +1,146 @@
+import UniqueCFT.Lattice.Inner.Profile
+import UniqueCFT.Lattice.Inner.Probe
+import UniqueCFT.Lattice.Inner.Polygon.Raw
+import UniqueCFT.Lattice.Inner.Polygon.Derivative
+import UniqueCFT.Lattice.Inner.Polygon.Comparison
+import UniqueCFT.Lattice.Inner.Polygon.SquareBound
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+open UniqueCFT UniqueCFT.Entropy.Sweep UniqueCFT.Entropy.Sweep.Inner
+open UniqueCFT.Selection.FiniteArm
+
+open Lean in
+set_option maxHeartbeats 8000000 in
+run_cmd do
+  let env ← getEnv
+  for mod in env.allImportedModuleNames do
+    if mod == `Reference || (mod.toString.splitOn ".").contains "Challenge" then
+      throwError "Unexpected reference or challenge import: {mod}"
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let decls : Array Name := #[
+    ``ordered_history,
+    ``ae_distinct_pairs,
+    ``ae_radial_unique,
+    ``weightedContact_one,
+    ``weightedContact_le,
+    ``change_le,
+    ``probe_loss_integral,
+    ``measurable_weightedContact,
+    ``weightedContact_eq,
+    ``relative_armLaw,
+    ``armLimit_split,
+    ``excess_le_masked,
+    ``retainedCut_mono,
+    ``retainedCut_valid,
+    ``powerCut_valid,
+    ``probeInfo_horizontal,
+    ``probeDensity_le_drop,
+    ``relativeContact_angle,
+    ``capCharge_continuousAt,
+    ``capCharge_tendsto,
+    ``angleMean_tendsto,
+    ``armLimit_angle,
+    ``armSlope_angle,
+    ``armLimit_deriv_angle,
+    ``annulus_sum_le,
+    ``integral_annulus,
+    ``probeInfo_radial,
+    ``fullProfile_mass,
+    ``excess_deriv_relative,
+    ``profileRemainder_nonneg,
+    ``profileRemainder_antitone,
+    ``profileRemainder_continuousAt,
+    ``profileRemainder_tendsto,
+    ``relativeContact_profile,
+    ``armLimit_deriv_profile,
+    ``armLimit_profile,
+    ``armSlope_profile,
+    ``planeEntropy_horizontalFlip,
+    ``InnerProbe.horizontal,
+    ``InnerProbe.radial,
+    ``InnerProbe.density_le_drop,
+    ``cutSlope_profile,
+    ``cutArm_profile,
+    ``cutContact_profile,
+    ``cutArm_deriv_profile,
+    ``retainedSlope_profile,
+    ``baseSlope_profile,
+    ``fullProfile_straight,
+    ``latticeSecant_profile,
+    ``measurable_profileRemainder,
+    ``profileRemainder_le,
+    ``integral_le_slopeMoment,
+    ``smooth_cutArm,
+    ``rawPolygonMoment_smooth,
+    ``PolygonTip.of_integral,
+    ``PolygonTip.moment_bound,
+    ``PolygonTip.short_bound,
+    ``PolygonTip.bounds,
+    ``PolygonTip.mean,
+    ``PolygonTip.loss,
+    ``Polygon.rootCost_eq_twoSided,
+    ``Polygon.residual_le_cost,
+    ``CapTrial.tip_le,
+    ``CrownBounds.bounds,
+    ``Geometry.Polygon.top_segment,
+    ``Geometry.Polygon.convex_rounded,
+    ``Geometry.Polygon.support_rounded,
+    ``Geometry.Polygon.side_bounds,
+    ``Geometry.Polygon.projected_width,
+    ``Geometry.Polygon.nearest,
+    ``Geometry.Polygon.corner_or_orthogonal,
+    ``Geometry.Polygon.extend_inter,
+    ``Polygon.finite_frontier,
+    ``Polygon.average_gap,
+    ``Polygon.integral_section,
+    ``Polygon.gap_lower,
+    ``Polygon.rootCost_rounded,
+    ``Polygon.rootCost_reach,
+    ``Polygon.corridor_bound,
+    ``Polygon.rounded_rate,
+    ``Polygon.frontCost_limit,
+    ``Polygon.edgeCost_le,
+    ``Polygon.area_extend,
+    ``Polygon.rounded_deriv,
+    ``Polygon.sideDerivative_deriv,
+    ``Polygon.edgeCost_le_sideDerivative,
+    ``Polygon.sideDerivative_add_gap_nonneg,
+    ``trial_common_arc,
+    ``RegularBounds.bounds,
+    ``trial_edge_le,
+    ``DerivativeBudget.bounds,
+    ``Geometry.Polygon.partial_cycle,
+    ``Geometry.Polygon.partial_extend_dilate,
+    ``Polygon.average_side_sum,
+    ``Polygon.partial_secant,
+    ``Polygon.side_quotient,
+    ``Polygon.average_ac,
+    ``Polygon.labelCost_ac,
+    ``Polygon.label_derivative_lower,
+    ``Polygon.aemeasurable_initial,
+    ``PolygonLabel.charge_average,
+    ``PolygonLabel.smoothed_charge,
+    ``PolygonLabel.factor_le,
+    ``EndpointBudget.derivative,
+    ``EndpointBudget.bounds,
+    ``RadialBudget.endpoint,
+    ``Polygon.wingGap_le,
+    ``Polygon.slab_gap,
+    ``Polygon.stripWing_disk,
+    ``Polygon.FiniteRectangle.long,
+    ``Polygon.InSlab.extensionGap_le,
+    ``Polygon.InSlab.increment_le,
+    ``Geometry.Polygon.body_two_inner,
+    ``Geometry.Polygon.body_two_outer,
+    ``Polygon.square_increment,
+    ``PolygonLabel.shiftedArm_smooth,
+    ``PolygonLabel.rectangleEnvelope_le,
+    ``square_of_finite,
+    ``RadialBudget.bounds]
+  for decl in decls do
+    let axs ← collectAxioms decl
+    for ax in axs do
+      unless allowed.contains ax do throwError "Bad axiom {ax} at {decl}"
+    IO.println s!"{decl}: {axs}"
+  IO.println s!"Checked {env.allImportedModuleNames.size} imports, {decls.size} theorems."
