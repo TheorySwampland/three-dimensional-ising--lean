@@ -1,0 +1,17 @@
+'UniqueCFT.Observation.limL2_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.exists_uniform_physicalMixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.PhysicalMixing.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.StableMask.indepFun_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Spin.measurePreserving_pattern_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Spin.AlignedGrid.Report.limGridMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Spin.AlignedGrid.Report.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Spin.AlignedGrid.ChartBounds.joint_locality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniqueCFT.Observation.Spin.AlignedGrid.ChartBounds.readsLocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniqueCFT.Observation.Spin.AlignedGrid.ChartBounds.estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniqueCFT.Observation.Spin.conformal_of_aligned_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+'UniqueCFT.Observation.Deformation.derivative_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.fderiv_id_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.centered_map_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.centered_fderiv_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.contDiffAt_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.centered_contDiffAt_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.weight_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.weight_derivative_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.weight_fderiv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Observation.Deformation.centered_weight_fderiv_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

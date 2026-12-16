@@ -1,0 +1,28 @@
+'UniqueCFT.Magnetic.HeatedPoint.scale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.identification_spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Diamond.Domain.Magnetic.Plane.heatedPoint_of_smearing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniqueCFT.Magnetic.conjugate_pastIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Magnetic.heat_scale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Magnetic.heat_scale_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Magnetic.heat_scale_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniqueCFT.Magnetic.heat_scale_preserves (P : Diamond.Domain.Magnetic.Plane.Profile) {ν : QFTModel.Ising3D.CriticalState}
+  {p : QFTModel.Ising3D.NormalizationTest} {a : ℕ → ℝ} {μ : QFTModel.Ising3D.FieldLaw}
+  {K : QFTModel.Ising3D.QuantumFieldTheory.CorrelationKernel} {R : QFTInfra.WightmanAxiom.WightmanFamily 2}
+  (hμ : QFTModel.Ising3D.QuantumFieldTheory.IsSubsequentialScalingLimit (↑ν) p a μ)
+  (hK : QFTModel.Ising3D.QuantumFieldTheory.RepresentsSeparatedMoments μ K)
+  (hR : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R) {Δ : ℝ}
+  {V : ℝ → Geometry.Wedge.Motion (GNS.space R)} {M : VonNeumannAlgebra (GNS.space R)}
+  (hM : Magnetic.futureAlgebra R ≤ M) (hc : Modular.Cyclic M.commutant (GNS.vacuum R))
+  (ht :
+    ∀ (s : ℝ) (x : QFTInfra.Foundation.Point 2) (ξ : GNS.space R),
+      (V s) ((GNS.translation R x) ξ) = (GNS.translation R (Real.exp s • x)) ((V s) ξ))
+  (hv : ∀ (s : ℝ), (V s) (GNS.vacuum R) = GNS.vacuum R) (hs : ∀ (s : ℝ), Geometry.Wedge.conjugate (V s) M = M)
+  (ho :
+    ∀ (r : ℝ),
+      0 < r →
+        ∀ (s : ℝ),
+          (V s) (Diamond.Domain.Magnetic.Plane.heatPoint P hμ hK hR r) =
+            Real.exp (s * Δ) • Diamond.Domain.Magnetic.Plane.heatPoint P hμ hK hR (Real.exp s * r))
+  (s : ℝ) : (GNS.family R).Preserves (Diamond.scaleTest Δ s)

@@ -1,0 +1,27 @@
+'UniqueCFT.Entropy.Isolated.eraseCost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Isolated.adjacent_of_buffered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Isolated.boundAt_of_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.BalancedTangent.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.BalancedTangent.reconstructed_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.BalancedTangent.exists_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.BalancedTangent.isolated_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.BalancedTangent.thin_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniqueCFT.BalancedTangent.exists_isolated {ν : QFTModel.Ising3D.CriticalState} {p : QFTModel.Ising3D.NormalizationTest}
+  {α : ℝ} {μ : QFTModel.Ising3D.FieldLaw} {t : ℕ → ℝ} {y x : ℝ} {R : QFTInfra.WightmanAxiom.WightmanFamily 2}
+  (h : BalancedTangent ν p α t μ y x) (hR : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R)
+  (hα : 0 < α) (ha : α < 1 / 2) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᵐ (r : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+        Entropy.Isolated.BoundAt (GNS.vacuum R) (Entropy.Pulse.planeNet (GNS.Spectrum.completedGround ⋯ hR).net)
+          (radiusFee ν t C) r
+UniqueCFT.BalancedTangent.isolated_cost {ν : QFTModel.Ising3D.CriticalState} {p : QFTModel.Ising3D.NormalizationTest}
+  {α : ℝ} {μ : QFTModel.Ising3D.FieldLaw} {t : ℕ → ℝ} {y x : ℝ} {R : QFTInfra.WightmanAxiom.WightmanFamily 2}
+  (h : BalancedTangent ν p α t μ y x) (hR : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R)
+  (hα : 0 < α) (ha : α < 1 / 2) :
+  Entropy.Pulse.IsolatedCost (GNS.vacuum R) (Entropy.Pulse.planeNet (GNS.Spectrum.completedGround ⋯ hR).net)
+UniqueCFT.BalancedTangent.thin_control {ν : QFTModel.Ising3D.CriticalState} {p : QFTModel.Ising3D.NormalizationTest}
+  {α : ℝ} {μ : QFTModel.Ising3D.FieldLaw} {t : ℕ → ℝ} {y x : ℝ} {R : QFTInfra.WightmanAxiom.WightmanFamily 2}
+  (h : BalancedTangent ν p α t μ y x) (hR : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R)
+  (hα : 0 < α) (ha : α < 1 / 2) :
+  Entropy.Pulse.ThinControl (GNS.vacuum R) (Entropy.Pulse.planeNet (GNS.Spectrum.completedGround ⋯ hR).net)

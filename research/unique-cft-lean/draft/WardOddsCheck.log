@@ -1,0 +1,10 @@
+'UniqueCFT.Entropy.Planar.Patch.exterior_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Planar.Patch.exterior_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Planar.Patch.exterior_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Planar.Patch.core_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Planar.Patch.window_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.Entropy.Planar.Patch.ring_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.StripWindow.Likelihood.RegularRecord.ratio_and_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniqueCFT.StripWindow.Likelihood.RegularRecord.of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'UniqueCFT.GNS.Spectrum.Wick.exists_compact_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.standardInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.Plane.inserted_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.Plane.smeared_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.word_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueCFT.GNS.Spectrum.Wick.magneticInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checked_plane_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
