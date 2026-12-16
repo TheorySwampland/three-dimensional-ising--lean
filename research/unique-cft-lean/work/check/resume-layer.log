@@ -1,0 +1,13 @@
+Layer          Files  Imports
+Analysis         685  —
+Field            131  Analysis
+Geometry         498  Analysis
+Entropy         1620  Analysis, Field, Geometry
+Limit             17  Analysis, Field
+Observation      229  Analysis, Field, Geometry
+Selection        284  Analysis, Entropy, Geometry
+Lattice         2691  Analysis, Entropy, Field, Geometry, Limit, Observation, Selection
+Conformal       1247  Analysis, Entropy, Field, Geometry, Lattice, Limit, Observation, Selection
+Model            539  Analysis, Conformal, Entropy, Field, Geometry, Lattice, Limit, Selection
+Comparator         5  Conformal, Limit, Model
+Checked the layer order in 7946 files.

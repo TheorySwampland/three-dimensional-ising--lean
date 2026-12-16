@@ -1,0 +1,44 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+UniqueCFT/Geometry/Polygon/Symmetry.lean:70:88: error: unsolved goals
+case a
+n : ℕ
+r θ : ℝ
+⊢ cos π * cos (turn n) * r * sin θ - cos π * sin (turn n) * r * cos θ + cos (turn n) * sin π * r * cos θ +
+      sin π * sin (turn n) * r * sin θ =
+    -(cos (turn n) * r * sin θ) + sin (turn n) * r * cos θ
+
+case a
+n : ℕ
+r θ : ℝ
+⊢ -(cos π * cos (turn n) * r * cos θ) - cos π * sin (turn n) * r * sin θ + cos (turn n) * sin π * r * sin θ -
+      sin π * sin (turn n) * r * cos θ =
+    cos (turn n) * r * cos θ + sin (turn n) * r * sin θ
+UniqueCFT/Geometry/Polygon/Symmetry.lean:75:6: error: This simp argument is unused:
+  sin_pi_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcReflection, arcUnit, Circle.coe_exp, Complex.mul_re, Complex.mul_im,
+    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Complex.conj_re, Complex.conj_im, asComplex,
+    Prod.smul_fst, Prod.smul_snd, smul_eq_mul, normal, cos_pi_sub, sin_sub, cos_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+UniqueCFT/Geometry/Polygon/Symmetry.lean:75:18: error: This simp argument is unused:
+  cos_pi_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcReflection, arcUnit, Circle.coe_exp, Complex.mul_re, Complex.mul_im,
+    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Complex.conj_re, Complex.conj_im, asComplex,
+    Prod.smul_fst, Prod.smul_snd, smul_eq_mul, normal, sin_pi_sub, sin_sub, cos_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

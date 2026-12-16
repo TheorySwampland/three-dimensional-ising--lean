@@ -1,0 +1,9 @@
+UniqueCFT/Model/TrialHeight.lean
+UniqueCFT/Model/AngularFixed.lean
+UniqueCFT/Model/AngularParameter.lean
+UniqueCFT/Model/AngularLimit.lean
+UniqueCFT.lean
+Verify.lean
+Checked 4810 project modules in 17893 imports.
+Checked dependencies of 41289 local theorem declarations.
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/output/Verify.lean:12:0: error: Expected a theorem UniqueCFT.GNS.completed_rail_motion

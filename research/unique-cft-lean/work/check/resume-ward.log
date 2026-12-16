@@ -1,0 +1,4 @@
+Checked 8257 project modules in 21340 imports.
+Checked dependencies of 66172 local theorem declarations.
+Checked 201 theorem dependencies against #[propext, Classical.choice, Quot.sound].
+Checked the physical rail motion.
