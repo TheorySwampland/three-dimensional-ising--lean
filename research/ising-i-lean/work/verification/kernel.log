@@ -1,0 +1,27 @@
+IsingI.exists_nonzero_qft_limit
+IsingI.every_subsequential_limit_is_qft
+IsingI.exists_non_gaussian_qft_limit
+IsingI.every_subsequential_limit_is_non_gaussian_qft
+IsingI.unique_non_gaussian_reconstruction
+IsingI.reconstruction_unique
+IsingI.weak_limit_scale
+IsingI.NonGaussianLimit.not_gaussian
+IsingI.NonGaussianLimit.separated_fourth
+IsingI.square_bubble
+IsingI.four_point_comparison
+IsingI.four_point_eq_of_repeat
+IsingI.fourth_cumulant_gap
+IsingI.exists_nonzero_qft_limit_all_tests
+IsingI.exists_non_gaussian_qft_limit_all_tests
+IsingI.variance_multiplier
+IsingI.cumulant_scale
+IsingI.truncated_fourth_scale
+IsingI.exists_qft_iff_variance
+IsingI.exists_non_gaussian_qft_iff_variance
+IsingI.every_limit_qft_iff_variance
+IsingI.every_limit_non_gaussian_qft_iff_variance
+IsingI.exists_common_variance_subsequence
+IsingI.Window.transfer
+Export SHA-256 c4afe8dd209e080254226192acdeff8a25bde2c5412b2e18b23fb6bd1702ea66
+Lean default kernel accepts the solution
+Kernel replay succeeded for 24 named results.

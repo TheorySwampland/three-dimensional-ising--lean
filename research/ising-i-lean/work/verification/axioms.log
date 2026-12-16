@@ -1,0 +1,199 @@
+IsingI: 198 imported modules
+QFTModel: 3 imported modules
+QFTInfra: 13 imported modules
+OSReconstruction: 851 imported modules
+AtlasTangent: 10 imported modules
+ConstructiveQFT: 9 imported modules
+PositiveFourth: 13 imported modules
+NonzeroQFT: 531 imported modules
+NonGaussianQFT: 181 imported modules
+Checked 13090 imports without any challenge or reference modules.
+IsingI.exists_nonzero_qft_limit depends on #[propext, Classical.choice, Quot.sound]
+IsingI.every_subsequential_limit_is_qft depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_non_gaussian_qft_limit depends on #[propext, Classical.choice, Quot.sound]
+IsingI.every_subsequential_limit_is_non_gaussian_qft depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_nonzero_qft_limit_for depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_non_gaussian_qft_limit_for depends on #[propext, Classical.choice, Quot.sound]
+IsingI.FieldLimit.toNonGaussian depends on #[propext, Classical.choice, Quot.sound]
+IsingI.unique_non_gaussian_reconstruction depends on #[propext, Classical.choice, Quot.sound]
+IsingI.reconstruction_unique depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_nonzero_qft_limit_all_tests depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_non_gaussian_qft_limit_all_tests depends on #[propext, Classical.choice, Quot.sound]
+IsingI.variance_multiplier depends on #[propext, Classical.choice, Quot.sound]
+IsingI.cumulant_scale depends on #[propext, Classical.choice, Quot.sound]
+IsingI.truncated_fourth_scale depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_qft_iff_variance depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_non_gaussian_qft_iff_variance depends on #[propext, Classical.choice, Quot.sound]
+IsingI.every_limit_qft_iff_variance depends on #[propext, Classical.choice, Quot.sound]
+IsingI.every_limit_non_gaussian_qft_iff_variance depends on #[propext, Classical.choice, Quot.sound]
+IsingI.weak_limit_scale depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_common_variance_subsequence depends on #[propext, Classical.choice, Quot.sound]
+IsingI.exists_common_variance_mesh depends on #[propext, Classical.choice, Quot.sound]
+IsingI.variance_as_weak_limit depends on #[propext, Classical.choice, Quot.sound]
+IsingI.variance_qft depends on #[propext, Classical.choice, Quot.sound]
+IsingI.FieldLimit.variance_units depends on #[propext, Classical.choice, Quot.sound]
+IsingI.NonGaussianLimit.variance_units depends on #[propext, Classical.choice, Quot.sound]
+IsingI.uniformBubble depends on #[propext, Classical.choice, Quot.sound]
+IsingI.Window.raw_gap depends on #[propext, Classical.choice, Quot.sound]
+IsingI.Window.variance_upper depends on #[propext, Classical.choice, Quot.sound]
+IsingI.Window.transfer depends on #[propext, Classical.choice, Quot.sound]
+IsingI.non_gaussian_at_test depends on #[propext, Classical.choice, Quot.sound]
+IsingI.NonGaussianLimit.not_gaussian depends on #[propext, Classical.choice, Quot.sound]
+IsingI.NonGaussianLimit.separated_fourth depends on #[propext, Classical.choice, Quot.sound]
+IsingI.NonGaussianLimit.separated depends on #[propext, Classical.choice, Quot.sound]
+IsingI.square_bubble depends on #[propext, Classical.choice, Quot.sound]
+IsingI.four_point_comparison depends on #[propext, Classical.choice, Quot.sound]
+IsingI.four_point_eq_of_repeat depends on #[propext, Classical.choice, Quot.sound]
+IsingI.fourth_cumulant_gap depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.exists_nonzero_qft_limit depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.every_subsequential_limit_is_qft depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.exists_non_gaussian_qft_limit depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.every_subsequential_limit_is_non_gaussian_qft depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.ScalingLimit.exists_weakly_convergent_subsequence depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.ScalingLimit.mixed_moments_converge depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.EuclideanField.exists_nonzero_euclidean_scaling_limit depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.EuclideanField.subsequential_limit_has_os_moments depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.EuclideanField.subsequential_limit_has_correlation_kernel depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.EuclideanField.exists_positive_reflected_pairing depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.NonGaussianity.exists_non_gaussian_subsequential_limit depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.NonGaussianity.exists_euclidean_limit_with_separated_connected_moment depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.StatisticalMechanics.exists_unique_critical_free_state depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.StatisticalMechanics.critical_magnetization depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.StatisticalMechanics.four_point_comparison depends on #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.StatisticalMechanics.fourth_cumulant_gap depends on #[propext, Classical.choice, Quot.sound]
+Checked 53 theorem dependencies.
+IsingI.exists_nonzero_qft_limit : ∃ ν a z μ R, IsingI.FieldLimit ν a z μ R
+IsingI.exists_nonzero_qft_limit_all_tests : ∀ (ν : QFTModel.Ising3D.CriticalState),
+  ∃ a z μ R,
+    IsingI.FieldLimit ν a z μ R ∧
+      ∀ (p : QFTModel.Ising3D.NormalizationTest),
+        have c := IsingI.inverseStandardDeviation μ p;
+        0 < c ∧
+          ∃ T,
+            QFTModel.Ising3D.QuantumFieldTheory.IsQFTLimit ν p a (MeasureTheory.ProbabilityMeasure.map μ fun ω => c • ω)
+                T ∧
+              ∀ (n : ℕ) (f : QFTInfra.Foundation.Test 2 n), T.W n f = ↑c ^ n * R.W n f
+IsingI.every_subsequential_limit_is_qft : ∀ (ν : QFTModel.Ising3D.CriticalState) (a : ℕ → ℝ)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw),
+  QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a →
+    QFTModel.Ising3D.QuantumFieldTheory.IsWeakFieldLimit ν Filter.atTop a z μ →
+      QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ → ∃ R, IsingI.FieldLimit ν a z μ R
+IsingI.exists_non_gaussian_qft_limit : ∃ ν a z μ R, IsingI.NonGaussianLimit ν a z μ R
+IsingI.exists_non_gaussian_qft_limit_all_tests : ∀ (ν : QFTModel.Ising3D.CriticalState),
+  ∃ a z μ R,
+    IsingI.NonGaussianLimit ν a z μ R ∧
+      ∀ (p : QFTModel.Ising3D.NormalizationTest),
+        have c := IsingI.inverseStandardDeviation μ p;
+        0 < c ∧
+          ∃ T,
+            QFTModel.Ising3D.QuantumFieldTheory.IsNonGaussianQFTLimit ν p a
+                (MeasureTheory.ProbabilityMeasure.map μ fun ω => c • ω) T ∧
+              ∀ (n : ℕ) (f : QFTInfra.Foundation.Test 2 n), T.W n f = ↑c ^ n * R.W n f
+IsingI.every_subsequential_limit_is_non_gaussian_qft : ∀ (ν : QFTModel.Ising3D.CriticalState) (a : ℕ → ℝ)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw),
+  QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a →
+    QFTModel.Ising3D.QuantumFieldTheory.IsWeakFieldLimit ν Filter.atTop a z μ →
+      QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ → ∃ R, IsingI.NonGaussianLimit ν a z μ R
+IsingI.unique_non_gaussian_reconstruction : ∀ (ν : QFTModel.Ising3D.CriticalState) (a : ℕ → ℝ)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw),
+  QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a →
+    Filter.Tendsto (fun j => QFTModel.Ising3D.rescaledFieldLaw (↑ν) (a j) (z (a j))) Filter.atTop (nhds μ) →
+      QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ → ∃! R, IsingI.NonGaussianLimit ν a z μ R
+IsingI.square_bubble : ∀ (ν : ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState),
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (n : ℕ),
+          1 ≤ n →
+            c * ConstructiveQFT.Model.Ising3D.ScalingLimit.boxSusceptibility ν n ^ 2 / ↑n ^ 3 ≤
+                ∑ x ∈ ConstructiveQFT.Model.Ising3D.ScalingLimit.box n,
+                  ConstructiveQFT.Model.Ising3D.ScalingLimit.spinCorrelation ν x ^ 2 ∧
+              ∑ x ∈ ConstructiveQFT.Model.Ising3D.ScalingLimit.box n,
+                  ConstructiveQFT.Model.Ising3D.ScalingLimit.spinCorrelation ν x ^ 2 ≤
+                C * ConstructiveQFT.Model.Ising3D.ScalingLimit.boxSusceptibility ν n ^ 2 / ↑n ^ 3
+IsingI.four_point_comparison : ∀ (ν : QFTModel.Ising3D.CriticalState),
+  ∃ c > 0,
+    ∀ (x : Fin 4 → QFTModel.Ising3D.Site),
+      have P := QFTModel.Ising3D.StatisticalMechanics.minimumPairingProduct ν x;
+      have J := -QFTModel.Ising3D.StatisticalMechanics.spinFourthCumulant ν x / 2;
+      c * P ≤ J ∧ J ≤ P
+IsingI.fourth_cumulant_gap : ∀ (ν : QFTModel.Ising3D.CriticalState) (f : Fin 4 → QFTModel.Ising3D.NormalizationTest),
+  ∃ c > 0,
+    ∀ᶠ (a : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      have Z := ∏ i, QFTModel.Ising3D.normalization (↑ν) (f i) a;
+      0 < Z ∧ c * Z ≤ -QFTModel.Ising3D.StatisticalMechanics.magnetizationFourthCumulant ν a f
+structure IsingI.FieldLimit (ν : QFTModel.Ising3D.CriticalState) (a : ℕ → ℝ)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw)
+  (R : QFTInfra.WightmanAxiom.WightmanFamily 2) : Prop
+number of parameters: 5
+fields:
+  IsingI.FieldLimit.mesh : QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a
+  IsingI.FieldLimit.convergence : QFTModel.Ising3D.QuantumFieldTheory.IsFieldLimit ν Filter.atTop a z μ
+  IsingI.FieldLimit.nonzero : QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ
+  IsingI.FieldLimit.centered : ∀ (f : QFTModel.Ising3D.RealTest), ∫ (ω : QFTModel.Ising3D.TemperedField), ω f ∂↑μ = 0
+  IsingI.FieldLimit.reconstruction : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R
+constructor:
+  IsingI.FieldLimit.mk {ν : QFTModel.Ising3D.CriticalState} {a : ℕ → ℝ} {z : ℝ → QFTModel.Ising3D.NormalizationFactor}
+    {μ : QFTModel.Ising3D.FieldLaw} {R : QFTInfra.WightmanAxiom.WightmanFamily 2}
+    (mesh : QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a)
+    (convergence : QFTModel.Ising3D.QuantumFieldTheory.IsFieldLimit ν Filter.atTop a z μ)
+    (nonzero : QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ)
+    (centered : ∀ (f : QFTModel.Ising3D.RealTest), ∫ (ω : QFTModel.Ising3D.TemperedField), ω f ∂↑μ = 0)
+    (reconstruction : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R) : IsingI.FieldLimit ν a z μ R
+structure IsingI.NonGaussianLimit (ν : QFTModel.Ising3D.CriticalState) (a : ℕ → ℝ)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw)
+  (R : QFTInfra.WightmanAxiom.WightmanFamily 2) : Prop
+number of parameters: 5
+parents:
+  IsingI.NonGaussianLimit.toFieldLimit : IsingI.FieldLimit ν a z μ R
+fields:
+  IsingI.FieldLimit.mesh : QFTModel.Ising3D.QuantumFieldTheory.IsVanishingMesh a
+  IsingI.FieldLimit.convergence : QFTModel.Ising3D.QuantumFieldTheory.IsFieldLimit ν Filter.atTop a z μ
+  IsingI.FieldLimit.nonzero : QFTModel.Ising3D.QuantumFieldTheory.IsNonzeroLaw μ
+  IsingI.FieldLimit.centered : ∀ (f : QFTModel.Ising3D.RealTest), ∫ (ω : QFTModel.Ising3D.TemperedField), ω f ∂↑μ = 0
+  IsingI.FieldLimit.reconstruction : QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction μ R
+  IsingI.NonGaussianLimit.marginal : QFTModel.Ising3D.QuantumFieldTheory.HasNonGaussianMarginal μ
+  IsingI.NonGaussianLimit.negative : QFTModel.Ising3D.QuantumFieldTheory.HasNegativeFourthCumulants μ
+  IsingI.NonGaussianLimit.truncated : QFTModel.Ising3D.QuantumFieldTheory.HasNonzeroTruncatedFourPoint R.W
+constructor:
+  IsingI.NonGaussianLimit.mk {ν : QFTModel.Ising3D.CriticalState} {a : ℕ → ℝ}
+    {z : ℝ → QFTModel.Ising3D.NormalizationFactor} {μ : QFTModel.Ising3D.FieldLaw}
+    {R : QFTInfra.WightmanAxiom.WightmanFamily 2} (toFieldLimit : IsingI.FieldLimit ν a z μ R)
+    (marginal : QFTModel.Ising3D.QuantumFieldTheory.HasNonGaussianMarginal μ)
+    (negative : QFTModel.Ising3D.QuantumFieldTheory.HasNegativeFourthCumulants μ)
+    (truncated : QFTModel.Ising3D.QuantumFieldTheory.HasNonzeroTruncatedFourPoint R.W) :
+    IsingI.NonGaussianLimit ν a z μ R
+field notation resolution order:
+  IsingI.NonGaussianLimit, IsingI.FieldLimit
+def QFTModel.Ising3D.QuantumFieldTheory.IsSchwingerFamilyOf : QFTModel.Ising3D.FieldLaw →
+  QFTInfra.OsterwalderSchraderAxiom.OS 2 QFTInfra.OsterwalderSchraderAxiom.E2.InteriorPositiveTime
+      QFTInfra.OsterwalderSchraderAxiom.E4.Schwartz →
+    Prop :=
+fun μ E =>
+  ∃ M,
+    QFTModel.Ising3D.QuantumFieldTheory.RepresentsFieldMoments μ M ∧
+      QFTModel.Ising3D.QuantumFieldTheory.IsEuclideanInvariant M ∧
+        (∀ (n : ℕ) (f : QFTInfra.OsterwalderSchraderAxiom.ZeroTest 2 n), E.S n f = (M n) ↑f) ∧
+          QFTInfra.OsterwalderSchraderAxiom.OriginalGrowth E.S
+def QFTModel.Ising3D.QuantumFieldTheory.IsWightmanReconstruction : QFTModel.Ising3D.FieldLaw →
+  QFTInfra.WightmanAxiom.WightmanFamily 2 → Prop :=
+fun μ R =>
+  QFTModel.Ising3D.QuantumFieldTheory.HasPositiveReflectedPairing μ ∧
+    ∃ E,
+      QFTModel.Ising3D.QuantumFieldTheory.IsSchwingerFamilyOf μ E ∧
+        QFTInfra.WickRotationReconstruction.IsWickPair E.S R.W ∧
+          QFTInfra.WightmanAxiom.LinearGrowth R.W ∧
+            (∀ (V : QFTInfra.Foundation.NPointFamily 2),
+                QFTInfra.WickRotationReconstruction.IsWickPair E.S V → V = R.W) ∧
+              R.W 1 = 0 ∧ R.W 2 ≠ 0
+def QFTModel.Ising3D.QuantumFieldTheory.HasNegativeFourthCumulants : QFTModel.Ising3D.FieldLaw → Prop :=
+fun μ =>
+  ∀ (f : Fin 4 → QFTModel.Ising3D.RealTest),
+    (∀ (i : Fin 4), f i ≠ 0 ∧ ∀ (x : QFTInfra.Foundation.Point 2), 0 ≤ (f i) x) →
+      (QFTModel.Ising3D.centeredFourthCumulant ↑μ fun i ω => ω (f i)) < 0
+def QFTModel.Ising3D.QuantumFieldTheory.HasNonzeroTruncatedFourPoint : QFTInfra.Foundation.NPointFamily 2 → Prop :=
+fun W =>
+  ∃ f F P,
+    (∀ (x : QFTInfra.Foundation.Config 2 4), F x = ∏ i, (f i) (x i)) ∧
+      (∀ (i j : Fin 4) (x : QFTInfra.Foundation.Config 2 2), (P i j) x = (f i) (x 0) * (f j) (x 1)) ∧
+        W 4 F ≠ QFTModel.Ising3D.wickSum fun i j => W 2 (P i j)
