@@ -1,0 +1,11 @@
+openai/math lean/OAI/Analysis/Commutator/BicommutantOrbit.lean 3367
+openai/math lean/OAI/Analysis/Commutator/PolarDecomposition.lean 7829
+openai/math lean/OAI/Analysis/Commutator/GeneratedMatrixBicommutant.lean 3429
+openai/math lean/OAI/Analysis/Commutator/BicommutantRange.lean 3386
+gubars/ModularPhysics ModularPhysics/RigorousQFT/vNA/ModularTheory.lean 15301
+google-deepmind/formal-papers PaperLib/Analysis/OperatorAlgebraClassification/TomitaModularTheory.lean 102259
+openai/math lean/lean-toolchain 25
+kaplan196883/QIQT-H lean/mathlib/QIQTH/ArakiEntropy.lean 49179
+kaplan196883/QIQT-H lean/mathlib/QIQTH/ArakiInterface.lean 13016
+kaplan196883/QIQT-H lean/mathlib/QIQTH/VonNeumann/Bicommutant.lean 6886
+kaplan196883/QIQT-H lean/lean-toolchain 25

@@ -1,0 +1,13 @@
+openai/math LICENSE 11357
+openai/math lean/OAI/Analysis/Commutator/MatrixAlgebraEquiv.lean 2804
+openai/math lean/OAI/Analysis/Commutator/MatrixVonNeumann.lean 3770
+openai/math lean/OAI/Analysis/Commutator/MatrixUnits.lean 3291
+openai/math lean/LICENSE 11357
+openai/math lean/OAI/Analysis/Commutator/FiniteStrongTest.lean 3462
+openai/math lean/OAI/Analysis/Commutator/FiniteFactorCornerTransport.lean 4065
+openai/math lean/OAI/Analysis/Commutator/ProjectionPartition.lean 3999
+openai/math lean/OAI/Analysis/Commutator/ProjectionShift.lean 3188
+openai/math lean/OAI/Analysis/Commutator/FiniteFactorMatrices.lean 4794
+openai/math lean/OAI/Analysis/Commutator/MatrixAlgebraDensity.lean 3603
+openai/math lean/OAI/Analysis/Commutator/CommutatorBicommutant.lean 2923
+openai/math lean/OAI/Analysis/FactorGeneration/MatrixUnits.lean 21204

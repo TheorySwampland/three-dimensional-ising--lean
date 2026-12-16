@@ -1,0 +1,14 @@
+UniqueCFT/Model/Strip.lean:98:16: error(lean.unknownIdentifier): Unknown identifier `fixed_iff_scale_covariant`
+UniqueCFT/Model/Strip.lean:97:25: error: unsolved goals
+ν : CriticalState
+p : NormalizationTest
+a : ℕ → ℝ
+μ : FieldLaw
+i : FieldLaw → ℝ → ℝ
+w : ℝ
+h : HasStripReading ν p i
+ht : IsSubsequentialScalingLimit (↑ν) p a μ
+Δ : ℝ
+hs : IsScaleCovariant μ Δ
+hw : 0 < w
+⊢ i μ w = i μ 1 / w

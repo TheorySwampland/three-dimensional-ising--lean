@@ -1,0 +1,18 @@
+UniqueCFT/Analysis/Modular/Bisognano/Decay.lean:73:6: error: Type mismatch
+  iteratedFDeriv_zero_apply
+has type
+  ∀ (m : Fin 0 → ?m.48), (iteratedFDeriv ?m.46 0 ?m.54 ?m.55) m = ?m.54 ?m.55
+but is expected to have type
+  (coordinates m 0) (iteratedFDeriv ℝ 0 (F z) p) v = F z p
+UniqueCFT/Analysis/Modular/Bisognano/Decay.lean:100:41: error: Application type mismatch: The argument
+  norm_nonneg ?m.343
+has type
+  0 ≤ @norm ?m.341 SeminormedAddGroup.toNorm ?m.343
+but is expected to have type
+  0 ≤ @norm (((Fin n → Fin m) → ℂ) →L[ℂ] Jet m n) ContinuousLinearMap.hasOpNorm L
+in the application
+  mul_le_mul_of_nonneg_left hu (norm_nonneg ?m.343)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instZero ↦ 18
+  Real.instLE ↦ 4

@@ -1,0 +1,119 @@
+banach_steinhaus.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} {F : Type u_2} {𝕜 : Type u_3} {𝕜₂ : Type u_4}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] {ι : Type u_5} [CompleteSpace E]
+  {g : ι → E →SL[σ₁₂] F} (h : ∀ (x : E), ∃ C, ∀ (i : ι), ‖(g i) x‖ ≤ C) : ∃ C', ∀ (i : ι), ‖g i‖ ≤ C'
+continuousLinearMapOfTendsto.{u_1, u_4, u_5, u_6, u_7} {α : Type u_1} {𝕜₁ : Type u_4} {𝕜₂ : Type u_5} {E : Type u_6}
+  {F : Type u_7} [NontriviallyNormedField 𝕜₁] [NontriviallyNormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} [RingHomIsometric σ₁₂]
+  [AddCommGroup E] [AddCommGroup F] [Module 𝕜₁ E] [Module 𝕜₂ F] [UniformSpace E] [UniformSpace F] [IsUniformAddGroup E]
+  [IsUniformAddGroup F] [ContinuousSMul 𝕜₁ E] [BarrelledSpace 𝕜₁ E] [PolynormableSpace 𝕜₂ F] [ContinuousSMul 𝕜₂ F]
+  [T2Space F] {l : Filter α} [l.IsCountablyGenerated] [l.NeBot] (g : α → E →SL[σ₁₂] F) {f : E → F}
+  (h : Tendsto (fun n x => (g n) x) l (𝓝 f)) : E →SL[σ₁₂] F
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:9:7: error(lean.unknownIdentifier): Unknown constant `PolynormableSpace.continuousLinearMapOfTendsto`
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `tendstoUniformlyOn_of_tendsto_of_equicontinuous`
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `tendstoUniformlyOn_of_tendsto_of_equicontinuousOn`
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:12:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.tendstoUniformlyOn_of_tendsto_of_equicontinuousOn`
+Filter.Tendsto.bddAbove_range.{u_2} {α : Type u_2} [Preorder α] [TopologicalSpace α] [BoundedLENhdsClass α] {a : α}
+  [IsDirectedOrder α] {u : ℕ → α} (h : Tendsto u atTop (𝓝 a)) : BddAbove (Set.range u)
+Filter.Tendsto.bddAbove_range_of_cofinite.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Preorder α] [TopologicalSpace α]
+  [BoundedLENhdsClass α] {u : ι → α} {a : α} [IsDirectedOrder α] (h : Tendsto u cofinite (𝓝 a)) : BddAbove (Set.range u)
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.isBounded_range`
+Filter.Tendsto.bddAbove_range_of_cofinite.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Preorder α] [TopologicalSpace α]
+  [BoundedLENhdsClass α] {u : ι → α} {a : α} [IsDirectedOrder α] (h : Tendsto u cofinite (𝓝 a)) : BddAbove (Set.range u)
+Metric.isBounded_range_iff.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] {f : β → α} :
+  Bornology.IsBounded (Set.range f) ↔ ∃ C, ∀ (x y : β), dist (f x) (f y) ≤ C
+isCompactOperator_id_iff_finiteDimensional.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+  {E : Type u_2} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [T2Space E] [IsTopologicalAddGroup E]
+  [ContinuousSMul 𝕜 E] [LocallyCompactSpace 𝕜] : IsCompactOperator id ↔ FiniteDimensional 𝕜 E
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:19:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.opNorm_le_of_ball_subset`
+ContinuousLinearMap.opNorm_le_of_unit_norm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4}
+  {F : Type u_5} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜]
+  [NontriviallyNormedField 𝕜₂] [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂]
+  [NormedAlgebra ℝ 𝕜] {f : E →SL[σ₁₂] F} {C : ℝ} (hC : 0 ≤ C) (hf : ∀ (x : E), ‖x‖ = 1 → ‖f x‖ ≤ C) : ‖f‖ ≤ C
+ContinuousLinearMap.opNorm_le_bound.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F) {M : ℝ} (hMp : 0 ≤ M)
+  (hM : ∀ (x : E), ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:22:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.pow_apply`
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:23:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.pow_succ_apply`
+ContinuousLinearMap.mul_apply.{u_1, u_2} {F : Type u_1} {α : outParam (Type u_2)} {inst✝ : FunLike F α α}
+  {inst✝¹ : Mul F} [self : IsMulApplyEqComp F] (f g : F) (x : α) : (f * g) x = f (g x)
+ContinuousLinearMap.isClosed_ker.{u_1, u_2, u_4, u_6} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂]
+  [AddCommMonoid M₂] [Module R₁ M₁] [Module R₂ M₂] [T1Space M₂] (f : M₁ →SL[σ₁₂] M₂) : IsClosed ↑(↑f).ker
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:26:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.ker`
+ContinuousLinearMap.comp.{u_1, u_2, u_3, u_4, u_6, u_7} {R₁ : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3} [Semiring R₁]
+  [Semiring R₂] [Semiring R₃] {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R₁ →+* R₃} {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂] [AddCommMonoid M₂] {M₃ : Type u_7}
+  [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R₁ M₁] [Module R₂ M₂] [Module R₃ M₃] [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
+  (g : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁₂] M₂) : M₁ →SL[σ₁₃] M₃
+ContinuousLinearMap.id_apply.{u_1, u_4} {R₁ : Type u_1} [Semiring R₁] {M₁ : Type u_4} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] (x : M₁) : (ContinuousLinearMap.id R₁ M₁) x = x
+ContinuousLinearMap.one_apply.{u_1, u_2} {F : Type u_1} {α : outParam (Type u_2)} {inst✝ : FunLike F α α}
+  {inst✝¹ : One F} [self : IsOneApplyEqSelf F] (x : α) : 1 x = x
+Metric.tendsto_nhds.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] {f : Filter β} {u : β → α} {a : α} :
+  Tendsto u f (𝓝 a) ↔ ∀ ε > 0, ∀ᶠ (x : β) in f, dist (u x) a < ε
+Filter.tendsto_atTop_add_const_right.{u_1, u_2} {α : Type u_1} {G : Type u_2} [AddCommGroup G] [PartialOrder G]
+  [IsOrderedAddMonoid G] (l : Filter α) {f : α → G} (C : G) (hf : Tendsto f l atTop) :
+  Tendsto (fun x => f x + C) l atTop
+IsCompact.elim_nhds_subcover.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (U : X → Set X)
+  (hU : ∀ x ∈ s, U x ∈ 𝓝 x) : ∃ t, (∀ x ∈ t, x ∈ s) ∧ s ⊆ ⋃ x ∈ t, U x
+IsCompact.tendsto_subseq.{u_1} {X : Type u_1} [TopologicalSpace X] [FirstCountableTopology X] {s : Set X} {x : ℕ → X}
+  (hs : IsCompact s) (hx : ∀ (n : ℕ), x n ∈ s) : ∃ a ∈ s, ∃ φ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 a)
+IsCompact.uniformContinuousOn_of_continuous.{u_1, u_2} {α : Type u_1} {β : Type u_2} [UniformSpace α] [UniformSpace β]
+  {s : Set α} {f : α → β} (hs : IsCompact s) (hf : ContinuousOn f s) : UniformContinuousOn f s
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:35:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.mul_of_top_left`
+tendsto_const_nhds.{u, u_1} {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {f : Filter α} :
+  Tendsto (fun x_1 => x) f (𝓝 x)
+tendsto_iff_norm_sub_tendsto_zero.{u_1, u_4} {α : Type u_1} {E : Type u_4} [SeminormedAddCommGroup E] {f : α → E}
+  {a : Filter α} {b : E} : Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖f e - b‖) a (𝓝 0)
+/Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/draft/ScalingCheck.lean:38:7: error(lean.unknownIdentifier): Unknown identifier `tendsto_iff_norm_tendsto_zero`
+tendsto_pow_const_div_const_pow_of_one_lt (k : ℕ) {r : ℝ} (hr : 1 < r) : Tendsto (fun n => ↑n ^ k / r ^ n) atTop (𝓝 0)
+tendsto_pow_atTop_nhds_zero_of_lt_one.{u_4} {𝕜 : Type u_4} [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [ExistsAddOfLE 𝕜] [Archimedean 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜] {r : 𝕜} (h₁ : 0 ≤ r) (h₂ : r < 1) :
+  Tendsto (fun n => r ^ n) atTop (𝓝 0)
+Filter.Tendsto.smul.{u_1, u_2, u_4} {M : Type u_1} {X : Type u_2} {α : Type u_4} [TopologicalSpace M]
+  [TopologicalSpace X] [SMul M X] [ContinuousSMul M X] {f : α → M} {g : α → X} {l : Filter α} {c : M} {a : X}
+  (hf : Tendsto f l (𝓝 c)) (hg : Tendsto g l (𝓝 a)) : Tendsto (fun x => f x • g x) l (𝓝 (c • a))
+Filter.Tendsto.const_smul.{u_1, u_2, u_3} {M : Type u_1} {α : Type u_2} {β : Type u_3} [TopologicalSpace α] [SMul M α]
+  [ContinuousConstSMul M α] {f : β → α} {l : Filter β} {a : α} (hf : Tendsto f l (𝓝 a)) (c : M) :
+  Tendsto (fun x => c • f x) l (𝓝 (c • a))
+Filter.Tendsto.smul_const.{u_1, u_2, u_4} {M : Type u_1} {X : Type u_2} {α : Type u_4} [TopologicalSpace M]
+  [TopologicalSpace X] [SMul M X] [ContinuousSMul M X] {f : α → M} {l : Filter α} {c : M} (hf : Tendsto f l (𝓝 c))
+  (a : X) : Tendsto (fun x => f x • a) l (𝓝 (c • a))
+IsCompactOperator.smul.{u_3, u_4, u_6} {M₁ : Type u_3} {M₂ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁]
+  [TopologicalSpace M₂] [AddCommMonoid M₂] {S : Type u_6} [Monoid S] [DistribMulAction S M₂] [ContinuousConstSMul S M₂]
+  {f : M₁ → M₂} (hf : IsCompactOperator f) (c : S) : IsCompactOperator (c • f)
+IsCompactOperator.restrict.{u_1, u_3} {R₁ : Type u_1} [Semiring R₁] {M₁ : Type u_3} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] {f : M₁ →ₗ[R₁] M₁} (hf : IsCompactOperator ⇑f) {V : Submodule R₁ M₁}
+  (hV : ∀ v ∈ V, f v ∈ V) (h_closed : IsClosed ↑V) : IsCompactOperator ⇑(f.restrict hV)
+IsCompactOperator.comp_clm.{u_1, u_2, u_4, u_5, u_6} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_4} {M₂ : Type u_5} {M₃ : Type u_6} [TopologicalSpace M₁] [TopologicalSpace M₂]
+  [TopologicalSpace M₃] [AddCommMonoid M₁] [Module R₁ M₁] [AddCommMonoid M₂] [Module R₂ M₂] {f : M₂ → M₃}
+  (hf : IsCompactOperator f) (g : M₁ →SL[σ₁₂] M₂) : IsCompactOperator (f ∘ ⇑g)
+IsCompactOperator.image_closedBall_subset_compact.{u_1, u_2, u_3, u_4} {𝕜₁ : Type u_1} {𝕜₂ : Type u_2}
+  [NontriviallyNormedField 𝕜₁] [SeminormedRing 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ : Type u_3} {M₂ : Type u_4}
+  [SeminormedAddCommGroup M₁] [TopologicalSpace M₂] [AddCommMonoid M₂] [NormedSpace 𝕜₁ M₁] [Module 𝕜₂ M₂]
+  [ContinuousConstSMul 𝕜₂ M₂] {f : M₁ →ₛₗ[σ₁₂] M₂} (hf : IsCompactOperator ⇑f) (r : ℝ) :
+  ∃ K, IsCompact K ∧ ⇑f '' Metric.closedBall 0 r ⊆ K
+ContinuousLinearMap.opNorm_le_of_unit_norm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4}
+  {F : Type u_5} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜]
+  [NontriviallyNormedField 𝕜₂] [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂]
+  [NormedAlgebra ℝ 𝕜] {f : E →SL[σ₁₂] F} {C : ℝ} (hC : 0 ≤ C) (hf : ∀ (x : E), ‖x‖ = 1 → ‖f x‖ ≤ C) : ‖f‖ ≤ C
+Filter.Tendsto.smul_const.{u_1, u_2, u_4} {M : Type u_1} {X : Type u_2} {α : Type u_4} [TopologicalSpace M]
+  [TopologicalSpace X] [SMul M X] [ContinuousSMul M X] {f : α → M} {l : Filter α} {c : M} (hf : Tendsto f l (𝓝 c))
+  (a : X) : Tendsto (fun x => f x • a) l (𝓝 (c • a))
+Submodule.subtypeL.{u_1, u_2} {R : Type u_1} [Semiring R] {M : Type u_2} [TopologicalSpace M] [AddCommMonoid M]
+  [Module R M] (p : Submodule R M) : ↥p →L[R] M
+Submodule.isClosed_of_finiteDimensional.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜]
+  [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E]
+  [T2Space E] (s : Submodule 𝕜 E) [FiniteDimensional 𝕜 ↥s] : IsClosed ↑s
+LinearMap.range.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}
+  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂
+Nat.exists_eq_add_of_le {m n : ℕ} (h : m ≤ n) : ∃ k, n = m + k
+IsCompactOperator.codRestrict.{u_1, u_2, u_3} {R₂ : Type u_1} [Semiring R₂] {M₁ : Type u_2} {M₂ : Type u_3}
+  [TopologicalSpace M₁] [TopologicalSpace M₂] [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R₂ M₂] {f : M₁ → M₂}
+  (hf : IsCompactOperator f) {V : Submodule R₂ M₂} (hV : ∀ (x : M₁), f x ∈ V) (h_closed : IsClosed ↑V) :
+  IsCompactOperator (Set.codRestrict f (↑V) hV)
+Filter.tendsto_add_atTop_iff_nat.{u_3} {α : Type u_3} {f : ℕ → α} {l : Filter α} (k : ℕ) :
+  Tendsto (fun n => f (n + k)) atTop l ↔ Tendsto f atTop l

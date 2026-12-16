@@ -1,0 +1,33 @@
+UniqueCFT/Conformal/Magnetic/Dimension.lean:60:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?x, ?y - ?z⟫_?m.311
+in the target expression
+  (fun x => -⟪Y j, X x⟫_ℝ - ⟪X j, Y x - a x • X x⟫_ℝ) i = a i * ⟪X j, X i⟫_ℝ
+
+E : Type u_1
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℂ E
+inst✝¹ : CompleteSpace E
+U : OneParameterUnitaryGroup E
+ι : Type u_2
+l : Filter ι
+inst✝ : l.NeBot
+X Y : ι → E
+a : ι → ℝ
+x d : E
+hx : Tendsto X l (𝓝 x)
+hn : x ≠ 0
+hd : ∀ᶠ (i : ι) in l, HasDerivAt (fun t => (U.U t) (X i)) (Y i) 0
+hr : Tendsto (fun i => Y i - a i • X i) l (𝓝 d)
+this : InnerProductSpace ℝ E := InnerProductSpace.rclikeToReal ℂ E
+hp : Tendsto (fun i => ⟪X i, x⟫_ℝ) l (𝓝 (‖x‖ ^ 2))
+j : ι
+hj : HasDerivAt (fun t => (U.U t) (X j)) (Y j) 0
+hj' : ⟪X j, x⟫_ℝ ≠ 0
+h1 : Tendsto (fun t => ⟪X j, X t⟫_ℝ) l (𝓝 ⟪X j, x⟫_ℝ)
+h2 : Tendsto (fun t => ⟪Y j, X t⟫_ℝ) l (𝓝 ⟪Y j, x⟫_ℝ)
+h3 : Tendsto (fun t => ⟪X j, Y t - a t • X t⟫_ℝ) l (𝓝 ⟪X j, d⟫_ℝ)
+i : ι
+hi : HasDerivAt (fun t => (U.U t) (X i)) (Y i) 0
+hne : ⟪X j, X i⟫_ℝ ≠ 0
+hji : ⟪X j, Y i⟫_ℝ = -⟪Y j, X i⟫_ℝ
+⊢ (fun x => -⟪Y j, X x⟫_ℝ - ⟪X j, Y x - a x • X x⟫_ℝ) i = a i * ⟪X j, X i⟫_ℝ

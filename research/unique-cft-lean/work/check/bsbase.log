@@ -1,0 +1,42 @@
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:29:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (Flat m → ℂ) 𝓢(Flat m, ℂ) ?m.69
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:26:4: error: (kernel) declaration has metavariables 'UniqueCFT.Modular.Bisognano.weighted'
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:36:8: error: (kernel) application type mismatch
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a = ‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖)
+          (norm_smul (‖p‖ ^ k) (iteratedFDeriv ℝ n (⇑f) p))))
+      (Eq.mpr
+        (id
+          (congrArg (fun _a => _a * ‖iteratedFDeriv ℝ n (⇑f) p‖ = ‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖)
+            (Real.norm_of_nonneg (pow_nonneg (norm_nonneg p) k))))
+        (Eq.refl (‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖))))
+argument has type
+  ‖‖p‖ ^ k • iteratedFDeriv ℝ n (⇑f) p‖ = ‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖
+but function has type
+  ‖(weighted k n p) f‖ = ‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖ →
+    ‖(weighted k n p) f‖ = ‖p‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) p‖
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:65:34: error(lean.unknownIdentifier): Unknown identifier `smooth_fixed`
+
+Note: A private declaration `smooth_fixed` (from the current module) exists but would need to be public to access here.
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:71:12: error: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:71:6: error: declaration uses `sorry`
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzBase.lean:74:8: error: (kernel) application type mismatch
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => ‖p‖ ^ k • iteratedFDeriv ℝ n _a p = ‖p‖ ^ k • iteratedFDeriv ℝ n (F z) p)
+          (have this := funext fun x => test_apply h hz x;
+          this)))
+      (Eq.refl (‖p‖ ^ k • iteratedFDeriv ℝ n (F z) p)))
+argument has type
+  ‖p‖ ^ k • iteratedFDeriv ℝ n (⇑(h.test z)) p = ‖p‖ ^ k • iteratedFDeriv ℝ n (F z) p
+but function has type
+  (weighted k n p) (h.test z) = ‖p‖ ^ k • iteratedFDeriv ℝ n (F z) p →
+    (weighted k n p) (h.test z) = ‖p‖ ^ k • iteratedFDeriv ℝ n (F z) p

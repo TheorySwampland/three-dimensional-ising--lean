@@ -1,0 +1,20 @@
+UniqueCFT/Analysis/Modular/Bisognano/Slope.lean:39:14: error(lean.unknownIdentifier): Unknown identifier `differentiableOn_dslope`
+UniqueCFT/Analysis/Modular/Bisognano/Slope.lean:26:55: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+f : ℂ → E
+z w u : ℂ
+R C : ℝ
+hr : 0 < R
+hf : DifferentiableOn ℂ f (ball z R)
+hb : ∀ a ∈ ball z R, ‖f a‖ ≤ C
+hw : w ∈ ball z R
+hu : u ∈ ball z R
+hw' : w ≠ z
+hu' : u ≠ z
+h1 : MapsTo f (ball z R) (closedBall (f z) (2 * C))
+h2 : ∀ a ∈ ball z R, ‖dslope f z a‖ ≤ 2 * C / R
+h3 : MapsTo (dslope f z) (ball z R) (closedBall (dslope f z z) (2 * (2 * C / R)))
+⊢ ‖slope f z w - slope f z u‖ ≤ 2 * (2 * C / R) / R * (dist w z + dist u z)

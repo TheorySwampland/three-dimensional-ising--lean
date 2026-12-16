@@ -1,0 +1,16 @@
+Layer          Files  Imports
+Analysis         211  —
+Field            131  Analysis
+Geometry         350  Analysis
+Entropy         1034  Analysis, Field, Geometry
+Limit             17  Analysis, Field
+Observation      229  Analysis, Field, Geometry
+Selection        210  Entropy, Geometry
+Lattice         1446  Analysis, Entropy, Field, Geometry, Limit, Observation, Selection
+Conformal        985  Analysis, Entropy, Field, Geometry, Lattice, Observation
+Model             65  Conformal, Entropy, Field, Geometry, Lattice, Limit, Selection
+Comparator         4  Conformal, Limit, Model
+Checked the layer order in 4682 files.
+Checked 4113 project modules in 17196 imports.
+Checked dependencies of 36170 local theorem declarations.
+Checked 102 theorem dependencies against #[propext, Classical.choice, Quot.sound].

@@ -1,0 +1,10 @@
+UniqueCFT/Conformal/Magnetic/Scale.lean:37:4: error: Type mismatch: After simplification, term
+  HasDerivAt.smul h₁ h₂
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝².toAddCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => rexp (x * Δ)) • fun x => ψ (rexp x * r))
+    ((rexp (s * Δ) * (rexp s * r)) • v (rexp s * r) + (rexp (s * Δ) * Δ) • ψ (rexp s * r)) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝².toAddCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun s => rexp (s * Δ) • ψ (rexp s * r))
+    ((rexp (s * Δ) * (rexp s * r)) • v (rexp s * r) + (rexp (s * Δ) * Δ) • ψ (rexp s * r)) s

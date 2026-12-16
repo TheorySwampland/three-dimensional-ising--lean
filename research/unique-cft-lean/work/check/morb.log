@@ -1,0 +1,2 @@
+UniqueCFT/Conformal/Magnetic/Orbit.lean:74:30: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `d ?s` is a value of type
+  E

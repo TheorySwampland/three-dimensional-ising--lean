@@ -1,0 +1,27 @@
+UniqueCFT/Conformal/Magnetic/Dimension.lean:46:39: error(lean.unknownIdentifier): Unknown identifier `«ℂ».re`
+UniqueCFT/Conformal/Magnetic/Dimension.lean:48:56: error(lean.invalidField): Invalid field `re`: The environment does not contain `Function.re`, so it is not possible to project the field `re` from an expression
+  Tendsto.inner hx tendsto_const_nhds
+of type
+  ∀ ⦃U : Set ℂ⦄, U ∈ 𝓝 ⟪x, x⟫_ℂ → U ∈ map (fun t => ⟪X t, x⟫_ℂ) l
+UniqueCFT/Conformal/Magnetic/Dimension.lean:49:34: error(lean.unknownIdentifier): Unknown identifier `hp.eventually_ne`
+UniqueCFT/Conformal/Magnetic/Dimension.lean:49:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+case refine_1
+E : Type u_1
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℂ E
+inst✝¹ : CompleteSpace E
+U : OneParameterUnitaryGroup E
+ι : Type u_2
+l : Filter ι
+inst✝ : l.NeBot
+X Y : ι → E
+a : ι → ℝ
+x d : E
+hx : Tendsto X l (𝓝 x)
+hn : x ≠ 0
+hd : ∀ᶠ (i : ι) in l, HasDerivAt (fun t => (U.U t) (X i)) (Y i) 0
+hr : Tendsto (fun i => Y i - a i • X i) l (𝓝 d)
+x✝ : ∃ x, HasDerivAt (fun t => (U.U t) (X x)) (Y x) 0 ∧ ?m.92 x
+⊢ TopologicalSpace sorry

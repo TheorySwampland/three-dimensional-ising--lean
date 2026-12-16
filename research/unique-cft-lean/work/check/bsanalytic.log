@@ -1,0 +1,19 @@
+UniqueCFT/Analysis/Modular/Bisognano/Schwartz.lean:35:34: error: Type mismatch
+  Differentiable.const_smul (h.hol n p) ?m.185
+has type
+  Differentiable ℂ (?m.185 • fun z => iteratedFDeriv ℝ n (F z) p)
+but is expected to have type
+  Differentiable ℂ g
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 32
+UniqueCFT/Analysis/Modular/Bisognano/Schwartz.lean:54:4: error: Type mismatch: After simplification, term
+  Tendsto.mono_left (Continuous.tendsto (Continuous.dist continuous_id continuous_const) z) nhdsWithin_le_nhds
+ has type
+  Tendsto (fun b => dist (id b) z) (𝓝[≠] z) (𝓝 (dist (id z) z))
+but is expected to have type
+  Tendsto (fun a => dist a z) (𝓝[≠] z) (𝓝 0)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 2
+  nhds ↦ 22

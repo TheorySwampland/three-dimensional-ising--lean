@@ -1,0 +1,6 @@
+UniqueCFT/Analysis/Modular/Bisognano/SchwartzContinuous.lean:44:26: error: Type mismatch
+  inter_mem_nhdsWithin ?m.122 (closedBall_mem_nhds z zero_lt_one)
+has type
+  ?m.122 ∩ closedBall z 1 ∈ 𝓝[?m.122] z
+but is expected to have type
+  D ∈ 𝓝[S] z

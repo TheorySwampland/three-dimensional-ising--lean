@@ -1,0 +1,6 @@
+UniqueCFT/Model/Trial.lean:77:0: error: automatically included section variable(s) unused in theorem `UniqueCFT.Entropy.Pulse.vanishes_of_saturation`:
+  [SeparableSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [SeparableSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

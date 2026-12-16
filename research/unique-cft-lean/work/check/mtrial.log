@@ -1,0 +1,3 @@
+UniqueCFT/Model/Trial.lean:82:25: error(lean.unknownIdentifier): Unknown identifier `terminal`
+
+Note: It is not possible to treat `terminal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
