@@ -1,0 +1,4 @@
+Object audit, no Lake rebuild 102 4732 4738
+Checked 4732 project modules in 17815 imports.
+Checked dependencies of 40933 local theorem declarations.
+Checked 102 theorem dependencies against #[propext, Classical.choice, Quot.sound].

@@ -1,0 +1,4 @@
+Included 2263 of 2270 modules.
+Checked 2263 project modules in 15346 imports.
+Checked dependencies of 21093 local theorem declarations.
+Checked 62 theorem dependencies against #[propext, Classical.choice, Quot.sound].
