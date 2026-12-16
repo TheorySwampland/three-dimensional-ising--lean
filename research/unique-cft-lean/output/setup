@@ -1,0 +1,93 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Stage the local proof inputs in this project's private Lake directory."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LEAN = HERE.parents[3]
+OS = LEAN / "osterwalder-schrader-reconstruction--lean"
+LOCAL = HERE / ".lake" / "local"
+MATHLIB = Path(os.environ.get("MATHLIB_DIR", Path.home() / ".local/share/lean/mathlib/v4.37.0-rc1")).resolve()
+ISING = HERE.parents[1] / "ising-i-lean" / "output"
+SOURCES = {
+    "ising_i": ISING,
+    "constructive_qft_comparator": LEAN / "constructive-qft-comparator",
+    "OSReconstruction": OS,
+    "GaussianField": OS / ".lake/packages/GaussianField",
+}
+
+
+def stage(source: Path, destination: Path, use_cache: bool) -> None:
+    """Use source links and independent cache copies. Never modify a sibling project."""
+    destination.mkdir(parents=True, exist_ok=True)
+    for file in source.iterdir():
+        if file.name.startswith(".") or file.name in ("archive", "work", "test"):
+            continue
+        if not (file.is_dir() or file.suffix == ".lean" or file.name in (
+                "lean-toolchain", "lake-manifest.json", "lakefile.toml")):
+            continue
+        target = destination / file.name
+        if target.is_symlink() and target.resolve() == file.resolve():
+            continue
+        target.symlink_to(file, target_is_directory=file.is_dir())
+    cache = source / ".lake/build"
+    copy = destination / ".lake/build"
+    if use_cache and cache.is_dir() and not copy.exists():
+        copy.parent.mkdir(exist_ok=True)
+        if sys.platform == "darwin":
+            subprocess.run(["cp", "-cR", str(cache), str(copy)], check=True)
+        elif sys.platform.startswith("linux"):
+            subprocess.run(["cp", "-a", "--reflink=auto", str(cache), str(copy)], check=True)
+        else:
+            shutil.copytree(cache, copy)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-only", action="store_true", help="Do not seed missing dependency caches.")
+    args = parser.parse_args()
+    packages = json.loads((HERE / "lake-manifest.json").read_text())["packages"]
+    overrides = []
+    for pkg in packages:
+        name = pkg["name"]
+        if name in SOURCES:
+            src = SOURCES[name]
+            if not (src / pkg["configFile"]).is_file():
+                raise SystemExit(f"Missing local package {src}")
+            directory = LOCAL / name
+            if name == "ising_i":
+                directory = LOCAL / "ising-i-lean" / "output"
+                LOCAL.mkdir(exist_ok=True, parents=True)
+                for unit in ("atlas-tangent-lean", "positive-fourth-lean", "nonzero-qft"):
+                    target = LOCAL / unit
+                    if not target.exists():
+                        target.symlink_to(HERE.parents[1] / unit, target_is_directory=True)
+            stage(src, directory, not args.source_only)
+        else:
+            directory = MATHLIB if name == "mathlib" else MATHLIB / ".lake/packages" / name
+        if not (directory / pkg["configFile"]).is_file():
+            raise SystemExit(f"Missing input {directory}")
+        item = {k: pkg[k] for k in ("name", "scope", "inherited", "configFile", "manifestFile")}
+        if name == "constructive_qft_comparator":
+            # Old cache remnants can shadow the reconstructed legacy namespace.
+            path = directory / ".lake/build/lib/lean/ConstructiveQFT"
+            if path.is_dir():
+                path.rename(directory / ".lake/ConstructiveQFT")
+        overrides.append(dict(item, type="path", dir=str(directory)))
+    path = HERE / ".lake/package-overrides.json"
+    path.write_text(json.dumps(dict(schemaVersion="1.2.0", packages=overrides), indent=2) + "\n")
+    paths = subprocess.check_output(["lake", "--no-cache", "env", "printenv", "LEAN_PATH"],
+                                    cwd=HERE, text=True)
+    (HERE / ".lake" / "lean-path").write_text(paths)
+    print(f"Using {len(overrides)} local packages. Lake overrides written to {path}")
+
+
+if __name__ == "__main__":
+    main()

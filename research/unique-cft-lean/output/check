@@ -1,0 +1,50 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Incremental, bounded Lean elaboration for one file in this project."""
+from pathlib import Path
+import os,sys,fcntl,time,subprocess,tempfile
+
+base = Path(__file__).resolve().parent
+src = Path(sys.argv[1]).resolve()
+os.chdir(base)
+path = base / ".lake/lean-path"
+if not path.exists():
+    path.write_text(subprocess.check_output(["lake", "--no-cache", "env", "printenv", "LEAN_PATH"],text=True))
+os.environ["LEAN_PATH"] = path.read_text().strip()
+slots = base / ".lake/slot"
+slots.mkdir(exist_ok=True)
+limit = base / ".lake/check-jobs"
+default = limit.read_text().strip() if limit.is_file() else "3"
+jobs = max(1, int(os.getenv("CFT_JOBS", default)))
+# A bounded lane for short finite-dimensional checks can stay available
+# while long model files occupy the regular workers. Disabled by default.
+lane = base / ".lake/check-velocity"
+short = src.is_relative_to(base/"UniqueCFT/Analysis/Rigidity/Velocity")
+dedicated = short and lane.is_file() and lane.read_text().strip() == "1"
+names = ["velocity"] if dedicated else [str(i) for i in range(jobs)]
+locks = [(slots / name).open("a") for name in names]
+def take_slot():
+    while True:
+        for lock in locks:
+            try:
+                fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return
+            except BlockingIOError:
+                pass
+        time.sleep(0.05)
+# Only the first waiter of a lane polls its slots. Later callers queue in
+# the kernel, so a stream of short checks cannot starve an earlier one.
+with (slots / ("velocity-queue" if dedicated else "queue")).open("a") as queue:
+    fcntl.flock(queue, fcntl.LOCK_EX)
+    take_slot()
+args = ["lean", "-j1","-DautoImplicit=false","-DrelaxedAutoImplicit=false",*sys.argv[2:]]
+if not src.is_relative_to(base/"UniqueCFT") and src != base/"UniqueCFT.lean":
+    sys.exit(subprocess.call([*args,str(src)]))
+target = base/".lake/build/lib/lean"/src.relative_to(base).with_suffix(".olean")
+target.parent.mkdir(exist_ok=True,parents=True)
+with tempfile.TemporaryDirectory(dir=slots) as tmp:
+    out = Path(tmp)/target.name
+    rc = subprocess.call([*args, "-o", str(out), str(src.relative_to(base))])
+    if rc == 0:
+        for p in sorted(Path(tmp).iterdir(), key=lambda p:p==out):
+            p.replace(target.parent/p.name)
+    sys.exit(rc)

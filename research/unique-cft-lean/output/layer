@@ -1,0 +1,75 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Show direct imports between proof layers and reject backwards imports."""
+from __future__ import annotations
+
+import argparse
+import collections
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+# Layers on the same line are independent. Entries below them are clients.
+ORDER = (
+    ("Analysis",),
+    ("Field", "Geometry"),
+    ("Entropy",),
+    ("Limit", "Observation", "Selection"),
+    ("Lattice",),
+    ("Conformal",),
+    ("Model",),
+    ("Comparator",),
+)
+LEVEL = {name: i for i, row in enumerate(ORDER) for name in row}
+HEADER = re.compile(r"^(?:(?:public|meta|private)\s+)*import\s+([\w.]+)", re.M)
+
+
+def layer(module: str) -> str:
+    return module.split(".")[1]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--frontier", action="store_true",
+                        help="Also list modules with no consumer in the library.")
+    args = parser.parse_args()
+    paths = sorted((ROOT / "UniqueCFT").rglob("*.lean"))
+    graph = {".".join(p.relative_to(ROOT).with_suffix("").parts):
+             HEADER.findall(p.read_text()) for p in paths}
+    counts = collections.Counter(map(layer, graph))
+    deps: dict[str, set[str]] = collections.defaultdict(set)
+    consumed: set[str] = set()
+    errors = []
+    for name, imports in graph.items():
+        src = layer(name)
+        if src not in LEVEL:
+            errors.append(f"Unassigned layer in {name}")
+            continue
+        for imported in imports:
+            if {"Reference", "Challenge"}.intersection(imported.split(".")):
+                errors.append(f"Reference dependency in {name} -> {imported}")
+            if imported == "UniqueCFT":
+                errors.append(f"Imported the umbrella in {name}")
+            if not imported.startswith("UniqueCFT."):
+                continue
+            if imported not in graph:
+                errors.append(f"Missing local import in {name} -> {imported}")
+                continue
+            dst = layer(imported)
+            consumed.add(imported)
+            if src != dst:
+                deps[src].add(dst)
+                if LEVEL.get(dst, len(LEVEL)) >= LEVEL[src]:
+                    errors.append(f"Backwards import in {name} -> {imported}")
+    print("Layer          Files  Imports")
+    for name in LEVEL:
+        print(f"{name:14} {counts[name]:5}  {', '.join(sorted(deps[name])) or '—'}")
+    if args.frontier:
+        for name in sorted(graph.keys() - consumed):
+            print(name)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"Checked the layer order in {len(paths)} files.")
+
+
+if __name__ == "__main__":
+    main()

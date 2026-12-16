@@ -1,0 +1,18 @@
+name = "unique_cft"
+version = "0.1.0"
+defaultTargets = ["UniqueCFT"]
+
+[[require]]
+name = "ising_i"
+path = "../../ising-i-lean/output"
+
+[[require]]
+name = "constructive_qft_comparator"
+path = "../../../../constructive-qft-comparator"
+
+[[lean_lib]]
+name = "UniqueCFT"
+globs = ["UniqueCFT.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true
