@@ -1,0 +1,11 @@
+QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit
+  (ν : QFTModel.Ising3D.CriticalState) :
+  ∃ z μ R Δ,
+    QFTModel.Ising3D.QuantumFieldTheory.IsFieldLimit ν (nhdsWithin 0 (Set.Ioi 0)) id z μ ∧
+      QFTModel.Ising3D.QuantumFieldTheory.IsNonGaussianQuantumField μ R ∧
+        QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.IsNormalizedConformalField μ Δ ∧
+          QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.ClassifiesNonzeroLimits ν z μ R Δ
+'UniqueCFT.unique_cft_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,8 @@
+main 8224 files 690488 lines 584642 nonempty lines
+Additional modules vs previous Lake snapshot 2329 beyond unchanged 5895
+Estimated new object GiB 0.62
+Missing or old []
+No placeholder scan 1
+whole 8963 files 745986 lines 631976 nonempty lines
+Preexisting changes 0
+The single line-start token matched by the raw scan is the English word "admit" in the introductory block comment of Velocity/LogBound.lean, line 10. No proof step is present on this line. See unique-verify.log for the semantic axiom audit.
