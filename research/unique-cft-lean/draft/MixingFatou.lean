@@ -1,0 +1,30 @@
+import UniqueCFT.Observation.CellLaw
+open Filter MeasureTheory 
+open scoped Topology ENNReal
+#check Measure.prod_sum_left
+#check Measure.dirac_prod
+#check lintegral_sum_measure
+#check lintegral_finsetSum
+#check lintegral_finsetSum'
+#check lintegral_const_mul
+#check lintegral_smul_measure
+#check lintegral_map
+#check liminf_le_of_frequently_le'
+#check liminf_le_of_le
+#check liminf_le_of_le'
+#check Tendsto.ennreal_ofReal
+#check Tendsto.eNorm
+#check ofReal_integral_eq_lintegral_ofReal
+#check ofReal_integral_norm_eq_lintegral_enorm
+#check ofReal_integral_norm_eq_lintegral_eNorm
+#check ENNReal.tendsto_mul
+#check ENNReal.ofReal_le_ofReal_iff
+#check hasFiniteIntegral_iff_norm
+#check hasFiniteIntegral_iff_enorm
+#check hasFiniteIntegral_iff_ofReal
+#check MeasureTheory.Measurable.measure_prodMk_left
+#check measurable_from_prod_countable_left
+#check measurable_of_measurable_on_prod_left
+#check measurable_from_prod_countable
+#check Measurable.of_uncurry_left
+#check measurable_from_prod_countable_right

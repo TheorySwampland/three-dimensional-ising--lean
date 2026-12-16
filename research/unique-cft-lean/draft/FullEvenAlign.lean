@@ -1,0 +1,11 @@
+import UniqueCFT.Limit.Mesh
+#check Nat.ceil_pos
+#check Nat.ceil_lt_add_one
+#check Nat.le_ceil
+#check tendsto_inv_nhdsGT_zero
+#check Filter.tendsto_atTop_mono
+#check inv_le_iff_one_le_mul₀
+#check inv_le_iff_one_le_mul₀'
+#check Filter.Tendsto.inv₀
+#check tendsto_natCast_atTop_iff
+#check Filter.Tendsto.atTop_of_comp

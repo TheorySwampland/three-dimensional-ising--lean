@@ -1,0 +1,34 @@
+import UniqueCFT.Entropy.Planar.Matrix.Bounded
+open MeasureTheory Filter TopologicalSpace
+open scoped InnerProductSpace
+#check IsStarProjection
+#check IsStarProjection.star_eq
+#check IsStarProjection.isSelfAdjoint
+#check IsStarProjection.isIdempotentElem
+#check IsStarProjection.mul_self
+#check IsStarProjection.one_sub
+#check ContinuousLinearMap.adjoint_inner_left
+#check ContinuousLinearMap.adjoint_inner_right
+#check inner_self_eq_norm_sq_to_K
+#check inner_self_eq_norm_sq
+#check inner_self_eq_zero
+#check inner_add_left
+#check sum_inner
+#check inner_sum
+#check ContinuousLinearMap.sum_apply
+#check ContinuousLinearMap.mul_apply
+#check Finset.sum_apply
+#check Submodule.exists_inner_eq_zero
+#check Submodule.orthogonalProjection
+#check norm_sq_eq_re_inner
+#check ContinuousLinearMap.reApplyInnerSelf
+#check Finset.sum_ite_eq
+#check IsStarProjection.norm_le
+#check IsSelfAdjoint.star_eq
+#check ContinuousLinearMap.star_eq_adjoint
+#check IsIdempotentElem.eq
+#check norm_sub_sq
+#check ContinuousLinearMap.sub_apply
+#check Commute.eq
+#check star_mul
+#check VonNeumannAlgebra.mem_commutant_iff

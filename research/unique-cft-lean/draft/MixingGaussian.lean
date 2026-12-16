@@ -1,0 +1,20 @@
+import UniqueCFT.Analysis.Modular.Scalar
+import Mathlib.Analysis.Complex.HasPrimitives
+open Filter Complex
+#check squeeze_zero
+#check squeeze_zero'
+#check tendsto_zero_iff_norm_tendsto_zero
+#check continuousAt_iff_ptendsto
+#check continuousAt_iff_ptendsto
+#check ContinuousAt.tendsto
+#check ContinuousMap.continuous_of_continuous_uncurry
+#check ContinuousMap.norm_le
+#check ContinuousMap.evalCLM
+#check ContinuousLinearMap.intervalIntegral_comp_comm
+#check Complex.isConservativeOn_and_continuousOn_iff_isDifferentiableOn
+#check ContinuousAt.log
+#check Real.continuousAt_log
+#check Real.sqrt_le_one
+#check Real.sqrt_le_sqrt
+#check Real.sq_sqrt
+#check Real.exp_le_exp

@@ -1,0 +1,16 @@
+import UniqueCFT.Lattice.Loop.ForceTip
+open MeasureTheory Set Filter Real
+#check Measure.measurePreserving_sub_left
+#check Measure.measurePreserving_sub_right
+#check Measure.measurePreserving_add_right
+#check MeasurePreserving.integrable_comp_of_integrable
+#check integral_sub_left_eq_self
+#check integral_sub_right_eq_self
+#check integral_add_right_eq_self
+#check setIntegral_le_integral
+#check setIntegral_indicator
+#check integrable_indicator_iff
+#check integrableOn_indicator_iff
+#check integral_Ioc_eq_integral_Ioo
+#check Measure.restrict_congr_set
+#check Ioo_ae_eq_Ioc

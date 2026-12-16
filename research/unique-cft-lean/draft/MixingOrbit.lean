@@ -1,0 +1,25 @@
+import UniqueCFT.Analysis.Modular.ComplexCalculus
+import UniqueCFT.Analysis.Modular.Flow
+import UniqueCFT.Analysis.Modular.Gaussian.Wave
+open UniqueCFT.Modular Complex
+#check NormedSpace.map_exp
+#check NormedSpace.map_exp_of_mem_ball
+#check ContinuousMap.exp_apply
+#check Complex.exp_eq_exp_ℂ
+#check Complex.exp_eq_exp_ℂ'
+#check Complex.coe_smul
+#check Complex.real_smul
+#check Complex.ofReal_smul
+#check ContinuousMap.smul_apply
+#check ContinuousMap.mul_apply
+#check ContinuousMap.evalStarAlgHom
+#check ContinuousMap.evalAlgHom
+#check ContinuousMap.continuous_eval_const
+#check middle_support
+#check low_tendsto
+#check lift_real
+#check map_smul
+#check map_mul
+#check mul_apply_eq_comp
+#check NormedSpace.exp_smul
+#check NormedSpace.exp_eq_exp_ℂ

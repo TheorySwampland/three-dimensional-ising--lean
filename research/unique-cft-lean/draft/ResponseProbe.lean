@@ -1,0 +1,46 @@
+import UniqueCFT.Lattice.Report.SensorWindow
+import UniqueCFT.Lattice.Report.Annulus
+import UniqueCFT.Lattice.Sharp.WindowScale
+import UniqueCFT.Lattice.PlaneTrace.Scale
+import NonzeroQFT.Magnetization
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+open Filter MeasureTheory QFTInfra.Foundation QFTModel.Ising3D UniqueCFT
+open ConstructiveQFT.Model.Ising3D.ScalingLimit (axialCorrelation IsUnitBumpAt unitBumpTest isUnitBumpAt_unitBumpTest)
+open scoped Classical Topology NNReal
+#check analyticAt_const
+#check analyticAt_id
+#check AnalyticAt.div
+#check ContinuousLinearMap.analyticAt
+#check ContinuousLinearMap.proj
+#check AnalyticAt.pow
+#check AnalyticAt.pow_const
+#check lipschitzWith_iff_dist_le_mul
+#check LipschitzWith.of_dist_le_mul
+#check Real.norm_eq_abs
+#check LipschitzWith.const_mul
+#check LipschitzWith.add_const
+#check LipschitzWith.sub_const
+#check LipschitzWith.div_const
+#check LipschitzWith.const_sub
+#check LipschitzWith.const_add
+#check lipschitzWith_eval
+#check dist_le_pi_dist
+#check IsingI.eventually_normalization_pos
+#check Sharp.exists_axial_normalization
+#check Overlap.axial_pos
+#check unitBumpTest
+#check isUnitBumpAt_unitBumpTest
+#print IsUnitBumpAt
+#check normalization
+#print normalization
+#check HasCompactSupport.of_support_subset_isCompact
+#check Function.support_subset_iff
+#check HasCompactSupport.intro
+#check MeasureTheory.integral_mono
+#check tsum_eq_sum
+#check Sharp.cube_close
+#check Sharp.tendsto_cube_count_right
+#check MeasureTheory.integral_nonneg

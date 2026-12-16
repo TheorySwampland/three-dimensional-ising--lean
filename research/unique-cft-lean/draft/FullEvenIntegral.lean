@@ -1,0 +1,27 @@
+import UniqueCFT.Lattice.Even.Grid
+import Mathlib.MeasureTheory.Group.Prod
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+open MeasureTheory Filter
+#check measurePreserving_prod_sub
+#check Integrable.comp_measurePreserving
+#check IntegrableOn.comp_measurePreserving
+#check MeasurePreserving.restrict_preimage
+#check Integrable.mul_prod
+#check Integrable.snd
+#check Measure.prod_restrict
+#check Measure.restrict_prod_restrict
+#check MeasureTheory.locallyIntegrable_of_norm_le_rpow
+#check LocallyIntegrable.integrableOn_isCompact
+#check LocallyIntegrable.comp_measurePreserving
+#check MeasureTheory.ae_prod_of_ae_ae
+#check MeasureTheory.ae_prod_iff
+#check MeasureTheory.Measure.ae_prod_iff
+#check MeasureTheory.measure_diagonal
+#check MeasureTheory.ae_ne
+#check volume_eq_prod
+#check MeasureTheory.volume_eq_prod
+#check MeasureTheory.tendsto_integral_filter_of_dominated_convergence
+#check Filter.EventuallyEq.integral_eq
+#check MeasureTheory.integral_sub
+#check Module.finrank_fintype_fun_eq_card
+#check div_le_div₀

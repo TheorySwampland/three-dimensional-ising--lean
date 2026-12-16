@@ -1,0 +1,14 @@
+import UniqueCFT.Conformal.ObservationBoundGridEstimates
+open MeasureTheory
+#check Lp.coeFn_finsetSum
+#check Lp.coeFn_sum
+#check Lp.coeFn_smul
+#check Lp.coeFn_add
+#check Filter.EventuallyEq.fun_sum
+#check Filter.EventuallyEq.finset_sum
+#check Filter.EventuallyEq.sum
+#check MemLp.integrable_mul
+#check MemLp.integrable_mul_of_exponent_le
+#check Filter.eventually_all
+#check Finset.sum_eq_single_of_mem
+#check Set.mem_setOf
