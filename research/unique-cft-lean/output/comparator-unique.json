@@ -1,0 +1,8 @@
+{
+  "challenge_module": "QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.Challenge",
+  "solution_module": "UniqueCFT.Comparator.Unique",
+  "theorem_names": [
+    "QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
