@@ -1,0 +1,18 @@
+name = "stress_tensor"
+version = "0.1.0"
+defaultTargets = ["StressTensor"]
+
+[[require]]
+name = "unique_cft"
+path = "../../unique-cft-lean/output"
+
+[[require]]
+name = "constructive_qft_comparator"
+path = "../../../../constructive-qft-comparator"
+
+[[lean_lib]]
+name = "StressTensor"
+globs = ["StressTensor", "StressTensor.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.warningAsError = true
