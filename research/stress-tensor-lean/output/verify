@@ -1,0 +1,92 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Recheck the private v2 solution, using only the shared Lean object cache.
+
+This is a Lean elaboration, axiom and declaration audit. It neither builds
+the challenge nor invokes Comparator, a proof exporter or a kernel replay.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("-j", "--jobs", type=int, default=2, choices=(1, 2, 3))
+parser.add_argument("--all-local", action="store_true",
+                    help="include outdated local auxiliary proofs and per-branch audits")
+args = parser.parse_args()
+work = Path("../work")
+logs = work / "check"
+logs.mkdir(exist_ok=True)
+cache = Path(".lake")
+cache.mkdir(exist_ok=True)
+solution = "StressTensor.Comparator"
+inputs = "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor."
+targets = [inputs + "exists_stress_energy_tensor", inputs + "tendsto_lattice_stress_coefficient"]
+adapters = [solution + ".Lattice", solution + ".Measurement"]
+graph = str(work / "graph")
+def run(*cmd, **kwargs):
+    return subprocess.run(cmd, check=True, **kwargs)
+
+def manifest():
+    lines = subprocess.check_output([graph, solution, "--all", "--list"], text=True).splitlines()
+    return {name: sha256(Path(name).read_bytes()).hexdigest() for name in sorted(lines[1:])}
+
+run(str(work / "check-input"))
+before = manifest()
+scope = [] if args.all_local else [solution]
+run(graph, *scope, "--check", "-j", str(args.jobs))
+todo = subprocess.check_output([graph, *scope, "--list"], text=True).splitlines()
+if len(todo) != 1:
+    raise SystemExit(f"Sources changed while checking, rerun: {todo[:5]}")
+print(todo[0], flush=True)
+with tempfile.TemporaryDirectory(dir=cache) as tmp:
+    tmp = Path(tmp)
+    output = tmp / "verify.log"
+    with output.open("wb") as log:
+        test = subprocess.run(["./check", "Verify.lean", "-M7168"], stdout=log, stderr=subprocess.STDOUT)
+    print(output.read_text(), end="", flush=True)
+    test.check_returncode()
+    results = {}
+    for name, module, decls in [
+        ("lattice", adapters[0], targets[:1]),
+        ("measurement", adapters[1], targets[1:]),
+        ("v2", solution, targets),
+    ]:
+        # The prefix makes the auditor follow bodies of local proofs and
+        # scan auxiliary modules, including generated definitions.
+        full = tmp / (name + "-full.json")
+        with full.open("wb") as file:
+            run(str(work / "statement"), module, "--", *decls, "--", "StressTensor", stdout=file)
+        run(str(work / "check-input"), str(full))
+        report = json.loads(full.read_text())
+        if set(report["statement"]) != set(decls):
+            raise SystemExit(f"Unexpected statement set for {name}")
+        for decl in decls:
+            data = report["statement"][decl]
+            if data["module"] != adapters[targets.index(decl)]:
+                raise SystemExit(f"Unexpected declaring module for {decl}")
+            if results.setdefault(decl, data) != data:
+                raise SystemExit(f"Joint and individual results differ for {decl}")
+        if not report["written"]:
+            raise SystemExit(f"Empty source audit for {name}")
+        summary = {key: report[key] for key in ("statement", "unregisteredHoles")}
+        summary["scannedPrefix"] = "StressTensor"
+        summary["writtenCount"] = dict(Counter(item["kind"] for item in report["written"]))
+        summary["fullReportSHA256"] = sha256(full.read_bytes()).hexdigest()
+        (tmp / (name + ".json")).write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    if manifest() != before:
+        raise SystemExit("The solution changed during verification, rerun the check")
+    source = tmp / "source.sha256"
+    source.write_text("".join(f"{digest}  {file}\n" for file, digest in before.items()))
+    print(f"Source scope {len(before)} modules, manifest SHA-256 {sha256(source.read_bytes()).hexdigest()}")
+    for name in ("lattice", "measurement", "v2"):
+        (tmp / (name + "-full.json")).replace(cache / ("stress-" + name + "-full.json"))
+        (tmp / (name + ".json")).replace(logs / (name + ".json"))
+    output.replace(logs / output.name)
+    source.replace(logs / source.name)

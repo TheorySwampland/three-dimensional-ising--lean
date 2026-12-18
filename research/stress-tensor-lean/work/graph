@@ -1,0 +1,121 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Inspect and recheck the private stress unit, never building upstream projects."""
+import argparse
+import collections
+import concurrent.futures as futures
+import heapq
+import graphlib
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+root = pathlib.Path(__file__).resolve().parents[1] / "output"
+os.chdir(root)
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument("modules", nargs="*", help="roots and their prerequisites, e.g. StressTensor.Experiment.Basic")
+p.add_argument("--after", help="consider a module and its local dependents")
+p.add_argument("--check", action="store_true", help="use the shared ./check queue for outdated files")
+p.add_argument("--all", action="store_true", help="show or rebuild every selected file")
+p.add_argument("--list", action="store_true", help="list selected source paths")
+p.add_argument("--skip-audit", action="store_true", help="skip standalone print/check files")
+p.add_argument("-j", "--jobs", type=int, choices=range(1, 4), default=1,
+               help="maximum simultaneous queued checks, within the shared memory budget")
+args = p.parse_args()
+paths = list(pathlib.Path("StressTensor").rglob("*.lean"))
+if pathlib.Path("StressTensor.lean").is_file():
+    paths.append(pathlib.Path("StressTensor.lean"))
+sources = {".".join(f.with_suffix("").parts): f for f in paths}
+imports = re.compile(r"^\s*(?:public\s+)?import\s+(?:all\s+)?(StressTensor(?:\.\w+)*)\b", re.M)
+deps = {m: set(imports.findall(f.read_text())) for m, f in sources.items()}
+users = collections.defaultdict(set)
+for name, items in deps.items():
+    for item in items:
+        users[item].add(name)
+
+def closure(nodes, edges):
+    result, todo = set(), list(nodes)
+    while todo:
+        x = todo.pop()
+        if x not in result:
+            result.add(x)
+            todo.extend(edges.get(x, ()))
+    return result
+
+for m in args.modules + ([args.after] if args.after else []):
+    if m not in sources:
+        sys.exit(f"Unknown private source {m}")
+chosen = closure(args.modules, deps) if args.modules else set(sources)
+if args.after:
+    chosen &= closure([args.after], users)
+if args.skip_audit:
+    chosen = {m for m in chosen if m.rsplit(".",1)[-1] not in {"Verify","Audit"}}
+order = tuple(graphlib.TopologicalSorter({m: sorted(ds) for m, ds in sorted(deps.items())}).static_order())
+changed = set()
+missing = set()
+selected = []
+def object_path(m):
+    return pathlib.Path(".lake/build/lib/lean").joinpath(*m.split(".")).with_suffix(".olean")
+def stamp(f):
+    return f.stat().st_mtime_ns if f.is_file() else 0
+for m in order:
+    if m not in sources:
+        missing.add(m)
+        changed.add(m)
+        continue
+    src = sources[m]
+    obj = object_path(m)
+    writes = stamp(obj)
+    dirty = stamp(src) > writes or bool(changed & deps[m]) or any(
+        stamp(object_path(d)) > writes for d in deps[m])
+    if dirty:
+        changed.add(m)
+    if m in chosen and (args.all or dirty):
+        selected.append(m)
+print(f"Private modules {len(sources)}, in scope {len(chosen)}, outdated {len(changed & chosen)}, selected {len(selected)}.", flush=True)
+absent = missing & closure(chosen, deps)
+if absent:
+    print("Missing local sources", *sorted(absent), file=sys.stderr)
+    if args.check:
+        sys.exit(2)
+if args.list:
+    for m in selected:
+        print(sources[m])
+if args.check:
+    todo = set(selected)
+    graph = graphlib.TopologicalSorter({m: deps[m] & todo for m in selected})
+    graph.prepare()
+    ready, active = [], {}
+    # Start the longest remaining chains first. The per-source checker enforces
+    # the machine-wide limit even when other branches submit work.
+    depth = {}
+    for m in reversed(selected):
+        depth[m] = 1 + max((depth[d] for d in users[m] & todo), default=0)
+    def check_module(m):
+        return subprocess.run(["./check", str(sources[m]), "-M6144"],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    n = 0
+    with futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        while graph.is_active():
+            for m in graph.get_ready():
+                heapq.heappush(ready, (-depth[m], m))
+            while ready and len(active) < args.jobs:
+                _, m = heapq.heappop(ready)
+                n += 1
+                print(f"[{n}/{len(selected)}] {sources[m]}", flush=True)
+                active[pool.submit(check_module, m)] = m
+            done, _ = futures.wait(active, return_when=futures.FIRST_COMPLETED)
+            for task in done:
+                m = active.pop(task)
+                result = task.result()
+                if result.returncode or result.stdout:
+                    print(f"Output from {m}", flush=True)
+                    sys.stdout.buffer.write(result.stdout)
+                    sys.stdout.flush()
+                if result.returncode:
+                    sys.exit(result.returncode)
+                if stamp(object_path(m)) < stamp(sources[m]):
+                    sys.exit(f"Source changed during elaboration: {m}")
+                graph.done(m)
+    print(f"Checked {len(selected)} sources in local dependency order.", flush=True)

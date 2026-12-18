@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run the existing statement auditor from the private unit, reading only imported objects.
+set -eu
+cd "$(dirname "$0")/../output"
+export LEAN_NUM_THREADS=1
+export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD/.lake/input:$(cat ../../unique-cft-lean/output/.lake/lean-path)"
+export TMPDIR="$PWD/.lake"
+exec nice -n 15 ../../../../constructive-qft-comparator/script/lean-statement/.lake/build/bin/statement "$@"

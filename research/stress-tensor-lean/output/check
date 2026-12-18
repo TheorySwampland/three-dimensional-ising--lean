@@ -1,0 +1,92 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Single-source incremental elaboration. Read-only upstream objects, atomic local outputs."""
+import fcntl
+import os
+import re
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+if len(sys.argv) < 2:
+    sys.exit("usage: ./check StressTensor/<module>.lean")
+src = Path(sys.argv[1]).resolve()
+library = src.is_relative_to(root / "StressTensor") or src == root / "StressTensor.lean"
+if not src.is_file() or src.suffix != ".lean" or not (
+    library or src.is_relative_to(root.parent / "draft") or src == root / "Verify.lean"
+):
+    sys.exit("expected a local source in StressTensor, draft or Verify.lean")
+up = root.parent.parent / "unique-cft-lean/output/.lake/lean-path"
+local = root / ".lake"
+lib = local / "build/lib/lean"
+qft = root.parents[3] / "constructive-qft-comparator/.lake/build/lib/lean"
+base = local / "input"
+base.mkdir(exist_ok=True, parents=True)
+if not (base / "QFTModel").is_symlink():
+    try:
+        (base / "QFTModel").symlink_to(qft / "QFTModel", target_is_directory=True)
+    except FileExistsError:
+        pass
+os.environ["LEAN_PATH"] = os.pathsep.join((str(lib), str(base), up.read_text().strip()))
+os.environ["LEAN_NUM_THREADS"] = "1"
+os.environ["TMPDIR"] = str(local)
+lane = local / "slot"
+lane.mkdir(exist_ok=True)
+def limit():
+    conf = lane / "jobs"
+    jobs = int(conf.read_text().strip()) if conf.is_file() else 3
+    if sys.platform != "darwin":
+        return jobs
+    pressure = int(subprocess.check_output(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"]))
+    procs = subprocess.check_output(["ps", "-axo", "rss,comm"], text=True).splitlines()[1:]
+    heavy = max([int(line.split()[0]) for line in procs if line.rstrip().endswith(
+        ("/leanchecker", "/leanexport", "/comparator", "/lean4checker"))] or [0])
+    if pressure >= 4 or (pressure > 1 and heavy > 3_000_000):
+        return 0
+    if heavy > 2_000_000:
+        return min(1, jobs)
+    if pressure > 1:
+        status = subprocess.check_output(["sysctl", "-n", "vm.swapusage"], text=True)
+        used = re.search(r"used\s*=\s*([0-9.]+)M", status)
+        # Page-mapped Lean imports are shared. Prefer two readers only while swap is modest.
+        if not used or float(used[1]) > 192:
+            return min(1, jobs)
+        return min(2, jobs)
+    return jobs
+
+# Only the queue head checks pressure. This prevents concurrent process polling.
+locks = [(lane / str(i)).open("a") for i in range(4)]
+def acquire():
+    warned = False
+    while True:
+        n = limit()
+        for lock in reversed(locks[:n]):
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return
+            except BlockingIOError:
+                pass
+        if n == 0 and not warned:
+            print("Deferring while memory pressure is high during verification.", flush=True)
+            warned = True
+        time.sleep(3 if n == 0 else 0.18)
+
+with (lane / "queue-shared").open("a") as queue:
+    fcntl.flock(queue, fcntl.LOCK_EX)
+    acquire()
+args = ["nice", "-n", "8", "lean", "-j1", "-M4096", "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false", "-DwarningAsError=true", *sys.argv[2:]]
+if not library:
+    sys.exit(subprocess.call([*args, str(src)]))
+target = lib / src.relative_to(root).with_suffix(".olean")
+target.parent.mkdir(exist_ok=True, parents=True)
+with tempfile.TemporaryDirectory(dir=lane) as tmp:
+    obj = Path(tmp) / target.name
+    rc = subprocess.call([*args, "-o", str(obj), str(src.relative_to(root))])
+    if rc == 0:
+        for file in sorted(Path(tmp).iterdir(), key=lambda f: f == obj):
+            file.replace(target.parent / file.name)
+    sys.exit(rc)

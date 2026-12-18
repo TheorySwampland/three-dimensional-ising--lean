@@ -1,0 +1,88 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Cross-check the public proof surface and the private audit reports on disk."""
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile
+
+unit = Path(__file__).resolve().parents[1]
+out = unit / "output"
+logs = unit / "work/check"
+ins = unit / "input"
+names = "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor."
+lattice = names + "exists_stress_energy_tensor"
+measurement = names + "tendsto_lattice_stress_coefficient"
+
+def require(test, message):
+    if not test:
+        sys.exit(message)
+
+def digest(p):
+    return sha256(p.read_bytes()).hexdigest()
+
+def load(p):
+    return json.loads(p.read_text())
+
+def lean_module(p):
+    return p[:-5].replace("/", ".")
+
+def scope(module):
+    cmd = [str(unit / "work/graph"), module, "--all", "--list"]
+    files = subprocess.check_output(cmd, cwd=out, text=True).splitlines()[1:]
+    return set(files)
+
+def check():
+    subprocess.run([str(unit / "work/check-input"), *(
+        str(logs / (n + ".json")) for n in ("lattice", "measurement", "v2"))], check=True)
+    with ZipFile(ins / "stress-v2.zip") as archive:
+        support = {lean_module(name) for name in archive.namelist()
+                   if name.endswith(".lean") and not name.endswith("/Challenge.lean")}
+    support |= {lean_module(row[66:]) for row in (ins / "dependency.sha256").read_text().splitlines()}
+    log = (logs / "verify.log").read_text().splitlines()
+    loaded = {line.split()[-1] for line in log if line.startswith("QFT input  ")}
+    require(support == loaded, f"QFT input difference {sorted(support ^ loaded)}")
+    print(f"QFT input modules: {len(loaded)}, exactly the checked source set.")
+    a, b, whole = (scope("StressTensor.Comparator" + n) for n in [".Lattice",".Measurement",""])
+    require("StressTensor/Comparator/Measurement.lean" not in a and
+            "StressTensor/Comparator/Lattice.lean" not in b, "Cross-branch solution import")
+    require(whole == a | b | {"StressTensor/Comparator.lean"}, "Unexpected joint proof dependency")
+    manifest = logs / "source.sha256"
+    records = {line[66:]: line[:64] for line in manifest.read_text().splitlines()}
+    require(set(records) == whole, "Manifest does not cover exactly the joint solution")
+    for file, signature in records.items():
+        require(digest(out / file) == signature, f"Source differs from the verified copy: {file}")
+    print(f"Local module scopes: lattice {len(a)}, measurement {len(b)}, shared {len(a & b)}, joint {len(whole)}.")
+    print(f"Verified solution manifest SHA-256 {digest(manifest)}")
+    joint = load(logs / "v2.json")["statement"]
+    for name, config, targets in [
+            ("lattice", "comparator-lattice.json", [lattice]),
+            ("measurement", "comparator-measurement.json", [measurement]),
+            ("v2", "comparator.json", [lattice, measurement])]:
+        cfg = load(out / config)
+        require(cfg["challenge_module"] == names + "Challenge", f"Unexpected challenge in {config}")
+        prefix = "StressTensor.Comparator"
+        module = prefix if name == "v2" else prefix + "." + name.title()
+        require(cfg["solution_module"] == module and cfg["theorem_names"] == targets,
+                f"Configuration differs: {config}")
+        require(set(cfg["permitted_axioms"]) == {"propext","Classical.choice","Quot.sound"},
+                f"Unexpected permissions in {config}")
+        summary = load(logs / (name + ".json"))
+        require(summary["statement"] == {k: joint[k] for k in targets}, f"Changed result in {name}")
+        require(summary["scannedPrefix"] == "StressTensor", f"Missing prefix in {name}")
+        raw = out / (".lake/stress-" + name + "-full.json")
+        if raw.exists():
+            require(digest(raw) == summary["fullReportSHA256"], f"Report checksum differs: {name}")
+            data = load(raw)
+            for field in ("statement", "unregisteredHoles"):
+                require(data[field] == summary[field], f"Different {field} in {name}")
+            require(Counter(x["kind"] for x in data["written"]) == summary["writtenCount"],
+                    f"Declaration counts differ: {name}")
+            print(f"{name}: full report, configuration and statement verified.")
+        else:
+            print(f"{name}: verified saved summary and configuration, raw report not present.")
+    print("No challenge or reference in the checked import set.")
+
+check()

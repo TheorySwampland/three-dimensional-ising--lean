@@ -1,0 +1,66 @@
+#!/usr/bin/env -S uv run --offline --no-project python -B
+"""Validate the two v2 targets and their local input closure, read-only."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from zipfile import ZipFile
+
+unit = Path(__file__).resolve().parents[1]
+source = unit.parents[2] / "constructive-qft-comparator"
+package = unit / "input/stress-v2.zip"
+expected = "4812d3b2d7fe496636f74748970e6836570e1acdf47da839a329f28ba89e4b14"
+namespace = "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor"
+statements = {namespace + ".exists_stress_energy_tensor": "be72ea4259abe2bd",
+              namespace + ".tendsto_lattice_stress_coefficient": "fc51a378dcb8e3b2"}
+def require(condition, message):
+    if not condition:
+        sys.exit(message)
+def digest(data):
+    return sha256(data).hexdigest()
+
+require(digest(package.read_bytes()) == expected, "Wrong v2 input archive")
+with ZipFile(package) as archive:
+    manifest = archive.read("SHA256SUMS").decode().splitlines()
+    require(len(archive.namelist()) == len(set(archive.namelist())), "Duplicate archive path")
+    hashes = {line[66:]: line[:64] for line in manifest}
+    require(set(hashes) == set(archive.namelist()) - {"SHA256SUMS"}, "Archive index mismatch")
+    modules = 0
+    for name, signature in hashes.items():
+        require(digest(archive.read(name)) == signature, f"Bad archive entry {name}")
+        if name.endswith(".lean"):
+            require(digest((source / name).read_bytes()) == signature, f"Input differs from v2: {name}")
+            modules += 1
+    require(archive.read("lean-toolchain") == (unit / "output/lean-toolchain").read_bytes(),
+            "Toolchain differs from v2")
+    info = json.loads(archive.read("declaration.json"))
+    require(set(info) == set(statements), "Unexpected statement index")
+    for name, fp in statements.items():
+        require(info[name]["module"] == namespace + ".Challenge" and
+                info[name]["fingerprint"] == fp and not info[name]["usesStatements"],
+                f"Unexpected metadata for {name}")
+    base = namespace.replace(".", "/") + "/"
+    for line in (unit / "input/v2.sha256").read_text().splitlines():
+        require(hashes[base + line[66:]] == line[:64], "Source manifest differs from archive")
+support = (unit / "input/dependency.sha256").read_text().splitlines()
+for line in support:
+    require(digest((source / line[66:]).read_bytes()) == line[:64],
+            f"Upstream proof dependency changed: {line[66:]}")
+print(f"SHA-256 {expected}")
+print(f"Verified {modules} Lean sources in the working tree and all {len(hashes)} archive entries.")
+print(f"Verified {len(support)} further common modules used by the proof libraries.")
+print((unit / "output/lean-toolchain").read_text().strip())
+for name, fp in statements.items():
+    print(fp, name)
+for filename in sys.argv[1:]:
+    result = json.loads(Path(filename).read_text())
+    require(result["unregisteredHoles"] == [], "Unregistered hole")
+    desc = result["statement"]
+    require(bool(desc) and set(desc) <= set(statements), f"Wrong statements in {filename}")
+    for name, data in desc.items():
+        require(data["module"].startswith("StressTensor."), f"Wrong solution module for {name}")
+        require(data["fingerprint"] == statements[name], f"Fingerprint mismatch: {name}")
+        require(not data["usesStatements"], f"Unexpected prerequisite: {name}")
+        require(set(data["axioms"]) <= {"propext","Classical.choice","Quot.sound"},
+                f"Extra axiom: {name}")
+        print(f"Solution matches {name} via {data['module']}")
