@@ -1,0 +1,34 @@
+import StressTensor.Probe.Coarse.Common
+
+#print axioms StressTensor.Probe.Coarse.width_odd
+#print axioms StressTensor.Probe.Coarse.width_distance
+#print axioms StressTensor.Probe.Coarse.width_ratio
+#print axioms StressTensor.Probe.Coarse.width_tendsto
+#print axioms StressTensor.Probe.Coarse.cutoff_gt
+#print axioms StressTensor.Probe.Coarse.boxCutoff_gt
+#print axioms StressTensor.Probe.Coarse.cutoff_small
+#print axioms StressTensor.Probe.Coarse.boxCutoff_small
+#print axioms StressTensor.Probe.Coarse.fixed_bounds
+#print axioms StressTensor.Probe.Coarse.Fixed.coarse
+#print axioms StressTensor.Probe.Coarse.of_real
+#print axioms StressTensor.Probe.Coarse.of_box
+#print axioms StressTensor.Probe.Coarse.real_multiple
+#print axioms StressTensor.Probe.Coarse.box_multiple
+#print axioms StressTensor.Probe.Coarse.Fixed.approximation
+#print axioms StressTensor.Probe.Coarse.Fixed.limits
+#print axioms StressTensor.Probe.Coarse.regime
+#print axioms StressTensor.Probe.Coarse.Fixed.exists_limit
+#print axioms StressTensor.Probe.Coarse.cover
+#print axioms StressTensor.Probe.Coarse.fixed_of_exists
+#print axioms StressTensor.Probe.Coarse.fixed_of_cover
+#print axioms StressTensor.Probe.Coarse.lower_exponent
+#print axioms StressTensor.Probe.Coarse.cutoff_fits
+#print axioms StressTensor.Probe.Coarse.curry_of_cutoff
+#print axioms StressTensor.Probe.Coarse.curry_multiple
+#print axioms StressTensor.Probe.Coarse.odd_ratio
+#print axioms StressTensor.Probe.Coarse.curry_limit
+#print axioms StressTensor.Probe.Coarse.coarse_of_curry
+#print axioms StressTensor.Probe.Coarse.change_exponent
+#print axioms StressTensor.Probe.Coarse.Fixed.exists_common
+#print axioms StressTensor.Probe.Coarse.unique
+#print axioms StressTensor.Probe.Coarse.Fixed.tendsto_of_coarse
