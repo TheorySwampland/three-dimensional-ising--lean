@@ -1,0 +1,6 @@
+'StressTensor.Construction.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StressTensor.Construction.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StressTensor.Construction.Calibration.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StressTensor.Probe.exists_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StressTensor.Native.Shape.window_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imports checked: 15722 modules. No challenge or reference imports.

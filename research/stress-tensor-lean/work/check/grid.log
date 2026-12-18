@@ -1,0 +1,5 @@
+Checked 11623 local theorem declarations in 1324 stress modules of 16685 total imports.
+StressTensor.Construction.realization  #[propext, Classical.choice, Quot.sound]
+StressTensor.Ward.displacement  #[propext, Classical.choice, Quot.sound]
+StressTensor.Native.Rational.Limit.of_frames  #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.tendsto_lattice_stress_coefficient  #[propext, Classical.choice, Quot.sound]

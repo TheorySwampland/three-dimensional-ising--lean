@@ -1,0 +1,51 @@
+exists_stress_energy_tensor : ∀ (ν : CriticalState) (z : ℝ → NormalizationFactor) (μ : FieldLaw) (R : WightmanFamily 2)
+  (Δ : ℝ), IsMagneticCFTLimit ν z μ R Δ → ∃! ℓ, 0 < ℓ.1 ∧ 0 < ℓ.2 ∧ ∃ T C, 0 < C ∧ IsStressEnergyTensor ν z μ Δ ℓ T C
+tendsto_lattice_stress_coefficient : ∀ (ν : CriticalState) (z : ℝ → NormalizationFactor) (μ : FieldLaw)
+  (R : WightmanFamily 2) (Δ : ℝ),
+  IsMagneticCFTLimit ν z μ R Δ →
+    ∀ (ℓ : ℝ × ℝ),
+      0 < ℓ.1 →
+        0 < ℓ.2 →
+          ∀ (T : StressInsertion) (C : ℝ),
+            0 < C →
+              IsStressEnergyTensor ν z μ Δ ℓ T C →
+                (∀ᶠ (n : ℕ) in atTop,
+                    0 < axialSpinCorrelation ν n ∧
+                      0 < axialSpinCorrelation ν (2 * n) ∧ 0 < shearCorrelation ν n ∧ shearSpinCorrelation ν n ≠ 0) ∧
+                  Tendsto (latticeDimension ν) atTop (𝓝 Δ) ∧ Tendsto (latticeStressCoefficient ν) atTop (𝓝 C)
+'QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.exists_stress_energy_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.tendsto_lattice_stress_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QFT input  QFTInfra.Foundation.Spacetime
+QFT input  QFTInfra.Foundation.TestFunction
+QFT input  QFTModel.Ising3D.Definition
+QFT input  QFTInfra.Foundation.Borchers
+QFT input  QFTInfra.OsterwalderSchraderAxiom.Schwinger
+QFT input  QFTInfra.OsterwalderSchraderAxiom.ScalarField
+QFT input  QFTInfra.OsterwalderSchraderAxiom.LinearGrowth
+QFT input  QFTInfra.Foundation.Minkowski
+QFT input  QFTInfra.WightmanAxiom.Spectrum
+QFT input  QFTInfra.Foundation.Tube
+QFT input  QFTInfra.WightmanAxiom.Analyticity
+QFT input  QFTInfra.WightmanAxiom.ScalarField
+QFT input  QFTInfra.WickRotationReconstruction.Definition
+QFT input  QFTInfra.WightmanAxiom.LinearGrowth
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.Definition
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.Definition.NonGaussianField
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.MagneticLimit
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.Lattice
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.Separated
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.Normalization
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.Ward
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.Definition.SeparatedKernel
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.Definition
+QFT input  QFTModel.Ising3D.StatisticalMechanics.Definition
+QFT input  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Definition.Measurement
+Checked 11843 visible local theorem declarations in 1362 stress modules of 16723 total imports.
+No challenge, reference, or side audit imports.
+QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.exists_stress_energy_tensor  StressTensor.Comparator.Lattice  #[propext, Classical.choice, Quot.sound]
+QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.tendsto_lattice_stress_coefficient  StressTensor.Comparator.Measurement  #[propext, Classical.choice, Quot.sound]

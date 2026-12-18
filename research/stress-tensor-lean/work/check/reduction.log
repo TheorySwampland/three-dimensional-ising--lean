@@ -1,0 +1,25 @@
+@Construction.realization : ∀ {ν : QFTModel.Ising3D.CriticalState} {z : ℝ → QFTModel.Ising3D.NormalizationFactor}
+  {μ : QFTModel.Ising3D.FieldLaw} {R : QFTInfra.WightmanAxiom.WightmanFamily 2} {Δ : ℝ},
+  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.IsMagneticCFTLimit ν z μ R Δ →
+    Native.Cut.MirrorLimit ν z →
+      Construction.Displacement ν z Δ →
+        ∃! ℓ,
+          0 < ℓ.1 ∧
+            0 < ℓ.2 ∧
+              ∃ T C, 0 < C ∧ QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.IsStressEnergyTensor ν z μ Δ ℓ T C
+@Cone.simple : ∀ {ν : QFTModel.Ising3D.CriticalState} {p : QFTModel.Ising3D.NormalizationTest} {a : ℕ → ℝ}
+  {μ η : QFTModel.Ising3D.FieldLaw} {Δ : ℝ} {z : ℝ → QFTModel.Ising3D.NormalizationFactor}
+  {A : QFTInfra.WightmanAxiom.WightmanFamily 2}
+  (hμ : QFTModel.Ising3D.QuantumFieldTheory.IsSubsequentialScalingLimit (↑ν) p a μ)
+  (hcf : QFTModel.Ising3D.QuantumFieldTheory.IsConformalField μ Δ),
+  QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.IsMagneticCFTLimit ν z η A Δ → Shear.Simple hμ ⋯
+@Experiment.Centered.similarity : ∀ {ν : QFTModel.Ising3D.CriticalState} {z : ℝ → QFTModel.Ising3D.NormalizationFactor}
+  {μ : QFTModel.Ising3D.FieldLaw} {R : QFTInfra.WightmanAxiom.WightmanFamily 2} {Δ β κ : ℝ},
+  Experiment.Centered ν z β κ →
+    QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.IsMagneticCFTLimit ν z μ R Δ →
+      Lower.Radial.PairSimilarity Δ (Experiment.reading ν z)
+StressTensor.Construction.realization  #[propext, Classical.choice, Quot.sound]
+StressTensor.Cone.simple  #[propext, Classical.choice, Quot.sound]
+StressTensor.Experiment.Centered.similarity  #[propext, Classical.choice, Quot.sound]
+StressTensor.Construction.Calibration.balance  #[propext, Classical.choice, Quot.sound]
+Imports checked: 16536 modules. No challenge or reference imports.

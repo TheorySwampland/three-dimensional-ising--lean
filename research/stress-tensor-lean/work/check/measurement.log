@@ -1,0 +1,19 @@
+'QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.tendsto_lattice_stress_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+tendsto_lattice_stress_coefficient : ∀ (ν : QFTModel.Ising3D.CriticalState)
+  (z : ℝ → QFTModel.Ising3D.NormalizationFactor) (μ : QFTModel.Ising3D.FieldLaw)
+  (R : QFTInfra.WightmanAxiom.WightmanFamily 2) (Δ : ℝ),
+  IsMagneticCFTLimit ν z μ R Δ →
+    ∀ (ℓ : ℝ × ℝ),
+      0 < ℓ.1 →
+        0 < ℓ.2 →
+          ∀ (T : StressInsertion) (C : ℝ),
+            0 < C →
+              IsStressEnergyTensor ν z μ Δ ℓ T C →
+                (∀ᶠ (n : ℕ) in Filter.atTop,
+                    0 < axialSpinCorrelation ν n ∧
+                      0 < axialSpinCorrelation ν (2 * n) ∧ 0 < shearCorrelation ν n ∧ shearSpinCorrelation ν n ≠ 0) ∧
+                  Filter.Tendsto (latticeDimension ν) Filter.atTop (nhds Δ) ∧
+                    Filter.Tendsto (latticeStressCoefficient ν) Filter.atTop (nhds C)
+Imports checked: 13177 modules. No challenge or reference imports.

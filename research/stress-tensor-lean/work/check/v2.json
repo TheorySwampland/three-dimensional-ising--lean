@@ -1,0 +1,32 @@
+{
+  "statement": {
+    "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.exists_stress_energy_tensor": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fingerprint": "be72ea4259abe2bd",
+      "module": "StressTensor.Comparator.Lattice",
+      "usesStatements": []
+    },
+    "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.tendsto_lattice_stress_coefficient": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fingerprint": "fc51a378dcb8e3b2",
+      "module": "StressTensor.Comparator.Measurement",
+      "usesStatements": []
+    }
+  },
+  "unregisteredHoles": [],
+  "scannedPrefix": "StressTensor",
+  "writtenCount": {
+    "theorem": 5944,
+    "definition": 1655,
+    "type": 184
+  },
+  "fullReportSHA256": "492511c2f70d0fa68d44558c6101dd1242668b76f86cbb0c314639128e08e255"
+}
