@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Polynomial
+import StressTensor.IsingIII.Score.Sparse.Construction
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -72,3 +72,15 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms polynomial_extension
 #check @erase_polynomial
 #print axioms erase_polynomial
+#check @rangeOf
+#print axioms rangeOf
+#check @sparseWeight
+#print axioms sparseWeight
+#check @local_weight
+#print axioms local_weight
+#check @weight_mean
+#print axioms weight_mean
+#check @exact_degree
+#print axioms exact_degree
+#check @weight_matches
+#print axioms weight_matches
