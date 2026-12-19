@@ -1,0 +1,112 @@
+module
+
+import StressTensor.IsingIII.RealTime.Tube.Translation
+
+open StressTensor.IsingIII.RealTime.Tube
+
+#check @StressTensor.IsingIII.RealTime.Tube.PointC
+#print axioms StressTensor.IsingIII.RealTime.Tube.PointC
+#check @StressTensor.IsingIII.RealTime.Tube.realPart
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPart
+#check @StressTensor.IsingIII.RealTime.Tube.imagPart
+#print axioms StressTensor.IsingIII.RealTime.Tube.imagPart
+#check @StressTensor.IsingIII.RealTime.Tube.realPoint
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPoint
+#check @StressTensor.IsingIII.RealTime.Tube.ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.ray
+#check @StressTensor.IsingIII.RealTime.Tube.timeAxis
+#print axioms StressTensor.IsingIII.RealTime.Tube.timeAxis
+#check @StressTensor.IsingIII.RealTime.Tube.closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.closed
+#check @StressTensor.IsingIII.RealTime.Tube.region
+#print axioms StressTensor.IsingIII.RealTime.Tube.region
+#check @StressTensor.IsingIII.RealTime.Tube.realPart_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPart_add
+#check @StressTensor.IsingIII.RealTime.Tube.imagPart_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.imagPart_add
+#check @StressTensor.IsingIII.RealTime.Tube.realPart_real
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPart_real
+#check @StressTensor.IsingIII.RealTime.Tube.imagPart_real
+#print axioms StressTensor.IsingIII.RealTime.Tube.imagPart_real
+#check @StressTensor.IsingIII.RealTime.Tube.realPart_ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPart_ray
+#check @StressTensor.IsingIII.RealTime.Tube.imagPart_ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.imagPart_ray
+#check @StressTensor.IsingIII.RealTime.Tube.realPart_continuous
+#print axioms StressTensor.IsingIII.RealTime.Tube.realPart_continuous
+#check @StressTensor.IsingIII.RealTime.Tube.imagPart_continuous
+#print axioms StressTensor.IsingIII.RealTime.Tube.imagPart_continuous
+#check @StressTensor.IsingIII.RealTime.Tube.region_open
+#print axioms StressTensor.IsingIII.RealTime.Tube.region_open
+#check @StressTensor.IsingIII.RealTime.Tube.region_closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.region_closed
+#check @StressTensor.IsingIII.RealTime.Tube.future_zero
+#print axioms StressTensor.IsingIII.RealTime.Tube.future_zero
+#check @StressTensor.IsingIII.RealTime.Tube.future_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.future_add
+#check @StressTensor.IsingIII.RealTime.Tube.closed_zero
+#print axioms StressTensor.IsingIII.RealTime.Tube.closed_zero
+#check @StressTensor.IsingIII.RealTime.Tube.real_closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.real_closed
+#check @StressTensor.IsingIII.RealTime.Tube.closed_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.closed_add
+#check @StressTensor.IsingIII.RealTime.Tube.region_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.region_add
+#check @StressTensor.IsingIII.RealTime.Tube.ray_closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.ray_closed
+#check @StressTensor.IsingIII.RealTime.Tube.time_closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.time_closed
+#check @StressTensor.IsingIII.RealTime.Tube.time_region
+#print axioms StressTensor.IsingIII.RealTime.Tube.time_region
+#check @StressTensor.IsingIII.RealTime.Tube.heat_closed
+#print axioms StressTensor.IsingIII.RealTime.Tube.heat_closed
+#check @StressTensor.IsingIII.RealTime.Tube.heat_region
+#print axioms StressTensor.IsingIII.RealTime.Tube.heat_region
+#check @StressTensor.IsingIII.RealTime.Tube.timeAxis_continuous
+#print axioms StressTensor.IsingIII.RealTime.Tube.timeAxis_continuous
+#check @StressTensor.IsingIII.RealTime.Tube.margin
+#print axioms StressTensor.IsingIII.RealTime.Tube.margin
+#check @StressTensor.IsingIII.RealTime.Tube.damping
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping
+#check @StressTensor.IsingIII.RealTime.Tube.damping_eq
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping_eq
+#check @StressTensor.IsingIII.RealTime.Tube.damping_zero
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping_zero
+#check @StressTensor.IsingIII.RealTime.Tube.damping_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping_add
+#check @StressTensor.IsingIII.RealTime.Tube.damping_translation
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping_translation
+#check @StressTensor.IsingIII.RealTime.Tube.damping_smul
+#print axioms StressTensor.IsingIII.RealTime.Tube.damping_smul
+#check @StressTensor.IsingIII.RealTime.Tube.Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z
+#check @StressTensor.IsingIII.RealTime.Tube.Z_eq
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_eq
+#check @StressTensor.IsingIII.RealTime.Tube.norm_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.norm_Z
+#check @StressTensor.IsingIII.RealTime.Tube.opNorm_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.opNorm_Z
+#check @StressTensor.IsingIII.RealTime.Tube.Z_real
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_real
+#check @StressTensor.IsingIII.RealTime.Tube.Z_zero
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_zero
+#check @StressTensor.IsingIII.RealTime.Tube.Z_vacuum
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_vacuum
+#check @StressTensor.IsingIII.RealTime.Tube.Z_axis
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_axis
+#check @StressTensor.IsingIII.RealTime.Tube.Z_time
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_time
+#check @StressTensor.IsingIII.RealTime.Tube.Z_heat
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_heat
+#check @StressTensor.IsingIII.RealTime.Tube.Z_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_add
+#check @StressTensor.IsingIII.RealTime.Tube.Z_comp
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_comp
+#check @StressTensor.IsingIII.RealTime.Tube.Z_commute
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_commute
+#check @StressTensor.IsingIII.RealTime.Tube.Z_translation
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_translation
+#check @StressTensor.IsingIII.RealTime.Tube.Z_preserves
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_preserves
+#check @StressTensor.IsingIII.RealTime.Tube.Z_commute_heat
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_commute_heat
