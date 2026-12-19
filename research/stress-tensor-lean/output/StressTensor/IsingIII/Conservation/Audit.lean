@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Endpoint
 import StressTensor.IsingIII.Conservation.Band
 import StressTensor.IsingIII.Conservation.Pair
 import StressTensor.IsingIII.Conservation.Basic
@@ -205,3 +206,26 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Span.distinct
 #check @Span.outside
 #print axioms Span.outside
+
+#check @NoDouble
+#print axioms NoDouble
+#check @NoDouble.diag
+#print axioms NoDouble.diag
+#check @Hit
+#print axioms Hit
+#check @Hit.eq_of_apart
+#print axioms Hit.eq_of_apart
+#check @Hit.eq_of_noDouble
+#print axioms Hit.eq_of_noDouble
+#check @not_near_ne
+#print axioms not_near_ne
+#check @Band.noDouble
+#print axioms Band.noDouble
+#check @Band.single
+#print axioms Band.single
+#check @Band.hit_column
+#print axioms Band.hit_column
+#check @Band.hit_outside
+#print axioms Band.hit_outside
+#check @Band.hit_beyond
+#print axioms Band.hit_beyond
