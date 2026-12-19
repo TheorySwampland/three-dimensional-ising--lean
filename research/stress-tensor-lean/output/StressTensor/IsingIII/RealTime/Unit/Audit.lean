@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.RealTime.Unit.Main
+import StressTensor.IsingIII.RealTime.Unit.Plane
 
 open StressTensor.IsingIII.RealTime.Unit
 
@@ -32,3 +33,22 @@ open StressTensor.IsingIII.RealTime.Unit
 #print axioms Model.axis
 #check @Model.heat
 #print axioms Model.heat
+
+#check @Model.identification
+#print axioms Model.identification
+#check @Model.identification_apply
+#print axioms Model.identification_apply
+#check @Model.identification_vacuum
+#print axioms Model.identification_vacuum
+#check @Model.receiveIso
+#print axioms Model.receiveIso
+#check @Model.receiveIso_apply
+#print axioms Model.receiveIso_apply
+#check @Model.receiving
+#print axioms Model.receiving
+#check @Model.receiving_norm
+#print axioms Model.receiving_norm
+#check @Model.project
+#print axioms Model.project
+#check @Model.transfer
+#print axioms Model.transfer
