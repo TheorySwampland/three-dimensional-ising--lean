@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.StarCore.Motion.Lorentz
+import StressTensor.IsingIII.StarCore.Motion.Main
 
 open StressTensor.IsingIII.StarCore
 
@@ -46,3 +46,19 @@ open StressTensor.IsingIII.StarCore
 #print axioms LorentzMotion.relabel
 #check @HasPairCore.lorentz
 #print axioms HasPairCore.lorentz
+#check @HasPairCore.translate
+#print axioms HasPairCore.translate
+#check @HasPairCore.dilate
+#print axioms HasPairCore.dilate
+#check @HasPairCore.rotate
+#print axioms HasPairCore.rotate
+#check @HasPairCore.axisBoost
+#print axioms HasPairCore.axisBoost
+#check @HasPairCore.boost
+#print axioms HasPairCore.boost
+#check @HasPairCore.coneImage
+#print axioms HasPairCore.coneImage
+#check @ConeImage.affine
+#print axioms ConeImage.affine
+#check @HasPairCore.doubleCone
+#print axioms HasPairCore.doubleCone
