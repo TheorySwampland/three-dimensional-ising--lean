@@ -4,6 +4,12 @@ import StressTensor.IsingIII.Conservation.Main
 
 namespace StressTensor.IsingIII.Conservation
 
+#check @Site
+#print axioms Site
+#check @Cfg
+#print axioms Cfg
+#check @Op
+#print axioms Op
 #check @Supported
 #print axioms Supported
 #check @arc
@@ -80,6 +86,12 @@ namespace StressTensor.IsingIII.Conservation
 #check @ratio_vertical
 #print axioms ratio_vertical
 
+#check @Site
+#print axioms Site
+#check @Cfg
+#print axioms Cfg
+#check @Op
+#print axioms Op
 #check @Supported.quiet
 #print axioms Supported.quiet
 #check @quiet_zero
