@@ -3,6 +3,7 @@ module
 import StressTensor.IsingIII.RealTime.Unit.Main
 import StressTensor.IsingIII.RealTime.Unit.Plane
 import StressTensor.IsingIII.RealTime.Unit.Local
+import StressTensor.IsingIII.RealTime.Unit.Wedge
 
 open StressTensor.IsingIII.RealTime.Unit
 
@@ -64,3 +65,18 @@ open StressTensor.IsingIII.RealTime.Unit
 #print axioms Model.localAlg_iff
 #check @Model.commutant_iff
 #print axioms Model.commutant_iff
+
+#check @Model.pull_localAlg
+#print axioms Model.pull_localAlg
+#check @Model.push_localAlg
+#print axioms Model.push_localAlg
+#check @Model.generate
+#print axioms Model.generate
+#check @Model.strong_locality
+#print axioms Model.strong_locality
+#check @Model.wedge_duality
+#print axioms Model.wedge_duality
+#check @wedge_duality
+#print axioms wedge_duality
+#check @moved_wedge_duality
+#print axioms moved_wedge_duality
