@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Fluctuation.CoeffStencil
+import StressTensor.IsingIII.Fluctuation.CoeffContract
 
 open StressTensor.IsingIII.Fluctuation
 open StressTensor.IsingIII.Fluctuation.Coeff
@@ -31,3 +31,7 @@ open StressTensor.IsingIII.Fluctuation.Coeff
 #print axioms average_axis
 #check @average_face
 #print axioms average_face
+#check @contract_axis
+#print axioms contract_axis
+#check @contract_face
+#print axioms contract_face
