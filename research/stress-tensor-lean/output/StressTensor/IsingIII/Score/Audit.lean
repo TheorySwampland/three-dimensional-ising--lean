@@ -1,9 +1,8 @@
 module
 
 import StressTensor.IsingIII.Score.Main
-import StressTensor.IsingIII.Score.Family.Realize
 import StressTensor.IsingIII.Score.Entropy.Main
-import StressTensor.IsingIII.Score.Power.Norm
+import StressTensor.IsingIII.Score.Power.Test
 
 open StressTensor.IsingIII.Score
 
@@ -91,3 +90,11 @@ open StressTensor.IsingIII.Score
 #print axioms lpNorm_zero_of_exponential
 #check @controlled_norm_zero
 #print axioms controlled_norm_zero
+#check @fieldAverage
+#print axioms fieldAverage
+#check @meshAverage
+#print axioms meshAverage
+#check @VanishesInLp
+#print axioms VanishesInLp
+#check @exists_vanishing_tests
+#print axioms exists_vanishing_tests
