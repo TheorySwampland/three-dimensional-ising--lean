@@ -3,6 +3,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Transfer
 import StressTensor.IsingIII.RealTime.Transverse.Axis
 import StressTensor.IsingIII.RealTime.Transverse.Branch
 import StressTensor.IsingIII.RealTime.Transverse.Order
+import StressTensor.IsingIII.RealTime.Transverse.Turn
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -65,3 +66,10 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms phase_positive
 #check @phase_negative
 #print axioms phase_negative
+
+#check @shell_left
+#print axioms shell_left
+#check @turn_stress
+#print axioms turn_stress
+#check @turn_reading
+#print axioms turn_reading
