@@ -3,7 +3,7 @@ module
 import StressTensor.IsingIII.Score.Continuum
 import StressTensor.IsingIII.Score.Lattice
 import StressTensor.IsingIII.Score.Main
-import StressTensor.IsingIII.Score.Family.Basic
+import StressTensor.IsingIII.Score.Family.Control
 
 open StressTensor.IsingIII.Score
 
@@ -47,3 +47,7 @@ open StressTensor.IsingIII.Score
 #print axioms fieldRead
 #check @meshRead
 #print axioms meshRead
+#check @LinearBound
+#print axioms LinearBound
+#check @Controlled
+#print axioms Controlled
