@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RadialSpin.Odd.Rank.Span.Generator
+import StressTensor.IsingIII.RadialSpin.Odd.Rank.Span.Casimir
 
 open StressTensor.IsingIII.RadialSpin.Odd.Rank
 
@@ -19,3 +19,13 @@ set_option pp.proofs true
 #print axioms component_induction
 #print axioms component_ext
 #print axioms span_generator
+
+#check @Acts.casimir_eq
+#check @span_casimir
+#check @span_even
+#check @span_mode
+
+#print axioms Acts.casimir_eq
+#print axioms span_casimir
+#print axioms span_even
+#print axioms span_mode
