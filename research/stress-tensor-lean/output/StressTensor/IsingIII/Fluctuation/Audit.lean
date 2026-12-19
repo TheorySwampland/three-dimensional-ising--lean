@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Fluctuation.Block
+import StressTensor.IsingIII.Fluctuation.Interval
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -14,3 +14,7 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms avg_cauchy
 #check @Blocks.estimate
 #print axioms Blocks.estimate
+#check @Blocks.second
+#print axioms Blocks.second
+#check @Blocks.interval
+#print axioms Blocks.interval
