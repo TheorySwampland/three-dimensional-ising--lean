@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Band.Damping
+import StressTensor.IsingIII.RealTime.Band.Core
 
 open StressTensor.IsingIII.RealTime.Band
 
@@ -234,3 +234,29 @@ open StressTensor.IsingIII.RealTime.Band
 #print axioms finite_power_tendsto
 #check @range_power_tendsto
 #print axioms range_power_tendsto
+#check @GraphCore
+#print axioms GraphCore
+#check @GraphCore.mono
+#print axioms GraphCore.mono
+#check @power_sub
+#print axioms power_sub
+#check @shift_heat_bound
+#print axioms shift_heat_bound
+#check @heat_step_bound
+#print axioms heat_step_bound
+#check @heat_power_bound
+#print axioms heat_power_bound
+#check @heat_power_continuous
+#print axioms heat_power_continuous
+#check @heat_core
+#print axioms heat_core
+#check @core_of_dense
+#print axioms core_of_dense
+#check @transport_smooth
+#print axioms transport_smooth
+#check @transport_energy
+#print axioms transport_energy
+#check @transport_power
+#print axioms transport_power
+#check @GraphCore.pullback
+#print axioms GraphCore.pullback
