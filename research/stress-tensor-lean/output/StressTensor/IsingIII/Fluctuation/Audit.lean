@@ -1,7 +1,7 @@
 module
 
 import StressTensor.IsingIII.Fluctuation.Interval
-import StressTensor.IsingIII.Fluctuation.Locality
+import StressTensor.IsingIII.Fluctuation.Gibbs
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -41,3 +41,15 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms outside
 #check @local_difference
 #print axioms local_difference
+#check @boxToggle_invol
+#print axioms boxToggle_invol
+#check @extend_boxToggle
+#print axioms extend_boxToggle
+#check @mass_pos
+#print axioms mass_pos
+#check @sum_mass
+#print axioms sum_mass
+#check @ratio_le
+#print axioms ratio_le
+#check @ratio_fixed
+#print axioms ratio_fixed
