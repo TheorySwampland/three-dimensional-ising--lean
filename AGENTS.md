@@ -2,6 +2,8 @@
 
 Repository for AI research.
 
+For Lean proof assignments, start with [Ising Lean formalization](research/AGENTS.md). The general task routes below apply to other work.
+
 ## Exploration Task
 
 Each **exploration task** works in one **research unit** `research/<unit>/`.
