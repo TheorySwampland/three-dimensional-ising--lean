@@ -8,6 +8,9 @@ import StressTensor.IsingIII.OPE.Buffered.Reading
 import StressTensor.IsingIII.OPE.Buffered.Estimate
 import StressTensor.IsingIII.OPE.Buffered.Plane
 import StressTensor.IsingIII.OPE.Buffered.Main
+import StressTensor.IsingIII.OPE.Buffered.Total
+import StressTensor.IsingIII.OPE.Buffered.Extension
+import StressTensor.IsingIII.OPE.Buffered.Cut
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -76,3 +79,30 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms uniform_damped
 #check @tendsto_damped
 #print axioms tendsto_damped
+
+#check @heated_total
+#print axioms heated_total
+#check @shiftWord_support
+#print axioms shiftWord_support
+#check @shiftedWords_heat
+#print axioms shiftedWords_heat
+#check @shiftedWords_total
+#print axioms shiftedWords_total
+#check @vector_left_eq
+#print axioms vector_left_eq
+#check @vector_right_eq
+#print axioms vector_right_eq
+#check @extend_row
+#print axioms extend_row
+#check @extend_column
+#print axioms extend_column
+#check @extend_matrix
+#print axioms extend_matrix
+#check @operator_eq
+#print axioms operator_eq
+#check @cutVector_total
+#print axioms cutVector_total
+#check @operator_eq_at_cuts
+#print axioms operator_eq_at_cuts
+#check @extend_at_cuts
+#print axioms extend_at_cuts
