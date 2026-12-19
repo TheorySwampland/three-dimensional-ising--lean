@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.PlanePair.Shift.Trial
+import StressTensor.IsingIII.PlanePair.Shift.Main
 
 namespace StressTensor.IsingIII.PlanePair
 
@@ -10,4 +10,8 @@ namespace StressTensor.IsingIII.PlanePair
 #print axioms shift_trial
 #check @shift_trial_ae
 #print axioms shift_trial_ae
+#check @shift_cut
+#print axioms shift_cut
+#check @shift_timeCut
+#print axioms shift_timeCut
 end StressTensor.IsingIII.PlanePair
