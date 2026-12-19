@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Transport.Direction
+import StressTensor.IsingIII.EvenCurrent.Transport.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -8,3 +8,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms descendant_axes
 #check @descendant_sum
 #print axioms descendant_sum
+#check @word_covariant
+#print axioms word_covariant
