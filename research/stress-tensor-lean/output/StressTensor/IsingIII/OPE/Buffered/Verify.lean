@@ -7,6 +7,7 @@ import StressTensor.IsingIII.OPE.Buffered.Boundary
 import StressTensor.IsingIII.OPE.Buffered.Reading
 import StressTensor.IsingIII.OPE.Buffered.Estimate
 import StressTensor.IsingIII.OPE.Buffered.Plane
+import StressTensor.IsingIII.OPE.Buffered.Main
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -64,3 +65,14 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms plane_exterior
 #check @uniform_plane
 #print axioms uniform_plane
+
+#check @dampedPair_integral
+#print axioms dampedPair_integral
+#check @quotient_segment
+#print axioms quotient_segment
+#check @remainder_segment
+#print axioms remainder_segment
+#check @uniform_damped
+#print axioms uniform_damped
+#check @tendsto_damped
+#print axioms tendsto_damped
