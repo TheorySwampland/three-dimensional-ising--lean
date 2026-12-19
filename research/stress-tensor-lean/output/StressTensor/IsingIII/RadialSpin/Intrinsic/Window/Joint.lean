@@ -19,6 +19,7 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory
 open QFTInfra.WightmanAxiom (JointField)
+open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime (RealAffiliatedOn)
 open QuarterTurn (toSphere)
 
 variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {η : FieldLaw}
@@ -28,7 +29,7 @@ variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {η : FieldLaw}
 variable {Λ : Type*} {J : JointField 2 (GNS.space R) Λ} {S : JointField.TensorLabel 2 Λ}
     (s : FieldIdentity.Candidate J S) {O : Set (Point 2)} {N : VonNeumannAlgebra (GNS.space R)}
     (hN : Geometry.Wedge.conjugate (DoubleCone.Vh h) N ≤ Modular.Bisognano.right R)
-    (hl : ∀ i j, J.AffiliatedOn (S i j) O N)
+    (hl : ∀ i j, RealAffiliatedOn J (S i j) O N)
     {f : RealTest} (hf : Edge.Supported O f)
 
 /-- A physical vacuum column in the transport domain, constructed

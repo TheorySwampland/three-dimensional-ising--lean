@@ -21,7 +21,7 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor
 open UniqueCFT.GNS.Spectrum
 open QFTInfra.WightmanAxiom (JointDistribution)
 open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime
-  (IsTensorField LocallyAffiliated doubleCone)
+  (IsTensorField LocallyRealAffiliated RealAffiliatedOn doubleCone)
 
 variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {η : FieldLaw}
     {R : WightmanFamily 2} {Δ : ℝ} {a : ℕ → ℝ}
@@ -32,8 +32,8 @@ variable {Λ : Type*} {Y : JointField 2 (GNS.space R) Λ} {σ : Λ}
 theorem unit_doubleCone : doubleCone (-Diamond.time) Diamond.time = DoubleCone.cone :=
   StarCore.Interval.standard
 
-theorem affiliated_unit (hl : LocallyAffiliated Y S (Edge.localAlg R)) :
-    ∀ i j, Y.AffiliatedOn (S i j) DoubleCone.cone (Edge.localAlg R DoubleCone.cone) := by
+theorem affiliated_unit (hl : LocallyRealAffiliated Y S (Edge.localAlg R)) :
+    ∀ i j, RealAffiliatedOn Y (S i j) DoubleCone.cone (Edge.localAlg R DoubleCone.cone) := by
   have ht : Diamond.time - -Diamond.time ∈ Minkowski.openFutureCone 2 := by
     rw [sub_neg_eq_add, ← two_smul ℝ]
     exact Diamond.Future.future_time zero_lt_two

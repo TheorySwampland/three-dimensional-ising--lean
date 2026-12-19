@@ -18,6 +18,7 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory
 open QFTInfra.WightmanAxiom (JointField)
+open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime (RealAffiliatedOn)
 open QuarterTurn (toSphere)
 
 variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {η : FieldLaw}
@@ -66,7 +67,7 @@ theorem exists_unique_radial_limit (s : FieldIdentity.Candidate J S)
     {O : Set (Point 2)} {N : VonNeumannAlgebra (GNS.space R)}
     (ho : IsOpen O) (hz : (0 : Point 2) ∈ O)
     (hN : Geometry.Wedge.conjugate (DoubleCone.Vh h) N ≤ Modular.Bisognano.right R)
-    (hl : ∀ i j, J.AffiliatedOn (S i j) O N)
+    (hl : ∀ i j, RealAffiliatedOn J (S i j) O N)
     (hs : ∀ i j, ∀ r : ℝ, 0 < r →
       J.Scales (Diamond.dilationUnitary h.2.1.reconstruction h.2.2.1.1 r) r 3 (S i j)) :
     ∃! u, RadialLimit h p ha s O u := by

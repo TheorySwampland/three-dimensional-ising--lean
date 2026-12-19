@@ -2,7 +2,8 @@ module
 
 public import StressTensor.IsingIII.QuarterTurn.Transport
 public import StressTensor.IsingIII.DoubleCone.Region.Domain
-public import StressTensor.IsingIII.FieldIdentity.Candidate
+public import StressTensor.IsingIII.RealTime.Schur.Vacuum
+public import QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Definition.Field
 import StressTensor.IsingIII.FieldIdentity.Pairing
 import StressTensor.IsingIII.StarCore.Magnetic.Basic
 import StressTensor.Shear.Detect.Vanishing
@@ -23,6 +24,7 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory
 open QFTInfra.WightmanAxiom (JointField)
+open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime (RealAffiliatedOn)
 open QuarterTurn (toSphere)
 
 variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {η : FieldLaw}
@@ -43,14 +45,12 @@ variable {Λ : Type*} {J : JointField 2 (GNS.space R) Λ} {l : Λ}
 
 /-- The graph is the closed graph of the original joint-domain letter. -/
 theorem joint_graph (hr : J.IsRegular) (hs : J.adjoint l = l)
-    (hl : J.AffiliatedOn l O M) (hf : Edge.Supported O f) :
+    (hl : RealAffiliatedOn J l O M) (hf : Edge.Supported O f) :
     SymmetricGraph (SymmetricGraph.graph (J.letterOp (l, JointField.complexify f)).closure) ∧
     SymmetricGraph.Affiliated
       (SymmetricGraph.graph (J.letterOp (l, JointField.complexify f)).closure) M := by
   let A := J.letterOp (l, JointField.complexify f)
-  have ha := hl (JointField.complexify f)
-    (by rw [HasCompactSupport, StarCore.magnetic_tsupport]; exact hf.1)
-    (by rw [StarCore.magnetic_tsupport]; exact hf.2)
+  have ha := hl f hf.1 hf.2
   have hd : Dense (A.domain : Set (GNS.space R)) := hr.dense
   have he : A.IsFormalAdjoint A := by
     intro x y
@@ -67,7 +67,7 @@ action of that chart on the field itself in this statement. -/
 theorem joint_domain
     (hM : Geometry.Wedge.conjugate (DoubleCone.Vh h) M ≤ Modular.Bisognano.right R)
     (hr : J.IsRegular) (hv : J.vacuum.val = GNS.vacuum R) (hs : J.adjoint l = l)
-    (hl : J.AffiliatedOn l O M) (hf : Edge.Supported O f) :
+    (hl : RealAffiliatedOn J l O M) (hf : Edge.Supported O f) :
     ∃ hx : (J.act l (JointField.complexify f) J.vacuum).val ∈ (toSphere h p ha).domain,
       ‖toSphere h p ha ⟨_, hx⟩‖ ≤ ‖(J.act l (JointField.complexify f) J.vacuum).val‖ := by
   obtain ⟨hg, ha'⟩ := joint_graph hr hs hl hf
