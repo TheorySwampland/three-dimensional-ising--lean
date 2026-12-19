@@ -6,6 +6,7 @@ import StressTensor.IsingIII.OPE.Buffered.Calibration
 import StressTensor.IsingIII.OPE.Buffered.Boundary
 import StressTensor.IsingIII.OPE.Buffered.Reading
 import StressTensor.IsingIII.OPE.Buffered.Estimate
+import StressTensor.IsingIII.OPE.Buffered.Plane
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -54,3 +55,12 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms uniform_conditional
 #check @uniform_test
 #print axioms uniform_test
+
+#check @matrix_bound
+#print axioms matrix_bound
+#check @uniform_matrix
+#print axioms uniform_matrix
+#check @plane_exterior
+#print axioms plane_exterior
+#check @uniform_plane
+#print axioms uniform_plane
