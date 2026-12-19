@@ -4,6 +4,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Axis
 import StressTensor.IsingIII.RealTime.Transverse.Branch
 import StressTensor.IsingIII.RealTime.Transverse.Order
 import StressTensor.IsingIII.RealTime.Transverse.Turn
+import StressTensor.IsingIII.RealTime.Transverse.Horizontal
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -73,3 +74,10 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms turn_stress
 #check @turn_reading
 #print axioms turn_reading
+
+#check @strip
+#print axioms strip
+#check @turn_experiment
+#print axioms turn_experiment
+#check @horizontal
+#print axioms horizontal
