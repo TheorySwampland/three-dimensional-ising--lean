@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Geometry.Frame
+import StressTensor.IsingIII.EvenCurrent.Geometry.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -8,3 +8,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms kelvin_sub_ne
 #check @householder_localFrame
 #print axioms householder_localFrame
+#check @eventually_regular
+#print axioms eventually_regular
