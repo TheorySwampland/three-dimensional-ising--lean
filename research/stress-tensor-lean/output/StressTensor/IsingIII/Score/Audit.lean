@@ -1,9 +1,7 @@
 module
 
-import StressTensor.IsingIII.Score.Continuum
-import StressTensor.IsingIII.Score.Lattice
 import StressTensor.IsingIII.Score.Main
-import StressTensor.IsingIII.Score.Family.Variance
+import StressTensor.IsingIII.Score.Family.Limit
 
 open StressTensor.IsingIII.Score
 
@@ -61,3 +59,15 @@ open StressTensor.IsingIII.Score
 #print axioms average_square
 #check @controlled_of_covariance
 #print axioms controlled_of_covariance
+#check @GoodFamily.compact
+#print axioms GoodFamily.compact
+#check @row_field
+#print axioms row_field
+#check @row_mesh
+#print axioms row_mesh
+#check @GoodFamily.field_covariance
+#print axioms GoodFamily.field_covariance
+#check @GoodFamily.mesh_covariance
+#print axioms GoodFamily.mesh_covariance
+#check @GoodFamily.mesh_lower
+#print axioms GoodFamily.mesh_lower
