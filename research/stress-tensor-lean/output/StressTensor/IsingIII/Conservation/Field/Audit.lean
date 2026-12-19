@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Field.Kernel
+import StressTensor.IsingIII.Conservation.Field.Main
 
 open StressTensor.IsingIII.Conservation
 
@@ -16,3 +16,5 @@ open StressTensor.IsingIII.Conservation
 #print axioms rotate_mul
 #check @rotate_br
 #print axioms rotate_br
+#check @tilt_eq
+#print axioms tilt_eq
