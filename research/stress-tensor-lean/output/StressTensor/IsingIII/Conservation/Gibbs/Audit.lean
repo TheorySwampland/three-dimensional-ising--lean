@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Gibbs.Conditional
+import StressTensor.IsingIII.Conservation.Gibbs.State
 
 namespace QFTModel.Ising3D.StatisticalMechanics.LocalConservation
 
@@ -42,5 +42,26 @@ namespace QFTModel.Ising3D.StatisticalMechanics.LocalConservation
 
 #check @centered_contact
 #print axioms centered_contact
+
+#check @isGibbs_of_free
+#print axioms isGibbs_of_free
+
+#check @conditionalAverage_pos
+#print axioms conditionalAverage_pos
+
+#check @IsGibbs.integral_pos
+#print axioms IsGibbs.integral_pos
+
+#check @IsGibbs.pattern_pos
+#print axioms IsGibbs.pattern_pos
+
+#check @IsGibbs.average_mul
+#print axioms IsGibbs.average_mul
+
+#check @IsGibbs.contact
+#print axioms IsGibbs.contact
+
+#check @contact_iff_exterior
+#print axioms contact_iff_exterior
 
 end QFTModel.Ising3D.StatisticalMechanics.LocalConservation
