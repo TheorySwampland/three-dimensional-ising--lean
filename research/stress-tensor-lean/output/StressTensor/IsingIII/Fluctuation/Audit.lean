@@ -1,7 +1,6 @@
 module
 
-import StressTensor.IsingIII.Fluctuation.Interval
-import StressTensor.IsingIII.Fluctuation.Gibbs
+import StressTensor.IsingIII.Fluctuation.Conditional
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -53,3 +52,9 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms ratio_le
 #check @ratio_fixed
 #print axioms ratio_fixed
+#check @eventual_blocks
+#print axioms eventual_blocks
+#check @blockConstant_pos
+#print axioms blockConstant_pos
+#check @pair_bounds
+#print axioms pair_bounds
