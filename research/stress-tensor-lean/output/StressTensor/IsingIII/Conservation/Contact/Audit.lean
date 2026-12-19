@@ -1,5 +1,7 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Word
+import StressTensor.IsingIII.Conservation.Contact.Move
 import StressTensor.IsingIII.Conservation.Contact.Pairing
 import StressTensor.IsingIII.Conservation.Contact.Periodic
 import StressTensor.IsingIII.Conservation.Contact.Push
@@ -208,3 +210,39 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms total_sum
 #check @total_scale
 #print axioms total_scale
+
+#check @next_ne
+#print axioms next_ne
+#check @attach
+#print axioms attach
+#check @attach_other
+#print axioms attach_other
+#check @attach_one
+#print axioms attach_one
+#check @factors_attach
+#print axioms factors_attach
+#check @Slice.peel
+#print axioms Slice.peel
+#check @Slice.pair_move
+#print axioms Slice.pair_move
+
+#check @portion
+#print axioms portion
+#check @Slice.word
+#print axioms Slice.word
+#check @LayerLocal
+#print axioms LayerLocal
+#check @LayerLocal.diag
+#print axioms LayerLocal.diag
+#check @Slice.word_confined
+#print axioms Slice.word_confined
+#check @Distant.comm
+#print axioms Distant.comm
+#check @Avoids.head
+#print axioms Avoids.head
+#check @Avoids.tail
+#print axioms Avoids.tail
+#check @portion_succ
+#print axioms portion_succ
+#check @Slice.word_pair
+#print axioms Slice.word_pair
