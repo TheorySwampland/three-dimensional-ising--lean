@@ -24,15 +24,7 @@
 
 ## 完成要求
 
-* 入口与材料足以启动研究，只需按运行环境给出下述提示词：
-
-    * 本地会话：
-
-        > /goal Start or continue the exploration task for research unit `unit_root`. Read the unit's root entry document `ENTRY.md` in full.
-
-    * 云端会话：
-
-        > /goal Start or continue the exploration task for research unit `unit_root` in `<repository URL>` on branch `<branch>`. Read the unit's root entry document `ENTRY.md` in full.
+确认从单元入口能定位研究问题、目标和必要材料。
 
 ## 设计原则
 
@@ -44,25 +36,4 @@
 
 ## 填写说明
 
-替换模板中的占位符：`<...>` 必填，`[...]` 选填；删去不需要或不适用的条目和小节。
-
-### 研究任务
-
-* `<problem>` 和 `[goal]`：
-    * `## 核心流程` 第一步明确的研究问题和研究目标。
-    * 提供原题时，原样保留其完整要求，不擅自缩小目标。
-    * 默认不设阶段目标，也不以部分进展替代原目标。
-
-### 资源权限
-
-本地会话
-
-* `[local-machine]`：
-    * 计算资源：例如 CPU、GPU、内存和硬盘。
-    * 按任务需要列出可用的计算工具。
-* `<file-access>`：默认允许本单元和临时目录；其它可访问的文件另行列出。
-* `<internet-access>` 写明本轮获准的联网用途，遵守仓库的文献隔离要求。
-
-本地和云端会话
-
-* `[forum-access]` 仅填写 Owner 已授权的协作范围。私有调度信息留在私有工作区。
+填写 `<problem>`，有明确目标时再填写 `[goal]`。保留原题的完整要求，不以阶段成果替代原目标。删去不适用的选填项。
