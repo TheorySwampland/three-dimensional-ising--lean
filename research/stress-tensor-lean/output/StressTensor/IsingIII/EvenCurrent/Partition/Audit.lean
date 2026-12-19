@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Partition.Sum
+import StressTensor.IsingIII.EvenCurrent.Partition.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -10,3 +10,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms magnetic_decomposition
 #check @magnetic_flux_sum
 #print axioms magnetic_flux_sum
+#check @magnetic_partition
+#print axioms magnetic_partition
