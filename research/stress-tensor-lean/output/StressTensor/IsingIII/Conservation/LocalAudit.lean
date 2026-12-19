@@ -1,0 +1,12 @@
+module
+
+import StressTensor.IsingIII.Conservation.LocalConservation
+
+namespace QFTModel.Ising3D.StatisticalMechanics.LocalConservation
+
+#check @relative_translation_contact
+#print axioms relative_translation_contact
+#check @relative_translation_contact_at
+#print axioms relative_translation_contact_at
+
+end QFTModel.Ising3D.StatisticalMechanics.LocalConservation
