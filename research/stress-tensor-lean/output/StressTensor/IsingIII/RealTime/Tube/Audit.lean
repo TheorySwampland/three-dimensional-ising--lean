@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Tube.Holomorphic
+import StressTensor.IsingIII.RealTime.Tube.Graph
 
 open StressTensor.IsingIII.RealTime.Tube
 
@@ -152,3 +152,37 @@ open StressTensor.IsingIII.RealTime.Tube
 #print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_apply
 #check @StressTensor.IsingIII.RealTime.Tube.differentiable_moving
 #print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_moving
+#check @StressTensor.IsingIII.RealTime.Tube.power
+#print axioms StressTensor.IsingIII.RealTime.Tube.power
+#check @StressTensor.IsingIII.RealTime.Tube.smooth_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.smooth_Z
+#check @StressTensor.IsingIII.RealTime.Tube.power_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.power_Z
+#check @StressTensor.IsingIII.RealTime.Tube.norm_power_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.norm_power_Z
+#check @StressTensor.IsingIII.RealTime.Tube.Z_factor
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_factor
+#check @StressTensor.IsingIII.RealTime.Tube.smooth_interior
+#print axioms StressTensor.IsingIII.RealTime.Tube.smooth_interior
+#check @StressTensor.IsingIII.RealTime.Tube.power_bound
+#print axioms StressTensor.IsingIII.RealTime.Tube.power_bound
+#check @StressTensor.IsingIII.RealTime.Tube.proj_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.proj_Z
+#check @StressTensor.IsingIII.RealTime.Tube.proj_damping
+#print axioms StressTensor.IsingIII.RealTime.Tube.proj_damping
+#check @StressTensor.IsingIII.RealTime.Tube.shifted_continuous
+#print axioms StressTensor.IsingIII.RealTime.Tube.shifted_continuous
+#check @StressTensor.IsingIII.RealTime.Tube.continuous_apply
+#print axioms StressTensor.IsingIII.RealTime.Tube.continuous_apply
+#check @StressTensor.IsingIII.RealTime.Tube.continuous_power
+#print axioms StressTensor.IsingIII.RealTime.Tube.continuous_power
+#check @StressTensor.IsingIII.RealTime.Tube.graph_edge
+#print axioms StressTensor.IsingIII.RealTime.Tube.graph_edge
+#check @StressTensor.IsingIII.RealTime.Tube.heat_edge
+#print axioms StressTensor.IsingIII.RealTime.Tube.heat_edge
+#check @StressTensor.IsingIII.RealTime.Tube.tendsto_apply
+#print axioms StressTensor.IsingIII.RealTime.Tube.tendsto_apply
+#check @StressTensor.IsingIII.RealTime.Tube.tendsto_power_apply
+#print axioms StressTensor.IsingIII.RealTime.Tube.tendsto_power_apply
+#check @StressTensor.IsingIII.RealTime.Tube.graph_distance
+#print axioms StressTensor.IsingIII.RealTime.Tube.graph_distance
