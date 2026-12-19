@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Main
 import StressTensor.IsingIII.Conservation.Contact.Weighted
 import StressTensor.IsingIII.Conservation.Contact.Flat
 import StressTensor.IsingIII.Conservation.Contact.Balance
@@ -352,3 +353,14 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms Slice.plane_cancel
 #check @Slice.product_test
 #print axioms Slice.product_test
+
+#check @reduce_to_products
+#print axioms reduce_to_products
+#check @periodic_test
+#print axioms periodic_test
+#check @relative_at
+#print axioms relative_at
+#check @relative_contact
+#print axioms relative_contact
+#check @relative
+#print axioms relative
