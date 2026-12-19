@@ -9,6 +9,7 @@ import StressTensor.IsingIII.OPE.Bound
 import StressTensor.IsingIII.OPE.Sphere
 import StressTensor.IsingIII.OPE.Realization
 import StressTensor.IsingIII.OPE.Difference
+import StressTensor.IsingIII.OPE.Uniform
 
 #check @StressTensor.IsingIII.OPE.calibrated_fusion
 #print axioms StressTensor.IsingIII.OPE.calibrated_fusion
@@ -41,3 +42,9 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.MagneticPair
 
 #check @StressTensor.IsingIII.OPE.ExteriorRepresentation.eventually_pair_lt
 #print axioms StressTensor.IsingIII.OPE.ExteriorRepresentation.eventually_pair_lt
+
+#check @StressTensor.IsingIII.OPE.uniform_pair_estimate
+#print axioms StressTensor.IsingIII.OPE.uniform_pair_estimate
+
+#check @StressTensor.IsingIII.OPE.tendsto_uniformlyOn_pair
+#print axioms StressTensor.IsingIII.OPE.tendsto_uniformlyOn_pair
