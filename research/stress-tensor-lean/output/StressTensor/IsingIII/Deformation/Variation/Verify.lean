@@ -9,6 +9,9 @@ import StressTensor.IsingIII.Deformation.Variation.Flow
 import StressTensor.IsingIII.Deformation.Variation.Mean
 import StressTensor.IsingIII.Deformation.Variation.Linear
 import StressTensor.IsingIII.Deformation.Variation.Expectation
+import StressTensor.IsingIII.Deformation.Variation.Action
+import StressTensor.IsingIII.Deformation.Variation.Cylinder
+import StressTensor.IsingIII.Deformation.Variation.Main
 
 open StressTensor.IsingIII.Deformation.Variation
 
@@ -34,3 +37,12 @@ open StressTensor.IsingIII.Deformation.Variation
 #print axioms differentiable_expectation
 #check @mean_response
 #print axioms mean_response
+
+#check @Motion.act_deriv
+#print axioms Motion.act_deriv
+#check @Motion.pulls_act
+#print axioms Motion.pulls_act
+#check @exists_cylinder
+#print axioms exists_cylinder
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.unbounded_cylindrical_response
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.unbounded_cylindrical_response
