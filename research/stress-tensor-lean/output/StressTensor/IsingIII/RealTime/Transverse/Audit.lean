@@ -8,6 +8,8 @@ import StressTensor.IsingIII.RealTime.Transverse.Horizontal
 import StressTensor.IsingIII.RealTime.Transverse.Glue
 import StressTensor.IsingIII.RealTime.Transverse.Line
 import StressTensor.IsingIII.RealTime.Transverse.Existence
+import StressTensor.IsingIII.RealTime.Transverse.Geometry
+import StressTensor.IsingIII.RealTime.Transverse.Window
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -123,3 +125,43 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms exists_glued
 #check @Glued.unique
 #print axioms Glued.unique
+
+#check @normal
+#print axioms normal
+#check @normal_height
+#print axioms normal_height
+#check @motion_time
+#print axioms motion_time
+#check @motion_height
+#print axioms motion_height
+#check @region_height
+#print axioms region_height
+#check @opposite_height
+#print axioms opposite_height
+#check @section_height
+#print axioms section_height
+#check @disk_margin
+#print axioms disk_margin
+#check @separation
+#print axioms separation
+
+#check @shiftTest
+#print axioms shiftTest
+#check @shiftTest_continuous
+#print axioms shiftTest_continuous
+#check @shiftTest_smooth
+#print axioms shiftTest_smooth
+#check @shiftTest_compact
+#print axioms shiftTest_compact
+#check @mem_shiftTest
+#print axioms mem_shiftTest
+#check @shift_margin
+#print axioms shift_margin
+#check @shiftTest_support
+#print axioms shiftTest_support
+#check @shift_apply
+#print axioms shift_apply
+#check @shift_operator
+#print axioms shift_operator
+#check @shift_average
+#print axioms shift_average
