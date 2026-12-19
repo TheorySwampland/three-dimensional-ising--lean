@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Fluctuation.Active
+import StressTensor.IsingIII.Fluctuation.Scale
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -62,3 +62,5 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms shear_patch
 #check @active_pairs
 #print axioms active_pairs
+#check @lattice_fluctuation
+#print axioms lattice_fluctuation
