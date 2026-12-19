@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenPair.Proxy.Critical
+import StressTensor.IsingIII.EvenPair.Proxy.Main
 
 open StressTensor.IsingIII.EvenPair.Proxy
 
@@ -44,3 +44,5 @@ open StressTensor.IsingIII.EvenPair.Proxy
 #print axioms finite_pair
 #check @critical_pair
 #print axioms critical_pair
+#check @exists_approx_proxy
+#print axioms exists_approx_proxy
