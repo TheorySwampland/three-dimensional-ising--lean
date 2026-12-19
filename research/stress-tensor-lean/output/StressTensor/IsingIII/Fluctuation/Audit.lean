@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Fluctuation.Conditional
+import StressTensor.IsingIII.Fluctuation.Patch
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -58,3 +59,5 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms blockConstant_pos
 #check @pair_bounds
 #print axioms pair_bounds
+#check @shear_patch
+#print axioms shear_patch
