@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Bit
+import StressTensor.IsingIII.Score.Sparse.Group
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -20,3 +20,17 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms bit_local
 #check @bit_fixed
 #print axioms bit_fixed
+#check @spaced.disjoint
+#print axioms spaced.disjoint
+#check @spaced.remote
+#print axioms spaced.remote
+#check @continuous_factor
+#print axioms continuous_factor
+#check @continuous_weightOf
+#print axioms continuous_weightOf
+#check @weightOf_nonneg
+#print axioms weightOf_nonneg
+#check @Layout.locality
+#print axioms Layout.locality
+#check @Layout.flip
+#print axioms Layout.flip
