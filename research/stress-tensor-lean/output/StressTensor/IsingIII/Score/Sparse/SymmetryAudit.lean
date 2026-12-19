@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.SymmetryLocal
+import StressTensor.IsingIII.Score.Sparse.Symmetry
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -16,3 +16,9 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms IsLocalWeight.template_even
 #check @IsLocalWeight.template_local
 #print axioms IsLocalWeight.template_local
+#check @latticeTensor_cubic
+#print axioms latticeTensor_cubic
+#check @IsLocalWeight.template_cubic
+#print axioms IsLocalWeight.template_cubic
+#check @IsLocalWeight.template_inversion
+#print axioms IsLocalWeight.template_inversion
