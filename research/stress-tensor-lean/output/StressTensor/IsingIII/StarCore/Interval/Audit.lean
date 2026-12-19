@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.StarCore.Interval.Basic
+import StressTensor.IsingIII.StarCore.Interval.Boost
 
 open StressTensor.IsingIII.StarCore
 
@@ -18,3 +18,17 @@ open StressTensor.IsingIII.StarCore
 #print axioms Interval.dilate
 #check @ConeImage.vertical_interval
 #print axioms ConeImage.vertical_interval
+#check @Interval.spatial_lt
+#print axioms Interval.spatial_lt
+#check @Interval.square_lorentz
+#print axioms Interval.square_lorentz
+#check @Interval.boost_time
+#print axioms Interval.boost_time
+#check @Interval.boost_space
+#print axioms Interval.boost_space
+#check @Interval.boost_future
+#print axioms Interval.boost_future
+#check @Interval.boost
+#print axioms Interval.boost
+#check @ConeImage.boost_interval
+#print axioms ConeImage.boost_interval
