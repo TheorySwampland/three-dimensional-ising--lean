@@ -1,9 +1,16 @@
 module
 
-import StressTensor.IsingIII.TTT.Wick.Main
+import StressTensor.IsingIII.TTT.Wick.Identification
+import StressTensor.IsingIII.TTT.Wick.Coefficient
+import StressTensor.IsingIII.TTT.Wick.Structure
+import StressTensor.IsingIII.TTT.Wick.Decomposition
+import StressTensor.IsingIII.TTT.Wick.Axis.Main
+import StressTensor.IsingIII.TTT.Wick.Scalar.Covariance
+import StressTensor.IsingIII.TTT.Wick.Spin.Covariance
+import StressTensor.IsingIII.TTT.Wick.Transport.Main
 
 /-! Check the propagator, endpoint signs, pairing multiplicities, spin
-traces and the two physical normalizations independently. -/
+traces, axial forms, covariance and the separated Wick laws. -/
 
 open StressTensor.IsingIII.TTT.Wick QFTInfra.Foundation
 open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor
@@ -49,3 +56,47 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint
 #print axioms two_point_unit
 #check @three_point_unit
 #print axioms three_point_unit
+#check @scalar_pair_axis
+#print axioms scalar_pair_axis
+#check @majorana_pair_axis
+#print axioms majorana_pair_axis
+#check @scalar_triple_axis
+#print axioms scalar_triple_axis
+#check @majorana_triple_axis
+#print axioms majorana_triple_axis
+#check @Scalar.covariant
+#print axioms Scalar.covariant
+#check @Spin.covariant
+#print axioms Spin.covariant
+#check @transport_pair
+#print axioms transport_pair
+#check @transport_triple
+#print axioms transport_triple
+#check @scalar_pair
+#print axioms scalar_pair
+#check @majorana_pair
+#print axioms majorana_pair
+#check @scalar_triple
+#print axioms scalar_triple
+#check @majorana_triple
+#print axioms majorana_triple
+#check @scalar_unique
+#print axioms scalar_unique
+#check @majorana_unique
+#print axioms majorana_unique
+#check @expansion
+#print axioms expansion
+#check @HasExpansion.axial_eq
+#print axioms HasExpansion.axial_eq
+#check @HasExpansion.coordinates
+#print axioms HasExpansion.coordinates
+#check @hasExpansion_iff
+#print axioms hasExpansion_iff
+#check @unique_expansion
+#print axioms unique_expansion
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.scalar_stress_structure
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.scalar_stress_structure
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.majorana_stress_structure
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.majorana_stress_structure
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.Decomposition.stress_wick_decomposition
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.ThreePoint.Wick.Decomposition.stress_wick_decomposition
