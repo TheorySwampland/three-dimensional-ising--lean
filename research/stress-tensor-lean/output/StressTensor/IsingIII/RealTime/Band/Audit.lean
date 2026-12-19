@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Band.Graph
+import StressTensor.IsingIII.RealTime.Band.Damping
 
 open StressTensor.IsingIII.RealTime.Band
 
@@ -186,3 +186,51 @@ open StressTensor.IsingIII.RealTime.Band
 #print axioms contDiff_of_weight
 #check @smooth_iff
 #print axioms smooth_iff
+#check @cost
+#print axioms cost
+#check @cost_summable
+#print axioms cost_summable
+#check @cost_pos
+#print axioms cost_pos
+#check @weighted_proj_le
+#print axioms weighted_proj_le
+#check @absolute_point
+#print axioms absolute_point
+#check @absolute_summable
+#print axioms absolute_summable
+#check @absolute_le
+#print axioms absolute_le
+#check @norm_summable
+#print axioms norm_summable
+#check @power_norm_summable
+#print axioms power_norm_summable
+#check @phase_norm
+#print axioms phase_norm
+#check @norm_continuation
+#print axioms norm_continuation
+#check @norm_heat_proj
+#print axioms norm_heat_proj
+#check @norm_proj_heat
+#print axioms norm_proj_heat
+#check @proj_fixed_zero
+#print axioms proj_fixed_zero
+#check @proj_fixed
+#print axioms proj_fixed
+#check @fixed_mem
+#print axioms fixed_mem
+#check @heat_power
+#print axioms heat_power
+#check @heat_power_tendsto
+#print axioms heat_power_tendsto
+#check @heat_power_apply
+#print axioms heat_power_apply
+#check @power_sum
+#print axioms power_sum
+#check @finite_heat
+#print axioms finite_heat
+#check @finite_smooth
+#print axioms finite_smooth
+#check @finite_power_tendsto
+#print axioms finite_power_tendsto
+#check @range_power_tendsto
+#print axioms range_power_tendsto
