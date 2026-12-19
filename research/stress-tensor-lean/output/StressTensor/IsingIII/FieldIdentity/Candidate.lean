@@ -1,5 +1,6 @@
 module
 
+public import QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.Definition.Field
 public import StressTensor.IsingIII.FieldIdentity.Point.Actual
 public import StressTensor.IsingIII.FieldIdentity.Detection
 public import StressTensor.IsingIII.FieldIdentity.Polynomial
@@ -40,8 +41,10 @@ structure Candidate (J : JointField 2 (GNS.space R) Λ)
   magnetic : polynomial R Set.univ ≤ J.domain
   self : ∀ i j, J.adjoint (S i j) = S i j
   translates : ∀ a i j, J.Translates (GNS.translationUnitary R a) a (S i j)
-  wedge : ∀ e b i j, J.AffiliatedOn (S i j) (Schur.region e b)
-    (Edge.localAlg R (Schur.region e b))
+  wedge : ∀ e b i j,
+    QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.RealTime.RealAffiliatedOn
+      J (S i j) (Schur.region e b)
+        (Edge.localAlg R (Schur.region e b))
 
 /-- Agreement on magnetic words supplies the required inclusion without
 identifying the joint domain with their span. -/
