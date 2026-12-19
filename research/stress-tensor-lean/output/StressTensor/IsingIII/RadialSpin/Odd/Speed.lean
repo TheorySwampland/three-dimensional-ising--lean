@@ -1,6 +1,6 @@
 module
 
-public import StressTensor.Unitarity.Casimir
+public import StressTensor.IsingIII.RadialSpin.Odd.Casimir
 public import StressTensor.Unitarity.Finite.Maximum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -52,5 +52,20 @@ theorem casimir_at_max (A : Angular E) {s : ℝ} (hs : 0 < s) (v : E)
   rw [← sub_eq_zero.mp h₁, eq_neg_of_add_eq_zero_left h₂, map_neg, hw] at hyz
   rw [Angular.C, hxx, sub_eq_iff_eq_add.mp hyz]
   module
+
+/-- Below energy m + 1 every angular velocity is strictly less than m
+for any real threshold m at least one. -/
+theorem strict_speed [FiniteDimensional ℝ E] (A : Angular E) {d m : ℝ}
+    (hp : A.Positive d) (hm : 1 ≤ m) (hd : d < m + 1) (u : E) (hu : u ≠ 0) :
+    ‖A.X u‖ < m * ‖u‖ := by
+  have : Nontrivial E := nontrivial_of_ne u 0 hu
+  obtain ⟨v, hv, hmax, hxx⟩ := exists_skew_max A.X A.skewX
+  by_contra! h
+  have hms : m ≤ ‖A.X v‖ :=
+    le_of_mul_le_mul_right (h.trans (hmax u)) (norm_pos_iff.mpr hu)
+  have hs := hm.trans hms
+  have hv' : v ≠ 0 := norm_pos_iff.mp (hv.symm ▸ one_pos)
+  have hc := casimir_at_max A (zero_lt_one.trans_le hs) v hmax hxx
+  exact hd.not_ge ((add_le_add_left hms 1).trans (energy_of_casimir A hp hs hv' hc))
 
 end StressTensor.IsingIII.RadialSpin.Odd
