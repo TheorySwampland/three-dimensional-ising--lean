@@ -3,7 +3,7 @@ module
 import StressTensor.IsingIII.Score.Continuum
 import StressTensor.IsingIII.Score.Lattice
 import StressTensor.IsingIII.Score.Main
-import StressTensor.IsingIII.Score.Family.Control
+import StressTensor.IsingIII.Score.Family.Variance
 
 open StressTensor.IsingIII.Score
 
@@ -51,3 +51,13 @@ open StressTensor.IsingIII.Score
 #print axioms LinearBound
 #check @Controlled
 #print axioms Controlled
+#check @RowBound.diagonal
+#print axioms RowBound.diagonal
+#check @RowBound.mean
+#print axioms RowBound.mean
+#check @covarianceSum
+#print axioms covarianceSum
+#check @average_square
+#print axioms average_square
+#check @controlled_of_covariance
+#print axioms controlled_of_covariance
