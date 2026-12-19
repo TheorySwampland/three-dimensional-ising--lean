@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Weight.Entry
+import StressTensor.IsingIII.EvenCurrent.Weight.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -20,3 +20,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms hasDerivAt_frameEntry
 #check @frameRate_sum
 #print axioms frameRate_sum
+#check @hasDerivAt_frameWeight_sum
+#print axioms hasDerivAt_frameWeight_sum
