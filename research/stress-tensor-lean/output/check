@@ -25,11 +25,12 @@ lib = local / "build/lib/lean"
 qft = root.parents[3] / "constructive-qft-comparator/.lake/build/lib/lean"
 base = local / "input"
 base.mkdir(exist_ok=True, parents=True)
-if not (base / "QFTModel").is_symlink():
-    try:
-        (base / "QFTModel").symlink_to(qft / "QFTModel", target_is_directory=True)
-    except FileExistsError:
-        pass
+for name in ("QFTModel", "QFTInfra"):
+    if not (base / name).is_symlink():
+        try:
+            (base / name).symlink_to(qft / name, target_is_directory=True)
+        except FileExistsError:
+            pass
 os.environ["LEAN_PATH"] = os.pathsep.join((str(lib), str(base), up.read_text().strip()))
 os.environ["LEAN_NUM_THREADS"] = "1"
 os.environ["TMPDIR"] = str(local)
