@@ -20,6 +20,8 @@ import StressTensor.IsingIII.OPE.Buffered.Compression
 import StressTensor.IsingIII.OPE.Buffered.Norm
 import StressTensor.IsingIII.OPE.Buffered.EqualTime
 import StressTensor.IsingIII.OPE.Buffered.Axis
+import StressTensor.IsingIII.OPE.Buffered.Average
+import StressTensor.IsingIII.OPE.Buffered.Angular
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -173,3 +175,14 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms exists_ordered_limit
 #check @matrix_on_sphere
 #print axioms matrix_on_sphere
+
+#check @integrable_on_directions
+#print axioms integrable_on_directions
+#check @mean_shear
+#print axioms mean_shear
+#check @angular_of_pair
+#print axioms angular_of_pair
+#check @bare_traceless
+#print axioms bare_traceless
+#check @uniform_angular_damped
+#print axioms uniform_angular_damped
