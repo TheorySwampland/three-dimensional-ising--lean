@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Conservation.Basic
+import StressTensor.IsingIII.Conservation.Energy
 import StressTensor.IsingIII.Conservation.Definition
 
 namespace StressTensor.IsingIII.Conservation
@@ -55,3 +56,28 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms tilt
 #check @ratio
 #print axioms ratio
+
+#check @spin_not
+#print axioms spin_not
+#check @spin_ne_zero
+#print axioms spin_ne_zero
+#check @spin_injective
+#print axioms spin_injective
+#check @ratio_ne
+#print axioms ratio_ne
+#check @link
+#print axioms link
+#check @link_ne
+#print axioms link_ne
+#check @link_eq_one_iff
+#print axioms link_eq_one_iff
+#check @link_flip
+#print axioms link_flip
+#check @nearSum
+#print axioms nearSum
+#check @energy_flip
+#print axioms energy_flip
+#check @ratio_horizontal
+#print axioms ratio_horizontal
+#check @ratio_vertical
+#print axioms ratio_vertical
