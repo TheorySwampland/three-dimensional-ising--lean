@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Probe
 import StressTensor.IsingIII.Conservation.Endpoint
 import StressTensor.IsingIII.Conservation.Band
 import StressTensor.IsingIII.Conservation.Pair
@@ -229,3 +230,24 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Band.hit_outside
 #check @Band.hit_beyond
 #print axioms Band.hit_beyond
+
+#check @probe
+#print axioms probe
+#check @rotate_probe
+#print axioms rotate_probe
+#check @probe_of_apart
+#print axioms probe_of_apart
+#check @apart_of_probes
+#print axioms apart_of_probes
+#check @quiet_probe
+#print axioms quiet_probe
+#check @probe_ne_iff
+#print axioms probe_ne_iff
+#check @probe_ne_some
+#print axioms probe_ne_some
+#check @diag_probe
+#print axioms diag_probe
+#check @Hit.eq_of_quiet
+#print axioms Hit.eq_of_quiet
+#check @Hit.diff_of_quiet
+#print axioms Hit.diff_of_quiet
