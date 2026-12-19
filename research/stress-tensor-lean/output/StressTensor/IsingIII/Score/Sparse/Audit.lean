@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Score.Sparse.Group
+import StressTensor.IsingIII.Score.Sparse.Definition
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -34,3 +35,21 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms Layout.locality
 #check @Layout.flip
 #print axioms Layout.flip
+#check @signedSite
+#print axioms signedSite
+#check @Weight
+#print axioms Weight
+#check @IsLocalWeight
+#print axioms IsLocalWeight
+#check @template
+#print axioms template
+#check @spinPolynomials
+#print axioms spinPolynomials
+#check @Apart
+#print axioms Apart
+#check @Matches
+#print axioms Matches
+#check @tested
+#print axioms tested
+#check @Vanishes
+#print axioms Vanishes
