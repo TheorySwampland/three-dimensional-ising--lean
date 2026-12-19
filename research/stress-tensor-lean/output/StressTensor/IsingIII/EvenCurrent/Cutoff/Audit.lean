@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Cutoff.Frame
+import StressTensor.IsingIII.EvenCurrent.Cutoff.Support
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -8,3 +8,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms denom_continuous
 #check @pull_partial
 #print axioms pull_partial
+#check @pull_test
+#print axioms pull_test
