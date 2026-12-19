@@ -4,6 +4,7 @@ import StressTensor.IsingIII.RealTime.Unit.Main
 import StressTensor.IsingIII.RealTime.Unit.Plane
 import StressTensor.IsingIII.RealTime.Unit.Local
 import StressTensor.IsingIII.RealTime.Unit.Wedge
+import StressTensor.IsingIII.RealTime.Unit.Generation
 
 open StressTensor.IsingIII.RealTime.Unit
 
@@ -80,3 +81,26 @@ open StressTensor.IsingIII.RealTime.Unit
 #print axioms wedge_duality
 #check @moved_wedge_duality
 #print axioms moved_wedge_duality
+
+#check @Model.planeOp
+#print axioms Model.planeOp
+#check @Model.planeOp_eq
+#print axioms Model.planeOp_eq
+#check @Model.pull_clock
+#print axioms Model.pull_clock
+#check @Model.pull_planeOp
+#print axioms Model.pull_planeOp
+#check @Model.cylinder
+#print axioms Model.cylinder
+#check @Model.generator
+#print axioms Model.generator
+#check @Model.generated
+#print axioms Model.generated
+#check @Model.generator_selfAdjoint
+#print axioms Model.generator_selfAdjoint
+#check @Model.generated_le
+#print axioms Model.generated_le
+#check @Model.localAlg_le_generated
+#print axioms Model.localAlg_le_generated
+#check @Model.preserve_graph
+#print axioms Model.preserve_graph
