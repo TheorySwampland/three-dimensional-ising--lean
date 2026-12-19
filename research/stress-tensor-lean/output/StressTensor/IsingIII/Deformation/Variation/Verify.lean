@@ -3,6 +3,9 @@ module
 import StressTensor.IsingIII.Deformation.Variation.Basic
 import StressTensor.IsingIII.Deformation.Variation.Jacobian
 import StressTensor.IsingIII.Deformation.Variation.Stretch
+import StressTensor.IsingIII.Deformation.Variation.Path.Trajectory
+import StressTensor.IsingIII.Deformation.Variation.Path.Regular
+import StressTensor.IsingIII.Deformation.Variation.Flow
 
 open StressTensor.IsingIII.Deformation.Variation
 
@@ -14,3 +17,10 @@ open StressTensor.IsingIII.Deformation.Variation
 #print axioms Motion.jac_tangent
 #check @Motion.eventually_stretch
 #print axioms Motion.eventually_stretch
+
+#check @Path.trajectory
+#print axioms Path.trajectory
+#check @Path.regular
+#print axioms Path.regular
+#check @exists_motion
+#print axioms exists_motion
