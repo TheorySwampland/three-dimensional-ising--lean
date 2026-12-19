@@ -1,7 +1,7 @@
 module
 
 import StressTensor.IsingIII.Score.Main
-import StressTensor.IsingIII.Score.Family.Limit
+import StressTensor.IsingIII.Score.Family.Realize
 import StressTensor.IsingIII.Score.Entropy.Small
 
 open StressTensor.IsingIII.Score
@@ -76,3 +76,7 @@ open StressTensor.IsingIII.Score
 #print axioms small_exp_of_square
 #check @average_exponential
 #print axioms average_exponential
+#check @GoodFamily.field_control
+#print axioms GoodFamily.field_control
+#check @GoodFamily.mesh_control
+#print axioms GoodFamily.mesh_control
