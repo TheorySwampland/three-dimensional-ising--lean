@@ -2,6 +2,7 @@ module
 
 import StressTensor.IsingIII.Score.Continuum
 import StressTensor.IsingIII.Score.Lattice
+import StressTensor.IsingIII.Score.Main
 
 open StressTensor.IsingIII.Score
 
@@ -29,3 +30,7 @@ open StressTensor.IsingIII.Score
 #print axioms mesh_gram
 #check @UnboundedResponse.diverges
 #print axioms UnboundedResponse.diverges
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.no_square_integrable_response
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.no_square_integrable_response
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.tendsto_response_second_moment
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.tendsto_response_second_moment
