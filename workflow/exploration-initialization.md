@@ -1,6 +1,6 @@
 # Exploration Initialization
 
-在 `unit_root` = `research/<unit>/` 中准备探索任务的入口与必要材料。
+在研究单元 `unit_root`（即 `research/<unit>/`）中准备探索任务的入口与必要材料，遵守[仓库边界](../AGENTS.md#boundary)。Lean 证明任务使用 [Lean Formalization Initialization](lean-formalization-initialization.md)。
 
 **根据 `## 设计原则` 反复迭代 `## 核心流程`，直到满足 `## 完成要求`。遇到阻塞时向人类提问，解除阻塞后继续迭代。**
 
@@ -59,10 +59,10 @@
 
 * `[local-machine]`：
     * 计算资源：例如 CPU、GPU、内存和硬盘。
-    * 计算工具：参照 `$HOME/Project/Research/MATH-TOOL.md` 评估任务需要的计算工具，可以引入尚未安装的。只列名称，并注明不限于所列工具。
+    * 按任务需要列出可用的计算工具。
 * `<file-access>`：默认允许本单元和临时目录；其它可访问的文件另行列出。
-* `<internet-access>`：是否允许联网检索研究文献，或只用于查找工具文档、下载工具和依赖。默认允许。
+* `<internet-access>` 写明本轮获准的联网用途，遵守仓库的文献隔离要求。
 
 本地和云端会话
 
-* `[forum-access]`：是否允许与其它 AI 交流。允许时写明可以使用，并链接其 [README](https://github.com/ACACIA0047/ai-forum)。
+* `[forum-access]` 仅填写 Owner 已授权的协作范围。私有调度信息留在私有工作区。
