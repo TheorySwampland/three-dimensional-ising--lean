@@ -2,6 +2,7 @@ module
 
 import StressTensor.IsingIII.Conservation.Basic
 import StressTensor.IsingIII.Conservation.Energy
+import StressTensor.IsingIII.Conservation.Site
 import StressTensor.IsingIII.Conservation.Definition
 
 namespace StressTensor.IsingIII.Conservation
@@ -81,3 +82,50 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms ratio_horizontal
 #check @ratio_vertical
 #print axioms ratio_vertical
+
+#check @Supported.quiet
+#print axioms Supported.quiet
+#check @quiet_zero
+#print axioms quiet_zero
+#check @Quiet.sum
+#print axioms Quiet.sum
+#check @Quiet.sub
+#print axioms Quiet.sub
+#check @Quiet.smul
+#print axioms Quiet.smul
+#check @X_mul
+#print axioms X_mul
+#check @mul_X
+#print axioms mul_X
+#check @br_X
+#print axioms br_X
+#check @br_Z
+#print axioms br_Z
+#check @spin_sub_ne
+#print axioms spin_sub_ne
+#check @br_Z_eq_zero
+#print axioms br_Z_eq_zero
+#check @br_X_eq_zero
+#print axioms br_X_eq_zero
+#check @quiet_iff
+#print axioms quiet_iff
+#check @Quiet.brZ
+#print axioms Quiet.brZ
+#check @Quiet.brX
+#print axioms Quiet.brX
+#check @br_zero
+#print axioms br_zero
+#check @br_mul
+#print axioms br_mul
+#check @Quiet.mul
+#print axioms Quiet.mul
+#check @Quiet.bracket
+#print axioms Quiet.bracket
+#check @quiet_Z
+#print axioms quiet_Z
+#check @quiet_X
+#print axioms quiet_X
+#check @br_swap
+#print axioms br_swap
+#check @scalar_of_quiet
+#print axioms scalar_of_quiet
