@@ -4,6 +4,7 @@ import StressTensor.IsingIII.OPE.Buffered.Local
 import StressTensor.IsingIII.OPE.Buffered.Test
 import StressTensor.IsingIII.OPE.Buffered.Calibration
 import StressTensor.IsingIII.OPE.Buffered.Boundary
+import StressTensor.IsingIII.OPE.Buffered.Reading
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -28,3 +29,20 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms shellError_sub
 #check @boundary_bound
 #print axioms boundary_bound
+
+#check @magneticPair_ae
+#print axioms magneticPair_ae
+#check @quotient_ae
+#print axioms quotient_ae
+#check @remainder_ae
+#print axioms remainder_ae
+#check @pair_capped
+#print axioms pair_capped
+#check @quotient_capped
+#print axioms quotient_capped
+#check @remainder_capped
+#print axioms remainder_capped
+#check @stress_project
+#print axioms stress_project
+#check @project_remainder
+#print axioms project_remainder
