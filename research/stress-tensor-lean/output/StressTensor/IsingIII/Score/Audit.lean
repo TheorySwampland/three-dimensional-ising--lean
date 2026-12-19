@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Estimate
+import StressTensor.IsingIII.Score.Test
 
 open StressTensor.IsingIII.Score
 
@@ -18,3 +18,5 @@ open StressTensor.IsingIII.Score
 #print axioms matrix_bound
 #check @large_response
 #print axioms large_response
+#check @unbounded_of_windows
+#print axioms unbounded_of_windows
