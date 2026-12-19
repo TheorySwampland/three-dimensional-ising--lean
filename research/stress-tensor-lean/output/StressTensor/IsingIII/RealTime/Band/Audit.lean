@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Band.Commute
+import StressTensor.IsingIII.RealTime.Band.Oscillation
 
 open StressTensor.IsingIII.RealTime.Band
 
@@ -102,3 +102,33 @@ open StressTensor.IsingIII.RealTime.Band
 #print axioms smooth
 #check @energy_mem
 #print axioms energy_mem
+#check @rotation_norm
+#print axioms rotation_norm
+#check @wave_mem
+#print axioms wave_mem
+#check @center_mem
+#print axioms center_mem
+#check @wave_smooth
+#print axioms wave_smooth
+#check @wave_deriv
+#print axioms wave_deriv
+#check @scalar_chord
+#print axioms scalar_chord
+#check @wave_sub
+#print axioms wave_sub
+#check @center_norm
+#print axioms center_norm
+#check @center_bound
+#print axioms center_bound
+#check @wave_iterated
+#print axioms wave_iterated
+#check @center_iterate
+#print axioms center_iterate
+#check @V
+#print axioms V
+#check @smooth_V
+#print axioms smooth_V
+#check @iteratedDeriv_V_mem
+#print axioms iteratedDeriv_V_mem
+#check @norm_iteratedDeriv_V
+#print axioms norm_iteratedDeriv_V
