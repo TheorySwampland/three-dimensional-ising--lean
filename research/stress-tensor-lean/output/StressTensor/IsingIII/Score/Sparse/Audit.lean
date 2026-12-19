@@ -1,9 +1,7 @@
 module
 
 import StressTensor.IsingIII.Score.Sparse.Construction
-import StressTensor.IsingIII.Score.Sparse.Main
-import StressTensor.IsingIII.Score.Sparse.Response
-import StressTensor.IsingIII.Score.Sparse.Growth
+import StressTensor.IsingIII.Score.Sparse.Realization
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -109,3 +107,5 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms IsLocalWeight.large_value
 #check @IsLocalWeight.range_diverges
 #print axioms IsLocalWeight.range_diverges
+#check @exists_tight_realization
+#print axioms exists_tight_realization
