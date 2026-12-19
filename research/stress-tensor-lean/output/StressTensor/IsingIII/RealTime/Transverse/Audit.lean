@@ -1,6 +1,7 @@
 module
 import StressTensor.IsingIII.RealTime.Transverse.Transfer
 import StressTensor.IsingIII.RealTime.Transverse.Axis
+import StressTensor.IsingIII.RealTime.Transverse.Branch
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -39,3 +40,16 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms E_inner
 #check @E_apply
 #print axioms E_apply
+
+#check @positive
+#print axioms positive
+#check @negative
+#print axioms negative
+#check @positive_hol
+#print axioms positive_hol
+#check @negative_hol
+#print axioms negative_hol
+#check @positive_real
+#print axioms positive_real
+#check @negative_real
+#print axioms negative_real
