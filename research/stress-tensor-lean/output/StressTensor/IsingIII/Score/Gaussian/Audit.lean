@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Gaussian.Finite
+import StressTensor.IsingIII.Score.Gaussian.Main
 
 open StressTensor.IsingIII.Score
 
@@ -12,3 +12,5 @@ open StressTensor.IsingIII.Score
 #print axioms gaussian_step
 #check @gaussian_partial
 #print axioms gaussian_partial
+#check @gaussian_square
+#print axioms gaussian_square
