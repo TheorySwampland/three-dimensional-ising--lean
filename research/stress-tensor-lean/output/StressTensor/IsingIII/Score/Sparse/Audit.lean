@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Group
+import StressTensor.IsingIII.Score.Sparse.Erase
 import StressTensor.IsingIII.Score.Sparse.Definition
 
 open StressTensor.IsingIII.Score.Sparse
@@ -53,3 +53,7 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms tested
 #check @Vanishes
 #print axioms Vanishes
+#check @Layout.erase
+#print axioms Layout.erase
+#check @Layout.mean
+#print axioms Layout.mean
