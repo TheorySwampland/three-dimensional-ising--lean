@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Exterior.Scale
+import StressTensor.IsingIII.EvenCurrent.Exterior.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -14,3 +14,5 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms exterior_scale
 #check @exterior_bound
 #print axioms exterior_bound
+#check @exterior_zero
+#print axioms exterior_zero
