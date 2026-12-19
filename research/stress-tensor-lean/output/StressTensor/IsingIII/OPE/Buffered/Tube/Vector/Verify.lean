@@ -1,7 +1,6 @@
 module
 
-import StressTensor.IsingIII.OPE.Buffered.Tube.Vector.Basic
-import StressTensor.IsingIII.OPE.Buffered.Tube.Vector.Damping
+import StressTensor.IsingIII.OPE.Buffered.Tube.Vector
 
 open StressTensor.IsingIII.OPE.Buffered.Tube
 
@@ -11,6 +10,8 @@ open StressTensor.IsingIII.OPE.Buffered.Tube
 #check @inner_value_differentiableOn
 #check @value_integrable
 #check @exists_damping
+#check @value_smear
+#check @value_boundary
 
 #print axioms value
 #print axioms value_continuousOn
@@ -18,3 +19,5 @@ open StressTensor.IsingIII.OPE.Buffered.Tube
 #print axioms inner_value_differentiableOn
 #print axioms value_integrable
 #print axioms exists_damping
+#print axioms value_smear
+#print axioms value_boundary
