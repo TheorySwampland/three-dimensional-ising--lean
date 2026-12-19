@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Tube.Translation
+import StressTensor.IsingIII.RealTime.Tube.Holomorphic
 
 open StressTensor.IsingIII.RealTime.Tube
 
@@ -110,3 +110,45 @@ open StressTensor.IsingIII.RealTime.Tube
 #print axioms StressTensor.IsingIII.RealTime.Tube.Z_preserves
 #check @StressTensor.IsingIII.RealTime.Tube.Z_commute_heat
 #print axioms StressTensor.IsingIII.RealTime.Tube.Z_commute_heat
+#check @StressTensor.IsingIII.RealTime.Tube.im_le_dist
+#print axioms StressTensor.IsingIII.RealTime.Tube.im_le_dist
+#check @StressTensor.IsingIII.RealTime.Tube.upper_disk
+#print axioms StressTensor.IsingIII.RealTime.Tube.upper_disk
+#check @StressTensor.IsingIII.RealTime.Tube.upper_analytic
+#print axioms StressTensor.IsingIII.RealTime.Tube.upper_analytic
+#check @StressTensor.IsingIII.RealTime.Tube.upper_deriv
+#print axioms StressTensor.IsingIII.RealTime.Tube.upper_deriv
+#check @StressTensor.IsingIII.RealTime.Tube.upper_second
+#print axioms StressTensor.IsingIII.RealTime.Tube.upper_second
+#check @StressTensor.IsingIII.RealTime.Tube.upper_remainder
+#print axioms StressTensor.IsingIII.RealTime.Tube.upper_remainder
+#check @StressTensor.IsingIII.RealTime.Tube.axisDerivative
+#print axioms StressTensor.IsingIII.RealTime.Tube.axisDerivative
+#check @StressTensor.IsingIII.RealTime.Tube.axis_hasDerivAt
+#print axioms StressTensor.IsingIII.RealTime.Tube.axis_hasDerivAt
+#check @StressTensor.IsingIII.RealTime.Tube.axis_differentiableAt
+#print axioms StressTensor.IsingIII.RealTime.Tube.axis_differentiableAt
+#check @StressTensor.IsingIII.RealTime.Tube.differentiableAt_ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiableAt_ray
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_ray
+#check @StressTensor.IsingIII.RealTime.Tube.holomorphic_ray
+#print axioms StressTensor.IsingIII.RealTime.Tube.holomorphic_ray
+#check @StressTensor.IsingIII.RealTime.Tube.coordA
+#print axioms StressTensor.IsingIII.RealTime.Tube.coordA
+#check @StressTensor.IsingIII.RealTime.Tube.coordB
+#print axioms StressTensor.IsingIII.RealTime.Tube.coordB
+#check @StressTensor.IsingIII.RealTime.Tube.coordC
+#print axioms StressTensor.IsingIII.RealTime.Tube.coordC
+#check @StressTensor.IsingIII.RealTime.Tube.decompose
+#print axioms StressTensor.IsingIII.RealTime.Tube.decompose
+#check @StressTensor.IsingIII.RealTime.Tube.Z_decompose
+#print axioms StressTensor.IsingIII.RealTime.Tube.Z_decompose
+#check @StressTensor.IsingIII.RealTime.Tube.differentiableAt_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiableAt_Z
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_Z
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_Z
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_apply
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_apply
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_moving
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_moving
