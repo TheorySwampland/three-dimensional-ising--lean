@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Fluctuation.Scale
+import StressTensor.IsingIII.Fluctuation.Main
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -64,3 +65,9 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms active_pairs
 #check @lattice_fluctuation
 #print axioms lattice_fluctuation
+#check @stress_escape_compact
+#print axioms stress_escape_compact
+#check @stress_translates_not_tight
+#print axioms stress_translates_not_tight
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Covariance.stress_anti_concentration
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Covariance.stress_anti_concentration
