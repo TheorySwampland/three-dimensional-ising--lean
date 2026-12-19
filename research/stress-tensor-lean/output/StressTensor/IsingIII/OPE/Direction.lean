@@ -17,7 +17,8 @@ open scoped Topology
 
 variable {Δ c : ℝ} {K : MixedKernel} {k m : ℕ}
 
-private theorem common_perpendicular {e : Point 2} (he : radius e = 1) (f : Point 2) :
+/-- Reflect the first vector to a coordinate axis to choose a common normal. -/
+theorem common_perpendicular {e : Point 2} (he : radius e = 1) (f : Point 2) :
     ∃ v : Point 2, radius v = 1 ∧ e ⬝ᵥ v = 0 ∧ f ⬝ᵥ v = 0 := by
   let w := e - axis 0
   have hw : (mirror w).motion e = axis 0 :=
