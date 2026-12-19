@@ -2,8 +2,8 @@ module
 
 import StressTensor.IsingIII.Score.Main
 import StressTensor.IsingIII.Score.Family.Realize
-import StressTensor.IsingIII.Score.Entropy.Small
 import StressTensor.IsingIII.Score.Entropy.Main
+import StressTensor.IsingIII.Score.Power.Norm
 
 open StressTensor.IsingIII.Score
 
@@ -85,3 +85,9 @@ open StressTensor.IsingIII.Score
 #print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Entropy.no_integrable_score
 #check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Entropy.tendsto_score_entropy
 #print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Entropy.tendsto_score_entropy
+#check @real_lpNorm
+#print axioms real_lpNorm
+#check @lpNorm_zero_of_exponential
+#print axioms lpNorm_zero_of_exponential
+#check @controlled_norm_zero
+#print axioms controlled_norm_zero
