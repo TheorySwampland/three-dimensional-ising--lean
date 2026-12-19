@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.PlanePair.Heat.Weighted
+import StressTensor.IsingIII.PlanePair.Heat.Fourth
 
 namespace StressTensor.IsingIII.PlanePair
 
@@ -27,5 +27,8 @@ namespace StressTensor.IsingIII.PlanePair
 
 #check @projected_pair
 #print axioms projected_pair
+
+#check @trace_square
+#print axioms trace_square
 
 end StressTensor.IsingIII.PlanePair
