@@ -10,6 +10,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Line
 import StressTensor.IsingIII.RealTime.Transverse.Existence
 import StressTensor.IsingIII.RealTime.Transverse.Geometry
 import StressTensor.IsingIII.RealTime.Transverse.Window
+import StressTensor.IsingIII.RealTime.Transverse.Wedge
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -165,3 +166,6 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms shift_operator
 #check @shift_average
 #print axioms shift_average
+
+#check @wedge_generator
+#print axioms wedge_generator
