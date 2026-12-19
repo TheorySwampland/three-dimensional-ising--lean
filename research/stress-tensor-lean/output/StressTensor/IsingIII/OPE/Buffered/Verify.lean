@@ -18,6 +18,8 @@ import StressTensor.IsingIII.OPE.Buffered.Direction
 import StressTensor.IsingIII.OPE.Buffered.Continuity
 import StressTensor.IsingIII.OPE.Buffered.Compression
 import StressTensor.IsingIII.OPE.Buffered.Norm
+import StressTensor.IsingIII.OPE.Buffered.EqualTime
+import StressTensor.IsingIII.OPE.Buffered.Axis
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -158,3 +160,16 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms dampedPair_joint
 #check @dampedPair_continuous
 #print axioms dampedPair_continuous
+
+#check @finite_axis_cover
+#print axioms finite_axis_cover
+#check @ordered_of_distinct
+#print axioms ordered_of_distinct
+#check @ordered_eq_damped
+#print axioms ordered_eq_damped
+#check @tendsto_ordered
+#print axioms tendsto_ordered
+#check @exists_ordered_limit
+#print axioms exists_ordered_limit
+#check @matrix_on_sphere
+#print axioms matrix_on_sphere
