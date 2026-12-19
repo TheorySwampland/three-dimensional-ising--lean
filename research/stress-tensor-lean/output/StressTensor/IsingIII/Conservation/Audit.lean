@@ -1,15 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Top
-import StressTensor.IsingIII.Conservation.Exchange
-import StressTensor.IsingIII.Conservation.Probe
-import StressTensor.IsingIII.Conservation.Endpoint
-import StressTensor.IsingIII.Conservation.Band
-import StressTensor.IsingIII.Conservation.Pair
-import StressTensor.IsingIII.Conservation.Basic
-import StressTensor.IsingIII.Conservation.Energy
-import StressTensor.IsingIII.Conservation.Site
-import StressTensor.IsingIII.Conservation.Definition
+import StressTensor.IsingIII.Conservation.Main
 
 namespace StressTensor.IsingIII.Conservation
 
@@ -295,3 +286,17 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Band.descend
 #check @Band.probe_zero
 #print axioms Band.probe_zero
+
+#check @Band.narrow
+#print axioms Band.narrow
+#check @Band.scalar
+#print axioms Band.scalar
+#check @Band.conclusion
+#print axioms Band.conclusion
+#check @rigidity
+#print axioms rigidity
+#check @finite_rigidity
+#print axioms finite_rigidity
+#check @commuting_scalar
+#print axioms commuting_scalar
+#print Rigidity
