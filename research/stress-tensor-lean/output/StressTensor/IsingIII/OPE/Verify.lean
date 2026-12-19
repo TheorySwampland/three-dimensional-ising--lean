@@ -5,6 +5,7 @@ import StressTensor.IsingIII.OPE.Direction
 import StressTensor.IsingIII.OPE.Transfer
 import StressTensor.IsingIII.OPE.Main
 import StressTensor.IsingIII.OPE.Exterior
+import StressTensor.IsingIII.OPE.Bound
 
 #check @StressTensor.IsingIII.OPE.calibrated_fusion
 #print axioms StressTensor.IsingIII.OPE.calibrated_fusion
@@ -25,3 +26,6 @@ open QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.MagneticPair
 
 #check @StressTensor.IsingIII.OPE.eventually_pairError_lt
 #print axioms StressTensor.IsingIII.OPE.eventually_pairError_lt
+
+#check @StressTensor.IsingIII.OPE.shell_bound
+#print axioms StressTensor.IsingIII.OPE.shell_bound
