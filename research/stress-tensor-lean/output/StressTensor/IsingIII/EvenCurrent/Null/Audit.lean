@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Null.Basic
+import StressTensor.IsingIII.EvenCurrent.Null.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -16,3 +16,7 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms turnVec_neg
 #check @turnVec_square
 #print axioms turnVec_square
+#check @turnVec_planar
+#print axioms turnVec_planar
+#check @null_induction
+#print axioms null_induction
