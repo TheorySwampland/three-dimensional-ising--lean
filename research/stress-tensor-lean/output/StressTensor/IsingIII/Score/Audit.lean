@@ -3,6 +3,7 @@ module
 import StressTensor.IsingIII.Score.Main
 import StressTensor.IsingIII.Score.Entropy.Main
 import StressTensor.IsingIII.Score.Power.Test
+import StressTensor.IsingIII.Score.Power.Main
 
 open StressTensor.IsingIII.Score
 
@@ -98,3 +99,9 @@ open StressTensor.IsingIII.Score
 #print axioms VanishesInLp
 #check @exists_vanishing_tests
 #print axioms exists_vanishing_tests
+#check @no_lp_score
+#print axioms no_lp_score
+#check @tendsto_score_power
+#print axioms tendsto_score_power
+#check @tendsto_score_norm
+#print axioms tendsto_score_norm
