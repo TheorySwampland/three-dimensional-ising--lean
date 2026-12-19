@@ -5,6 +5,7 @@ import StressTensor.IsingIII.RealTime.Unit.Plane
 import StressTensor.IsingIII.RealTime.Unit.Local
 import StressTensor.IsingIII.RealTime.Unit.Wedge
 import StressTensor.IsingIII.RealTime.Unit.Generation
+import StressTensor.IsingIII.RealTime.Unit.Identification
 
 open StressTensor.IsingIII.RealTime.Unit
 
@@ -104,3 +105,12 @@ open StressTensor.IsingIII.RealTime.Unit
 #print axioms Model.localAlg_le_generated
 #check @Model.preserve_graph
 #print axioms Model.preserve_graph
+
+#check @Model.generated_le_completion
+#print axioms Model.generated_le_completion
+#check @Model.generated_eq_of_dual
+#print axioms Model.generated_eq_of_dual
+#check @Model.generated_right
+#print axioms Model.generated_right
+#check @Model.generated_left
+#print axioms Model.generated_left
