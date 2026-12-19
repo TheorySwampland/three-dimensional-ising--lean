@@ -8,6 +8,7 @@ import StressTensor.IsingIII.Deformation.Integral
 import StressTensor.IsingIII.Deformation.Cone
 import StressTensor.IsingIII.Deformation.Pull
 import StressTensor.IsingIII.Deformation.Profile
+import StressTensor.IsingIII.Deformation.Array
 
 open StressTensor.IsingIII.Deformation
 
@@ -43,3 +44,6 @@ open StressTensor.IsingIII.Deformation
 #print axioms profile_of_direction
 #check @profile_of_anisotropic
 #print axioms profile_of_anisotropic
+
+#check @Profile.singular
+#print axioms Profile.singular
