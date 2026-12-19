@@ -1,5 +1,7 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Periodic
+import StressTensor.IsingIII.Conservation.Contact.Push
 import StressTensor.IsingIII.Conservation.Contact.Support
 import StressTensor.IsingIII.Conservation.Contact.Patch
 import StressTensor.IsingIII.Conservation.Contact.Slice
@@ -138,3 +140,31 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms confined_diag
 #check @Confined.comm_diag
 #print axioms Confined.comm_diag
+
+#check @Slice.push_mul
+#print axioms Slice.push_mul
+#check @Slice.push_one
+#print axioms Slice.push_one
+#check @Slice.push_sum
+#print axioms Slice.push_sum
+#check @Slice.push_smul
+#print axioms Slice.push_smul
+#check @Slice.push_U
+#print axioms Slice.push_U
+#check @Slice.push_entry
+#print axioms Slice.push_entry
+#check @Slice.push_confined
+#print axioms Slice.push_confined
+#check @local_sum_of_patch
+#print axioms local_sum_of_patch
+#check @Slice.plane_scalar
+#print axioms Slice.plane_scalar
+
+#check @FlatOn
+#print axioms FlatOn
+#check @periodicResponse
+#print axioms periodicResponse
+#check @PeriodicTest
+#print axioms PeriodicTest
+#check @reads_divergence
+#print axioms reads_divergence
