@@ -14,6 +14,10 @@ import StressTensor.IsingIII.OPE.Buffered.Cut
 import StressTensor.IsingIII.OPE.Buffered.Exchange
 import StressTensor.IsingIII.OPE.Buffered.Ordered
 import StressTensor.IsingIII.OPE.Buffered.Identification
+import StressTensor.IsingIII.OPE.Buffered.Direction
+import StressTensor.IsingIII.OPE.Buffered.Continuity
+import StressTensor.IsingIII.OPE.Buffered.Compression
+import StressTensor.IsingIII.OPE.Buffered.Norm
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -137,3 +141,20 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms plus_after
 #check @ordered_orientation
 #print axioms ordered_orientation
+
+#check @exists_approach
+#print axioms exists_approach
+#check @eq_on_sphere
+#print axioms eq_on_sphere
+#check @magneticPair_joint
+#print axioms magneticPair_joint
+#check @magneticPair_continuous
+#print axioms magneticPair_continuous
+#check @segment_lipschitz
+#print axioms segment_lipschitz
+#check @magneticPair_local
+#print axioms magneticPair_local
+#check @dampedPair_joint
+#print axioms dampedPair_joint
+#check @dampedPair_continuous
+#print axioms dampedPair_continuous
