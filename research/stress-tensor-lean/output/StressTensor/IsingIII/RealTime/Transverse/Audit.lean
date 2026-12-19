@@ -7,6 +7,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Turn
 import StressTensor.IsingIII.RealTime.Transverse.Horizontal
 import StressTensor.IsingIII.RealTime.Transverse.Glue
 import StressTensor.IsingIII.RealTime.Transverse.Line
+import StressTensor.IsingIII.RealTime.Transverse.Existence
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -113,3 +114,12 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms Glued.positive_line
 #check @Glued.negative_line
 #print axioms Glued.negative_line
+
+#check @common_experiment
+#print axioms common_experiment
+#check @realization
+#print axioms realization
+#check @exists_glued
+#print axioms exists_glued
+#check @Glued.unique
+#print axioms Glued.unique
