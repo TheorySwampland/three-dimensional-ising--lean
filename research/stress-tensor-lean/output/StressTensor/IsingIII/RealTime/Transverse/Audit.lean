@@ -6,6 +6,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Order
 import StressTensor.IsingIII.RealTime.Transverse.Turn
 import StressTensor.IsingIII.RealTime.Transverse.Horizontal
 import StressTensor.IsingIII.RealTime.Transverse.Glue
+import StressTensor.IsingIII.RealTime.Transverse.Line
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -99,3 +100,16 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms Glued.negative
 #check @glue
 #print axioms glue
+
+#check @E_cut
+#print axioms E_cut
+#check @E_cut'
+#print axioms E_cut'
+#check @Glued.positive_le
+#print axioms Glued.positive_le
+#check @Glued.negative_le
+#print axioms Glued.negative_le
+#check @Glued.positive_line
+#print axioms Glued.positive_line
+#check @Glued.negative_line
+#print axioms Glued.negative_line
