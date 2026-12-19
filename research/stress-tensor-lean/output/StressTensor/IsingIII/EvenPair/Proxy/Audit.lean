@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenPair.Proxy.Cut
+import StressTensor.IsingIII.EvenPair.Proxy.Finite
 
 open StressTensor.IsingIII.EvenPair.Proxy
 
@@ -36,3 +36,9 @@ open StressTensor.IsingIII.EvenPair.Proxy
 #print axioms Cut.exterior_iff
 #check @Cut.separated
 #print axioms Cut.separated
+#check @Cut.disjoint
+#print axioms Cut.disjoint
+#check @Cut.exists_bound
+#print axioms Cut.exists_bound
+#check @finite_pair
+#print axioms finite_pair
