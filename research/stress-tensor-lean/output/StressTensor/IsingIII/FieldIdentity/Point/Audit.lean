@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.FieldIdentity.Point.Limit
 import StressTensor.IsingIII.FieldIdentity.Point.Frequency
 
 namespace StressTensor.IsingIII.FieldIdentity
@@ -35,4 +36,27 @@ namespace StressTensor.IsingIII.FieldIdentity
 #check @VacuumMap.boundary
 #print axioms VacuumMap.boundary
 
-end StressTensor.IsingIII.FieldIdentity
+#check @VacuumMap.wave_diff
+#print axioms VacuumMap.wave_diff
+#check @VacuumMap.orbit_integrable
+#print axioms VacuumMap.orbit_integrable
+#check @VacuumMap.orbit
+#print axioms VacuumMap.orbit
+#check @VacuumMap.orbit_time
+#print axioms VacuumMap.orbit_time
+#check @VacuumMap.smear
+#print axioms VacuumMap.smear
+#check @VacuumMap.heat_smul
+#print axioms VacuumMap.heat_smul
+#check @VacuumMap.eq_of_damped
+#print axioms VacuumMap.eq_of_damped
+#check @VacuumMap.ofJoint
+#print axioms VacuumMap.ofJoint
+#check @VacuumMap.ofJoint_apply
+#print axioms VacuumMap.ofJoint_apply
+#check @VacuumMap.smooth_damped
+#print axioms VacuumMap.smooth_damped
+#check @VacuumMap.damped_limit
+#print axioms VacuumMap.damped_limit
+#check @VacuumMap.damped_unit
+#print axioms VacuumMap.damped_unit
