@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Entropy.YoungBound
+import StressTensor.IsingIII.Score.Entropy.Young
 
 open StressTensor.IsingIII.Score
 
@@ -11,3 +11,5 @@ open StressTensor.IsingIII.Score
 #print axioms integrable_entropy_mul
 #check @entropy_integral_bound
 #print axioms entropy_integral_bound
+#check @entropy_pairing
+#print axioms entropy_pairing
