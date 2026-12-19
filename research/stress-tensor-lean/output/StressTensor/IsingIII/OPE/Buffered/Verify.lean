@@ -5,6 +5,7 @@ import StressTensor.IsingIII.OPE.Buffered.Test
 import StressTensor.IsingIII.OPE.Buffered.Calibration
 import StressTensor.IsingIII.OPE.Buffered.Boundary
 import StressTensor.IsingIII.OPE.Buffered.Reading
+import StressTensor.IsingIII.OPE.Buffered.Estimate
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -46,3 +47,10 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms stress_project
 #check @project_remainder
 #print axioms project_remainder
+
+#check @uniform_projection_error
+#print axioms uniform_projection_error
+#check @uniform_conditional
+#print axioms uniform_conditional
+#check @uniform_test
+#print axioms uniform_test
