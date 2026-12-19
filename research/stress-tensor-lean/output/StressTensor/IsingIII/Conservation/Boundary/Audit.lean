@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Boundary.Main
+import StressTensor.IsingIII.Conservation.Boundary.Velocity
 
 namespace StressTensor.IsingIII.Conservation.Lattice
 
@@ -30,4 +30,14 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms blockWeight_reads
 #check @contact_iff_total
 #print axioms contact_iff_total
+#check @embedVelocity
+#print axioms embedVelocity
+#check @embedVelocity_outside
+#print axioms embedVelocity_outside
+#check @embedVelocity_wrap
+#print axioms embedVelocity_wrap
+#check @flatOn_embedVelocity
+#print axioms flatOn_embedVelocity
+#check @sum_embedVelocity
+#print axioms sum_embedVelocity
 end StressTensor.IsingIII.Conservation.Lattice
