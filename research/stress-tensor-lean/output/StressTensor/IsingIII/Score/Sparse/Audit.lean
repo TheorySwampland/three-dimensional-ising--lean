@@ -1,7 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Erase
-import StressTensor.IsingIII.Score.Sparse.Definition
+import StressTensor.IsingIII.Score.Sparse.Product
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -57,3 +56,11 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms Layout.erase
 #check @Layout.mean
 #print axioms Layout.mean
+#check @apart_disjoint
+#print axioms apart_disjoint
+#check @Layout.outside
+#print axioms Layout.outside
+#check @erase_many
+#print axioms erase_many
+#check @Layout.unused
+#print axioms Layout.unused
