@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Linear.Square
+import StressTensor.IsingIII.EvenCurrent.Linear.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -10,3 +10,7 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms Linear.trace_square
 #check @Linear.swap_square
 #print axioms Linear.swap_square
+#check @linear_symmetric
+#print axioms linear_symmetric
+#check @linear_tracefree
+#print axioms linear_tracefree
