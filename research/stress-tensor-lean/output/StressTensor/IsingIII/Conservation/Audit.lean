@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Band
 import StressTensor.IsingIII.Conservation.Pair
 import StressTensor.IsingIII.Conservation.Basic
 import StressTensor.IsingIII.Conservation.Energy
@@ -173,3 +174,34 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Apart.flip_eq
 #check @Apart.mixed
 #print axioms Apart.mixed
+
+#check @BoundedBy
+#print axioms BoundedBy
+#check @BoundedBy.rotate
+#print axioms BoundedBy.rotate
+#check @LocalSum.bound
+#print axioms LocalSum.bound
+#check @LocalSum.column
+#print axioms LocalSum.column
+#check @LocalSum.row
+#print axioms LocalSum.row
+#check @Band
+#print axioms Band
+#check @Band.other
+#print axioms Band.other
+#check @Band.reverse
+#print axioms Band.reverse
+#check @Band.nonzero
+#print axioms Band.nonzero
+#check @band_of_intertwine
+#print axioms band_of_intertwine
+#check @Span
+#print axioms Span
+#check @Span.rev
+#print axioms Span.rev
+#check @Span.move
+#print axioms Span.move
+#check @Span.distinct
+#print axioms Span.distinct
+#check @Span.outside
+#print axioms Span.outside
