@@ -9,6 +9,7 @@ import StressTensor.IsingIII.Deformation.Cone
 import StressTensor.IsingIII.Deformation.Pull
 import StressTensor.IsingIII.Deformation.Profile
 import StressTensor.IsingIII.Deformation.Array
+import StressTensor.IsingIII.Deformation.Main
 
 open StressTensor.IsingIII.Deformation
 
@@ -47,3 +48,10 @@ open StressTensor.IsingIII.Deformation
 
 #check @Profile.singular
 #print axioms Profile.singular
+
+#check @singular_of_direction
+#print axioms singular_of_direction
+#check @singular_of_anisotropic
+#print axioms singular_of_anisotropic
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.mutually_singular_deformation
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.mutually_singular_deformation
