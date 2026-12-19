@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Gibbs.State
+import StressTensor.IsingIII.Conservation.Gibbs.Main
 
 namespace QFTModel.Ising3D.StatisticalMechanics.LocalConservation
 
@@ -63,5 +63,14 @@ namespace QFTModel.Ising3D.StatisticalMechanics.LocalConservation
 
 #check @contact_iff_exterior
 #print axioms contact_iff_exterior
+
+#check @gibbs_relative_translation
+#print axioms gibbs_relative_translation
+
+#check @gibbs_relative_translation_of_exterior
+#print axioms gibbs_relative_translation_of_exterior
+
+#check @gibbs_relative_translation_exterior
+#print axioms gibbs_relative_translation_exterior
 
 end QFTModel.Ising3D.StatisticalMechanics.LocalConservation
