@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Exchange
 import StressTensor.IsingIII.Conservation.Probe
 import StressTensor.IsingIII.Conservation.Endpoint
 import StressTensor.IsingIII.Conservation.Band
@@ -251,3 +252,26 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Hit.eq_of_quiet
 #check @Hit.diff_of_quiet
 #print axioms Hit.diff_of_quiet
+
+#check @four_entries
+#print axioms four_entries
+#check @advance
+#print axioms advance
+#check @advance_fst
+#print axioms advance_fst
+#check @advance_snd
+#print axioms advance_snd
+#check @Span.shift
+#print axioms Span.shift
+#check @Span.gap
+#print axioms Span.gap
+#check @Span.gap_ne
+#print axioms Span.gap_ne
+#check @Span.before_ne
+#print axioms Span.before_ne
+#check @Band.exchange
+#print axioms Band.exchange
+#check @Band.cross_ne
+#print axioms Band.cross_ne
+#check @Band.cross
+#print axioms Band.cross
