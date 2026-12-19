@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.StarCore.Motion.Geometry
+import StressTensor.IsingIII.StarCore.Motion.Lorentz
 
 open StressTensor.IsingIII.StarCore
 
@@ -34,3 +34,15 @@ open StressTensor.IsingIII.StarCore
 #print axioms ConeImage.isBounded
 #check @ConeImage.compact_closure
 #print axioms ConeImage.compact_closure
+#check @LorentzMotion.letter
+#print axioms LorentzMotion.letter
+#check @LorentzMotion.letter_apply
+#print axioms LorentzMotion.letter_apply
+#check @LorentzMotion.preserves
+#print axioms LorentzMotion.preserves
+#check @LorentzMotion.unitary
+#print axioms LorentzMotion.unitary
+#check @LorentzMotion.relabel
+#print axioms LorentzMotion.relabel
+#check @HasPairCore.lorentz
+#print axioms HasPairCore.lorentz
