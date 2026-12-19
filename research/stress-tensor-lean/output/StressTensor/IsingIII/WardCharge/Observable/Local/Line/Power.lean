@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -72,31 +73,50 @@ private theorem term_bound (p : FormalMultilinearSeries ℝ E ℂ)
   push_cast
   exact le_of_eq (by ring)
 
-/-- The radius and bound are common to all parallel lines with small
-real offset. The continuations are constructed from one Taylor series. -/
-theorem uniform_extension {f : E → ℂ} {x e : E} (hf : AnalyticAt ℝ f x) (he : ‖e‖ ≤ 1) :
-    ∃ δ M : ℝ, 0 < δ ∧ 0 ≤ M ∧ ∀ y : E, ‖y‖ < δ → ∃ H : ℂ → ℂ,
-      DifferentiableOn ℂ H (ball 0 δ) ∧ (∀ z, ‖z‖ < δ → ‖H z‖ ≤ M) ∧
-      ∀ t : ℝ, |t| < δ → H t = f (x + (t • e + y)) := by
+private theorem term_continuous (p : FormalMultilinearSeries ℝ E ℂ) (e : E) (n : ℕ) (z : ℂ) :
+    Continuous (fun y => term p e y n z) := by
+  apply continuous_finsetSum
+  intro s _
+  have h : Continuous (fun y : E => s.piecewise (fun _ => e) (fun _ => y)) := by
+    apply continuous_pi
+    intro i
+    by_cases hi : i ∈ s
+    · simp only [Finset.piecewise,ite_eq_left hi]
+      exact continuous_const
+    simp only [Finset.piecewise,ite_eq_right hi]
+    exact continuous_id
+  exact continuous_const.mul ((p n).coe_continuous.comp h)
+
+/-- A single continuous family of bounded complex extensions is
+available on a neighborhood of the centre. -/
+theorem local_family {f : E → ℂ} {x e : E} (hf : AnalyticAt ℝ f x) (he : ‖e‖ ≤ 1) :
+    ∃ (δ M : ℝ) (H : ℂ → E → ℂ), 0 < δ ∧ 0 ≤ M ∧
+      (∀ z, ‖z‖ < δ → ContinuousOn (H z) (ball 0 δ)) ∧
+      ∀ y : E, ‖y‖ < δ → DifferentiableOn ℂ (fun z => H z y) (ball 0 δ) ∧
+      (∀ z, ‖z‖ < δ → ‖H z y‖ ≤ M) ∧
+      ∀ t : ℝ, |t| < δ → H t y = f (x + (t • e + y)) := by
   obtain ⟨p,r,hp⟩ := hf
   obtain ⟨a,ha,ha'⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hp.r_pos
   let δ := (a : ℝ) / 2
   have hδ : 0 < δ := half_pos (NNReal.coe_pos.mpr (ENNReal.coe_pos.mp ha))
   let m := fun n => ‖p n‖ * (a : ℝ) ^ n
   have hm : Summable m := p.summable_norm_mul_pow (ha'.trans_le hp.r_le)
-  refine ⟨δ,∑' n, m n,hδ,tsum_nonneg (fun n => mul_nonneg (norm_nonneg _) (pow_nonneg a.2 _)),?_⟩
-  intro y hy
-  have hb (n : ℕ) (z : ℂ) (hz : ‖z‖ < δ) : ‖term p e y n z‖ ≤ m n := by
+  have hb (y : E) (hy : ‖y‖ < δ) (n : ℕ) (z : ℂ) (hz : ‖z‖ < δ) : ‖term p e y n z‖ ≤ m n := by
     simpa only [m,δ,mul_div_cancel₀ _ (two_ne_zero : (2:ℝ) ≠ 0),two_mul,add_halves] using
       term_bound p he hy.le hz.le n
-  refine ⟨fun z => ∑' n, term p e y n z,
-    Complex.differentiableOn_tsum_of_summable_norm hm
+  refine ⟨δ,∑' n, m n,fun z y => ∑' n, term p e y n z,hδ,
+    tsum_nonneg (fun n => mul_nonneg (norm_nonneg _) (pow_nonneg a.2 _)),?_,?_⟩
+  · intro z hz
+    exact continuousOn_tsum (fun n => (term_continuous p e n z).continuousOn) hm
+      (fun n y hy => hb y (mem_ball_zero_iff.mp hy) n z hz)
+  intro y hy
+  refine ⟨Complex.differentiableOn_tsum_of_summable_norm hm
       (fun n => (term_holo p e y n).differentiableOn) isOpen_ball
-      (fun n z hz => hb n z (by simpa [mem_ball] using hz)),?_,?_⟩
+      (fun n z hz => hb y hy n z (by simpa [mem_ball] using hz)),?_,?_⟩
   · intro z hz
     have hs : Summable (fun n => ‖term p e y n z‖) :=
-      Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => hb n z hz) hm
-    exact (norm_tsum_le_tsum_norm hs).trans (hs.tsum_le_tsum (fun n => hb n z hz) hm)
+      Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => hb y hy n z hz) hm
+    exact (norm_tsum_le_tsum_norm hs).trans (hs.tsum_le_tsum (fun n => hb y hy n z hz) hm)
   intro t ht
   have ht' : ‖t • e + y‖ < a := by
     refine (norm_add_le _ _).trans_lt ?_
@@ -109,6 +129,15 @@ theorem uniform_extension {f : E → ℂ} {x e : E} (hf : AnalyticAt ℝ f x) (h
     exact ENNReal.coe_lt_coe.mpr (show ‖t • e + y‖₊ < a from ht')
   simp only [term_real]
   exact (hp.hasSum hmem).tsum_eq
+
+/-- The radius and bound are common to all parallel lines with small
+real offset. The continuations are constructed from one Taylor series. -/
+theorem uniform_extension {f : E → ℂ} {x e : E} (hf : AnalyticAt ℝ f x) (he : ‖e‖ ≤ 1) :
+    ∃ δ M : ℝ, 0 < δ ∧ 0 ≤ M ∧ ∀ y : E, ‖y‖ < δ → ∃ H : ℂ → ℂ,
+      DifferentiableOn ℂ H (ball 0 δ) ∧ (∀ z, ‖z‖ < δ → ‖H z‖ ≤ M) ∧
+      ∀ t : ℝ, |t| < δ → H t = f (x + (t • e + y)) := by
+  obtain ⟨δ,M,H,hδ,hM,_,hH⟩ := local_family hf he
+  exact ⟨δ,M,hδ,hM,fun y hy => ⟨fun z => H z y,hH y hy⟩⟩
 
 end StressTensor.IsingIII.WardCharge.Observable.Local.Line
 end
