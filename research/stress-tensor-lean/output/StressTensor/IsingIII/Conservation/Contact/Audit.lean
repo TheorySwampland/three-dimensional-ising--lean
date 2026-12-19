@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Slice
 import StressTensor.IsingIII.Conservation.Contact.Torus
 import StressTensor.IsingIII.Conservation.Contact.Definition
 
@@ -78,3 +79,10 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms wrap_inj
 #check @translate_sample
 #print axioms translate_sample
+
+#check @patch
+#print axioms patch
+#check @Slice
+#print axioms Slice
+#check @Slice.push
+#print axioms Slice.push
