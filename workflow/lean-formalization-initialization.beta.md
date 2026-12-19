@@ -1,1 +1,0 @@
-lean-formalization-initialization.md

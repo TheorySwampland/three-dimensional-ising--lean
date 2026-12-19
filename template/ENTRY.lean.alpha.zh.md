@@ -1,1 +1,0 @@
-ENTRY.lean.zh.md
