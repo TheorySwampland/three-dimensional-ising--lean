@@ -9,8 +9,8 @@
 ## Task
 
 * 证明指定命题，读 [Lean Formalization](workflow/lean-formalization.md)。
-* 其他探索任务，从 `research/<unit>/ENTRY.md` 开始。探索任务及其子端不改本文件，不读 `AGENTS2.md`。
-* 初始化单元或维护仓库，读 [Repository Maintenance](AGENTS2.md)。
+* 新建 Lean 单元，读 [Lean Formalization Initialization](workflow/lean-formalization-initialization.md)。
+* 维护仓库，读 [Repository Maintenance](AGENTS2.md)。
 
 ## Convention
 

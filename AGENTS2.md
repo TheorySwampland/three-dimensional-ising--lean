@@ -8,11 +8,6 @@
 * `workflow/` 放执行流程，`template/` 放单元模板。
 * [Seed](metaflow/seed/README.md) 由 RepositorySeed 分发。保持 `metaflow/seed/` 原样，仓库特有的元流程放在 `metaflow/`。
 
-## Task
-
-* 新建 Lean 单元，读 [Lean Formalization Initialization](workflow/lean-formalization-initialization.md)。
-* 新建其他探索单元，读 [Exploration Initialization](workflow/exploration-initialization.md)。
-
 ## Meta
 
 * 调整架构或导航，读 [Principle](metaflow/seed/principle.md)。设计流程时另读 [Workflow Design](metaflow/seed/workflow-design.md)。
