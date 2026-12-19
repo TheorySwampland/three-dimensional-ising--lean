@@ -1,5 +1,7 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Support
+import StressTensor.IsingIII.Conservation.Contact.Patch
 import StressTensor.IsingIII.Conservation.Contact.Slice
 import StressTensor.IsingIII.Conservation.Contact.Torus
 import StressTensor.IsingIII.Conservation.Contact.Definition
@@ -86,3 +88,53 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms Slice
 #check @Slice.push
 #print axioms Slice.push
+
+#check @near_iff_offset
+#print axioms near_iff_offset
+#check @near_mono
+#print axioms near_mono
+#check @near_trans
+#print axioms near_trans
+#check @patch_self
+#print axioms patch_self
+#check @patch_symm
+#print axioms patch_symm
+#check @patch_mono
+#print axioms patch_mono
+#check @patch_trans
+#print axioms patch_trans
+#check @patch_disjoint
+#print axioms patch_disjoint
+#check @patch_step
+#print axioms patch_step
+#check @patch_box
+#print axioms patch_box
+#check @block_iff
+#print axioms block_iff
+#check @block_mono
+#print axioms block_mono
+#check @block_symm
+#print axioms block_symm
+#check @block_trans
+#print axioms block_trans
+
+#check @Confined
+#print axioms Confined
+#check @Confined.mono
+#print axioms Confined.mono
+#check @Confined.outside
+#print axioms Confined.outside
+#check @Confined.sum
+#print axioms Confined.sum
+#check @Confined.smul
+#print axioms Confined.smul
+#check @Confined.mul
+#print axioms Confined.mul
+#check @Confined.supported
+#print axioms Confined.supported
+#check @confined_one
+#print axioms confined_one
+#check @confined_diag
+#print axioms confined_diag
+#check @Confined.comm_diag
+#print axioms Confined.comm_diag
