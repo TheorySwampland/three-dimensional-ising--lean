@@ -11,6 +11,8 @@ import StressTensor.IsingIII.OPE.Buffered.Main
 import StressTensor.IsingIII.OPE.Buffered.Total
 import StressTensor.IsingIII.OPE.Buffered.Extension
 import StressTensor.IsingIII.OPE.Buffered.Cut
+import StressTensor.IsingIII.OPE.Buffered.Exchange
+import StressTensor.IsingIII.OPE.Buffered.Ordered
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -106,3 +108,14 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms operator_eq_at_cuts
 #check @extend_at_cuts
 #print axioms extend_at_cuts
+
+#check @multiplier_comm
+#print axioms multiplier_comm
+#check @multiplier_commute
+#print axioms multiplier_commute
+#check @pair_exchange
+#print axioms pair_exchange
+#check @orderedPair_inner
+#print axioms orderedPair_inner
+#check @dampedPair_neg
+#print axioms dampedPair_neg
