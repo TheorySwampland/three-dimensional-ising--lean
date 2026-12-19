@@ -12,6 +12,7 @@ import StressTensor.IsingIII.Deformation.Variation.Expectation
 import StressTensor.IsingIII.Deformation.Variation.Action
 import StressTensor.IsingIII.Deformation.Variation.Cylinder
 import StressTensor.IsingIII.Deformation.Variation.Main
+import StressTensor.IsingIII.Deformation.Variation.Signed
 
 open StressTensor.IsingIII.Deformation.Variation
 
@@ -46,3 +47,6 @@ open StressTensor.IsingIII.Deformation.Variation
 #print axioms exists_cylinder
 #check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.unbounded_cylindrical_response
 #print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.unbounded_cylindrical_response
+
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.no_signed_measure
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Deformation.Variation.no_signed_measure
