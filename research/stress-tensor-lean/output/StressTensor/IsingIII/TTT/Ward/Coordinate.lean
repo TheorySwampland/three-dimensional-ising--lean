@@ -18,7 +18,6 @@ open StressTensor.TwoPoint
 open scoped Topology
 
 open WardSum
-open WardSum
 
 variable {K : Kernel} {d : ℝ × ℝ}
 
@@ -64,6 +63,16 @@ theorem decompose (h : IsAdmissible K) (hd : HasCoordinates K d)
     linarith only [hd.2]
   rw [ha, hb]
   ring
+
+/-- One common choice of the two columns works across all admissible
+kernels, even if they come from different stress realizations. -/
+theorem universal_decomposition (x : Config 2 3) (hx : Function.Injective x) :
+    ∃ (Q : Tensor) (r : ℝ), Q.transpose * Q = 1 ∧ 0 < r ∧
+      r • Q.mulVec pole = displacement (x 0) (x 1) (x 2) ∧
+      ∀ (A : Fin 3 → Tensor) (K : Kernel) (d : ℝ × ℝ), IsAdmissible K → HasCoordinates K d →
+        K x A = d.1 * scalarColumn Q x A + d.2 * majoranaColumn Q x A := by
+  obtain ⟨Q, r, hQ, hr, hd⟩ := frame_exists (hx.ne (by decide : (0 : Fin 3) ≠ 1)) (x 2)
+  exact ⟨Q, r, hQ, hr, hd, fun A _ _ h hk => decompose h hk hx hQ hr hd A⟩
 
 /-- Both columns contribute the same multiple to the polarization trace. -/
 theorem coordinate_trace (hd : HasCoordinates K d) :
