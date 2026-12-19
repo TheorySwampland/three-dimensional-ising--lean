@@ -3,6 +3,7 @@ module
 import StressTensor.IsingIII.Score.Continuum
 import StressTensor.IsingIII.Score.Lattice
 import StressTensor.IsingIII.Score.Main
+import StressTensor.IsingIII.Score.Family.Basic
 
 open StressTensor.IsingIII.Score
 
@@ -34,3 +35,15 @@ open StressTensor.IsingIII.Score
 #print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.no_square_integrable_response
 #check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.tendsto_response_second_moment
 #print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.tendsto_response_second_moment
+#check @PositiveTest
+#print axioms PositiveTest
+#check @GoodFamily
+#print axioms GoodFamily
+#check @RowBound
+#print axioms RowBound
+#check @average
+#print axioms average
+#check @fieldRead
+#print axioms fieldRead
+#check @meshRead
+#print axioms meshRead
