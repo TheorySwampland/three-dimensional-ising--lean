@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Score.Sparse.Construction
+import StressTensor.IsingIII.Score.Sparse.Main
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -84,3 +85,5 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms exact_degree
 #check @weight_matches
 #print axioms weight_matches
+#check @QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Sparse.exists_sparse_template
+#print axioms QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor.Probability.Sparse.exists_sparse_template
