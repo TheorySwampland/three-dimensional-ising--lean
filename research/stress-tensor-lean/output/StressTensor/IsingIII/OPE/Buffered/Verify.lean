@@ -13,6 +13,7 @@ import StressTensor.IsingIII.OPE.Buffered.Extension
 import StressTensor.IsingIII.OPE.Buffered.Cut
 import StressTensor.IsingIII.OPE.Buffered.Exchange
 import StressTensor.IsingIII.OPE.Buffered.Ordered
+import StressTensor.IsingIII.OPE.Buffered.Identification
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -119,3 +120,20 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms orderedPair_inner
 #check @dampedPair_neg
 #print axioms dampedPair_neg
+
+#check @minus_time
+#print axioms minus_time
+#check @plus_time
+#print axioms plus_time
+#check @left_gap
+#print axioms left_gap
+#check @right_gap
+#print axioms right_gap
+#check @dampedPair_ordered
+#print axioms dampedPair_ordered
+#check @minus_before
+#print axioms minus_before
+#check @plus_after
+#print axioms plus_after
+#check @ordered_orientation
+#print axioms ordered_orientation
