@@ -2,6 +2,8 @@ module
 
 import StressTensor.IsingIII.OPE.Buffered.Local
 import StressTensor.IsingIII.OPE.Buffered.Test
+import StressTensor.IsingIII.OPE.Buffered.Calibration
+import StressTensor.IsingIII.OPE.Buffered.Boundary
 
 open StressTensor.IsingIII.OPE.Buffered
 
@@ -17,3 +19,12 @@ open StressTensor.IsingIII.OPE.Buffered
 #print axioms test_exchange
 #check @test_bound
 #print axioms test_bound
+
+#check @source_fusion
+#print axioms source_fusion
+#check @orthogonal_bound
+#print axioms orthogonal_bound
+#check @shellError_sub
+#print axioms shellError_sub
+#check @boundary_bound
+#print axioms boundary_bound
