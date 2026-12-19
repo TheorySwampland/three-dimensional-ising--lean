@@ -5,6 +5,7 @@ import StressTensor.IsingIII.RealTime.Transverse.Branch
 import StressTensor.IsingIII.RealTime.Transverse.Order
 import StressTensor.IsingIII.RealTime.Transverse.Turn
 import StressTensor.IsingIII.RealTime.Transverse.Horizontal
+import StressTensor.IsingIII.RealTime.Transverse.Glue
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -81,3 +82,20 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms turn_experiment
 #check @horizontal
 #print axioms horizontal
+
+#check @open_strip
+#print axioms open_strip
+#check @strip_unique
+#print axioms strip_unique
+#check @window_unique
+#print axioms window_unique
+#check @Glued
+#print axioms Glued
+#check @Glued.hol
+#print axioms Glued.hol
+#check @Glued.positive
+#print axioms Glued.positive
+#check @Glued.negative
+#print axioms Glued.negative
+#check @glue
+#print axioms glue
