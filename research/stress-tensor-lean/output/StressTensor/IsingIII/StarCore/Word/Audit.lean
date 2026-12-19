@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.StarCore.Word.Basic
+import StressTensor.IsingIII.StarCore.Word.Main
 
 open StressTensor.IsingIII.StarCore
 
@@ -36,3 +36,19 @@ open StressTensor.IsingIII.StarCore
 #print axioms actsStar_iff_reverse
 #check @Acts.pair
 #print axioms Acts.pair
+#check @adjointGraph_closed
+#print axioms adjointGraph_closed
+#check @le_adjointGraph_adjointGraph
+#print axioms le_adjointGraph_adjointGraph
+#check @adjointGraph_affiliated
+#print axioms adjointGraph_affiliated
+#check @Acts.commutant
+#print axioms Acts.commutant
+#check @ActsStar.commutant
+#print axioms ActsStar.commutant
+#check @Acts.commutant_pair
+#print axioms Acts.commutant_pair
+#check @word_pair_star
+#print axioms word_pair_star
+#check @word_pair
+#print axioms word_pair
