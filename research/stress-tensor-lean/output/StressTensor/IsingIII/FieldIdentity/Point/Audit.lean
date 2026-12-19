@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.FieldIdentity.Point.Actual
 import StressTensor.IsingIII.FieldIdentity.Point.Limit
 import StressTensor.IsingIII.FieldIdentity.Point.Frequency
 
@@ -60,3 +61,14 @@ namespace StressTensor.IsingIII.FieldIdentity
 #print axioms VacuumMap.damped_limit
 #check @VacuumMap.damped_unit
 #print axioms VacuumMap.damped_unit
+
+#check @VacuumMap.ofJoint_spectral
+#print axioms VacuumMap.ofJoint_spectral
+#check @VacuumMap.joint_shrink
+#print axioms VacuumMap.joint_shrink
+#check @VacuumMap.orbit_inner
+#print axioms VacuumMap.orbit_inner
+#check @VacuumMap.original_smear
+#print axioms VacuumMap.original_smear
+#check @VacuumMap.compare_stress
+#print axioms VacuumMap.compare_stress
