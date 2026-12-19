@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Fluctuation.CoeffPair
+import StressTensor.IsingIII.Fluctuation.CoeffStencil
 
 open StressTensor.IsingIII.Fluctuation
 open StressTensor.IsingIII.Fluctuation.Coeff
@@ -23,3 +23,11 @@ open StressTensor.IsingIII.Fluctuation.Coeff
 #print axioms ascending
 #check @absent
 #print axioms absent
+#check @bond_axis
+#print axioms bond_axis
+#check @bond_face
+#print axioms bond_face
+#check @average_axis
+#print axioms average_axis
+#check @average_face
+#print axioms average_face
