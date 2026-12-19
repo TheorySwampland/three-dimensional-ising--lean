@@ -27,8 +27,8 @@ theorem primary_band {d b : ℝ} {x : Space μ} (hb : 1 ≤ b) (hd : d < b + 1)
   intro F
   exact turn_band_of_speed hμ hcf (by decide : (0 : Fin 3) ≠ 1) hs ⟨x, hx⟩ F
 
-/-- A nonzero even parent has energy above one, so a descendant can
-occur only while the preceding integer cutoff is still positive. -/
+/-- An even parent contributing a nonzero descendant has energy above
+one. Hence the preceding integer cutoff is still positive at each step. -/
 theorem even_angular {d : ℝ} {m : ℕ} {x : Space μ}
     (hm : 1 ≤ m) (hd : 0 < d) (hb : d < (m : ℝ) + 1)
     (he : UniqueCFT.Radial.Even hμ x) (hx : Mode hcf.1 d x) :
