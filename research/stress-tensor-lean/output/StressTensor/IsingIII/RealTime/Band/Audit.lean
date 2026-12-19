@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Band.Oscillation
+import StressTensor.IsingIII.RealTime.Band.Graph
 
 open StressTensor.IsingIII.RealTime.Band
 
@@ -132,3 +132,57 @@ open StressTensor.IsingIII.RealTime.Band
 #print axioms iteratedDeriv_V_mem
 #check @norm_iteratedDeriv_V
 #print axioms norm_iteratedDeriv_V
+#check @shift
+#print axioms shift
+#check @weight
+#print axioms weight
+#check @energy_smooth
+#print axioms energy_smooth
+#check @shift_smooth
+#print axioms shift_smooth
+#check @power_smooth
+#print axioms power_smooth
+#check @shift_mem
+#print axioms shift_mem
+#check @power_mem
+#print axioms power_mem
+#check @proj_energy
+#print axioms proj_energy
+#check @proj_shift
+#print axioms proj_shift
+#check @proj_power
+#print axioms proj_power
+#check @energy_upper
+#print axioms energy_upper
+#check @shift_lower
+#print axioms shift_lower
+#check @shift_upper
+#print axioms shift_upper
+#check @power_lower
+#print axioms power_lower
+#check @power_upper
+#print axioms power_upper
+#check @weight_lower
+#print axioms weight_lower
+#check @weight_upper
+#print axioms weight_upper
+#check @weight_summable
+#print axioms weight_summable
+#check @weight_le
+#print axioms weight_le
+#check @shift_le
+#print axioms shift_le
+#check @energy_sum
+#print axioms energy_sum
+#check @energy_summable
+#print axioms energy_summable
+#check @generator_of_weight
+#print axioms generator_of_weight
+#check @weight_mono
+#print axioms weight_mono
+#check @energy_weight
+#print axioms energy_weight
+#check @contDiff_of_weight
+#print axioms contDiff_of_weight
+#check @smooth_iff
+#print axioms smooth_iff
