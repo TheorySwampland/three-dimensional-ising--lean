@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Top
 import StressTensor.IsingIII.Conservation.Exchange
 import StressTensor.IsingIII.Conservation.Probe
 import StressTensor.IsingIII.Conservation.Endpoint
@@ -275,3 +276,22 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms Band.cross_ne
 #check @Band.cross
 #print axioms Band.cross
+
+#check @Band.invariant
+#print axioms Band.invariant
+#check @FreeRow
+#print axioms FreeRow
+#check @FreeRow.reverse
+#print axioms FreeRow.reverse
+#check @FreeRow.of_far
+#print axioms FreeRow.of_far
+#check @FreeRow.eq_spin
+#print axioms FreeRow.eq_spin
+#check @Band.top_eq
+#print axioms Band.top_eq
+#check @Band.top_diag
+#print axioms Band.top_diag
+#check @Band.descend
+#print axioms Band.descend
+#check @Band.probe_zero
+#print axioms Band.probe_zero
