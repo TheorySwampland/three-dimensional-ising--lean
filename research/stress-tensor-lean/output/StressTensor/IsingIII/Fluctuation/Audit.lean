@@ -1,7 +1,7 @@
 module
 
 import StressTensor.IsingIII.Fluctuation.Interval
-import StressTensor.IsingIII.Fluctuation.Move
+import StressTensor.IsingIII.Fluctuation.Locality
 
 open StressTensor.IsingIII.Fluctuation
 
@@ -27,3 +27,17 @@ open StressTensor.IsingIII.Fluctuation
 #print axioms spinValue_toggle
 #check @gap_of_mixed
 #print axioms gap_of_mixed
+#check @close_self
+#print axioms close_self
+#check @close_step
+#print axioms close_step
+#check @close_face
+#print axioms close_face
+#check @close.moves
+#print axioms close.moves
+#check @apart.disjoint
+#print axioms apart.disjoint
+#check @outside
+#print axioms outside
+#check @local_difference
+#print axioms local_difference
