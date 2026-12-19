@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Pattern
 import StressTensor.IsingIII.Conservation.Contact.Word
 import StressTensor.IsingIII.Conservation.Contact.Move
 import StressTensor.IsingIII.Conservation.Contact.Pairing
@@ -246,3 +247,38 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms portion_succ
 #check @Slice.word_pair
 #print axioms Slice.word_pair
+
+#check @length
+#print axioms length
+#check @reach
+#print axioms reach
+#check @center
+#print axioms center
+#check @clock
+#print axioms clock
+#check @clock_lt
+#print axioms clock_lt
+#check @clock_cast
+#print axioms clock_cast
+#check @offset_mem
+#print axioms offset_mem
+#check @Pattern
+#print axioms Pattern
+#check @restrictTo
+#print axioms restrictTo
+#check @realize
+#print axioms realize
+#check @sectionTest
+#print axioms sectionTest
+#check @sectionTest_local
+#print axioms sectionTest_local
+#check @portion_section
+#print axioms portion_section
+#check @Reads.expansion
+#print axioms Reads.expansion
+#check @Slice.insert
+#print axioms Slice.insert
+#check @Slice.insert_confined
+#print axioms Slice.insert_confined
+#check @Slice.pair_insert
+#print axioms Slice.pair_insert
