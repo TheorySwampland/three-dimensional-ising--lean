@@ -3,6 +3,7 @@ module
 import StressTensor.IsingIII.Score.Sparse.Construction
 import StressTensor.IsingIII.Score.Sparse.Main
 import StressTensor.IsingIII.Score.Sparse.Response
+import StressTensor.IsingIII.Score.Sparse.Growth
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -104,3 +105,7 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms Matches.strain_entropy
 #check @Matches.strain_norm
 #print axioms Matches.strain_norm
+#check @IsLocalWeight.large_value
+#print axioms IsLocalWeight.large_value
+#check @IsLocalWeight.range_diverges
+#print axioms IsLocalWeight.range_diverges
