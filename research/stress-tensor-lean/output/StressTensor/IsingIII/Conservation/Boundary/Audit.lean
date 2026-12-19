@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Boundary.Weight
+import StressTensor.IsingIII.Conservation.Boundary.Main
 
 namespace StressTensor.IsingIII.Conservation.Lattice
 
@@ -26,4 +26,8 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms sum_on_exterior
 #check @pathWeight_ratio
 #print axioms pathWeight_ratio
+#check @blockWeight_reads
+#print axioms blockWeight_reads
+#check @contact_iff_total
+#print axioms contact_iff_total
 end StressTensor.IsingIII.Conservation.Lattice
