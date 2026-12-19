@@ -2,7 +2,7 @@ module
 
 import StressTensor.IsingIII.Score.Sparse.Construction
 import StressTensor.IsingIII.Score.Sparse.Main
-import StressTensor.IsingIII.Score.Sparse.Smeared
+import StressTensor.IsingIII.Score.Sparse.Response
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -96,3 +96,11 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms Matches.centered
 #check @Matches.tendsto_smeared
 #print axioms Matches.tendsto_smeared
+#check @Matches.strain_response
+#print axioms Matches.strain_response
+#check @Matches.strain_memLp
+#print axioms Matches.strain_memLp
+#check @Matches.strain_entropy
+#print axioms Matches.strain_entropy
+#check @Matches.strain_norm
+#print axioms Matches.strain_norm
