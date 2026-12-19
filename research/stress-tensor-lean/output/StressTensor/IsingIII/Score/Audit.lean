@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Test
+import StressTensor.IsingIII.Score.Continuum
 
 open StressTensor.IsingIII.Score
 
@@ -20,3 +20,7 @@ open StressTensor.IsingIII.Score
 #print axioms large_response
 #check @unbounded_of_windows
 #print axioms unbounded_of_windows
+#check @pair_memLp
+#print axioms pair_memLp
+#check @UnboundedResponse.no_representative
+#print axioms UnboundedResponse.no_representative
