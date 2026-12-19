@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Weighted
 import StressTensor.IsingIII.Conservation.Contact.Flat
 import StressTensor.IsingIII.Conservation.Contact.Balance
 import StressTensor.IsingIII.Conservation.Contact.Evaluation
@@ -334,3 +335,20 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms Slice.charge
 #check @Slice.charge_comm
 #print axioms Slice.charge_comm
+
+#check @sum_by_parts
+#print axioms sum_by_parts
+#check @replace_difference
+#print axioms replace_difference
+#check @differences
+#print axioms differences
+#check @replace_divergence
+#print axioms replace_divergence
+#check @Slice.eval_weighted
+#print axioms Slice.eval_weighted
+#check @Slice.matrix_difference
+#print axioms Slice.matrix_difference
+#check @Slice.plane_cancel
+#print axioms Slice.plane_cancel
+#check @Slice.product_test
+#print axioms Slice.product_test
