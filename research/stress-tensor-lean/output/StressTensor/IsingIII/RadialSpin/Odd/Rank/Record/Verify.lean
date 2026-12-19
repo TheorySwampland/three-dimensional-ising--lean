@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RadialSpin.Odd.Rank.Record.Constant
+import StressTensor.IsingIII.RadialSpin.Odd.Rank.Record.Main
 
 open StressTensor.IsingIII.RadialSpin.Odd.Rank
 
@@ -15,3 +15,8 @@ set_option pp.proofs true
 #print axioms cutoff_separation
 #print axioms constant_cutoff
 #print axioms constant_record
+
+#check @rotation_cutoff
+#check @rotation_record
+#print axioms rotation_cutoff
+#print axioms rotation_record
