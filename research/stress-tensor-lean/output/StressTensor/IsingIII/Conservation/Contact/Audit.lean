@@ -1,5 +1,7 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Balance
+import StressTensor.IsingIII.Conservation.Contact.Evaluation
 import StressTensor.IsingIII.Conservation.Contact.Pattern
 import StressTensor.IsingIII.Conservation.Contact.Word
 import StressTensor.IsingIII.Conservation.Contact.Move
@@ -282,3 +284,37 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms Slice.insert_confined
 #check @Slice.pair_insert
 #print axioms Slice.pair_insert
+
+#check @evaluate
+#print axioms evaluate
+#check @eval_sum
+#print axioms eval_sum
+#check @eval_scale
+#print axioms eval_scale
+#check @eval_sub
+#print axioms eval_sub
+#check @Slice.atReading
+#print axioms Slice.atReading
+#check @Slice.eval_at
+#print axioms Slice.eval_at
+#check @center_time
+#print axioms center_time
+#check @center_first
+#print axioms center_first
+#check @center_second
+#print axioms center_second
+#check @eval_divergence
+#print axioms eval_divergence
+#check @observes_exterior
+#print axioms observes_exterior
+#check @avoids_one
+#print axioms avoids_one
+
+#check @Slice.balance
+#print axioms Slice.balance
+#check @Slice.balance_zero
+#print axioms Slice.balance_zero
+#check @Slice.sum_fixed
+#print axioms Slice.sum_fixed
+#check @Slice.sum_scalar
+#print axioms Slice.sum_scalar
