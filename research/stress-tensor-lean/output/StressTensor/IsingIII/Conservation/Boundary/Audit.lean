@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Conservation.Boundary.Velocity
+import StressTensor.IsingIII.Conservation.Boundary.Embed
 
 namespace StressTensor.IsingIII.Conservation.Lattice
 
@@ -40,4 +40,8 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms flatOn_embedVelocity
 #check @sum_embedVelocity
 #print axioms sum_embedVelocity
+#check @contact_response_at
+#print axioms contact_response_at
+#check @relative_of_periodic
+#print axioms relative_of_periodic
 end StressTensor.IsingIII.Conservation.Lattice
