@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenPair.Fourth.Geometry
+import StressTensor.IsingIII.EvenPair.Fourth.Main
 
 open StressTensor.IsingIII.EvenPair
 
@@ -40,3 +40,21 @@ open StressTensor.IsingIII.EvenPair
 #print axioms Fourth.escape
 #check @Fourth.layout
 #print axioms Fourth.layout
+#check @WedgePair
+#print axioms WedgePair
+#check @WedgePair.of_mul
+#print axioms WedgePair.of_mul
+#check @WedgePair.of_join
+#print axioms WedgePair.of_join
+#check @WedgePair.localize
+#print axioms WedgePair.localize
+#check @Fourth.Layout.commutes
+#print axioms Fourth.Layout.commutes
+#check @fourth_commute_of_pair
+#print axioms fourth_commute_of_pair
+#check @fourth_commute
+#print axioms fourth_commute
+#check @fourth_lift_of_pair
+#print axioms fourth_lift_of_pair
+#check @fourth_lift
+#print axioms fourth_lift
