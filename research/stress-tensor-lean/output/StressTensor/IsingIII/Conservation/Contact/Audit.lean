@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Flat
 import StressTensor.IsingIII.Conservation.Contact.Balance
 import StressTensor.IsingIII.Conservation.Contact.Evaluation
 import StressTensor.IsingIII.Conservation.Contact.Pattern
@@ -318,3 +319,18 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms Slice.sum_fixed
 #check @Slice.sum_scalar
 #print axioms Slice.sum_scalar
+
+#check @FlatOn.away
+#print axioms FlatOn.away
+#check @layer_near
+#print axioms layer_near
+#check @Uses.avoids
+#print axioms Uses.avoids
+#check @FlatOn.on_patch
+#print axioms FlatOn.on_patch
+#check @weighted_entry
+#print axioms weighted_entry
+#check @Slice.charge
+#print axioms Slice.charge
+#check @Slice.charge_comm
+#print axioms Slice.charge_comm
