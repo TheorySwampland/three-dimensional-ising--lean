@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Gram
+import StressTensor.IsingIII.Score.Estimate
 
 open StressTensor.IsingIII.Score
 
@@ -12,3 +12,9 @@ open StressTensor.IsingIII.Score
 #print axioms gram_transport_bound
 #check @gram_diagonal
 #print axioms gram_diagonal
+#check @gram_off_diagonal
+#print axioms gram_off_diagonal
+#check @matrix_bound
+#print axioms matrix_bound
+#check @large_response
+#print axioms large_response
