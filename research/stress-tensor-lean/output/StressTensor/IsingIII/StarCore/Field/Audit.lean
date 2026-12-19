@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.StarCore.Field.Adjoint
+import StressTensor.IsingIII.StarCore.Field.Main
 
 open StressTensor.IsingIII.StarCore
 
@@ -28,3 +28,9 @@ open StressTensor.IsingIII.StarCore
 #print axioms LocalSlot.adjoint
 #check @Original.localSlot_adjoint
 #print axioms Original.localSlot_adjoint
+#check @domain_word
+#print axioms domain_word
+#check @local_word
+#print axioms local_word
+#check @domain_word_commutant
+#print axioms domain_word_commutant
