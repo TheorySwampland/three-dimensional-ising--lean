@@ -1,0 +1,18 @@
+module
+
+import StressTensor.IsingIII.Score.Sparse.SymmetryLocal
+
+open StressTensor.IsingIII.Score.Sparse
+
+#check @template_symmetric
+#print axioms template_symmetric
+#check @template_trace
+#print axioms template_trace
+#check @IsLocalWeight.template_continuous
+#print axioms IsLocalWeight.template_continuous
+#check @IsLocalWeight.template_translate
+#print axioms IsLocalWeight.template_translate
+#check @IsLocalWeight.template_even
+#print axioms IsLocalWeight.template_even
+#check @IsLocalWeight.template_local
+#print axioms IsLocalWeight.template_local
