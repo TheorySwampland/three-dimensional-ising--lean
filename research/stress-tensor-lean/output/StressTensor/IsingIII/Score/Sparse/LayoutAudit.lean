@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Layout
+import StressTensor.IsingIII.Score.Sparse.LayoutEquiv
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -16,3 +16,21 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms groupSites_box
 #check @groupSites_layout
 #print axioms groupSites_layout
+#check @mem_groupSites_add
+#print axioms mem_groupSites_add
+#check @mem_groupSites_cube
+#print axioms mem_groupSites_cube
+#check @groupSites_add
+#print axioms groupSites_add
+#check @groupSites_cube
+#print axioms groupSites_cube
+#check @bit_add
+#print axioms bit_add
+#check @balanced_cube
+#print axioms balanced_cube
+#check @bit_cube
+#print axioms bit_cube
+#check @weightOf_add
+#print axioms weightOf_add
+#check @weightOf_cube
+#print axioms weightOf_cube
