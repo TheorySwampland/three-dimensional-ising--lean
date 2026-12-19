@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Family.SelectBound
+import StressTensor.IsingIII.Score.Family.Select
 
 open StressTensor.IsingIII.Score
 
@@ -26,3 +26,5 @@ open StressTensor.IsingIII.Score
 #print axioms normalized_covariance
 #check @normalized_lower
 #print axioms normalized_lower
+#check @exists_family
+#print axioms exists_family
