@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Pair
 import StressTensor.IsingIII.Conservation.Basic
 import StressTensor.IsingIII.Conservation.Energy
 import StressTensor.IsingIII.Conservation.Site
@@ -129,3 +130,46 @@ namespace StressTensor.IsingIII.Conservation
 #print axioms br_swap
 #check @scalar_of_quiet
 #print axioms scalar_of_quiet
+
+#check @rotate_zero
+#print axioms rotate_zero
+#check @rotate_eq_zero
+#print axioms rotate_eq_zero
+#check @quiet_tilt
+#print axioms quiet_tilt
+#check @br_tilt_of_diag
+#print axioms br_tilt_of_diag
+#check @Quiet.brTilt
+#print axioms Quiet.brTilt
+#check @quiet_iff_tilt
+#print axioms quiet_iff_tilt
+#check @rotate_neg_tilt
+#print axioms rotate_neg_tilt
+#check @rotate_tilt_neg
+#print axioms rotate_tilt_neg
+#check @quiet_rotate_iff
+#print axioms quiet_rotate_iff
+#check @quiet_of_two_diag
+#print axioms quiet_of_two_diag
+#check @Apart
+#print axioms Apart
+#check @Apart.symm
+#print axioms Apart.symm
+#check @Apart.tilt_left
+#print axioms Apart.tilt_left
+#check @apart_of_tilt
+#print axioms apart_of_tilt
+#check @Apart.rotate
+#print axioms Apart.rotate
+#check @Apart.of_left
+#print axioms Apart.of_left
+#check @br_sum
+#print axioms br_sum
+#check @Apart.sum
+#print axioms Apart.sum
+#check @Apart.zero_of_diff
+#print axioms Apart.zero_of_diff
+#check @Apart.flip_eq
+#print axioms Apart.flip_eq
+#check @Apart.mixed
+#print axioms Apart.mixed
