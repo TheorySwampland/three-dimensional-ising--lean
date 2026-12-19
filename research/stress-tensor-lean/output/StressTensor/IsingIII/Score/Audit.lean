@@ -1,6 +1,7 @@
 module
 
 import StressTensor.IsingIII.Score.Continuum
+import StressTensor.IsingIII.Score.Lattice
 
 open StressTensor.IsingIII.Score
 
@@ -24,3 +25,7 @@ open StressTensor.IsingIII.Score
 #print axioms pair_memLp
 #check @UnboundedResponse.no_representative
 #print axioms UnboundedResponse.no_representative
+#check @mesh_gram
+#print axioms mesh_gram
+#check @UnboundedResponse.diverges
+#print axioms UnboundedResponse.diverges
