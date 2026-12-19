@@ -2,6 +2,7 @@ module
 import StressTensor.IsingIII.RealTime.Transverse.Transfer
 import StressTensor.IsingIII.RealTime.Transverse.Axis
 import StressTensor.IsingIII.RealTime.Transverse.Branch
+import StressTensor.IsingIII.RealTime.Transverse.Order
 
 open StressTensor.IsingIII.RealTime.Transverse
 
@@ -53,3 +54,14 @@ open StressTensor.IsingIII.RealTime.Transverse
 #print axioms positive_real
 #check @negative_real
 #print axioms negative_real
+
+#check @experiment
+#print axioms experiment
+#check @experiment_positive
+#print axioms experiment_positive
+#check @experiment_negative
+#print axioms experiment_negative
+#check @phase_positive
+#print axioms phase_positive
+#check @phase_negative
+#print axioms phase_negative
