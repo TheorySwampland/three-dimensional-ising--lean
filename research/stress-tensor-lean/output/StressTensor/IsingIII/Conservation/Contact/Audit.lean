@@ -1,5 +1,6 @@
 module
 
+import StressTensor.IsingIII.Conservation.Contact.Pairing
 import StressTensor.IsingIII.Conservation.Contact.Periodic
 import StressTensor.IsingIII.Conservation.Contact.Push
 import StressTensor.IsingIII.Conservation.Contact.Support
@@ -168,3 +169,42 @@ namespace StressTensor.IsingIII.Conservation.Lattice
 #print axioms PeriodicTest
 #check @reads_divergence
 #print axioms reads_divergence
+
+#check @Layer
+#print axioms Layer
+#check @Test
+#print axioms Test
+#check @factors
+#print axioms factors
+#check @layerDiag
+#print axioms layerDiag
+#check @Slice.factor
+#print axioms Slice.factor
+#check @Slice.pair
+#print axioms Slice.pair
+#check @Uses
+#print axioms Uses
+#check @Distant
+#print axioms Distant
+#check @Avoids
+#print axioms Avoids
+#check @layerDiag_one
+#print axioms layerDiag_one
+#check @Slice.factor_apply
+#print axioms Slice.factor_apply
+#check @Slice.pair_one
+#print axioms Slice.pair_one
+#check @Slice.pair_zero
+#print axioms Slice.pair_zero
+#check @Slice.pair_sum
+#print axioms Slice.pair_sum
+#check @Slice.pair_smul
+#print axioms Slice.pair_smul
+#check @Slice.pair_sub
+#print axioms Slice.pair_sub
+#check @Slice.pair_add
+#print axioms Slice.pair_add
+#check @total_sum
+#print axioms total_sum
+#check @total_scale
+#print axioms total_scale
