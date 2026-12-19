@@ -83,5 +83,43 @@ theorem mean_shear {K : MixedKernel} [IsProbabilityMeasure ω]
     Primary.head_one hK hs]
   simp
 
+variable {ν : CriticalState} {z : ℝ → NormalizationFactor} {μ : FieldLaw}
+    {ℓ : ℝ × ℝ} {T : StressInsertion} {C Δ c ε : ℝ} {A : Fin k → Tensor} {e : Point 2}
+
+/-- Integrating a uniform bound on the pair difference costs no
+measure-dependent constant. The same separation works for every law. -/
+theorem angular_of_pair (hT : IsStressEnergyTensor ν z μ Δ ℓ T C)
+    (hs : IsSeparated (Fin.cons p x) y)
+    (hsep : ∀ f : Point 2, radius f = 1 →
+      IsSeparated x (Fin.cons (p + (r / 2) • f) (Fin.cons (p - (r / 2) • f) y)))
+    (hε : 0 < ε)
+    (hpair : ∀ f : Point 2, radius f = 1 →
+      |(normalizedPair Δ T.kernel x y A p e r - normalizedPair Δ T.kernel x y A p f r) / r ^ 3 -
+        c * Primary.head T.kernel x y A p (Primary.shear e f)| < ε / 2)
+    (ω : Measure (Point 2)) (hω : IsProbabilityMeasure ω)
+    (hu : ∀ᵐ f ∂ω, radius f = 1)
+    (hm : ∀ i j : Fin 3, (∫ f, f i * f j ∂ω) = if i = j then (1 : ℝ) / 3 else 0) :
+    Integrable (fun f => normalizedPair Δ T.kernel x y A p f r) ω ∧
+      |(normalizedPair Δ T.kernel x y A p e r -
+          (∫ f, normalizedPair Δ T.kernel x y A p f r ∂ω)) / r ^ 3 -
+        c * T.kernel (k + 1) m (Fin.cons p x) y
+          (Fin.cons (Matrix.vecMulVec e e) A)| < ε := by
+  have hp := integrable_normalizedPair hT.smooth hsep hu Δ A
+  obtain ⟨hi,he⟩ := mean_shear hT.symmetricTraceless hs A e hu hm
+  refine ⟨hp, ?_⟩
+  have hb : ∀ᵐ f ∂ω,
+      ‖(normalizedPair Δ T.kernel x y A p e r - normalizedPair Δ T.kernel x y A p f r) / r ^ 3 -
+        c * Primary.head T.kernel x y A p (Primary.shear e f)‖ ≤ ε / 2 := by
+    filter_upwards [hu] with f hf
+    rw [Real.norm_eq_abs]
+    exact (hpair f hf).le
+  have h := norm_integral_le_of_norm_le_const hb
+  have hq := ((integrable_const (normalizedPair Δ T.kernel x y A p e r)).sub hp).div_const (r ^ 3)
+  simp only [Pi.sub_apply] at hq
+  rw [integral_sub hq (hi.const_mul c), integral_div, integral_sub (integrable_const _) hp,
+    integral_const_mul, he] at h
+  apply lt_of_le_of_lt _ (half_lt_self hε)
+  simpa [Primary.head, Real.norm_eq_abs] using h
+
 end StressTensor.IsingIII.OPE
 end
