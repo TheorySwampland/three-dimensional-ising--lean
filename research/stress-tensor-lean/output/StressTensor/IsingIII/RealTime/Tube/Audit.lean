@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.RealTime.Tube.Graph
+import StressTensor.IsingIII.RealTime.Tube.Regular
 
 open StressTensor.IsingIII.RealTime.Tube
 
@@ -186,3 +186,23 @@ open StressTensor.IsingIII.RealTime.Tube
 #print axioms StressTensor.IsingIII.RealTime.Tube.tendsto_power_apply
 #check @StressTensor.IsingIII.RealTime.Tube.graph_distance
 #print axioms StressTensor.IsingIII.RealTime.Tube.graph_distance
+#check @StressTensor.IsingIII.RealTime.Tube.power_add
+#print axioms StressTensor.IsingIII.RealTime.Tube.power_add
+#check @StressTensor.IsingIII.RealTime.Tube.power_smul
+#print axioms StressTensor.IsingIII.RealTime.Tube.power_smul
+#check @StressTensor.IsingIII.RealTime.Tube.regular
+#print axioms StressTensor.IsingIII.RealTime.Tube.regular
+#check @StressTensor.IsingIII.RealTime.Tube.regular_apply
+#print axioms StressTensor.IsingIII.RealTime.Tube.regular_apply
+#check @StressTensor.IsingIII.RealTime.Tube.regular_bound
+#print axioms StressTensor.IsingIII.RealTime.Tube.regular_bound
+#check @StressTensor.IsingIII.RealTime.Tube.regular_factor
+#print axioms StressTensor.IsingIII.RealTime.Tube.regular_factor
+#check @StressTensor.IsingIII.RealTime.Tube.differentiableAt_regular
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiableAt_regular
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_regular
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_regular
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_power_moving
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_power_moving
+#check @StressTensor.IsingIII.RealTime.Tube.differentiable_power
+#print axioms StressTensor.IsingIII.RealTime.Tube.differentiable_power
