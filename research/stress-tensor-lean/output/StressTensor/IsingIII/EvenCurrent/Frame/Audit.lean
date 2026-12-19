@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.EvenCurrent.Frame.Action
+import StressTensor.IsingIII.EvenCurrent.Frame.Main
 
 open StressTensor.IsingIII.EvenCurrent
 
@@ -14,3 +14,7 @@ open StressTensor.IsingIII.EvenCurrent
 #print axioms Frame.act_rotation
 #check @Frame.act_isometry
 #print axioms Frame.act_isometry
+#check @Frame.inverted_reflection
+#print axioms Frame.inverted_reflection
+#check @reflect_pair
+#print axioms reflect_pair
