@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.CrossSupport
+import StressTensor.IsingIII.Score.Cross
 
 open StressTensor.IsingIII.Score
 
@@ -8,3 +8,7 @@ open StressTensor.IsingIII.Score
 #print axioms transport_bump
 #check @transported_moment_tendsto
 #print axioms transported_moment_tendsto
+#check @cross_tendsto
+#print axioms cross_tendsto
+#check @cross_zero
+#print axioms cross_zero
