@@ -54,7 +54,7 @@ private theorem linear_of_envelope {Ω : Type} [MeasurableSpace Ω] {ρ : Measur
     (div_le_self (mul_nonneg hB.le (Finset.sum_nonneg fun _ _ => sq_nonneg _)) one_le_two)
 
 /-- All directions in a finite family of continuum magnetic readings
-admit the same exponential bound. -/
+satisfy the same exponential bound. -/
 theorem field_linear {ν : CriticalState} {z : ℝ → NormalizationFactor}
     {μ : FieldLaw} {R : WightmanFamily 2} {Δ : ℝ} (h : IsMagneticCFTLimit ν z μ R Δ)
     {m : ℕ} {F : Fin m → RealTest} (hf : ∀ i, PositiveTest (F i)) {B : ℝ}
