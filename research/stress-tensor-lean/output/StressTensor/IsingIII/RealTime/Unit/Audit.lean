@@ -2,6 +2,7 @@ module
 
 import StressTensor.IsingIII.RealTime.Unit.Main
 import StressTensor.IsingIII.RealTime.Unit.Plane
+import StressTensor.IsingIII.RealTime.Unit.Local
 
 open StressTensor.IsingIII.RealTime.Unit
 
@@ -52,3 +53,14 @@ open StressTensor.IsingIII.RealTime.Unit
 #print axioms Model.project
 #check @Model.transfer
 #print axioms Model.transfer
+
+#check @Model.graph_iff
+#print axioms Model.graph_iff
+#check @Model.guard
+#print axioms Model.guard
+#check @Model.guard_symm
+#print axioms Model.guard_symm
+#check @Model.localAlg_iff
+#print axioms Model.localAlg_iff
+#check @Model.commutant_iff
+#print axioms Model.commutant_iff
