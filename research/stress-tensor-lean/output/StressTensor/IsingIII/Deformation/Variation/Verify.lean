@@ -6,6 +6,9 @@ import StressTensor.IsingIII.Deformation.Variation.Stretch
 import StressTensor.IsingIII.Deformation.Variation.Path.Trajectory
 import StressTensor.IsingIII.Deformation.Variation.Path.Regular
 import StressTensor.IsingIII.Deformation.Variation.Flow
+import StressTensor.IsingIII.Deformation.Variation.Mean
+import StressTensor.IsingIII.Deformation.Variation.Linear
+import StressTensor.IsingIII.Deformation.Variation.Expectation
 
 open StressTensor.IsingIII.Deformation.Variation
 
@@ -24,3 +27,10 @@ open StressTensor.IsingIII.Deformation.Variation
 #print axioms Path.regular
 #check @exists_motion
 #print axioms exists_motion
+
+#check @linearize
+#print axioms linearize
+#check @differentiable_expectation
+#print axioms differentiable_expectation
+#check @mean_response
+#print axioms mean_response
