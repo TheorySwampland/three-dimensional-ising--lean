@@ -1,6 +1,6 @@
 module
 
-import StressTensor.IsingIII.Score.Sparse.Product
+import StressTensor.IsingIII.Score.Sparse.Polynomial
 
 open StressTensor.IsingIII.Score.Sparse
 
@@ -64,3 +64,11 @@ open StressTensor.IsingIII.Score.Sparse
 #print axioms erase_many
 #check @Layout.unused
 #print axioms Layout.unused
+#check @tensor_fixed
+#print axioms tensor_fixed
+#check @erase_monomial
+#print axioms erase_monomial
+#check @polynomial_extension
+#print axioms polynomial_extension
+#check @erase_polynomial
+#print axioms erase_polynomial
