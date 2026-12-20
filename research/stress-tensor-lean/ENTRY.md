@@ -2,6 +2,10 @@
 
 [接续状态](work/STATE.md) · [固定输入](input/README.md) · [证明导读](work/PROOF.md) · [增量检查](output/README.md) · [分工](work/TEAM.md)
 
+2026-12-20，Ising III 在解答 `19856709` 和题面 `85251e62` 上通过了[云端全量编译与验收](work/STATE.md#ising-iii)。[总装入口](output/StressTensor/IsingIII/Assembly/Main.lean)包括 `from_critical`、`exists_critical` 和 `from_limit`。
+
+## v2
+
 [强版](output/StressTensor/Comparator/Lattice.lean)和[原格读数](output/StressTensor/Comparator/Measurement.lean)已分别按原名实现。两条声明通过 Lean 编译和[声明指纹核对](work/check/v2.json)，[联合公理审计](work/check/verify.log)只列出 `propext`、`Classical.choice` 和 `Quot.sound`。正式 Comparator 和独立内核重放均未运行。
 
 ## 任务

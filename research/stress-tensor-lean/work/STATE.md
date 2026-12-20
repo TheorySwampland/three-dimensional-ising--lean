@@ -1,8 +1,24 @@
 # 接续状态
 
-## 判定
+## Ising III
 
-[v2](../input/README.md) 两条声明已在私仓按原名及原量词证明并编过。正式 Comparator 及独立内核重放仍按 Owner 指令暂停。未提交、推送或对外发布。
+2026-12-20，云端原生 Lean 全量编译与验收通过。Linux x86-64 上使用 Lean 4.37.0-rc1，从空的项目输出目录逐模块编译，只复用第三方依赖缓存。10,194 个上游模块、3,671 个应力模块和两个验收入口共 13,867 项全部成功。
+
+* [Verify.lean](../output/Verify.lean) 检查了 1,362 个应力模块中的 11,843 条可见局部定理。
+* `VerifyIsingIII.lean` 核对了 44 个题面原型和 13 条总装及相关声明。57 条声明的来源全部匹配，所用公理仅有 `propext`、`Classical.choice`、`Quot.sound`。其中 `from_critical`、`exists_critical` 和 `from_limit` 均来自 [Assembly.Main](../output/StressTensor/IsingIII/Assembly/Main.lean)。
+
+| 核验对象 | 提交或摘要 |
+| --- | --- |
+| [Ising 解答](https://github.com/TheorySwampland/three-dimensional-ising--lean/commit/198567091670602162341731e448cc351b0c6dcd) | `198567091670602162341731e448cc351b0c6dcd` |
+| QFT 题面 | `85251e6248be39bb7dddbd483e4bde1b57261013` |
+| OS 重构 | `9c49c441197100f95d42ac999db4299b0d28525e` |
+| Mathlib | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` |
+| `VerifyIsingIII.lean`（SHA-256） | `84553a66e01ed9cea29568d4340d5790c03bf2e3308dd8190f91f4cb5f171669` |
+| 云端回执原包（SHA-256） | `c24377f9503663a38239ed914ecd564b13f0bb8dda518761bae252a5afc8f794` |
+
+## v2 阶段记录
+
+2026-12-17，[v2](../input/README.md) 两条声明已按原名及原量词证明并编过。
 
 | 声明 | 解答 | 指纹 |
 | --- | --- | --- |
