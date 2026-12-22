@@ -37,7 +37,7 @@ sandbox-exec -p "$guard" lake env lean -j1 Verify.lean
 
 ## 独立恢复
 
-将本目录受版本控制的文件完整导出到空目录，不带 `.lake/`。本包自身的 [lakefile.toml](lakefile.toml) 用固定 Git 提交与子目录取得基础包，无需复制旧工程或改写旧工程的 Lake 文件。需要可读取上述源码仓库的环境。已有共享缓存时使用上一节。没有这些缓存时，下列命令会在新位置构建依赖。
+将本目录受版本控制的文件完整导出到空目录，不带 `.lake/`。本包自身的 [lakefile.toml](lakefile.toml) 用固定 Git 提交与子目录取得基础包，无需复制旧工程或改写旧工程的 Lake 文件。需要可读取上述源码仓库的环境。`lakefile.toml` 与 `lake-manifest.json` 由校验清单固定，仍写着基础包迁移前的地址 `ACACIA0047/three-dimensional-ising--lean`；旧地址失效时，先运行 `git config --global url."https://github.com/TheorySwampland/three-dimensional-ising--lean".insteadOf "https://github.com/ACACIA0047/three-dimensional-ising--lean"`。已有共享缓存时使用上一节。没有这些缓存时，下列命令会在新位置构建依赖。
 
 ```sh
 export LEAN_NUM_THREADS=1
