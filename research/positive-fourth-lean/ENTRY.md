@@ -2,7 +2,7 @@
 
 对三维临界零场最近邻铁磁 Ising 模型的每个自由态，在固定 `selectionProbe` 单位下一次选定严格递增的正整数半径列和一个非零 OS 极限场律。证明该律对每个非负非零实 Schwartz 测试的四阶累积量严格为负。保持同列弱收敛、全部混合矩收敛与 B 的分离四点见证。各测试的缺口可以不同。换归一化探针时只作正倍数缩放，保留该性质。
 
-完整要求见[目标与原文范围](input/README.md)和[评估原段](input/review.md)。依赖[同仓 A、B 的锁定源码](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)。新增目标没有标准 Comparator 题号。保留原题，核验 Lean 完整类型与传递公理，适用时另对照锁定的 Comparator。
+完整要求见[目标与原文范围](input/README.md)和[评估原段](input/review.md)。依赖[同仓 A、B 的锁定源码](https://github.com/TheorySwampland/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)。新增目标没有标准 Comparator 题号。保留原题，核验 Lean 完整类型与传递公理，适用时另对照锁定的 Comparator。
 
 [主声明](output/PositiveFourth.lean) 为 `ConstructiveQFT.Model.Ising3D.ScalingLimit.CriticalState.exists_strict_fourth_qft_limit`。[已证结论与量词](output/README.md) · [引理与原稿对照](output/PROOF.md) · [构建与核验](output/SETUP.md) · [上游核对](input/UPSTREAM.md)
 

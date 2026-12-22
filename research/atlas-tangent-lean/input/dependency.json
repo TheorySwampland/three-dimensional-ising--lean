@@ -22,7 +22,7 @@
     },
     {
       "name": "nonzero_qft",
-      "repository": "https://github.com/ACACIA0047/three-dimensional-ising--lean.git",
+      "repository": "https://github.com/TheorySwampland/three-dimensional-ising--lean.git",
       "revision": "d683008e423d964a39887f5196f3e331b97a923c",
       "subdirectory": "research/nonzero-qft/output",
       "tree": "9d687af16f8c8f0f916eea3874adf0326449415b",
@@ -30,7 +30,7 @@
     },
     {
       "name": "positive_fourth",
-      "repository": "https://github.com/ACACIA0047/three-dimensional-ising--lean.git",
+      "repository": "https://github.com/TheorySwampland/three-dimensional-ising--lean.git",
       "revision": "90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45",
       "subdirectory": "research/positive-fourth-lean/output",
       "tree": "e20b8b11e524851823db897fafb07496a68025cb",

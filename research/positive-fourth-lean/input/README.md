@@ -14,7 +14,7 @@ $μ$ 中心化。每个归一化探针可换一次正场单位，更换被测试
 
 ## 手稿
 
-[原稿](paper/ising.tex)来自 [research-atlas-cache@b70dac2](https://github.com/ACACIA0047/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)，[Git 对象表](paper.tree)记录所存原件。它是核对范围的研究稿，手稿中的论证不充当公理。
+[原稿](paper/ising.tex)来自 [research-atlas-cache@b70dac2](https://github.com/TheorySwampland/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)，[Git 对象表](paper.tree)记录所存原件。它是核对范围的研究稿，手稿中的论证不充当公理。
 
 * [statement.tex 第 16–25 行](paper/statement.tex#L16-L25)的 `thm:field` 以给定非负非零 Schwartz 探针的标准差定标，要求二幂子列、全部非负非零测试和四个非负分离测试的严格性。定理后另叙二幂指标的正下密度。Owner 本项不要求二幂半径、下密度或 `thm:power` 的全距离逐点下界。
 * [field.tex](paper/field.tex) 的 `eq:detect`、`eq:witness` 与第 37 行的小窗论证对应逐测试严格性。第 39–45 行另证分离见证。[fourth.tex](paper/fourth.tex) 的 `eq:finite` 允许任意访问权，现有 Lean 证明给出本项所需的有限支撑不除法形式。
@@ -22,6 +22,6 @@ $μ$ 中心化。每个归一化探针可换一次正场单位，更换被测试
 
 ## 固定输入
 
-[同仓 d683008](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)的 `output` 树为 `9d687af16f8c8f0f916eea3874adf0326449415b`。[题面与定义](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit)保持原状。A、B 和非高斯边缘原命题的量词均不足以直接推出逐测试的严格性。使用底层估计与同列抽取接口。详见 [Lake 锁文件](../output/lake-manifest.json)。
+[同仓 d683008](https://github.com/TheorySwampland/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)的 `output` 树为 `9d687af16f8c8f0f916eea3874adf0326449415b`。[题面与定义](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit)保持原状。A、B 和非高斯边缘原命题的量词均不足以直接推出逐测试的严格性。使用底层估计与同列抽取接口。详见 [Lake 锁文件](../output/lake-manifest.json)。
 
 参阅[上游核对](UPSTREAM.md)与[依赖、许可文件和 SHA-256](dependency.json)。

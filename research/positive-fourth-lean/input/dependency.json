@@ -2,7 +2,7 @@
   "package": [
     {
       "package": "nonzero_qft",
-      "repository": "https://github.com/ACACIA0047/three-dimensional-ising--lean.git",
+      "repository": "https://github.com/TheorySwampland/three-dimensional-ising--lean.git",
       "revision": "d683008e423d964a39887f5196f3e331b97a923c",
       "subdirectory": "research/nonzero-qft/output",
       "license": null

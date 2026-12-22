@@ -2,7 +2,7 @@
 
 * [Atlas 89 原文](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/problem/0089-ising-subsequential-qft-existence/source/entry.md)及 [Main](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean)。
 * [Atlas 13 的存在性附题原文](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/problem/0013-three-dimensional-ising-limit/source/13-ising-qft-existence-audit-2026-10-17.md)及 [VarianceNonGaussian](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean)。[共用定义](https://github.com/ACACIA0047/research-atlas-comparator/blob/72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/Definition.lean)规定了方差归一化极限和多项式条件。
-* [A、B 的锁定源码](https://github.com/ACACIA0047/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)与[两版题面依赖](../output/vendor/cqc/ORIGIN.md)。
+* [A、B 的锁定源码](https://github.com/TheorySwampland/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output)与[两版题面依赖](../output/vendor/cqc/ORIGIN.md)。
 
 两份题面原文、定义和 Challenge 均随 [Lake 清单](../output/lake-manifest.json) 固定的 Atlas Git 依赖取回。在恢复后的 `output/.lake/packages/research_atlas_comparator/` 中可按上述链接的仓库相对路径直接阅读。两个原始定理只用于核验。
 
@@ -17,6 +17,6 @@
 
 ## 版本与许可
 
-新增的直接证明依赖是 [PositiveFourth.Common@90bf29f](https://github.com/ACACIA0047/three-dimensional-ising--lean/blob/90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45/research/positive-fourth-lean/output/PositiveFourth/Common.lean)。[依赖清单](dependency.json)给出 14 个包版本的原仓、提交、子目录、目录树及许可文件摘要，含题面和 A、B 分别使用的两版 ConstructiveQFT。另列 Lean 工具链和七个已有移植的许可与声明。相同原件按 SHA-256 去重保存在 [license](license/) 中。`null` 表示该固定提交的仓库根目录未发现统一许可文件，不推定有公开分发权。
+新增的直接证明依赖是 [PositiveFourth.Common@90bf29f](https://github.com/TheorySwampland/three-dimensional-ising--lean/blob/90bf29fe63ea8bdc8c07896cf9082d7ee2d4be45/research/positive-fourth-lean/output/PositiveFourth/Common.lean)。[依赖清单](dependency.json)给出 14 个包版本的原仓、提交、子目录、目录树及许可文件摘要，含题面和 A、B 分别使用的两版 ConstructiveQFT。另列 Lean 工具链和七个已有移植的许可与声明。相同原件按 SHA-256 去重保存在 [license](license/) 中。`null` 表示该固定提交的仓库根目录未发现统一许可文件，不推定有公开分发权。
 
 [上游核查](UPSTREAM.md)区分实际依赖和查重对照。[证明映射](../output/PROOF.md)标明与既有原稿和同仓双语稿对应的引理。可用 `uv run --no-project work/audit.py` 从单元根目录核对原件、声明及许可。

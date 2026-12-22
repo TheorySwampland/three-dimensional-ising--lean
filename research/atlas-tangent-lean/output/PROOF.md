@@ -49,4 +49,4 @@ The formal statements supply the Euclidean hypotheses for scalar OS reconstructi
 
 ## 旧稿索引
 
-[#89 的原始来源表](../input/atlas/problem/0089-ising-subsequential-qft-existence/source/entry.md#proof-claim-and-verification-status)列出欧氏切线、正则性和换探针论证。[非高斯原稿](https://github.com/ACACIA0047/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)的 `statement.tex` 中 `thm:field` 以及 `field.tex` 中 `eq:variance`、`eq:seminorm`、`eq:detect`、`eq:witness` 对应定标、矩界和同列严格性。这里取严格递增正整数半径，未形式化原稿中更强的二幂与下密度主张。上表用双语稿标签定位，排版编号可随稿件变化。
+[#89 的原始来源表](../input/atlas/problem/0089-ising-subsequential-qft-existence/source/entry.md#proof-claim-and-verification-status)列出欧氏切线、正则性和换探针论证。[非高斯原稿](https://github.com/TheorySwampland/research-atlas-cache/tree/b70dac2fe7f9283ad3f8e57bc2a0a178a962e002/problem/0013-three-dimensional-ising-limit/attempt/20261211-critical-magnetic-path/paper)的 `statement.tex` 中 `thm:field` 以及 `field.tex` 中 `eq:variance`、`eq:seminorm`、`eq:detect`、`eq:witness` 对应定标、矩界和同列严格性。这里取严格递增正整数半径，未形式化原稿中更强的二幂与下密度主张。上表用双语稿标签定位，排版编号可随稿件变化。
