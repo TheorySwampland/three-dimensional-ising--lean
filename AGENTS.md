@@ -4,7 +4,7 @@
 
 ## Boundary
 
-内部调度留在私有工作区。公开 Lean 开发在 `TheorySwampland`，选定成果进入 `TheoryLandscape`。公开仓库不写入私有账号、会话信息或本机绝对路径。推送和发布须经 Owner 授权。
+内部调度留在私有工作区。公开 Lean 开发在 `TheorySwampland`，选定成果进入 `TheoryLandscape`。公开仓库不写入私有账号、会话信息或本机绝对路径。发布到 `TheoryLandscape` 须经 Owner 授权。
 
 ## Task
 
