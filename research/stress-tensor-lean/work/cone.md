@@ -6,7 +6,7 @@
 
 `StressTensor.Cone.simple hμ hcf h` 给 `Shear.Simple hμ hcf.1`。固定临界态、方差单位及子列极限 `hμ`，其共形性为 `hcf`。`h` 为 v2 的原磁场见证，可以与子列极限使用不同的场单位。`StressTensor.Cone.simple_on_probe h p ha` 直接给出该见证在任一方差探针 `p` 和任一趋零正格距序列 `ha` 下的三阶重数上界。
 
-[Bridge](../output/StressTensor/Cone/Bridge.lean) 对两枚三阶态和一枚非零、反射不变的磁态使用[解析分离](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/independent.md)。[Separation.separated_matrix](../output/StressTensor/Separation/Main.lean) 已证明，球壳开正象限中任意阶同轨配对矩阵元为零就推出所有分离配对矩阵元为零。三阶重数上界本身不要求剪切方向非零，实际非零方向由 [Lower](../output/StressTensor/Lower/Main.lean) 使用分离磁窗读数供给。
+[Bridge](../output/StressTensor/Cone/Bridge.lean) 对两枚三阶态和一枚非零、反射不变的磁态使用[解析分离](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/independent.md)。[Separation.separated_matrix](../output/StressTensor/Separation/Main.lean) 已证明，球壳开正象限中任意阶同轨配对矩阵元为零就推出所有分离配对矩阵元为零。三阶重数上界本身不要求剪切方向非零，实际非零方向由 [Lower](../output/StressTensor/Lower/Main.lean) 使用分离磁窗读数供给。
 
 ## 证明
 

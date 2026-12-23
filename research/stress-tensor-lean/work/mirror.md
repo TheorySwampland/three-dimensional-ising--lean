@@ -1,6 +1,6 @@
 # 双镜扇区的原格投影
 
-[入口](../output/StressTensor/Mirror/Main.lean) · [固定倍率](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/fixed.md) · [固定定标](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [换路](route.md) · [下游](unit.md)
+[入口](../output/StressTensor/Mirror/Main.lean) · [固定倍率](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/fixed.md) · [固定定标](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [换路](route.md) · [下游](unit.md)
 
 ## 结论
 

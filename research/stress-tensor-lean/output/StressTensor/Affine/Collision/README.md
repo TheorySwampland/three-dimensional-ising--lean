@@ -11,7 +11,7 @@ $$
 
 ## 证明
 
-* [原稿](../../../../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/field/collision.md)的近邻消去由[有限盒](Finite.lean)和[热力学极限](Limit.lean)实现。有限盒中扣除该盒的实际均值，极限后用平移恒等式 `mean_skew` 确认精确反对称。两点无需有整数中点。
+* [原稿](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/field/collision.md)的近邻消去由[有限盒](Finite.lean)和[热力学极限](Limit.lean)实现。有限盒中扣除该盒的实际均值，极限后用平移恒等式 `mean_skew` 确认精确反对称。两点无需有整数中点。
 * [几何取整](Size.lean)把低于投影阈值的宽度记为成本半径一，实际无场半径取零。[三点分支](Triple.lean)允许重复点。[外部配对](Critical.lean)在[记录原子](Atom.lean)上给出统一有界替换，适用于同一无场盒外的每种报告和标签。
 * [连续格胞](../Norm/Spread/Main.lean)把每个站点按其信号系数分配质量。[换元](Tangent.lean)逐项证明微分张量平方和等于连续标签积分。原库的归一化使用 $s/4$，这里步长为一格，速度取 $2v/s$，两项相乘正好给出单位中心差分系数 $v/2$。
 * [噪声窗](Window.lean)对错配掩膜和外部权重选择统一小剂量，[单点、双点和三点估计](Channel.lean)供给[原碰撞积分库](../../../../../unique-cft-lean/output/UniqueCFT/Observation/Collision/Bound.lean)的全部条件。[平方积分](Bound.lean)先固定格距再令分离阈值趋零。[倾斜对偶](../Posterior/Coefficient.lean)把报告律的一次矩上界提升到所需二次矩。

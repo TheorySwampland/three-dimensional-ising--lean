@@ -1,6 +1,6 @@
 # 固定剪切定标
 
-[强题面](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Challenge.lean) · [原推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [幂宽估计](../output/StressTensor/Unit/Main.lean) · [带号定标](../output/StressTensor/Unit/Calibration.lean) · [双尺度估计](../output/StressTensor/Unit/Coarse.lean)
+[强题面](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Challenge.lean) · [原推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [幂宽估计](../output/StressTensor/Unit/Main.lean) · [带号定标](../output/StressTensor/Unit/Calibration.lean) · [双尺度估计](../output/StressTensor/Unit/Coarse.lean)
 
 ## 接口
 

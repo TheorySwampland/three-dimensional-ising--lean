@@ -24,4 +24,4 @@
 
 ## 纸面路线
 
-[主稿](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/ATTEMPT.md)、[接合稿](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md)与 [v5](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex)用于定位和核对归一化。一般位移先在固定物理宽度下取格距极限，再令宽度趋零。这个顺序保留旋转和带增益伸缩在第一步的定性消去，避免额外索取一般速度下的收敛速率。
+[主稿](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/ATTEMPT.md)、[接合稿](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md)与 [v5](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex)用于定位和核对归一化。一般位移先在固定物理宽度下取格距极限，再令宽度趋零。这个顺序保留旋转和带增益伸缩在第一步的定性消去，避免额外索取一般速度下的收敛速率。

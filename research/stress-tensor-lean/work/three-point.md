@@ -44,7 +44,7 @@ $$
 
 ## 原格报告的后验屏蔽
 
-[局域性原稿 (2) 和 (3)](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/local.md)中的相对误差由 `StressTensor.Local.Screen` 给出。对自然数 $k>0$、实数 $N\ge0$、固定剂量上下界和充分大的 $d,\ell$，取半径 $r+4d\le R\le kd$。任意有限报告集 $D$ 上要求模型剂量 $\mathrm{varianceScale}(\nu,\ell)b_i^2$ 有上界。仅在距两个表面至少 $d$ 的带内全偶格点要求该点属于 $D$ 且剂量有正下界。生成报告的强度 $b'$ 可以不同，只要求剂量有上界。
+[局域性原稿 (2) 和 (3)](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/local.md)中的相对误差由 `StressTensor.Local.Screen` 给出。对自然数 $k>0$、实数 $N\ge0$、固定剂量上下界和充分大的 $d,\ell$，取半径 $r+4d\le R\le kd$。任意有限报告集 $D$ 上要求模型剂量 $\mathrm{varianceScale}(\nu,\ell)b_i^2$ 有上界。仅在距两个表面至少 $d$ 的带内全偶格点要求该点属于 $D$ 且剂量有正下界。生成报告的强度 $b'$ 可以不同，只要求剂量有上界。
 
 * [临界态极限](../output/StressTensor/Local/Screen/Limit.lean)在每个自由盒上把后验交叉比界写成无分母的有号协方差界，取开带对数交叉比的逐点下极限。它可测，且对所有内外自旋测试同时有效。开带外的实际报告不进入此误差。
 * [衰减](../output/StressTensor/Local/Screen/Decay.lean)借用[有限盒屏蔽](../../unique-cft-lean/output/UniqueCFT/Lattice/ExternalField/Screening.lean)和[变密度 Fatou 引理](../output/StressTensor/Local/Screen/Fatou.lean)。[任意阶矩](../output/StressTensor/Local/Screen/Moment.lean)给任意固定实数 $q\ge1$ 的误差 $e$，在实际 $b'$ 报告律下 $\int e^q\le[C(R/\ell)^{-N}]^q$。[实际同模型版本](../output/StressTensor/Local/Screen/Main.lean)的 `exists_screened` 给 `Screened`，供局部柱消去使用。[两侧互换](../output/StressTensor/Local/Screen/Transfer.lean)的 `exists_relative` 直接交付八阶矩与一致条件期望界。

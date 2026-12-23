@@ -12,7 +12,7 @@ $$
 
 ## 定标前的方向
 
-[Lower.Main](../output/StressTensor/Lower/Main.lean) 的 `direction` 从给定磁场见证、实际方差切线上的共形律、径向窗 `Q : Native.Shape hμ` 和该窗的局部仿射响应条件，得到同一径向窗的交叉分量在第三级的非零方向。这里不使用磁三点系数、微观应力壳收敛或双镜单重性。[原稿应力下界](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/stress.md#每层都有一条已知方向)对应 `shell_identity`。在任何 $0<r\le R$ 上，`sharp_transfer` 给出传到外球的算子上界 $(r/R)^3$ 及达到该值的内球单位矢量。
+[Lower.Main](../output/StressTensor/Lower/Main.lean) 的 `direction` 从给定磁场见证、实际方差切线上的共形律、径向窗 `Q : Native.Shape hμ` 和该窗的局部仿射响应条件，得到同一径向窗的交叉分量在第三级的非零方向。这里不使用磁三点系数、微观应力壳收敛或双镜单重性。[原稿应力下界](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/stress.md#每层都有一条已知方向)对应 `shell_identity`。在任何 $0<r\le R$ 上，`sharp_transfer` 给出传到外球的算子上界 $(r/R)^3$ 及达到该值的内球单位矢量。
 
 * [Velocity](../output/StressTensor/Lower/Velocity.lean)、[Pair](../output/StressTensor/Lower/Pair.lean) 构造旋度截断速度和相距 $20R$ 的非负磁窗。速度在近窗为第一轴平移，在远窗为零。应变与两磁窗支撑的距离均大于 $2R$。
 * [Response](../output/StressTensor/Lower/Response.lean) 用磁二点核的纵向严格导数和分部积分证明正响应。[Frame](../output/StressTensor/Lower/Frame.lean) 用单个交叉极化的五次正交变换展开任意无迹对称矩阵。[Detection](../output/StressTensor/Lower/Detection.lean) 获得非零外侧双窗配对。

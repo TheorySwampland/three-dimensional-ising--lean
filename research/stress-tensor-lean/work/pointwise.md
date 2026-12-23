@@ -11,6 +11,6 @@
 
 ## 适用范围
 
-这里直接从已实现的混合格点极限取极限与解析延拓，采用了[原始分离核推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/kernel.md)的切口思路。没有要求格点差商收敛。对待构造的应力单槽外壳读数，本证明不提供单槽极限，也不直接给出[原稿](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/local/point.md)面向任意可积外资料的光滑表示。题定分离核的光滑性不需要那一项额外推论。
+这里直接从已实现的混合格点极限取极限与解析延拓，采用了[原始分离核推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/kernel.md)的切口思路。没有要求格点差商收敛。对待构造的应力单槽外壳读数，本证明不提供单槽极限，也不直接给出[原稿](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/local/point.md)面向任意可积外资料的光滑表示。题定分离核的光滑性不需要那一项额外推论。
 
 `./check StressTensor/Pointwise/Main.lean` 已通过。[公理检查](../output/StressTensor/Pointwise/Verify.lean)已通过，`ray_extension`、`entry_cut`、`analytic`、`smooth` 均仅依赖 `propext`、`Classical.choice`、`Quot.sound`。

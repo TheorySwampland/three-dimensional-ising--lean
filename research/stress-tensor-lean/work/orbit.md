@@ -1,6 +1,6 @@
 # 双镜轨道读数的均方收敛
 
-[原论证](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/cone.md)中式 (5) 后的两色轨道读数已接到 [Cone.Loading](../output/StressTensor/Cone/Loading.lean)。下列声明位于 `StressTensor.Orbit`，总入口为 [Main](../output/StressTensor/Orbit/Main.lean)。
+[原论证](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/cone.md)中式 (5) 后的两色轨道读数已接到 [Cone.Loading](../output/StressTensor/Cone/Loading.lean)。下列声明位于 `StressTensor.Orbit`，总入口为 [Main](../output/StressTensor/Orbit/Main.lean)。
 
 ## 接口
 

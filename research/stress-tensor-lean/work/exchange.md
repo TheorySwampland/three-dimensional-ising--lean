@@ -1,6 +1,6 @@
 # 真实仿射单元的双网比较
 
-[有限格分数](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/finite.md) · [窗口换格](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/window.md) · [固定单位](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [Lean 入口](../output/StressTensor/Affine/Exchange/Uniform.lean)
+[有限格分数](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/finite.md) · [窗口换格](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/window.md) · [固定单位](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [Lean 入口](../output/StressTensor/Affine/Exchange/Uniform.lean)
 
 ## 结论
 

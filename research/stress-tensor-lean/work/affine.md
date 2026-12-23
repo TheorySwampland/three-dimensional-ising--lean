@@ -1,6 +1,6 @@
 # 幂宽仿射单元
 
-[实际单元](../output/StressTensor/Affine/Grid.lean) · [单元切换](../output/StressTensor/Affine/Bound.lean) · [外测](../output/StressTensor/Affine/Window.lean) · [原推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md)
+[实际单元](../output/StressTensor/Affine/Grid.lean) · [单元切换](../output/StressTensor/Affine/Bound.lean) · [外测](../output/StressTensor/Affine/Window.lean) · [原推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md)
 
 范围为 v2 强版中幂宽仿射读数的构造、截断及分离外测。主命题指纹为 `be72ea4259abe2bd`，原格系数命题为 `fc51a378dcb8e3b2`。复查时在本单元的 `output` 下调用 `./check StressTensor/Affine/模块.lean`。本分支直接维护的 50 个一级 Lean 文件均已逐个严格增量检查。全题的合并与依赖复验以主端记录为准。
 

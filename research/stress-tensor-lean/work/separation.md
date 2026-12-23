@@ -1,6 +1,6 @@
 # 双镜轨道的独立分离
 
-[主声明](../output/StressTensor/Separation/Main.lean) · [核查](../output/StressTensor/Separation/Verify.lean) · [原推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/independent.md) · [下游正锥](cone.md)
+[主声明](../output/StressTensor/Separation/Main.lean) · [核查](../output/StressTensor/Separation/Verify.lean) · [原推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-scale-rigidity/mirror/independent.md) · [下游正锥](cone.md)
 
 ## 判定
 

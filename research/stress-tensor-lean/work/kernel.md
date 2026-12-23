@@ -9,11 +9,11 @@ Lacia 在 `output/StressTensor/Kernel/` 中实现了磁场核收敛与壳投影�
 * `Witness`、`Remote` 的 `ExteriorTests.strong` 从外部磁场柱函数配对和预测范数有界性得到强收敛。 `Actual.realization` 对任意题面给定的磁场见证给出一个固定的磁场单位变换，任意消失网格都有子列耦合，任意该耦合有 Cubic。 `witness_projection` 把归一化磁场投影换回原见证。
 * `Finite`、`Shape`、`Shape/Limit` 从外部连续对偶形式的逐方向最终有界性选一条适用于所有张量和外部测试的弱收敛子列。 `extract_shape` 进一步在傅里叶测试上的对称性误差趋零时获得 `Native.Shape`，利用奇平方和整数法向的有理反射稠密性使镜面对称扩展到全部法向。
 
-对应原手稿 [fixed (5)](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/fixed.md) 和 [kernel](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/kernel.md)。应力读数自身的壳范数估计和远程配对还需要从模型推出。本组磁场引理本身没有证明应力总命题。
+对应原手稿 [fixed (5)](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/fixed.md) 和 [kernel](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/kernel.md)。应力读数自身的壳范数估计和远程配对还需要从模型推出。本组磁场引理本身没有证明应力总命题。
 
 # 错配后验
 
-在 `output/StressTensor/Affine/Posterior/`，Lacia 继续处理具有不同输入和模型掩膜的局部读数。理论来源包括 [小窗条件似然](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/field/density.md) 与既有 `UniqueCFT.Lattice.Overlap`、`StressTensor.Local.Screen`。
+在 `output/StressTensor/Affine/Posterior/`，Lacia 继续处理具有不同输入和模型掩膜的局部读数。理论来源包括 [小窗条件似然](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/field/density.md) 与既有 `UniqueCFT.Lattice.Overlap`、`StressTensor.Local.Screen`。
 
 * `Dose.choose_dose` 先固定小的局域剂量阈值，再按截断半径缩小后实际需要的更大直径确定测试信号阈值。这样正负矩控制允许任意实测试半径 1 ≤ k ≤ s，并不要求外域体积有界。
 * `Array` 和 `Finite.finite_moments` 在自由有限盒逐点使用原有 `moments_of_nearby_input`。 `Fatou`、`Limit.transfer` 对随自由盒增长同时改变的外部报告律和条件似然取极限。负次幂的极限由点态严格正保证。

@@ -18,6 +18,6 @@ Owner 与 t1hr 确认的 [v2 题面](../../../constructive-qft-comparator/QFTMod
 ## 接续
 
 * 从[唯一 CFT](../unique-cft-lean/ENTRY.md)及 [Ising I](../ising-i-lean/ENTRY.md) 的已证引理接续。题面直接给定磁场见证，无须重做唯一 CFT 的存在证明。
-* [固定定标](../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md)和[单次插入](../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/mixed.md)所需的前提由本单元逐一证明。[总装](output/StressTensor.lean)的输入只含原磁场见证。
+* [固定定标](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md)和[单次插入](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/mixed.md)所需的前提由本单元逐一证明。[总装](output/StressTensor.lean)的输入只含原磁场见证。
 * 仅在本单元内写入。现有解答、上游缓存、冻结题面、Comparator 和两个公开仓均只读。Owner 已授权并行及增量编译，2026-12-17 02:43 UTC 起本机优先应力证明。各分支只写所分文件，共用 `output/check`。日常协调由 t1fw 接手，题面与 t1hv（原 t1hr）对齐。不对外发布。
 * [联合导出](output/StressTensor/Comparator.lean)只导入两条解答。阶段性检查在 `draft/`，最终核查入口是 [Verify.lean](output/Verify.lean)。

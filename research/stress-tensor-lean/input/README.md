@@ -9,7 +9,7 @@
 
 ## 数学材料
 
-* `research-atlas-cache` 的 `6f31ddc8b41d68fecc8bc018c8f0ab8fb44ba1b9`，见[首选主定理 W、T 和原格公式 C](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/ATTEMPT.md)和[接合推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md)。额外 OPE、TTT 结构、一般唯一性和两应力碰撞不在题面内。
+* `research-atlas-cache` 的 `6f31ddc8b41d68fecc8bc018c8f0ab8fb44ba1b9`，见[首选主定理 W、T 和原格公式 C](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/ATTEMPT.md)和[接合推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md)。额外 OPE、TTT 结构、一般唯一性和两应力碰撞不在题面内。
 * [应力张量 v5](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L569-L608) 的 (14)、(15) 固定归一化，读取时 `research-release` 为 `50b8827de6223b072a0e650f6c3ca3da1c241a29`。应力磁磁三点系数为 $-3\Delta/(8\pi)$。
 * [磁场见证](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/Challenge.lean#L19-L23)按四项合取使用。私有解答仓读取时为 `e2cfbd7a68e1e63e164ab37869d37ebf41ce73d9`。
 

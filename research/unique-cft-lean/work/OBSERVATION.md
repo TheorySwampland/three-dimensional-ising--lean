@@ -1,6 +1,6 @@
 # 共形观测路线
 
-2026-12-15 10:06 UTC。**共形观测分支已闭合，严格增量检查通过。** 本分支由同一实际场的伸缩协变推出共形协变。全极限存在性、唯一性与最终 Comparator 验证由主会话另行组合。另见 [总交接](HANDOFF.md)、[团队分工](TEAM.md)、[观测估计推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-observation.md) 与 [屏蔽推导](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-screen.md)。
+2026-12-15 10:06 UTC。**共形观测分支已闭合，严格增量检查通过。** 本分支由同一实际场的伸缩协变推出共形协变。全极限存在性、唯一性与最终 Comparator 验证由主会话另行组合。另见 [总交接](HANDOFF.md)、[团队分工](TEAM.md)、[观测估计推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-observation.md) 与 [屏蔽推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-screen.md)。
 
 ## 总入口
 

@@ -12,7 +12,7 @@
 
 ## 转移方法
 
-[短证](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md#已有磁对投影时的初级性短证)在特殊共形无穷小作用下以外磁测试作分部积分。这里使用有限变换和一维比较，直接得到全部应力插入的点核恒等式。
+[短证](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-stress-under-e/argument.md#已有磁对投影时的初级性短证)在特殊共形无穷小作用下以外磁测试作分部积分。这里使用有限变换和一维比较，直接得到全部应力插入的点核恒等式。
 
 对 $k$ 归纳，磁阶任意。相似变换保持正交，且尺度因子从 $r^3$ 精确取出。张量对称无迹，正交剪切张成所需试验方向，见 [Span](../output/StressTensor/Primary/Span.lean) 与 [Similarity](../output/StressTensor/Primary/Similarity.lean)。
 

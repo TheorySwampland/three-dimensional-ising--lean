@@ -4,7 +4,7 @@
 
 ## 结论
 
-取题面临界态 ν，令 `axis N` 是第三坐标为整数 N 的轴点。沿用[换路稿](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/route.md)的 J，`J 0` 表示真正的最近邻键差，`J h` 在 h>0 时表示相沿两坐标轴、离中心 h 格的两对自旋乘积之差。`Jface 0` 是题面四个邻面元的平均，`Jface h` 在 h>0 时是边长 2h 的正方形上两条对角磁对之差。
+取题面临界态 ν，令 `axis N` 是第三坐标为整数 N 的轴点。沿用[换路稿](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/route.md)的 J，`J 0` 表示真正的最近邻键差，`J h` 在 h>0 时表示相沿两坐标轴、离中心 h 格的两对自旋乘积之差。`Jface 0` 是题面四个邻面元的平均，`Jface h` 在 h>0 时是边长 2h 的正方形上两条对角磁对之差。
 
 * `StressTensor.Route.diagonal_comparison` 在任意不同整数轴心成立。常数 $0<c<1$ 同时适用于任意临界态和任意正整数 $h$。把一端 $J_h$ 换成 $J_1$ 或 $J_0$ 后，普通期望在原值的 $c^h$ 与 $c^{-h}$ 倍之间，另一端可以是任意 $J_k$。所有这些配对非负。两端同时更换时指数为 $2h$。原格 `shearCorrelation` 对应的直接下界是 `Route.compare`。
 * `StressTensor.Route.face_comparison` 给出四面平均的同型**下界**和非负性。这一结论采用坐标站镜，直接以题面中的平均为短端。大端是偶数边长方格。该命题没有断言半格镜上单个奇数边长方格的比较。直接下界为 `Route.compare_face`。
@@ -42,7 +42,7 @@ $$
 
 ## 外磁测试
 
-承接 Local 分支中的[分离窗](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/cell.md)磁测试部分。
+承接 Local 分支中的[分离窗](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/cell.md)磁测试部分。
 
 * [Local/Remote/Main](../output/StressTensor/Local/Remote/Main.lean) 给出外磁测量 `sensor` 在格胞归一指标的嵌入下的强二次极限。允许任意实 $R_n→∞$、正整数趋向无穷的 $s_n$，要求 $s_n/R_n→δ>0$，格中心在物理单位下趋于 y。实测试 f 的支撑紧含在 $δ M<‖v-y‖<δ L$ 内。极限为 $δ^3\sqrt{δ^{-2Δ}} f(δ u+y)$。由实际间距 $s_n$ 的原格二点矩和磁见证识别幅值。小盒上系数最终严格消失，整盒上的原信号读数与平移原格磁化逐点相同。
 * [Local/Remote/Continuity](../output/StressTensor/Local/Remote/Continuity.lean) 给出双磁 Wick 测试与余弦的标准高斯平移平均、八阶统一矩界及任意变维空间的四阶连续性。二次 Wick 的矩界分别对两个槽齐次。只要求同一个 n 的两份测试已放在共同空间。

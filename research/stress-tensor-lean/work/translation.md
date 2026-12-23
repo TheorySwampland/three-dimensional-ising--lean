@@ -1,6 +1,6 @@
 # 原格平移
 
-[主入口](../output/StressTensor/Affine/Translation/Main.lean) · [乘积估计](../output/StressTensor/Affine/Translation/Estimate.lean) · [刚性消去](../output/StressTensor/Affine/Translation/Rigid.lean) · [资料](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/power.md)
+[主入口](../output/StressTensor/Affine/Translation/Main.lean) · [乘积估计](../output/StressTensor/Affine/Translation/Estimate.lean) · [刚性消去](../output/StressTensor/Affine/Translation/Rigid.lean) · [资料](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/power.md)
 
 范围为 v2 强版 `be72ea4259abe2bd` 的原格平移分支。命名空间为 `StressTensor.Affine.Translation`。原格读数 `fc51a378dcb8e3b2` 另见[主单元记录](STATE.md)。本分支已消去平移分数的局部二阶矩前提，未单独证明强版存在性。
 
