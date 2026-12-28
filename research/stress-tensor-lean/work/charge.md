@@ -1,6 +1,6 @@
 # 局部 Ward 定标
 
-[主入口](../output/StressTensor/Charge/Main.lean)证明 [v5 (15)](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L2520-L2555) 的应力磁磁三点系数。[题面](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Definition.lean)中这一项可以直接用 `StressTensor.Charge.of_primary h hl hw ha hs hp`。六个参数依次为原题磁场见证、`HasSmearedLimit`、`HasWardIdentity`、`AgreesAtSeparation`、`HasSeparatedLimit`、`IsPrimary`。没有应力谱或额外幂速条件。这里仍需证明这些输入在所求的同一插入上成立。
+[主入口](../output/StressTensor/Charge/Main.lean)证明 [v5 (15)](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L2520-L2555) 的应力磁磁三点系数。[题面](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean)中这一项可以直接用 `StressTensor.Charge.of_primary h hl hw ha hs hp`。六个参数依次为原题磁场见证、`HasSmearedLimit`、`HasWardIdentity`、`AgreesAtSeparation`、`HasSeparatedLimit`、`IsPrimary`。没有应力谱或额外幂速条件。这里仍需证明这些输入在所求的同一插入上成立。
 
 若已有 [ThreePoint.HasThreePoint](../output/StressTensor/ThreePoint/Basic.lean) 给出的未知系数 $c$，用 `Charge.coefficient_of_pair` 可只依赖磁二点的分离核表示与单位归一化、单次插入格点极限、Ward 恒等式、分离相容性和这条三点形状，得 $c=-3\Delta/(8\pi)$。
 
