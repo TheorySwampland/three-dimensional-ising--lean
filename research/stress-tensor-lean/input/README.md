@@ -4,7 +4,7 @@
 
 [t1hr 的 v2 独立包](stress-v2.zip)和[八个源文件清单](v2.sha256)固定两条目标。压缩包 SHA-256 为 `4812d3b2d7fe496636f74748970e6836570e1acdf47da839a329f28ba89e4b14`，清单 SHA-256 为 `b2dc1fd48d8e10c747c25c95876d36341d9f6d8d33c539eea04392bbf34eb9ec`。声明指纹见[入口](../ENTRY.md)，分别对应 `LatticeRealization` 和 `TwoPointCoefficient`。Comparator 工作树含交接时尚未入 HEAD 的上游文件，复原按包内校验值核对。
 
-* [v2 声明](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Challenge.lean)仅供对照。[强版定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Definition.lean)与[测量定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressEnergyTensor/Definition/Measurement.lean)是解答的公共输入。
+* [现行声明](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean)、[强版定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean)与[测量定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Measurement.lean)供对照。复核原解答时使用上方 v2 独立包中的定义。
 * [v1 独立包](stress-be72ea4259abe2bd.zip)及[七源清单](comparator.sha256)保留供比对。校验值分别为 `90fe90354c24164369fdc3d3b4b910da73ff6ad411965f09a32ed5b369468fbe` 与 `32dcb195a932ef879a81756effef43d7ca2bfb638cc63dcad2c0b27e80b4a941`。v2 增加原格读数声明和测量定义，原强版指纹和六个定义文件均未改变。
 
 ## 数学材料
