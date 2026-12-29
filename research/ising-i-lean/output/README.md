@@ -30,9 +30,9 @@ For a fixed mesh, the [change-of-units lemmas](IsingI/CommonUnits.lean) identify
 
 ## Build
 
-Use a checkout of the complete Ising solution repository. This directory is `research/ising-i-lean/output`. Keep `constructive-qft-comparator` and `osterwalder-schrader-reconstruction--lean` as sibling directories of the Ising repository. These two inputs are local paths. The [manifest](lake-manifest.json) fixes the transitive dependencies, including mathlib and GaussianField. The [toolchain](lean-toolchain) is Lean 4.37.0-rc1.
+Use a checkout of the complete Ising solution repository. This directory is `research/ising-i-lean/output`. Keep `osterwalder-schrader-reconstruction--lean` next to this repository under `Lean/` and `constructive-qft--comparator` next to `Lean/` in the parent directory. These two inputs are local paths. The [manifest](lake-manifest.json) fixes the transitive dependencies, including mathlib and GaussianField. The [toolchain](lean-toolchain) is Lean 4.37.0-rc1.
 
-The [source digest list](source.sha256) records the proof modules, reference files, local reconstruction inputs and build configuration used here. With the same directory layout, run `shasum -a 256 -c -s source.sha256` to check them. The digest list does not replace a published commit or a kernel check.
+The [source digest list](source.sha256) records the proof modules, reference files, local reconstruction inputs and build configuration used here. To use `shasum -a 256 -c -s source.sha256` with the historical paths, see the [migration record](../../../MIGRATION.md#constructive-qft). The digest list does not replace a published commit or a kernel check.
 
 The [Lake file](lakefile.toml) builds the lattice proofs directly from the earlier units in this checkout. The archived `ConstructiveQFT` definitions have their own module tree. The current comparator supplies `QFTInfra` and `QFTModel`. Only GaussianField supplies `Nuclear` and `SchwartzNuclear`.
 
@@ -40,13 +40,13 @@ For an offline build with the toolchain installed, put GaussianField at the OS p
 
 ```sh
 export LEAN_NUM_THREADS=3
-./setup
+uv run --offline --no-project python -B ../../../script/prepare.py
 lake --no-cache --rehash build IsingI
 lake --no-cache env lean -j1 -DwarningAsError=true Verify.lean
 ./recheck
 ```
 
-[`setup`](setup) creates project-local package overrides and independent copies of available build caches. Use `./setup --source-only` in a fresh build directory to skip copying the three external packages' build caches. Mathlib and its dependencies use the shared checkout in both modes. [`Verify.lean`](Verify.lean) rejects imports of the reference or any challenge module, checks the stated theorems for unapproved axioms, and prints the principal types. [`recheck`](recheck) exports the general theorems and their dependencies for replay by the Lean kernel.
+The [preparation script](../../../script/prepare.py) runs the [frozen setup](setup) with the relocated package and creates project-local package overrides and independent copies of available build caches. Pass `--source-only` in a fresh build directory to skip copying the three external packages' build caches. Mathlib and its dependencies use the shared checkout in both modes. [`Verify.lean`](Verify.lean) rejects imports of the reference or any challenge module, checks the stated theorems for unapproved axioms, and prints the principal types. [`recheck`](recheck) exports the general theorems and their dependencies for replay by the Lean kernel.
 
 ## Verification record
 
