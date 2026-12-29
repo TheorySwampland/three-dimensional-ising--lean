@@ -8,7 +8,7 @@ path = "../../unique-cft-lean/output"
 
 [[require]]
 name = "constructive_qft_comparator"
-path = "../../../../constructive-qft-comparator"
+path = "../../../../../constructive-qft--comparator"
 
 [[lean_lib]]
 name = "StressTensor"

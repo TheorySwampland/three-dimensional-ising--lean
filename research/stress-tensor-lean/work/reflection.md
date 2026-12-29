@@ -1,6 +1,6 @@
 # 联合反射正性与应力二点系数
 
-取[原格及分离极限定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Separated.lean)。对任一 `h : HasSeparatedLimit ν z ℓ K`，导入 `StressTensor.Reflection.Main` 可用 `StressTensor.jointly_reflection_positive h` 和 `StressTensor.reflected_pairing_comm h u v`，无须磁场的任何额外假设。
+取[原格及分离极限定义](../../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Separated.lean)。对任一 `h : HasSeparatedLimit ν z ℓ K`，导入 `StressTensor.Reflection.Main` 可用 `StressTensor.jointly_reflection_positive h` 和 `StressTensor.reflected_pairing_comm h u v`，无须磁场的任何额外假设。
 
 * [Site](../output/StressTensor/Reflection/Site.lean) 证明一圈模板在时间镜像下的精确协变。含时间方向的面元改变符号及基点，四个邻面平均恢复中心。模板中心的时间坐标大于 1 时，对应配置函数只读严格正时间半空间。
 * [Word](../output/StressTensor/Reflection/Word.lean) 将一组正时间插入写成格点上的连续函数。镜像一侧直接反射该侧的最近点，另一侧独立取最近点。半格并列不会影响所需的最近性。两组长度任意，可为空，同侧不同词可以共享点。

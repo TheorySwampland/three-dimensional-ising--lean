@@ -22,15 +22,26 @@ if not src.is_file() or src.suffix != ".lean" or not (
 up = root.parent.parent / "unique-cft-lean/output/.lake/lean-path"
 local = root / ".lake"
 lib = local / "build/lib/lean"
-qft = root.parents[3] / "constructive-qft-comparator/.lake/build/lib/lean"
+qft = root.parents[4] / "constructive-qft--comparator/.lake/build/lib/lean"
 base = local / "input"
 base.mkdir(exist_ok=True, parents=True)
 for name in ("QFTModel", "QFTInfra"):
-    if not (base / name).is_symlink():
+    link = base / name
+    target = qft / name
+    if not target.is_dir():
+        sys.exit(f"Missing compiled statement library: {target}")
+    if link.is_symlink() and not link.exists():
+        with tempfile.TemporaryDirectory(dir=base) as staging:
+            fresh = Path(staging) / name
+            fresh.symlink_to(target, target_is_directory=True)
+            fresh.replace(link)
+    elif not link.exists():
         try:
-            (base / name).symlink_to(qft / name, target_is_directory=True)
+            link.symlink_to(target, target_is_directory=True)
         except FileExistsError:
             pass
+    if link.resolve() != target.resolve():
+        sys.exit(f"Different statement library at {link}")
 os.environ["LEAN_PATH"] = os.pathsep.join((str(lib), str(base), up.read_text().strip()))
 os.environ["LEAN_NUM_THREADS"] = "1"
 os.environ["TMPDIR"] = str(local)

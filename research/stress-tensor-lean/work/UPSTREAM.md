@@ -13,7 +13,7 @@
 
 ## 公开仓筛查
 
-优先核对了[构造场论表](../../../../constructive-qft-comparator/REPOSITORY.yaml)及[图谱表](../../../../../research-atlas-comparator/REPOSITORY.yaml)。本次读取的文件哈希如下。
+优先核对了[构造场论表](../../../../../constructive-qft--comparator/REPOSITORY.yaml)及[图谱表](../../../../../research-atlas-comparator/REPOSITORY.yaml)。本次读取的文件哈希如下。
 
 | 文件 | SHA-256 |
 | --- | --- |

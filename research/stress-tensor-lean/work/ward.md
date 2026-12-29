@@ -1,6 +1,6 @@
 # Ward 恒等式
 
-[主入口](../output/StressTensor/Ward/Main.lean)采用 [v1 输入](../input/README.md)中的 Ward 定义（[现行定义](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Ward.lean)）和[应力稿 v5](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L956-L988) 的符号。目标是题面中同一插入的全磁阶、任意紧支光滑速度响应。下面各磁腿允许重合或重叠。
+[主入口](../output/StressTensor/Ward/Main.lean)采用 [v1 输入](../input/README.md)中的 Ward 定义（[现行定义](../../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Ward.lean)）和[应力稿 v5](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L956-L988) 的符号。目标是题面中同一插入的全磁阶、任意紧支光滑速度响应。下面各磁腿允许重合或重叠。
 
 ## 入口
 

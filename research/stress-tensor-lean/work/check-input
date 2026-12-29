@@ -3,11 +3,19 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 import sys
 from zipfile import ZipFile
 
 unit = Path(__file__).resolve().parents[1]
-source = unit.parents[2] / "constructive-qft-comparator"
+source = unit.parents[3] / "constructive-qft--comparator"
+revision = "c6da02e40742bf55def4a6d39717a13060d5077b"
+
+
+def frozen(path):
+    return subprocess.check_output(["git", "-C", str(source), "show", f"{revision}:{path}"])
+
+
 package = unit / "input/stress-v2.zip"
 expected = "4812d3b2d7fe496636f74748970e6836570e1acdf47da839a329f28ba89e4b14"
 namespace = "QFTModel.Ising3D.QuantumFieldTheory.StressEnergyTensor"
@@ -29,7 +37,7 @@ with ZipFile(package) as archive:
     for name, signature in hashes.items():
         require(digest(archive.read(name)) == signature, f"Bad archive entry {name}")
         if name.endswith(".lean"):
-            require(digest((source / name).read_bytes()) == signature, f"Input differs from v2: {name}")
+            require(digest(frozen(name)) == signature, f"Input differs from v2: {name}")
             modules += 1
     require(archive.read("lean-toolchain") == (unit / "output/lean-toolchain").read_bytes(),
             "Toolchain differs from v2")
@@ -44,10 +52,10 @@ with ZipFile(package) as archive:
         require(hashes[base + line[66:]] == line[:64], "Source manifest differs from archive")
 support = (unit / "input/dependency.sha256").read_text().splitlines()
 for line in support:
-    require(digest((source / line[66:]).read_bytes()) == line[:64],
+    require(digest(frozen(line[66:])) == line[:64],
             f"Upstream proof dependency changed: {line[66:]}")
 print(f"SHA-256 {expected}")
-print(f"Verified {modules} Lean sources in the working tree and all {len(hashes)} archive entries.")
+print(f"Verified {modules} Lean sources at {revision} and all {len(hashes)} archive entries.")
 print(f"Verified {len(support)} further common modules used by the proof libraries.")
 print((unit / "output/lean-toolchain").read_text().strip())
 for name, fp in statements.items():

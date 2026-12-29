@@ -36,7 +36,7 @@
 
 ### 逐项核对
 
-[题面结构](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean#L22-L37)在 [stress_of_limits](../output/StressTensor/Reduction.lean#L40-L54) 一次组装。表中每一行都是同一组 $\ell,T,C$ 的结论。
+[题面结构](../../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean#L22-L37)在 [stress_of_limits](../output/StressTensor/Reduction.lean#L40-L54) 一次组装。表中每一行都是同一组 $\ell,T,C$ 的结论。
 
 | 字段 | 关键引理 | 核对点 |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # 分离相容性与单次重叠插入
 
-以下结论位于 `StressTensor.Agreement`。题面采用[单次插入与分离相容性](../../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Ward.lean)。所有极限均沿全正实格距。下列路线各有自己的前提。
+以下结论位于 `StressTensor.Agreement`。题面采用[单次插入与分离相容性](../../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition/Ward.lean)。所有极限均沿全正实格距。下列路线各有自己的前提。
 
 ## 分离测试
 

@@ -10,10 +10,10 @@
 
 ## 任务
 
-以下两条声明的原名和指纹取自[v2 核验记录](work/STATE.md#v2-阶段记录)。[现行题面](../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean)将第一条改名为 `exists_stress_tensor`。本页的核验结论仅适用于[固定输入](input/README.md)。
+以下两条声明的原名和指纹取自[v2 核验记录](work/STATE.md#v2-阶段记录)。[现行题面](../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean)将第一条改名为 `exists_stress_tensor`。本页的核验结论仅适用于[固定输入](input/README.md)。
 
-* [强版实现](../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean#L19-L21) `exists_stress_energy_tensor`，指纹 `be72ea4259abe2bd`。对每个临界态及任意满足唯一 CFT 四项合取的见证，证明存在唯一一对正的、与格距无关的一圈模板定标常数。同一插入须满足[十四项性质](../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean#L22-L37)，包括所有可重叠磁窗的一般速度 Ward 恒等式、全正实格距下任意有限组互离混合点核、联合反射正、守恒、维数三自旋二共形初级性和精确定标的二点及三点式。唯一性只针对该模板的常数。
-* [原格读数](../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean#L30-L34) `tendsto_lattice_stress_coefficient`，指纹 `fc51a378dcb8e3b2`。给定上述强版的实际见证，证明轴向磁二点和剪切二点最终严格正、剪切磁磁相关最终非零，格点维数趋于同一个 Δ，纯原格公式 (C) 趋于同一个 C。这条证明只使用给定的强版见证。
+* [强版实现](../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean#L19-L21) `exists_stress_energy_tensor`，指纹 `be72ea4259abe2bd`。对每个临界态及任意满足唯一 CFT 四项合取的见证，证明存在唯一一对正的、与格距无关的一圈模板定标常数。同一插入须满足[十四项性质](../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Definition.lean#L22-L37)，包括所有可重叠磁窗的一般速度 Ward 恒等式、全正实格距下任意有限组互离混合点核、联合反射正、守恒、维数三自旋二共形初级性和精确定标的二点及三点式。唯一性只针对该模板的常数。
+* [原格读数](../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean#L30-L34) `tendsto_lattice_stress_coefficient`，指纹 `fc51a378dcb8e3b2`。给定上述强版的实际见证，证明轴向磁二点和剪切二点最终严格正、剪切磁磁相关最终非零，格点维数趋于同一个 Δ，纯原格公式 (C) 趋于同一个 C。这条证明只使用给定的强版见证。
 
 ## 接续
 
