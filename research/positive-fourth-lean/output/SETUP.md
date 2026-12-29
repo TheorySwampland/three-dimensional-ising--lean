@@ -12,18 +12,23 @@ A、B 内部移植的全部源码、修改说明和许可随固定的基础包�
 
 ## 本机共享构建
 
-本机已有锁定的基础包、题面与 mathlib 编译缓存。[share.py](share.py) 核对基础包受版本控制的源码、工具链、包版本与缓存位置，写入本项目的 `.lake/package-overrides.json`。默认使用同仓 `../../nonzero-qft/output`。独立放置本包时，可把原基础包的绝对路径作为唯一位置参数传给脚本。
+已有 `.lake/package-overrides.json` 时直接检查缓存。迁址后的本机配置使用 `d683008e` 的独立基础包和 `3cb1ac6f` 的题面，见[迁移说明](../../../MIGRATION.md#constructive-qft)。
 
 ```sh
 export LEAN_NUM_THREADS=1
-uv run --no-project share.py
 lake --no-build build +NonGaussianQFT.Growth +NonGaussianQFT.Power
+lake --no-build build
 ```
 
-为保证旧工程只读，本次在 macOS 下把基础包目录和共享 mathlib 目录置于写保护下，同时禁用这些命令的联网。在本机原位置可如下执行。检查已有构建时直接用 `lake --no-build build` 即可。
+首次共享现成的 A、B 缓存时，令 `base` 指向 `d683008e` 检出中的 `research/nonzero-qft/output`。在该目录的 `.lake/package-overrides.json` 中指定上述题面包与 mathlib。[share.py](share.py) 会核对源码、工具链、包版本和缓存位置。当前分支的 Lake 文件已改过仓库地址，直接使用脚本的默认目录会触发版本检查。
 
 ```sh
-base="$(cd ../../nonzero-qft && pwd -P)"
+uv run --offline --no-project share.py "$base"
+```
+
+需要编译本包时，以下 macOS 命令写保护选定的基础包与共享 mathlib，并禁用联网。
+
+```sh
 mathlib="$(cd "$HOME/.local/share/lean/mathlib/v4.37.0-rc1" && pwd -P)"
 guard="(version 1)(allow default)(deny file-write* (subpath \"$base\") (subpath \"$mathlib\"))(deny network*)"
 for target in Selection Unit Bound Expansion Separation Common Projection; do
@@ -37,7 +42,7 @@ sandbox-exec -p "$guard" lake env lean -j1 Verify.lean
 
 ## 独立恢复
 
-将本目录受版本控制的文件完整导出到空目录，不带 `.lake/`。本包自身的 [lakefile.toml](lakefile.toml) 用固定 Git 提交与子目录取得基础包，无需复制旧工程或改写旧工程的 Lake 文件。需要可读取上述源码仓库的环境。`lakefile.toml` 与 `lake-manifest.json` 由校验清单固定，仍写着基础包迁移前的地址 `ACACIA0047/three-dimensional-ising--lean`；旧地址失效时，先运行 `git config --global url."https://github.com/TheorySwampland/three-dimensional-ising--lean".insteadOf "https://github.com/ACACIA0047/three-dimensional-ising--lean"`。已有共享缓存时使用上一节。没有这些缓存时，下列命令会在新位置构建依赖。
+将本目录受版本控制的文件完整导出到空目录，不带 `.lake/`。保留 [lakefile.toml](lakefile.toml) 与 [lake-manifest.json](lake-manifest.json) 的原始字节。两份配置记录了历史地址，在新位置按[固定版本](#固定版本)检出两仓。设置本地 `.lake/package-overrides.json`，将 `nonzero_qft` 指向 A、B 的 `research/nonzero-qft/output/`，将 `constructive_qft_comparator` 指向题面仓的 `lean/` 子目录。需要读取这两个固定版本的权限。没有编译缓存时再构建依赖。
 
 ```sh
 export LEAN_NUM_THREADS=1
