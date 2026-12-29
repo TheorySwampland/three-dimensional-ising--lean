@@ -18,7 +18,7 @@ from template import verify
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-CQC = REPO.parent / "constructive-qft-comparator"
+CQC = REPO.parents[1] / "constructive-qft--comparator"
 RAC = REPO.parents[1] / "research-atlas-comparator"
 PIN = json.loads((HERE / "pin.json").read_bytes())
 UNIT = {"base": "nonzero-qft", "positive": "positive-fourth-lean", "atlas": "atlas-tangent-lean"}

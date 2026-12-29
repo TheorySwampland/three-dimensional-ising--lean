@@ -1,6 +1,6 @@
 # Lean Formalization
 
-本单元处理 [constructive-qft-comparator 的三维 Ising 标度极限](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit)。Lean 工程固定题面提交 `3cb1ac6f220125060ea5463d13f57245c1469758`，使用相同的工具链、mathlib、定义和完整定理名。核验采用题面仓库的 [Verification](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/workflow/formalization.md#verification) 流程。
+本单元处理 [constructive-qft--comparator 的三维 Ising 标度极限](https://github.com/ACACIA0047/constructive-qft--comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit)。Lean 工程固定题面提交 `3cb1ac6f220125060ea5463d13f57245c1469758`，使用相同的工具链、mathlib、定义和完整定理名。核验采用题面仓库的 [Verification](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/workflow/formalization.md#verification) 流程。
 
 * [命题 A](output/NonzeroQFT/Challenge.lean)给出非零标量 OS 场子列。见[命题 A 的说明](output/README.md)和[状态](work/STATE.md)。
 * [命题 B 和非高斯边缘分布](output/NonGaussianQFT/Challenge.lean)给出同一子列上的分离四阶累积量与任意归一化探针下的非高斯极限。见[证明说明](output/NONGAUSSIAN.md)和[状态](work/NONGAUSSIAN.md)。

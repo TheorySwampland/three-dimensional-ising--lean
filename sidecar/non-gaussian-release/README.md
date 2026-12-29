@@ -27,7 +27,7 @@ uv run --no-project --offline python -E -s -B local.py .preview/ising-lean --lak
 uv run --no-project --offline python -I -B .preview/ising-lean/verify.py --review ../../doc/non-gaussian-limit/output/review.zip
 ```
 
-**恢复打包环境。** 若只有私有 Git 历史，需要包含固定提交的本仓、同级 `constructive-qft-comparator` 和 Research 根下的 `research-atlas-comparator`。这些只用于组装与独立核对上游对象。交给获授权读者的解压包无需这三个仓库。恢复前先确认三仓历史齐全。下列命令不拉取仓库，不启动构建，不覆盖已有预览。
+**恢复打包环境。** 若只有私有 Git 历史，需要包含固定提交的本仓、Research 根下的 `constructive-qft--comparator` 和 Research 根下的 `research-atlas-comparator`。这些只用于组装与独立核对上游对象。交给获授权读者的解压包无需这三个仓库。恢复前先确认三仓历史齐全。下列命令不拉取仓库，不启动构建，不覆盖已有预览。
 
 ```sh
 uv run --no-project --offline python -E -s -B assemble.py --zip

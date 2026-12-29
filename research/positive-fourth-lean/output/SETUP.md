@@ -5,7 +5,7 @@
 使用 Elan。项目锁定 [Lean 4.37.0-rc1](lean-toolchain) 和 [Lake 依赖](lake-manifest.json)。核心输入为
 
 * [同仓 A、B](https://github.com/TheorySwampland/three-dimensional-ising--lean/tree/d683008e423d964a39887f5196f3e331b97a923c/research/nonzero-qft/output) 的 `research/nonzero-qft/output`，提交 `d683008e423d964a39887f5196f3e331b97a923c`，树 `9d687af16f8c8f0f916eea3874adf0326449415b`。
-* [constructive-qft-comparator](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean) 的 `lean/`，提交 `3cb1ac6f220125060ea5463d13f57245c1469758`。
+* [constructive-qft--comparator](https://github.com/ACACIA0047/constructive-qft--comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758/lean) 的 `lean/`，提交 `3cb1ac6f220125060ea5463d13f57245c1469758`。
 * [mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) 的提交 `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` 及清单中的八个传递依赖。
 
 A、B 内部移植的全部源码、修改说明和许可随固定的基础包恢复。研究单元另存[去重许可原件和校验和](../input/dependency.json)。本机路径只出现在被忽略的 `.lake/` 内。下文工作目录均为本包 `output/`。

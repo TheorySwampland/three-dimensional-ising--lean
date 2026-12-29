@@ -4,7 +4,7 @@
 
 ## Lean 原文
 
-以下保留上游导入、命名空间和命题 A 的声明及占位符。 [Challenge.lean](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L1-L15)
+以下保留上游导入、命名空间和命题 A 的声明及占位符。 [Challenge.lean](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L1-L15)
 
 ```lean
 module
@@ -27,23 +27,23 @@ end ConstructiveQFT.Model.Ising3D.ScalingLimit
 
 ## 数学题面
 
-以下保留共享的场与收敛定义，以及 A 的题面条目。 [statement.md](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)
+以下保留共享的场与收敛定义，以及 A 的题面条目。 [statement.md](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)
 
-Let $\nu$ denote an infinite-volume free-box Gibbs state at $\beta_c$. For a real Schwartz test $f$ write $M_a(f)=a^3\sum_{x\in\mathbb Z^3}\sigma_x f(ax)$ and $X_a=z(a)M_a$, where $z(a)>0$ depends only on the mesh. A subsequential limit is a weak limit of the probability laws of $X_{a_j}$ under $\nu$ on the strong Schwartz dual $\mathcal S^\prime(\mathbb R^3)$ along positive meshes $a_j\to0$. Write $\Phi$ for a continuum magnetization field with that law. [Evidence](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/evidence.md)
+Let $\nu$ denote an infinite-volume free-box Gibbs state at $\beta_c$. For a real Schwartz test $f$ write $M_a(f)=a^3\sum_{x\in\mathbb Z^3}\sigma_x f(ax)$ and $X_a=z(a)M_a$, where $z(a)>0$ depends only on the mesh. A subsequential limit is a weak limit of the probability laws of $X_{a_j}$ under $\nu$ on the strong Schwartz dual $\mathcal S^\prime(\mathbb R^3)$ along positive meshes $a_j\to0$. Write $\Phi$ for a continuum magnetization field with that law. [Evidence](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/evidence.md)
 
 ### A. Nonzero QFT
 
 * Claim: There exist a critical state $\nu$, a normalization $z(a)$ and a sequence $a_j\to0$ such that $X_{a_j}$ converges in law to a centered field $\Phi$. For every finite family of real Schwartz tests $f_1,\ldots,f_n$, $\mathbb E_\nu\prod_i X_{a_j}(f_i)\to\mathbb E\prod_i\Phi(f_i)$. The moment distributions of $\Phi$ are Euclidean invariant. Restricted to tests flat on the coincidence diagonals, they form a scalar Osterwalder–Schrader (OS) family satisfying the OS II growth bound across orders. For some real test $f$ compactly supported in $x_0>0$, the squared one-field OS norm is $\mathbb E[\Phi(\theta f)\Phi(f)]>0$, where $\theta$ denotes time reflection.
-* Reading order: [Challenge.lean](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [IsFieldLimit](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/Limit.lean) · [IsQFTTangent](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/ContinuumField.lean).
+* Reading order: [Challenge.lean](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [IsFieldLimit](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/Limit.lean) · [IsQFTTangent](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/ContinuumField.lean).
 * Deviation: The subsequential construction uses the lattice susceptibility to fix the normalization. A quantifies over the normalization.
 
 ## 题面证据
 
-以下摘录题面仓库对应的证据条目。 [evidence.md](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/evidence.md#main-target)
+以下摘录题面仓库对应的证据条目。 [evidence.md](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/evidence.md#main-target)
 
 | Target | Manuscript evidence | Remaining proof obligation |
 |---|---|---|
-| [A. Nonzero QFT](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft) | Using the lattice susceptibility to set the normalization, the manuscripts construct one subsequence along which the field law and all mixed moments converge to those of $\Phi$. Its moments satisfy the OS reconstruction conditions, and some positive-time smearing creates a one-field vector of positive norm. [Selected field][selected] · [Growth bound][growth] · [Reflected norm][witness] | Formalize this subsequence construction and its OS properties. |
+| [A. Nonzero QFT](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft) | Using the lattice susceptibility to set the normalization, the manuscripts construct one subsequence along which the field law and all mixed moments converge to those of $\Phi$. Its moments satisfy the OS reconstruction conditions, and some positive-time smearing creates a one-field vector of positive norm. [Selected field][selected] · [Growth bound][growth] · [Reflected norm][witness] | Formalize this subsequence construction and its OS properties. |
 
 [selected]: https://github.com/TheorySwampland/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit/work/euclidean-tangent-field.md#L19-L37
 [growth]: https://github.com/TheorySwampland/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/regularity-transfer.md#L9-L27
@@ -57,7 +57,7 @@ Let $\nu$ denote an infinite-volume free-box Gibbs state at $\beta_c$. For a rea
 
 ## Lean 上游
 
-题面状态表指向 `phasetr/ising-model@bb1a2dd19c8b70f33201daf130729ddb4790b66f`。该提交固定 Lean 和 mathlib `v4.29.0`，本工程固定 `v4.37.0-rc1`。下列核对基于该提交的源码。 [题面状态表](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/status.toml) · [工具链](https://github.com/phasetr/ising-model/blob/bb1a2dd19c8b70f33201daf130729ddb4790b66f/lean-toolchain) · [mathlib 版本](https://github.com/phasetr/ising-model/blob/bb1a2dd19c8b70f33201daf130729ddb4790b66f/lakefile.toml)
+题面状态表指向 `phasetr/ising-model@bb1a2dd19c8b70f33201daf130729ddb4790b66f`。该提交固定 Lean 和 mathlib `v4.29.0`，本工程固定 `v4.37.0-rc1`。下列核对基于该提交的源码。 [题面状态表](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/status.toml) · [工具链](https://github.com/phasetr/ising-model/blob/bb1a2dd19c8b70f33201daf130729ddb4790b66f/lean-toolchain) · [mathlib 版本](https://github.com/phasetr/ising-model/blob/bb1a2dd19c8b70f33201daf130729ddb4790b66f/lakefile.toml)
 
 | 声明 | 假设与结论 |
 |---|---|

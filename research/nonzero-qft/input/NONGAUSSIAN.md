@@ -2,7 +2,7 @@
 
 ## 题面
 
-使用 [constructive-qft-comparator 提交 `3cb1ac6f220125060ea5463d13f57245c1469758`](https://github.com/ACACIA0047/constructive-qft-comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758)。以下摘录保留类型和量词，省去题面中的证明占位符。命名空间为 `ConstructiveQFT.Model.Ising3D.ScalingLimit`。
+使用 [constructive-qft--comparator 提交 `3cb1ac6f220125060ea5463d13f57245c1469758`](https://github.com/ACACIA0047/constructive-qft--comparator/tree/3cb1ac6f220125060ea5463d13f57245c1469758)。以下摘录保留类型和量词，省去题面中的证明占位符。命名空间为 `ConstructiveQFT.Model.Ising3D.ScalingLimit`。
 
 ```lean
 theorem exists_non_gaussian_qft_limit :
@@ -13,8 +13,8 @@ theorem Auxiliary.NonGaussianity.exists_nonGaussian_tangent (ν : CriticalState)
     ∃ (a : ℕ → ℝ) (μ : FieldLaw), IsProbeTangent ν p a μ ∧ HasNonGaussianMarginal μ
 ```
 
-* [命题 B](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L16-L19)要求场律 $μ$ 同时满足 OS 切向场条件和分离支撑的非零高阶累积量条件。
-* [辅助命题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean)固定 $ν$ 和一个非负非零探针 $p$，要求在按 $p$ 定标的某条极限子列上存在非高斯的一维边缘分布。见[定义](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/ContinuumField.lean#L86-L137)和[数学表述](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#b-non-gaussian-qft)。
+* [命题 B](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L16-L19)要求场律 $μ$ 同时满足 OS 切向场条件和分离支撑的非零高阶累积量条件。
+* [辅助命题](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean)固定 $ν$ 和一个非负非零探针 $p$，要求在按 $p$ 定标的某条极限子列上存在非高斯的一维边缘分布。见[定义](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Foundation/ContinuumField.lean#L86-L137)和[数学表述](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#b-non-gaussian-qft)。
 
 从该提交的根目录生成两个配置，解答工程中分别保存为 [comparator-b.json](../output/comparator-b.json) 和 [comparator-marginal.json](../output/comparator-marginal.json)。
 

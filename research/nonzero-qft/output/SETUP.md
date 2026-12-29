@@ -1,6 +1,6 @@
 # 构建与恢复
 
-把本目录中的受版本控制文件复制到独立目录即可。`lean-toolchain` 固定 Lean `v4.37.0-rc1`。`lake-manifest.json` 固定题面依赖 `constructive-qft-comparator` 的提交 `3cb1ac6f220125060ea5463d13f57245c1469758` 及 `lean/` 子目录，以及 mathlib 提交 `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` 和它的传递依赖。
+把本目录中的受版本控制文件复制到独立目录即可。`lean-toolchain` 固定 Lean `v4.37.0-rc1`。`lake-manifest.json` 固定题面依赖 `constructive-qft--comparator` 的提交 `3cb1ac6f220125060ea5463d13f57245c1469758` 及 `lean/` 子目录，以及 mathlib 提交 `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` 和它的传递依赖。
 
 在本目录中，使用已安装的 Elan 执行：
 

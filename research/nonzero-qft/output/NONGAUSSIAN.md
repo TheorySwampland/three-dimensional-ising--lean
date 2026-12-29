@@ -1,6 +1,6 @@
 # 三维临界 Ising 场的非高斯子列
 
-[主证明](NonGaussianQFT/Challenge.lean)同时给出 [B](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L16-L19) 和[任意归一化探针的辅助命题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean)。两个声明均没有额外假设。题面、临界点和场空间沿用[命题 A](README.md)的固定版本。构建所需的库和移植代码见[依赖说明](SETUP.md)。
+[主证明](NonGaussianQFT/Challenge.lean)同时给出 [B](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L16-L19) 和[任意归一化探针的辅助命题](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean)。两个声明均没有额外假设。题面、临界点和场空间沿用[命题 A](README.md)的固定版本。构建所需的库和移植代码见[依赖说明](SETUP.md)。
 
 ## 结论
 
