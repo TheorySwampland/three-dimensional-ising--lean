@@ -1,20 +1,20 @@
 # Repository Guide
 
-三维 Ising 模型的 Lean 形式化。
+Lean formalization of the three-dimensional Ising model.
 
 ## Boundary
 
-内部调度留在私有工作区。公开 Lean 开发在 `TheorySwampland`，选定成果进入 `TheoryLandscape`。公开仓库不写入私有账号、会话信息或本机绝对路径。发布到 `TheoryLandscape` 须经 Owner 授权。
+Internal scheduling stays in the private workspace. Public Lean development is in `TheorySwampland`, and selected results go to `TheoryLandscape`. Public repositories contain no private accounts, session information or absolute local paths. Publishing to `TheoryLandscape` requires authorization from Owner.
 
 ## Workflow
 
-* 编写或修改任何文档，读 [Document Writing](metaflow/seed/document-writing.md)。
+* Writing or changing any document: [Document Writing](metaflow/seed/document-writing.md).
 
-* 设计或演化任何流程，读 [Meta Workflow](metaflow/README.md)。
+* Designing or evolving any workflow: [Meta Workflow](metaflow/README.md).
 
-* 证明指定命题，读 [Lean Formalization](workflow/lean-formalization.md)。
-* 新建 Lean 单元，读 [Lean Formalization Initialization](workflow/lean-formalization-initialization.md)。
-* 维护仓库，读 [Repository Maintenance](AGENTS2.md)。
+* Proving a given statement: [Lean Formalization](workflow/lean-formalization.md).
+* Creating a Lean unit: [Lean Formalization Initialization](workflow/lean-formalization-initialization.md).
+* Maintaining the repository: [Repository Maintenance](AGENTS2.md).
 
 ## Convention
 
