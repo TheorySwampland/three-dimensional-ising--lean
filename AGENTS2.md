@@ -8,7 +8,7 @@
 * `workflow/` 放执行流程，`template/` 放单元模板。
 * [Seed](metaflow/seed/README.md) 由 RepositorySeed 分发。保持 `metaflow/seed/` 原样，仓库特有的元流程放在 `metaflow/`。
 
-## Meta
+## Workflow
 
-* 新需求或修改仓库，读 [Meta Workflow](metaflow/README.md)。
+* 设计或演化任何流程，读 [Meta Workflow](metaflow/README.md)。
 * 所有维护任务遵守[仓库边界](AGENTS.md#boundary)。
