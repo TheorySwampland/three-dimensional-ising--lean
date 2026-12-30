@@ -10,5 +10,5 @@
 
 ## Meta
 
-* 接受新需求，或调整架构、导航文档、流程、模板、脚本与配置，读 [Meta Workflow](metaflow/README.md)。
+* 新需求或修改仓库，读 [Meta Workflow](metaflow/README.md)。
 * 所有维护任务遵守[仓库边界](AGENTS.md#boundary)。
