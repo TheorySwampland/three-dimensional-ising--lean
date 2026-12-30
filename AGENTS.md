@@ -8,6 +8,7 @@
 
 ## Task
 
+* 编写或修改任何文档，读 [Document Writing](metaflow/seed/document-writing.md)。
 * 证明指定命题，读 [Lean Formalization](workflow/lean-formalization.md)。
 * 新建 Lean 单元，读 [Lean Formalization Initialization](workflow/lean-formalization-initialization.md)。
 * 维护仓库，读 [Repository Maintenance](AGENTS2.md)。

@@ -10,6 +10,5 @@
 
 ## Meta
 
-* 调整架构或导航，读 [Principle](metaflow/seed/principle.md)。设计流程时另读 [Workflow Design](metaflow/seed/workflow-design.md)。
-* 修改文档，读 [Document Writing](metaflow/seed/document-writing.md)。修改脚本与配置，读 [Script Design](metaflow/seed/script-design.md)。
-* 调整角色分工，读 [Role](metaflow/seed/role.md)。所有维护任务遵守[仓库边界](AGENTS.md#boundary)。
+* 接受新需求，或调整架构、导航文档、流程、模板、脚本与配置，读 [Meta Workflow](metaflow/README.md)。
+* 所有维护任务遵守[仓库边界](AGENTS.md#boundary)。
