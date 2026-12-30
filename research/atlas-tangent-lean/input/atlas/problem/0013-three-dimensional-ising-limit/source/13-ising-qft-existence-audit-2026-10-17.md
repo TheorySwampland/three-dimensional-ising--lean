@@ -1,8 +1,8 @@
 # Critical 3D Ising QFT existence and its relation to problem 13
 
-Audit date: **2026-10-17**. The two pure-power-normalized existence statements below are subpropositions of [#13](entry.md). Both have fixed formulations and a **Supported open** verdict after this review. The later [shared-conversation follow-up](#variance-normalized-follow-up-from-the-shared-conversations) adds a different, variance-normalized statement that permits Gaussian limits and has a reported repository proof claim awaiting verification. E-QFT and E-CFT remain unnumbered. Q-V is now formally admitted as [#89](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md), a subproposition of #13 with a proof claim awaiting verification; the [admission decision](#formal-admission-of-q-v-as-89) records its independent ID and catalogue placement. #13's main statement, ratings and status are unchanged.
+Audit date: **2026-10-17**. The two pure-power-normalized existence statements below are subpropositions of [#13](entry.md). Both have fixed formulations and a **Supported open** verdict after this review. The later [shared-conversation follow-up](#variance-normalized-follow-up-from-the-shared-conversations) adds a different, variance-normalized statement that permits Gaussian limits and has a reported repository proof claim awaiting verification. E-QFT and E-CFT remain unnumbered. Q-V is now formally admitted as [#89](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md), a subproposition of #13 with a proof claim awaiting verification; the [admission decision](#formal-admission-of-q-v-as-89) records its independent ID and catalogue placement. #13's main statement, ratings and status are unchanged.
 
-**Subsequent proof review, 2026-10-18.** The [independent written audit of #89](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/89-ising-qft-proof-review-2026-10-18.md) now passes the selected-tangent dependency chain and every Q-V clause, with explicit normalization and nonzero OS-vector deductions. External confirmation remains pending. References below to an unread proof chain describe the October 17 admission stage; they are not the current local-review verdict.
+**Subsequent proof review, 2026-10-18.** The [independent written audit of #89](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/89-ising-qft-proof-review-2026-10-18.md) now passes the selected-tangent dependency chain and every Q-V clause, with explicit normalization and nonzero OS-vector deductions. External confirmation remains pending. References below to an unread proof chain describe the October 17 admission stage; they are not the current local-review verdict.
 
 ## Two fixed existence statements
 
@@ -53,7 +53,7 @@ The review also checked 2025–2026 searches for critical Ising scaling-limit co
 
 ## Current significance
 
-The assessments concern an affirmative resolution beyond this dated baseline, following the [atlas criteria](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/evaluation-criteria-v2-2026-09-28.md).
+The assessments concern an affirmative resolution beyond this dated baseline, following the [atlas criteria](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/evaluation-criteria-v2-2026-09-28.md).
 
 | Proposition | Pure theoretical physics | Mathematics | Plausible ranges; confidence |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ These subproblem assessments do not change #13's present ratings. If either theo
 
 **Reviewed 2026-10-17.** The user supplied [the first shared conversation](https://chatgpt.com/s/cx_6ad2d86b96cc819185182539ddca46c6) and [its later snapshot](https://chatgpt.com/s/cx_6ad2d9ca16d881918b32cef9b2034c62). They describe the same line of discussion. Its initial formulation retained non-Gaussianity; the later QFT-existence claim explicitly permits Gaussian limits, uses variance normalization, and only constructs a subsequence. Those changes are substantive.
 
-The precise **Q-V** formulation was initially recorded under #13 and is now maintained in [its independent #89 dossier](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md#specified-proposition). It fixes \(f_\star=e^{-|x|^2}\), \(M_a(f)=a^3\sum_x\sigma_xf(ax)\), and \(\Psi_a=M_a/\sqrt{\mathbb E M_a(f_\star)^2}\), and requires joint law/all-moment convergence, full reconstruction hypotheses and a strictly positive one-field OS norm along one common deterministic subsequence. A proof using a different fixed positive probe must justify the normalization change; the choice here is a fixed convention.
+The precise **Q-V** formulation was initially recorded under #13 and is now maintained in [its independent #89 dossier](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md#specified-proposition). It fixes \(f_\star=e^{-|x|^2}\), \(M_a(f)=a^3\sum_x\sigma_xf(ax)\), and \(\Psi_a=M_a/\sqrt{\mathbb E M_a(f_\star)^2}\), and requires joint law/all-moment convergence, full reconstruction hypotheses and a strictly positive one-field OS norm along one common deterministic subsequence. A proof using a different fixed positive probe must justify the normalization change; the choice here is a fixed convention.
 
 ### Why this is a logical subproposition of #13
 
@@ -131,9 +131,9 @@ For Q-V-NG, non-Gaussianity is defined as in #13. A nonzero connected four-point
 
 ### What the repository claims, and what this review establishes
 
-At the shared conversations' pinned snapshot **bf9aed1c8cc355f13b384adebdf6e61f00820961**, the [Euclidean tangent manuscript](https://github.com/ACACIA0047/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit/work/euclidean-tangent-field.md) states a nonzero susceptibility-normalized subsequential field, all mixed moments, Euclidean invariance, reflection positivity for every affine plane, and polynomial clustering. It also states a nonnegative radial covariance with no contact term and positive integral over a cube. If valid, these covariance properties give both a positive variance for \(f_\star\) and a strictly positive OS witness after rescaling.
+At the shared conversations' pinned snapshot **bf9aed1c8cc355f13b384adebdf6e61f00820961**, the [Euclidean tangent manuscript](https://github.com/TheorySwampland/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit/work/euclidean-tangent-field.md) states a nonzero susceptibility-normalized subsequential field, all mixed moments, Euclidean invariance, reflection positivity for every affine plane, and polynomial clustering. It also states a nonnegative radial covariance with no contact term and positive integral over a cube. If valid, these covariance properties give both a positive variance for \(f_\star\) and a strictly positive OS witness after rescaling.
 
-The pinned [regularity-transfer manuscript](https://github.com/ACACIA0047/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/regularity-transfer.md) states all-moment transfer and a full-test-function bound of the form
+The pinned [regularity-transfer manuscript](https://github.com/TheorySwampland/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/regularity-transfer.md) states all-moment transfer and a full-test-function bound of the form
 \[
 |S_n(F)|\le D^n\sqrt{n!}\,|F|_{sn}^{(3n)},
 \]
@@ -145,7 +145,7 @@ Neither these manuscripts nor the later conversation claims to establish Q-V-NG 
 
 ### The classical-normalization full limit is a different substatement
 
-The pinned [classical field-limit manuscript](https://github.com/ACACIA0047/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit-3/work/classical-field-limit.md) claims
+The pinned [classical field-limit manuscript](https://github.com/TheorySwampland/ising-model/blob/bf9aed1c8cc355f13b384adebdf6e61f00820961/research/critical-3d-ising-conformal-limit-3/work/classical-field-limit.md) claims
 \[
 X_a(f):=a^{5/2}\sum_x\sigma_xf(ax)
 \Longrightarrow G_{A_c}(f),
@@ -166,7 +166,7 @@ For the present purpose, Q-V is the direct formulation of the conversations' QFT
 
 ### Q-V significance assessment
 
-**Assessment date: 2026-10-17.** The evaluation unit is exactly Q-V: a variance-normalized subsequential limit of the specified critical Ising state, all mixed moments, the full OS reconstruction conditions and a nonzero reconstructed field, with Gaussian limits permitted. Following the [Atlas criteria, sections 1, 4 and 5](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/evaluation-criteria-v2-2026-09-28.md), assess a correct, original, complete affirmative result. Do not include Q-V-NG, Q-V-full, an anomalous exponent, special conformal covariance, universality across models or unproved general methods.
+**Assessment date: 2026-10-17.** The evaluation unit is exactly Q-V: a variance-normalized subsequential limit of the specified critical Ising state, all mixed moments, the full OS reconstruction conditions and a nonzero reconstructed field, with Gaussian limits permitted. Following the [Atlas criteria, sections 1, 4 and 5](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/evaluation-criteria-v2-2026-09-28.md), assess a correct, original, complete affirmative result. Do not include Q-V-NG, Q-V-full, an anomalous exponent, special conformal covariance, universality across models or unproved general methods.
 
 | Domain | Primary assessment | Plausible range | Confidence |
 | --- | --- | --- | --- |
@@ -198,14 +198,14 @@ Tier 1 lower is a defensible alternative if this emergent-symmetry and QFT-exist
 
 This table compares substantive conclusions; it is not an extra implication chain or a rule that every added condition increases a tier. In particular, the earlier E-QFT statement's OS-nonvanishing qualification is retained. No significance rating is transferred from Q-V to either Q-V-NG or Q-V-full.
 
-**Proof claim versus assessment baseline.** The pinned repository proof and its component manuscripts are the proposed Q-V achievement being evaluated, not established prior results to subtract from that same achievement. This follows the whole-result convention already used for [the CFT extensions](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/cft-expanded-result-ratings-2026-10-14.md#common-external-baseline). If Q-V were instead accepted as prior knowledge and the task were merely to verify or repackage it, that would be a different evaluation unit with no second Q-V existence increment. Pending verification alone does not require a ‡ marker: that marker denotes reliance on an unverified result used as the knowledge baseline. The present ratings do not adopt such a baseline.
+**Proof claim versus assessment baseline.** The pinned repository proof and its component manuscripts are the proposed Q-V achievement being evaluated, not established prior results to subtract from that same achievement. This follows the whole-result convention already used for [the CFT extensions](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/records/cft-expanded-result-ratings-2026-10-14.md#common-external-baseline). If Q-V were instead accepted as prior knowledge and the task were merely to verify or repackage it, that would be a different evaluation unit with no second Q-V existence increment. Pending verification alone does not require a ‡ marker: that marker denotes reliance on an unverified result used as the knowledge baseline. The present ratings do not adopt such a baseline.
 
 This significance assessment changed neither the proof verdict nor the parent proposition. At that stage Q-V remained unnumbered and the catalogue counts were unchanged. The following admission retains these ratings and assigns the independent ID requested by the user.
 
 
 ## Formal admission of Q-V as #89
 
-**Admitted 2026-10-17 at the user's request.** The unchanged Q-V proposition is now [#89, Variance-normalized nonzero QFT from critical 3D Ising](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md). Its parent is [#13](entry.md), with the proved logical implication #13 ⇒ #89. The parent keeps its own proposition, Supported open status and ratings.
+**Admitted 2026-10-17 at the user's request.** The unchanged Q-V proposition is now [#89, Variance-normalized nonzero QFT from critical 3D Ising](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/89-ising-subsequential-qft-existence.md). Its parent is [#13](entry.md), with the proved logical implication #13 ⇒ #89. The parent keeps its own proposition, Supported open status and ratings.
 
 | Admission field | Recorded value |
 | --- | --- |
@@ -223,6 +223,6 @@ This significance assessment changed neither the proof verdict nor the parent pr
 
 **Ratings.** Retain physics Tier 2 lower and mathematics Tier 2 upper, with the ranges and medium confidence stated above. The candidate proof is the achievement under assessment, not an accepted conditional knowledge baseline, so no ‡ marker is added. No ratings or proof claims are transferred to E-QFT, E-CFT, Q-V-NG, Q-V-full or full #13.
 
-**Placement and counts at admission.** #89 has its canonical row in the [verification-pending register](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/announced-resolutions.md#problem-89), and is linked under #13 and from the [subproblem navigation](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/subproblems.md#subproblems-awaiting-verification). It is not duplicated in the active subproblem table. The October 17 admission left **79 ranked main targets, two active numbered subproblems and eight pending claims: 89 stable IDs, including 81 active propositions**. The eight pending entries all have precision A. If the Q-V claim fails, the same #89 dossier returns to the active subproblem register under #13 after a status reassessment.
+**Placement and counts at admission.** #89 has its canonical row in the [verification-pending register](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/announced-resolutions.md#problem-89), and is linked under #13 and from the [subproblem navigation](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/subproblems.md#subproblems-awaiting-verification). It is not duplicated in the active subproblem table. The October 17 admission left **79 ranked main targets, two active numbered subproblems and eight pending claims: 89 stable IDs, including 81 active propositions**. The eight pending entries all have precision A. If the Q-V claim fails, the same #89 dossier returns to the active subproblem register under #13 after a status reassessment.
 
 The index, QFT-foundations topic navigation, parent dossier, main-table navigation, pending evidence table and root overview are synchronized. The integrity checker now validates parent metadata for pending subproblems while preserving mutually exclusive catalogue counts. Earlier dated totals in this record and other admission records remain historical.

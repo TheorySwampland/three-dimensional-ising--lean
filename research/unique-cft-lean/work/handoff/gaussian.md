@@ -60,7 +60,7 @@
 
 2026-12-15 12:02 UTC。按协调会话要求暂停。Lacia 本支已无运行中的增量检查。最后一次 `./check ../draft/GaussianAudit.lean -DwarningAsError=true` 对 72 条主声明仅发现 Lean 三项标准公理，同时 `./layer` 在当时的 4735 个文件上通过。尚未全量构建、合并、提交或做最终 Comparator 复验。
 
-本页列出的本轮文件均留在工作树，重点是 `Analysis/Modular/Limit/{Nested,Separation,Truncate}`、`Analysis/Modular/Logarithm/{Domain,Monotone}`、`Conformal/Diamond/{Cone*,CompletedProbe,CompletedLocal}`、`Geometry/Sector/{Outside,OutsideLimit,Transfer/Tail}`、`Conformal/Sector/{Outside,Outward,DiskFill}`、`Conformal/Cap/{Fit,FitDerivative,Heated,Constant}` 和 `draft/GaussianAudit.lean`。补证见 [fillet-hair](../../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/fillet-hair.md)，该页链接已核对，尚未改共享 ATTEMPT。
+本页列出的本轮文件均留在工作树，重点是 `Analysis/Modular/Limit/{Nested,Separation,Truncate}`、`Analysis/Modular/Logarithm/{Domain,Monotone}`、`Conformal/Diamond/{Cone*,CompletedProbe,CompletedLocal}`、`Geometry/Sector/{Outside,OutsideLimit,Transfer/Tail}`、`Conformal/Sector/{Outside,Outward,DiskFill}`、`Conformal/Cap/{Fit,FitDerivative,Heated,Constant}` 和 `draft/GaussianAudit.lean`。补证见 [fillet-hair](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/fillet-hair.md)，该页链接已核对，尚未改共享 ATTEMPT。
 
 下一声明是 `Entropy.Sector.PhysicalEnds hμ hR hL ρ`，由端点组装代理使用 `Cap.admits_constant`、`shift_axis` 和 `past_axis`，还要合并旋转截锥及两端同一非负函数的角均值。已有 `PhysicalEnds.of_tube` 将该声明、完成网传播、`DiskLaw` 与所有正参数的射线管等式接至 `CompletedHeights`。`DiskLaw` 的归一盘开口和原格到共同脉冲行仍需中央代理核对。本支未宣称唯一 CFT 主声明已完成；不必重启旧二阶矩等式来填角缝。
 

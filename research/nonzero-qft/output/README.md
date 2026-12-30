@@ -4,11 +4,11 @@
 
 ## 命题 A
 
-Lean 工程给出命题 A 的无条件证明。主定理使用固定提交的题面定义，包括临界自由 Gibbs 态、强 Schwartz 对偶上的场律及 OS 公理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
+Lean 工程给出命题 A 的无条件证明。主定理使用固定提交的题面定义，包括临界自由 Gibbs 态、强 Schwartz 对偶上的场律及 OS 公理。[解答](NonzeroQFT/Challenge.lean) · [原题](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/lean/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean#L11-L15)
 
 ## 陈述
 
-存在一个临界自由边界 Gibbs 态、一列趋于零的正网格和正的确定性场单位，使得重标度的格点磁化场在强对偶上依律收敛到场律 μ。对同一子列，每组实 Schwartz 测试函数的混合矩都收敛。极限场居中，联合矩分布欧氏不变，其在碰撞对角线处平坦的测试函数上的限制满足标量 OS 公理与 OS II 增长界。某个支撑在正时间半空间的紧支撑实测试函数具有严格正的反射二点矩。[题面数学表述](https://github.com/ACACIA0047/constructive-qft-comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)
+存在一个临界自由边界 Gibbs 态、一列趋于零的正网格和正的确定性场单位，使得重标度的格点磁化场在强对偶上依律收敛到场律 μ。对同一子列，每组实 Schwartz 测试函数的混合矩都收敛。极限场居中，联合矩分布欧氏不变，其在碰撞对角线处平坦的测试函数上的限制满足标量 OS 公理与 OS II 增长界。某个支撑在正时间半空间的紧支撑实测试函数具有严格正的反射二点矩。[题面数学表述](https://github.com/ACACIA0047/constructive-qft--comparator/blob/3cb1ac6f220125060ea5463d13f57245c1469758/problem/ising-3d/scaling-limit/statement.md#a-nonzero-qft)
 
 ```lean
 theorem ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit :
@@ -41,7 +41,7 @@ theorem ConstructiveQFT.Model.Ising3D.ScalingLimit.exists_nonzero_qft_limit :
 
 1. 对紧支撑测试多项式的有限立方轨道，原生镜面反射正性给出正矩阵联合谱测度。将关联乘以 Yukawa 核后，横向 Fourier 变换由正壳卷积的能量纤维表示。两条对角轴上的全纯分支延拓到共同的复楔形域；对角截面包含一个完整圆盘。跨虚轴的两侧取同一解析值，从而排除低于横向动量的谱质量。去掉正则化和时间延迟，得到 $H\ge |P_1|,H\ge |P_2|$，并在同一多项式 OS 空间上构造前向复管域内的全纯收缩半群。[谱测度](NonzeroQFT/SpectralPacketNativeFrame.lean) · [Fourier 楔形域](NonzeroQFT/SpectralWedge.lean) · [实际场的谱锥](NonzeroQFT/SpectralJumpPacketCone.lean) · [平移半群](NonzeroQFT/TranslationOperator.lean)
 2. 在任意两两互异的构形上，各阶光滑化矩沿全部正半径趋零时收敛到同一实解析密度。这一结论包括多个点在坐标轴上投影重合的构形。复旋转后的时间余量随虚角高度按 $e^{-|b|}$ 衰减，二点短距界的指数为三。结合立方对称的四分之一转周期，得到本题定标下的二点旋转不变性。[分离解析性](NonzeroQFT/RegularitySeparated.lean) · [二点旋转](NonzeroQFT/TwoPointTubeRotation.lean)
-3. 对更高偶数阶，等间距插入链的 Wick 界给出自伴点插入 $A_t$ 的双指数谱尾。用有界谱截止构造有序的复点簇向量，并在实轴上识别为真实场的点簇。低一偶数阶的旋转不变性控制两个端点向量的范数。两个中间插入的截止误差经矩形估计传播到虚角高度 $b$，得到 $C_x(1+|b|)e^{3|b|}$。该界的指数型为三，首个非恒定四分之一转 Fourier 模式的指数型为四，故角轨道恒定。对点数归纳，再由碰撞集零质量推到完整的联合矩分布。[点插入](NonzeroQFT/InsertionActual.lean) · [有序簇向量](NonzeroQFT/OrderedProductActual.lean) · [高度估计](NonzeroQFT/AngularPhysicalBoundsHeight.lean) · [高阶归纳](NonzeroQFT/AngularMiddleActual.lean) · [旋转手稿](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md)
+3. 对更高偶数阶，等间距插入链的 Wick 界给出自伴点插入 $A_t$ 的双指数谱尾。用有界谱截止构造有序的复点簇向量，并在实轴上识别为真实场的点簇。低一偶数阶的旋转不变性控制两个端点向量的范数。两个中间插入的截止误差经矩形估计传播到虚角高度 $b$，得到 $C_x(1+|b|)e^{3|b|}$。该界的指数型为三，首个非恒定四分之一转 Fourier 模式的指数型为四，故角轨道恒定。对点数归纳，再由碰撞集零质量推到完整的联合矩分布。[点插入](NonzeroQFT/InsertionActual.lean) · [有序簇向量](NonzeroQFT/OrderedProductActual.lean) · [高度估计](NonzeroQFT/AngularPhysicalBoundsHeight.lean) · [高阶归纳](NonzeroQFT/AngularMiddleActual.lean) · [旋转手稿](https://github.com/TheorySwampland/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md)
 
 ## 核验
 

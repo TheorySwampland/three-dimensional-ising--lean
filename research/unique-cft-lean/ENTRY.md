@@ -4,7 +4,7 @@
 
 ## 任务
 
-从零外场、单位最近邻耦合的立方格点临界自由态出发，证明 [`exists_unique_cft_limit`](../../../constructive-qft-comparator/QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/Challenge.lean)。固定[题面](input/Challenge.lean)的声明指纹为 `c13d69b43ca0a7cb`。沿全体正实格距依律及混合矩收敛，二点系数为一的同一极限场满足非高斯性、Wightman 重建和共形协变。任意正单位下的非零弱极限与该场只差唯一正常数。纯幂归一化为独立题目。
+从零外场、单位最近邻耦合的立方格点临界自由态出发，证明 `exists_unique_cft_limit`。固定[题面](input/Challenge.lean)的声明指纹为 `c13d69b43ca0a7cb`。沿全体正实格距依律及混合矩收敛，二点系数为一的同一极限场满足非高斯性、Wightman 重建和共形协变。任意正单位下的非零弱极限与该场只差唯一正常数。纯幂归一化为独立题目。
 
 ## 当前证明
 
@@ -13,8 +13,8 @@
 ## 输入
 
 * [Ising I](../ising-i-lean/ENTRY.md) 的 [Lean 工程](../ising-i-lean/output/README.md) 已提供一般正单位下非零弱极限的矩收敛、非高斯性和重建。本单元再证明唯一性与共形性。
-* [全格距候选推导](../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261214-absolute-magnetization/work/result.md) 对应 3a850841，前件尚待独立核验。[Ising II](../../../../research-release/manuscript/three-dimensional-ising/conformal-invariance/v3/en/paper.tex) 对应 319d07f4，保留其额外假设直至证明。
-* [状态](work/STATE.md) 记载核验范围与剩余条件。[补题尝试](../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/ATTEMPT.md) 用于补齐纸面论证。
+* [全格距候选推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261214-absolute-magnetization/work/result.md) 对应 3a850841，前件尚待独立核验。[Ising II](../../../../research-release/manuscript/three-dimensional-ising/conformal-invariance/v3/en/paper.tex) 对应 319d07f4，保留其额外假设直至证明。
+* [状态](work/STATE.md) 记载核验范围与剩余条件。[补题尝试](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/ATTEMPT.md) 用于补齐纸面论证。
 
 ## 构建与协作
 

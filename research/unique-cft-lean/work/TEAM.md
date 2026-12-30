@@ -48,7 +48,7 @@
 
 ## 原交接记录
 
-2026-12-15 12:04 UTC。Owner 指定的 1% 交接已执行，旧主端停止数学开发，31 个子端均已结束。下列名称用来定位历史工作，未在新账号启动任何写者。点角色名可读各自的实际核验范围与下一步。[总交接](HANDOFF.md) · [核验状态](STATE.md) · [源码](../output/UniqueCFT/) · [单片证明](OBSERVATION.md) · [补证](../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/ATTEMPT.md)
+2026-12-15 12:04 UTC。Owner 指定的 1% 交接已执行，旧主端停止数学开发，31 个子端均已结束。下列名称用来定位历史工作，未在新账号启动任何写者。点角色名可读各自的实际核验范围与下一步。[总交接](HANDOFF.md) · [核验状态](STATE.md) · [源码](../output/UniqueCFT/) · [单片证明](OBSERVATION.md) · [补证](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/ATTEMPT.md)
 
 ## 上轮主端
 

@@ -4,7 +4,7 @@
 
 ## 单片入口
 
-[数学推导](../../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-probe.md)记录两格独立细化、近对球心积分、固定窄窗上的探针极限和随格距改变的磁权。一般背景见[有限维报告](../../../../../../research-atlas-cache/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-observation.md)和[观测路线](../OBSERVATION.md)。以下相对 [Probe](../../output/UniqueCFT/Conformal/Probe/)。
+[数学推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-probe.md)记录两格独立细化、近对球心积分、固定窄窗上的探针极限和随格距改变的磁权。一般背景见[有限维报告](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/work/conformal-observation.md)和[观测路线](../OBSERVATION.md)。以下相对 [Probe](../../output/UniqueCFT/Conformal/Probe/)。
 
 * [Model](../../output/UniqueCFT/Conformal/Probe/Model.lean) 的 `LocalExperiment.kernel_of_grid_limit` 给任意微观族的 `KernelEstimates`。参数取自 [LocalParameter](../../output/UniqueCFT/Lattice/Collision/LocalParameter.lean)，Jacobian 代价为八，速度取 `W * H`。局部报告、静默及后验等式仅需沿微观指标最终成立。
 * [Input](../../output/UniqueCFT/Conformal/Probe/Input.lean) 的 `LocalExperiment.input_of_local_reports` 给真实输入的正矩上盖二。输入可有独立图与格距，取其自身 exterior 的两份相同阵列、自配对和自身像域。
