@@ -13,7 +13,7 @@
 ## 输入
 
 * [Ising I](../ising-i-lean/ENTRY.md) 的 [Lean 工程](../ising-i-lean/output/README.md) 已提供一般正单位下非零弱极限的矩收敛、非高斯性和重建。本单元再证明唯一性与共形性。
-* [全格距候选推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261214-absolute-magnetization/work/result.md) 对应 3a850841，前件尚待独立核验。[Ising II](../../../../research-release/manuscript/three-dimensional-ising/conformal-invariance/v3/en/paper.tex) 对应 319d07f4，保留其额外假设直至证明。
+* [全格距候选推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261214-absolute-magnetization/work/result.md) 对应 3a850841，前件尚待独立核验。[Ising II](https://github.com/ACACIA0047/research-release/blob/main/manuscript/three-dimensional-ising/conformal-invariance/v3/en/paper.tex) 对应 319d07f4，保留其额外假设直至证明。
 * [状态](work/STATE.md) 记载核验范围与剩余条件。[补题尝试](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261215-unique-cft/ATTEMPT.md) 用于补齐纸面论证。
 
 ## 构建与协作

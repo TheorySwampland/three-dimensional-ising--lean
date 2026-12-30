@@ -1,6 +1,6 @@
 # 固定剪切定标
 
-[强题面](../../../../../constructive-qft--comparator/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean) · [原推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [幂宽估计](../output/StressTensor/Unit/Main.lean) · [带号定标](../output/StressTensor/Unit/Calibration.lean) · [双尺度估计](../output/StressTensor/Unit/Coarse.lean)
+[强题面](https://github.com/ACACIA0047/constructive-qft--comparator/blob/main/QFTModel/Ising3D/QuantumFieldTheory/StressTensor/Challenge.lean) · [原推导](https://github.com/TheorySwampland/research-atlas-cache/blob/main/problem/0013-three-dimensional-ising-limit/attempt/20261212-ising-trace-ward/unit.md) · [幂宽估计](../output/StressTensor/Unit/Main.lean) · [带号定标](../output/StressTensor/Unit/Calibration.lean) · [双尺度估计](../output/StressTensor/Unit/Coarse.lean)
 
 ## 接口
 
@@ -41,4 +41,4 @@ $$\frac{z(a)}{z(a/r)}r^\Delta\longrightarrow 1.$$
 
 从本单元 `output/` 用 `./check StressTensor/Unit/<name>.lean` 或 `./check StressTensor/Experiment/Scale/<name>.lean` 逐模块检查，入口核对工具链并复用已编译依赖。[固定单位检查](../output/StressTensor/Unit/Verify.lean) 的 20 项和[实验换标检查](../output/StressTensor/Experiment/Scale/Verify.lean) 的 10 项均通过，只报告 `propext`、`Classical.choice`、`Quot.sound`。这些结果来自 Lean 模块检查，正式 Comparator 核验另行进行。由 kernel 端负责的 `Unit/Ratio/` 保持独立写入。
 
-两份仓库清单 [QFT](../../../../../constructive-qft--comparator/REPOSITORY.yaml) 和 [Atlas](../../../../../research-atlas-comparator/REPOSITORY.yaml) 已核对。使用本机 mathlib、Ising I、NonzeroQFT 和 UniqueCFT 相关定理及编译对象。未改动冻结输入或现有解答。
+两份仓库清单 [QFT](https://github.com/ACACIA0047/constructive-qft--comparator/blob/main/REPOSITORY.yaml) 和 [Atlas](https://github.com/ACACIA0047/research-atlas-comparator/blob/main/REPOSITORY.yaml) 已核对。使用本机 mathlib、Ising I、NonzeroQFT 和 UniqueCFT 相关定理及编译对象。未改动冻结输入或现有解答。

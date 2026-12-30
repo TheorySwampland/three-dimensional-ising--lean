@@ -24,7 +24,7 @@
 * [graph](../work/graph)分析本单元的直接导入。默认只报告对象缺失、源码更新或依赖需要复验的模块。用 `../work/graph StressTensor.Comparator --check -j 2` 逐层更新解答依赖，或用 `./check StressTensor/Experiment/Transport.lean` 单独检查一个已备好依赖的文件。
 * [verify](verify)按上述顺序增量检查，再运行 [Verify.lean](Verify.lean) 核查两条原名定理的类型、实际来源、导入图和本单元可见定理的公理依赖。最后以现有 [statement 工具](../work/statement) 分别加载两个解答模块及联合模块，扫描 `StressTensor` 前缀下的本地声明。它比较单独与联合加载的结果，并在源码未变化时更新 [work/check](../work/check) 内的摘要。完整的 JSON 报告保留在本单元 `.lake/stress-*-full.json`。加 `--all-local` 可同时增量检查未被原题导入的引理和分支审计模块。
 * [check](check)只调用单线程 Lean，开启隐式变量限制，并把警告视为错误。输出先写本单元临时目录，再换入 `.lake/build/lib/lean/`。共用队列根据内存压力调节并发，`.lake/slot/jobs` 控制正常压力下的上限。
-* 本机沿用[相邻唯一 CFT 单元](../../unique-cft-lean/output/README.md)已准备的 `.lake/lean-path` 与[题面仓](../../../../../constructive-qft--comparator)的现有编译对象。依赖的源码位置见 [lakefile.toml](lakefile.toml) 和[上游记录](../work/UPSTREAM.md)。这些命令不写上游目录，也不重新构建上游项目。
+* 本机沿用[相邻唯一 CFT 单元](../../unique-cft-lean/output/README.md)已准备的 `.lake/lean-path` 与[题面仓](https://github.com/ACACIA0047/constructive-qft--comparator)的现有编译对象。依赖的源码位置见 [lakefile.toml](lakefile.toml) 和[上游记录](../work/UPSTREAM.md)。这些命令不写上游目录，也不重新构建上游项目。
 
 ### 记录与复现
 

@@ -2,7 +2,7 @@
 
 ## 三点形状
 
-[主定理](../output/StressTensor/ThreePoint/Main.lean) `StressTensor.ThreePoint.three_point hP hS` 对任意 `IsPrimary Δ K`、`IsSymmetricTraceless K` 给出 `HasThreePoint Δ K (coefficient Δ K)`。这就是 [v5 (15)](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L592-L604) 使用一个待定常数的形式。[提取定理](../output/StressTensor/ThreePoint/Extraction.lean)证明该常数唯一，`normalized_iff_eq` 把指定三点式化为 $c=-3\Delta/(8\pi)$。系数取值由[局部 Ward 定标](charge.md)处理。
+[主定理](../output/StressTensor/ThreePoint/Main.lean) `StressTensor.ThreePoint.three_point hP hS` 对任意 `IsPrimary Δ K`、`IsSymmetricTraceless K` 给出 `HasThreePoint Δ K (coefficient Δ K)`。这就是 [v5 (15)](https://github.com/ACACIA0047/research-release/blob/main/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L592-L604) 使用一个待定常数的形式。[提取定理](../output/StressTensor/ThreePoint/Extraction.lean)证明该常数唯一，`normalized_iff_eq` 把指定三点式化为 $c=-3\Delta/(8\pi)$。系数取值由[局部 Ward 定标](charge.md)处理。
 
 * [权重](../output/StressTensor/ThreePoint/Weight.lean)除去 $|x-y|^{3-2\Delta}/(|u-x|^3|u-y|^3)$。余下的泛函在相似变换和反演下只变换极化矩阵。
 * [有限变换](../output/StressTensor/ThreePoint/Transport.lean)把应力点移到原点。记 $J(x)=x/|x|^2$、$v=J(x-u)$、$w=J(y-u)$。由 [FactorGeometry](../../unique-cft-lean/output/UniqueCFT/Conformal/Radial/FactorGeometry.lean) 的分解，$v,w$ 同时减去 $b$ 且终点非零时，泛函不变。分解中应力点依次经过 $0,b,J(b),0$，两次极化反射恰好抵消。$b=0$ 时直接用恒等映射。以 $b=w-(v-w)$ 得到磁点的反演坐标 $2(v-w),v-w$。无需将核延拓至无穷远处。

@@ -4,7 +4,7 @@
 
 ## 二点形状
 
-[主入口](../output/StressTensor/TwoPoint/Main.lean) `StressTensor.TwoPoint.exists_formula hp` 只需 `hp : IsPrimary Δ K`。多线性已包含在 `MixedKernel` 的类型中。输出为同一个实数 $C$ 对全部非零位移和对称无迹测试成立的 [v5 (14)](../../../../../research-release/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L589-L595)。更一般的 `formula` 接受任意 $x\ne y$，只要求第一极化矩阵对称、第二极化矩阵无迹。系数正性由[反射正性分支](reflection.md)处理。[移动格点](../output/StressTensor/Moving.lean)的 `MovingLimit.stress_pair` 将形状和移动收敛合并。
+[主入口](../output/StressTensor/TwoPoint/Main.lean) `StressTensor.TwoPoint.exists_formula hp` 只需 `hp : IsPrimary Δ K`。多线性已包含在 `MixedKernel` 的类型中。输出为同一个实数 $C$ 对全部非零位移和对称无迹测试成立的 [v5 (14)](https://github.com/ACACIA0047/research-release/blob/main/manuscript/three-dimensional-ising/stress-tensor/v5/en/paper.tex#L589-L595)。更一般的 `formula` 接受任意 $x\ne y$，只要求第一极化矩阵对称、第二极化矩阵无迹。系数正性由[反射正性分支](reflection.md)处理。[移动格点](../output/StressTensor/Moving.lean)的 `MovingLimit.stress_pair` 将形状和移动收敛合并。
 
 * [参考配对](../output/StressTensor/TwoPoint/Pair.lean)取 $e=(1,0,0)$，记 $R_v=I-2vv^\top/|v|^2$，定义 $H(A,B)=K(0,e;A,R_eBR_e)$。
 * [稳定子平均](../output/StressTensor/TwoPoint/Average.lean)对 $B$ 作两条横轴的独立变号，再交换横轴。由无迹性，$H(ee^\top,B)=C B_{00}$，其中 $C=H(ee^\top,\operatorname{diag}(2,-1,-1))/2$。
