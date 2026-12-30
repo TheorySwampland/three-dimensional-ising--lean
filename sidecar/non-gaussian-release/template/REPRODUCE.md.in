@@ -11,7 +11,7 @@ python3 -I -B verify.py
 python3 -I -B verify.py --imports AtlasTangent.Main
 ```
 
-Python 3.11+ suffices. The first command recomputes the [inventory](SHA256SUMS) and checks the statement text, axiom and comparison records, license digests, Lake configuration, source correspondence and local import boundaries. The second also lists the modules reachable from the chosen entry, stopping at the explicit mathlib imports. Other examples are `NonzeroQFT.Challenge`, `NonGaussianQFT.Challenge`, `PositiveFourth`, `PositiveFourth.Projection` and `AtlasTangent.VarianceNonGaussian`.
+Python 3.11+ suffices. The first command recomputes the [inventory](SHA256SUMS) and checks the statement text, axiom and replay records, license digests, Lake configuration, source correspondence and local import boundaries. The second also lists the modules reachable from the chosen entry, stopping at the explicit mathlib imports. Other examples are `NonzeroQFT.Challenge`, `NonGaussianQFT.Challenge`, `PositiveFourth`, `PositiveFourth.Projection` and `AtlasTangent.VarianceNonGaussian`.
 
 For an independent file check, use `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Check the inventory digest against a trusted delivery record first. A copied checksum list alone cannot establish provenance. The Python check expects the exact file set and ignores the top-level Git and Lake directories. Keep new logs outside the source tree or in `.lake/`.
 
@@ -52,26 +52,15 @@ lake env lean -j1 check/Atlas.lean
 
 [Base](check/Base.lean) prints seven axiom lists. [Article](check/Article.lean) checks the specified positive multiplier. [Positive](check/Positive.lean) checks expanded quantifiers and 25 axiom lists. [Projection](check/Projection.lean) checks the loaded modules. [Atlas](check/Atlas.lean) checks the solution imports, the two exact Atlas types and 34 axiom lists. The recorded common set is `propext`, `Classical.choice` and `Quot.sound`. An axiom list does not compare a theorem against its intended statement.
 
-## Compare / 原题比对
+## Verification / 核验
 
-These commands target Linux with working bubblewrap support. Use a clean trusted toolchain, dependencies and working tree. Each configuration asks for a single named theorem. Lake builds and exports the two sides separately. The three middle comparisons, for `PositiveFourth.Projection`, only check the three original statements.
+A target passes Lean verification when Lean accepts its proof, the printed type equals the original statement and only the permitted axioms `propext`, `Classical.choice` and `Quot.sound` appear. Use the default build and the inspection output above. [Base](check/Base.lean) prints A, B and the marginal. [Positive](check/Positive.lean) prints the three projections from `PositiveFourth.Projection`. These only check the three original statements. [Atlas](check/Atlas.lean) prints #89 Main and #13 VarianceNonGaussian.
 
-```sh
-set -eu
-export LEAN_NUM_THREADS=1
-for config in config/base/comparator.json config/base/comparator-b.json config/base/comparator-marginal.json \
-              config/positive/comparator-a.json config/positive/comparator-b.json config/positive/comparator-marginal.json \
-              config/atlas/comparator-89.json config/atlas/comparator-13.json
-do
-    lake comparator --config "$config" --json
-done
-```
-
-Check the process exit code, `judgement`, `sandboxed`, effective configuration, successful builds and exports, `compare_statements`, `check_axioms` and `kernel_reports`. The recorded macOS runs added `--inadvisably-no-sandbox`. Reproducing that historical mode disables the Linux sandbox. Use it only with trusted inputs. Neither the recorded runs nor the source preparation tested Linux sandbox execution.
+Compare each printed type with the theorem of the same name in its statement file: [A and B](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean), [marginal](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean), [#89](reference/atlas/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean) and [#13](reference/atlas/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean). The offline check above also compares the declared types and confirms that no solution module imports a reference statement. [Projection](check/Projection.lean) and [Atlas](check/Atlas.lean) confirm this in the loaded environments.
 
 ## Replay / 联合导出回放
 
-The following Linux examples use fresh exports from the current build. Each block creates a new directory under `.lake`. The two streams are large. Keep each export with its own report. The [export script](export-proof) for the seven strengthening roots is unchanged and now resides at the Lake root.
+The following examples use fresh exports from the current build. Each block creates a new directory under `.lake`. The two streams are large. Keep each export with its own report. The [export script](export-proof) for the seven strengthening roots is unchanged and now resides at the Lake root.
 
 ```sh
 set -eu
@@ -98,6 +87,6 @@ cat "$run/report.json"
 
 While `$run` still points to the strict export, `python3 -I -B check/closure.py "$run/proof.ndjson"` optionally reads that stream to find seven root theorems and six inputs, count declarations and check the axiom names. The [index reader](check/closure.py) retains the original algorithm from `674038c` with the relative path to `export-proof` adjusted for this layout. Reading a large export can take time. No stream is needed to inspect the [archived index](record/positive/closure.json).
 
-Use `shasum -a 256` in place of `sha256sum` on macOS. The sandbox distinction above also applies to `lake check`. A replay checks the supplied stream. It neither proves its origin nor compares it to a challenge. Historical hashes identify earlier streams. Changes to paths, package composition or source comments can affect a fresh export.
+Use `shasum -a 256` in place of `sha256sum` on macOS. A replay checks the supplied stream. It neither proves its origin nor compares it to a challenge. Historical hashes identify earlier streams. Changes to paths, package composition or source comments can affect a fresh export.
 
-导出与回放应来自同一构建。旧散列只标识当时的导出。合并后若要取得新的验收记录，需保留本次源码清单、工具链版本、导出散列与实际报告，分开记录题面比对和内核回放。不要把多核回放结果移用到 A 或两条 Atlas 题面。
+导出与回放应来自同一构建。旧散列只标识当时的导出。合并后若要取得新的核验记录，需保留本次源码清单、工具链版本、导出散列与实际报告，分开记录 Lean 核验和内核回放。不要把多核回放结果移用到 A 或两条 Atlas 题面。

@@ -15,7 +15,7 @@ For the zero-field nearest-neighbor ferromagnet at criticality, a single sequenc
 | A · NonzeroQFT | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [Solution](base/NonzeroQFT/Challenge.lean) | A critical free state and a nonzero scalar OS tangent |
 | B · NonGaussianQFT | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Challenge.lean) · [Solution](base/NonGaussianQFT/Challenge.lean) | A higher connected moment on separated supports. The proof gives order four |
 | NonGaussianLimit | [Original](reference/cqc/ConstructiveQFT/Model/Ising3D/ScalingLimit/Auxiliary/NonGaussianity.lean) · [Solution](base/NonGaussianQFT/Challenge.lean) | For each critical free state and normalization probe, a tangent with some non-Gaussian marginal |
-| Strict fourth cumulant · 正窗增强 | [Expanded theorem](positive/PositiveFourth.lean) · [All probes](positive/PositiveFourth/Common.lean) | Common law and strict signs. No registered comparison for the stronger quantifiers |
+| Strict fourth cumulant · 正窗增强 | [Expanded theorem](positive/PositiveFourth.lean) · [All probes](positive/PositiveFourth/Common.lean) | Common law and strict signs. No reference statement for the stronger quantifiers |
 | Atlas #89 Main · Q-V | [Original](reference/atlas/ResearchAtlas/Atlas0089IsingSubsequentialQftExistence/Challenge.lean) · [Solution](atlas/AtlasTangent/Main.lean) | Fixed Gaussian probe, deterministic decreasing mesh, convergence in law and all mixed moments, OS conditions and nonzero pairing |
 | Atlas #13 VarianceNonGaussian · Q-V-NG | [Original](reference/atlas/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/VarianceNonGaussian/Challenge.lean) · [Solution](atlas/AtlasTangent/VarianceNonGaussian.lean) | The variance-normalized limit also has a non-Gaussian marginal. The proof uses the Gaussian probe itself |
 
@@ -27,9 +27,9 @@ From the directory containing this file, check the distribution offline with Pyt
 python3 -I -B verify.py
 ```
 
-Use the [build instructions](REPRODUCE.md) for Lean. They require an installed toolchain and nine public packages, or access to fetch them. Use the whole tree as one Lake project. All five reference targets are included. The default build selects proofs. Reference files with placeholders are for separate comparisons only.
+Use the [build instructions](REPRODUCE.md) for Lean. They require an installed toolchain and nine public packages, or access to fetch them. Use the whole tree as one Lake project. All five reference targets are included. The default build selects proofs. Reference files with placeholders are for statement comparison only.
 
-解压后在本目录运行上面的离线检查。源码树只用一个 Lake 工程，初次构建仍需固定工具链与公共依赖。已记录的验收均对应[锁定的原工程](record/pin.json)。本次合并只做轻量检查，未对合并树重新编译或回放。原有比较均未启用 Linux 沙箱。
+解压后在本目录运行上面的离线检查。源码树只用一个 Lake 工程，初次构建仍需固定工具链与公共依赖。已记录的 Lean 核验均对应[锁定的原工程](record/pin.json)。本次合并只做轻量检查，未对合并树重新编译、核验或回放。
 
 ## Reuse / 复用
 

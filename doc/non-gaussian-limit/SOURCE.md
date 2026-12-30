@@ -2,9 +2,9 @@
 
 [English paper](paper-en.tex) · [中文论文](paper-zh.tex) · [Reproduction / 重现](README.md)
 
-The two papers use the same numbering. Starting with a theorem, lemma, equation or figure, read the middle column for the role of the argument and the last for its nearest formal statements. Each name is spelled as it occurs at the indicated source line, including when a namespace is open. For example, `B/Challenge` at line 30 is in the namespace `Auxiliary.NonGaussianity`. The first three comparison targets have the common prefix `ConstructiveQFT.Model.Ising3D.ScalingLimit`. See the [type inspection](inspect.lean) for fully resolved names. Some arguments span several modules. The entries are anchors for review, including intermediate lemmas, with differences of presentation explained below.
+The two papers use the same numbering. Starting with a theorem, lemma, equation or figure, read the middle column for the role of the argument and the last for its nearest formal statements. Each name is spelled as it occurs at the indicated source line, including when a namespace is open. For example, `B/Challenge` at line 30 is in the namespace `Auxiliary.NonGaussianity`. The first three original targets have the common prefix `ConstructiveQFT.Model.Ising3D.ScalingLimit`. See the [type inspection](inspect.lean) for fully resolved names. Some arguments span several modules. The entries are anchors for review, including intermediate lemmas, with differences of presentation explained below.
 
-中英文编号一致。每行分别列出正文位置、论证作用和最接近的形式化声明。`@` 后为固定版本行号，名称按该行写法列出，所在命名空间须结合上下文。例如 `B/Challenge` 第 30 行位于 `Auxiliary.NonGaussianity` 命名空间中。前三项比对目标的公共前缀为 `ConstructiveQFT.Model.Ising3D.ScalingLimit`。完整名称见[类型检查](inspect.lean)。部分论证跨越多个模块，表中同时列出可供追溯的中间引理。正文与证明项的写法差异见下文。
+中英文编号一致。每行分别列出正文位置、论证作用和最接近的形式化声明。`@` 后为固定版本行号，名称按该行写法列出，所在命名空间须结合上下文。例如 `B/Challenge` 第 30 行位于 `Auxiliary.NonGaussianity` 命名空间中。前三项原命题的公共前缀为 `ConstructiveQFT.Model.Ising3D.ScalingLimit`。完整名称见[类型检查](inspect.lean)。部分论证跨越多个模块，表中同时列出可供追溯的中间引理。正文与证明项的写法差异见下文。
 
 | Prefix / 代号 | Source root / 源码根目录 | Revision / 版本 |
 | --- | --- | --- |
@@ -218,7 +218,7 @@ Append `.lean` to the expanded path. The standalone prefix `P` denotes the file 
 | (2.7) | Arbitrary positive-time polynomials and the compact reflected tensor / 正时间多项式与紧支撑反射张量 | `R/Reflection` [`polynomialReflectionPositive @19`](../../research/atlas-tangent-lean/output/AtlasTangent/Reflection.lean#L19), [`vanishesOnDiagonal_of_disjoint @44`](../../research/atlas-tangent-lean/output/AtlasTangent/Reflection.lean#L44), [`positiveReflectedPairing @64`](../../research/atlas-tangent-lean/output/AtlasTangent/Reflection.lean#L64) |
 | (2.8) | All spacetime directions, then a change of unit / 所有时空方向的聚类与换单位 | `R/Clustering` [`polynomialCluster @47`](../../research/atlas-tangent-lean/output/AtlasTangent/Clustering.lean#L47), [`polynomialCluster_smul @64`](../../research/atlas-tangent-lean/output/AtlasTangent/Clustering.lean#L64)<br>`R/Common` [`atlasLimit @20`](../../research/atlas-tangent-lean/output/AtlasTangent/Common.lean#L20) |
 | Thm. 2.3 | Common law in the specified units, marginal at the Gaussian test / 指定单位下的共同场律与高斯探针自身的边缘 | `R/Common` [`exists_common @36`](../../research/atlas-tangent-lean/output/AtlasTangent/Common.lean#L36)<br>`P/Common` [`not_gaussian @78`](../../research/positive-fourth-lean/output/PositiveFourth/Common.lean#L78)<br>`D/NonGaussianConformalScalingLimit/Definition` [`HasNonGaussianMarginal @40`](../../research/atlas-tangent-lean/output/vendor/cqc/ConstructiveQFT/Model/Ising3D/NonGaussianConformalScalingLimit/Definition.lean#L40) |
-| Thm. 2.3 | Q-V-NG and Q-V, with separate comparisons / 先证 Q-V-NG 再得 Q-V，分别比对 | `R/VarianceNonGaussian` [`exists_variance_normalized_non_gaussian_subsequential_limit @14`](../../research/atlas-tangent-lean/output/AtlasTangent/VarianceNonGaussian.lean#L14)<br>`R/Main` [`exists_variance_normalized_subsequential_limit @15`](../../research/atlas-tangent-lean/output/AtlasTangent/Main.lean#L15) |
+| Thm. 2.3 | Q-V-NG and Q-V, verified separately / 先证 Q-V-NG 再得 Q-V，分别核验 | `R/VarianceNonGaussian` [`exists_variance_normalized_non_gaussian_subsequential_limit @14`](../../research/atlas-tangent-lean/output/AtlasTangent/VarianceNonGaussian.lean#L14)<br>`R/Main` [`exists_variance_normalized_subsequential_limit @15`](../../research/atlas-tangent-lean/output/AtlasTangent/Main.lean#L15) |
 
 ## § A　[Proof correspondence and verification](en/verification.tex) / [证明对应与形式化核验](zh/verification.tex)
 
@@ -230,7 +230,7 @@ The [expanded article type](inspect-strict.lean) derives `Article.commonLaw` fro
 
 [正文类型复核](inspect-strict.lean) 将共同探针定理展开为 `Article.commonLaw`。每次都用 `PositiveFourthLimit.fieldLimit` 给出指定网格上的收敛。单位方差给出 $c^2 V(p)=1$，由正性识别 $c=V(p)^{-1/2}$。此文件的一项传递公理检查与 `Verify.lean` 中的 25 项分开计。`674038c` 的回放针对证明包导出的七个根声明。论文的类型复核是单独的短推导。
 
-The [Atlas proof note](../../research/atlas-tangent-lean/output/PROOF.md) at `3390d90f54218fd177fbb51602e935a638a1da81` independently lists the new bilingual labels in §§ 2, 9 and 14. The proof tree and both comparison reports agree with `9c37fcf`. 这份补记把两个版本的新增标签同固定探针证明互相对照。它不改变题面、证明或核验结论。
+The [Atlas proof note](../../research/atlas-tangent-lean/output/PROOF.md) at `3390d90f54218fd177fbb51602e935a638a1da81` independently lists the new bilingual labels in §§ 2, 9 and 14. The proof tree and both recorded reports agree with `9c37fcf`. 这份补记把两个版本的新增标签同固定探针证明互相对照。它不改变题面、证明或核验结论。
 
 ### Manuscript provenance / 手稿来源
 

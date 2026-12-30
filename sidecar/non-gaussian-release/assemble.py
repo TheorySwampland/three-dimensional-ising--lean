@@ -30,6 +30,9 @@ CQC_REF = {
     f"{CQC_MODEL}/ScalingLimit/Auxiliary/NonGaussianity.lean": "a7c66f7b100a99c7dbba269179c682b33e59ab8b",
 }
 RULES = ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]
+# Recorded unit configurations that are no longer distributed. Read only to match the recorded source hashes.
+CONFIG = {"positive": ["comparator-a.json", "comparator-b.json", "comparator-marginal.json"],
+          "atlas": ["comparator-89.json", "comparator-13.json"]}
 require = verify.require
 
 
@@ -67,7 +70,7 @@ def check_pins():
     for name in ("NonzeroQFT", "NonGaussianQFT"):
         require(oid(output("base") + "/" + name) == base[name + "_tree"], name)
     # Only the files used in A need to agree. B later adds a library and a port.
-    for rel in ["NonzeroQFT", "NonzeroQFT.lean", "comparator.json", "lake-manifest.json", "lean-toolchain",
+    for rel in ["NonzeroQFT", "NonzeroQFT.lean", "lake-manifest.json", "lean-toolchain",
                 *(f"vendor/{n}" for n in ("atlas", "bochner", "gaussian-field", "hilbert6", "osforgff", "rp-rotation"))]:
         require(oid(output("base", "a") + "/" + rel) == oid(output("base") + "/" + rel), rel)
     changed = git("diff", "--name-only", output("base", "b_and_marginal"), output("base")).decode().splitlines()
@@ -92,8 +95,7 @@ def load_pinned():
     check_pins()
     packages = {}
     for key, paths in {
-        "base": ["NonzeroQFT", "NonzeroQFT.lean", "NonGaussianQFT", "NonGaussianQFT.lean", "vendor",
-                 "comparator.json", "comparator-b.json", "comparator-marginal.json"],
+        "base": ["NonzeroQFT", "NonzeroQFT.lean", "NonGaussianQFT", "NonGaussianQFT.lean", "vendor"],
         "positive": ["PositiveFourth", "PositiveFourth.lean", "Verify.lean", "export-proof",
                      "comparator-a.json", "comparator-b.json", "comparator-marginal.json", "share.py", "check-module"],
         "atlas": ["AtlasTangent", "Verify.lean", "comparator-89.json", "comparator-13.json", "vendor/cqc", "check-module"],
@@ -194,12 +196,10 @@ def add_sources(files, packages, ref_objects):
                 dst = "check/" + key.capitalize() + ".lean"
             elif name == "export-proof":
                 dst = name  # Runs from its own directory, now the common root.
-            elif name.startswith("comparator") and name.endswith(".json"):
-                dst = f"config/{key}/" + name
             elif name.endswith(".lean") or key == "base" and name.startswith("vendor/"):
                 dst = f"{key}/{name}"
             if dst is None:
-                require(name in {"share.py", "check-module"}, f"Unreviewed source {name}")
+                require(name in {"share.py", "check-module", *CONFIG.get(key, [])}, f"Unreviewed source {name}")
                 continue
             if name in ("NonzeroQFT/SelectionScale.lean", "NonzeroQFT/SpectralWedgeDamping.lean"):
                 # Hide private manuscript links without removing their titles or changing line numbers.
@@ -299,7 +299,7 @@ def add_record(files, packages, mapping):
         require(expected == {name: verify.digest(data) for name, data in packages[key].items()}, key)
         relevant = {name: mapping[key][name] for name in sorted(expected) if name in mapping[key]}
         omitted = sorted(set(expected) - set(relevant))
-        require(omitted == sorted(RULES + (["share.py", "check-module"] if key == "positive" else
+        require(omitted == sorted(RULES + CONFIG[key] + (["share.py", "check-module"] if key == "positive" else
                 ["check-module", "vendor/cqc/BLOB", "vendor/cqc/ORIGIN.md", "vendor/cqc/check-source",
                  *("vendor/cqc/" + n for n in RULES)])), f"Unexpected exclusion in {key}")
         files[f"record/{key}/layout.json"] = verify.encode({"unchanged": relevant, "replaced_or_omitted": omitted})

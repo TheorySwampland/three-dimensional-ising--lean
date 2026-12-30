@@ -11,7 +11,7 @@
 | 三套 Ising 证明、检查工具、映射、文档和核验输出 | 来自同一私有仓的固定历史，未找到覆盖自有内容的统一仓级许可 | 权利归属、可分发范围、公开署名和适用许可。保留独立第三方权利 |
 | ConstructiveQFT Comparator | 私有，当前凭据有读取权。实际带出 11 个 Lean 文件，其中 9 个为定义，2 个为原题，版本 `e5a34e2` 与 `3cb1ac6` | 逐项确认可公开、可再分发和修改的范围。单个 OS 文件有上游授权，其余题面仍需确认 |
 | Research Atlas Comparator | 私有，当前凭据有读取权。`72201c4` 的 #13 定义和两个原 Challenge 共 3 个文件 | 确认这三个文件及解答中沿用的声明可公开。#13 只覆盖 VarianceNonGaussian |
-| 两个题面切片的共同需要 | 仅有解答不能保留原定义或重现比对 | 若暂时不能随包公开，需另获可访问的同字节授权来源或授权切片。清障前继续私有保存，不能声称匿名用户可从原仓恢复 |
+| 两个题面切片的共同需要 | 仅有解答不能保留原定义或重现 Lean 核验 | 若暂时不能随包公开，需另获可访问的同字节授权来源或授权切片。清障前继续私有保存，不能声称匿名用户可从原仓恢复 |
 | 八处外部移植 | [来源清单](origin.json) 和候选树 `NOTICE.md` 列明上游、版本、文件对应和许可 | 保留声明与变更，核读 ATLAS 原件的机器学习用途前言和 Qiu 的 CC BY 4.0。不得用根许可覆盖这些材料 |
 | 论文及早稿 | 本包只用定稿编号、检查文件和来源记录。论文匿名审阅 ZIP 另有散列 | 论文或其他稿件的公开另行决定，不能由源码授权推定 |
 
@@ -28,8 +28,8 @@
 
 1. 明确批准的内容、署名、许可和接收方。若要对外，单独确认发布账户、仓名、可见性与授权时间。公开许可文件须写明作用范围。预览当前的内部审阅标记与未决状态只能在获得相应确认后更新。
 2. 用新目录接收候选源码。以根清单为文件边界，不复制私有 Git 历史、remote、隐藏覆盖或此侧车。保留 `.gitattributes` 和 `export-proof` 的执行位。审核 GitHub 展示的 `README.md`、`INDEX.md`、`EVIDENCE.md` 和 `NOTICE.md`。若调整内容，重新生成并核对全部散列，避免继续使用本次摘要。
-3. 在没有原仓权限、没有全局包覆盖的新环境中，先检查包内摘要、相对引用和依赖版本，再按 `REPRODUCE.md` 进行正式构建。使用受支持的 Linux 环境和 bubblewrap 复查目标时，为每份配置分别存放完整输出、工具链、退出码、有效参数及 `sandboxed` 实值。需要新回放时，记录同一次构建的导出散列。以上耗时步骤没有在本次打包中执行。
-4. 对外说明按实测状态填写。不要将原版已验收转写成新树已重验，也不要把六检查器结果扩展至未参与的声明。任何新的公开交付须再次核对接收内容、授权范围和第三方告示。原私有仓保持原有同步。
+3. 在没有原仓权限、没有全局包覆盖的新环境中，先检查包内摘要、相对引用和依赖版本，再按 `REPRODUCE.md` 进行正式构建。作 Lean 核验时，为每个目标分别存放打印的类型、公理表、工具链和退出码。需要新回放时，记录同一次构建的导出散列。以上耗时步骤没有在本次打包中执行。
+4. 对外说明按实测状态填写。不要将原版已通过 Lean 核验转写成新树已重验，也不要把六检查器结果扩展至未参与的声明。任何新的公开交付须再次核对接收内容、授权范围和第三方告示。原私有仓保持原有同步。
 
 ## 拟用简介
 
@@ -37,4 +37,4 @@
 
 The package collects proofs of a nonzero Euclidean OS tangent, a separated connected-moment witness and a non-Gaussian marginal. A strengthened result fixes a common subsequence and law before testing strict negativity of fourth cumulants on nonzero nonnegative real Schwartz functions. It also includes the exact Atlas #89 Main and #13 VarianceNonGaussian declarations, the corresponding solutions and their individual verification records. Full convergence, uniqueness and Atlas #13 Main remain outside the proved results.
 
-说明中的验收模式、适用版本和证据链接以候选根 `EVIDENCE.md` 为准。许可和署名决定保留给 Owner 及相关权利人。
+说明中的核验方式、适用版本和证据链接以候选根 `EVIDENCE.md` 为准。许可和署名决定保留给 Owner 及相关权利人。

@@ -73,7 +73,7 @@ The third proof package uses the original Ising definitions of `e5a34e2` plus fo
 
 The second row is a specific follow-up. It does not address Atlas 13 Main. [Selection](../../research/atlas-tangent-lean/output/AtlasTangent/Selection.lean) retains the large-radius estimate and bubble bound on the same extracted radii. [Common](../../research/atlas-tangent-lean/output/AtlasTangent/Common.lean) uses these to construct one normalized law for both rows. The joint witness supplies the stronger conclusions of Theorem 2.3. The fixed $f_\star$ and the compact positive-time test $h$ have different roles.
 
-第二行仅为指定的方差归一化后续问题，不涉及 Atlas 第 13 题主命题。抽取时保留大尺度衰减和气泡和界。用 $f_\star$ 定标以后的同一场律同时满足两项要求，另取正时间紧支撑函数 $h$ 作反射范数见证。两项验收与 A、B 及边缘命题的验收分开。
+第二行仅为指定的方差归一化后续问题，不涉及 Atlas 第 13 题主命题。抽取时保留大尺度衰减和气泡和界。用 $f_\star$ 定标以后的同一场律同时满足两项要求，另取正时间紧支撑函数 $h$ 作反射范数见证。两项 Lean 核验与 A、B 及边缘命题的核验分开。
 
 ## 从归档复核 / Reproduction from source
 
@@ -144,31 +144,44 @@ The [base inspection](inspect.lean) prints definitions, the three registered tar
 
 | Statement / 命题 | Entry in `ConstructiveQFT.Model.Ising3D.ScalingLimit` | Check / 复核 |
 | --- | --- | --- |
-| A, nonzero OS limit / 非零场 | `exists_nonzero_qft_limit` | Base `comparator.json` |
-| B, separated higher cumulant / 分离高阶连通矩 | `exists_non_gaussian_qft_limit` | Base `comparator-b.json` |
-| Marginal / 非高斯边缘 | `Auxiliary.NonGaussianity.exists_nonGaussian_tangent` | Base `comparator-marginal.json` |
+| A, nonzero OS limit / 非零场 | `exists_nonzero_qft_limit` | Lean verification of the original / 原命题 Lean 核验 |
+| B, separated higher cumulant / 分离高阶连通矩 | `exists_non_gaussian_qft_limit` | Lean verification of the original / 原命题 Lean 核验 |
+| Marginal / 非高斯边缘 | `Auxiliary.NonGaussianity.exists_nonGaussian_tangent` | Lean verification of the original / 原命题 Lean 核验 |
 | Joint construction / 同列构造 | `CriticalState.exists_fourthTangent` | `FourthTangent` retains the mesh, law, moments, reflected pairing via `qft`, fourth deficit and separated witness |
 | Common strict inequality / 同律严格性 | `CriticalState.exists_strictFourth_tangent` | `StrictFourth` on the same field |
 | Expanded statement / 展开式 | `CriticalState.exists_strict_fourth_qft_limit` | Actual integrals, disjoint supports and a positive field unit on the chosen mesh |
 | All probes / 所有探针 | `CriticalState.exists_positiveFourth_all_probes` and `exists_positive_fourth_qft_limit` | The latter constructs the critical free state as well |
 
-All seven axiom reports from `inspect.lean`, the 25 from `Verify.lean` and the separate one for `Article.commonLaw` give `propext`, `Classical.choice` and `Quot.sound`. No conjectural mathematical hypothesis occurs in the closed existence statements. A critical state and a normalization probe have explicit defining conditions when supplied as parameters. The stronger signs and quantifier order have no registered comparison target. Their three projections recover the old types. Comparing those projections does not check the stronger conclusion itself.
+All seven axiom reports from `inspect.lean`, the 25 from `Verify.lean` and the separate one for `Article.commonLaw` give `propext`, `Classical.choice` and `Quot.sound`. No conjectural mathematical hypothesis occurs in the closed existence statements. A critical state and a normalization probe have explicit defining conditions when supplied as parameters. The stronger signs and quantifier order have no reference statement. Their three projections recover the old types. Verifying those projections does not check the stronger conclusion itself.
 
-基线的七项、加强包的二十五项和 `Article.commonLaw` 的单独一项传递公理检查均为 `propext`、`Classical.choice`、`Quot.sound`。闭合存在性声明没有额外的数学猜想假设。带参数版本所用的临界态和探针有明确的定义条件。加强定理有独立的证明与类型核对，三项原命题投影的类型比对仅覆盖原有范围。
+基线的七项、加强包的二十五项和 `Article.commonLaw` 的单独一项传递公理检查均为 `propext`、`Classical.choice`、`Quot.sound`。闭合存在性声明没有额外的数学猜想假设。带参数版本所用的临界态和探针有明确的定义条件。加强定理有独立的证明与类型核对，三项原命题投影的 Lean 核验仅覆盖原有范围。
 
-### 可选的内核回放 / Optional kernel replay
+### 核验 / Verification
 
-Use the same completed builds as above. The following commands assume a Linux host with the supported sandbox. The recorded macOS runs used the additional flag `--inadvisably-no-sandbox` for `lake comparator` and `lake check`. The report field `sandboxed` distinguishes these modes. Export and replay each closure consecutively. An exported stream by itself carries no proof of its correspondence to the named source tree.
+Use the same completed builds as above. A statement passes Lean verification when Lean accepts its proof, the printed type equals the original statement and the printed axioms are only `propext`, `Classical.choice` and `Quot.sound`. The inspection commands above print these for A, B, the marginal, the three projections and both Atlas statements. Compare each type with the theorem of the same name in the original `Challenge` or `NonGaussianity` file. The following commands list the imported statement modules of the base and the extension. Only definition modules should appear, with no Challenge module. The Atlas `Verify.lean` makes this check in the loaded environment.
 
-以下示例针对具备相应沙箱的 Linux 环境。原始 macOS 记录中各条 `lake comparator` 和 `lake check` 命令另带参数 `--inadvisably-no-sandbox`。请结合报告的 `sandboxed` 字段区分环境。导出与回放应使用同一份构建。单看导出文件不能判定它来自哪一套源码。
+使用上面的同一份构建。Lean 接受证明、打印的类型与原命题一致、公理只含 `propext`、`Classical.choice` 和 `Quot.sound` 时，该命题即通过 Lean 核验。上面的检查命令已打印 A、B、边缘命题、三个投影和两项 Atlas 命题的类型与公理。请将各类型与原 `Challenge` 或 `NonGaussianity` 文件中的同名定理比对。以下命令列出基线与加强包导入的题面模块，应只有定义模块，没有 Challenge 模块。Atlas 的 `Verify.lean` 在已加载的环境中作同样检查。
 
 ```bash
 (
     cd "$base"
-    for config in comparator.json comparator-b.json comparator-marginal.json
-    do
-        lake comparator --config "$config" --json
-    done
+    grep -rhE '^(public |private |meta )*import (all )?(ConstructiveQFT|ResearchAtlas)\.' NonzeroQFT NonGaussianQFT | sort -u
+)
+(
+    cd "$extra"
+    grep -rhE '^(public |private |meta )*import (all )?(ConstructiveQFT|ResearchAtlas)\.' PositiveFourth | sort -u
+)
+```
+
+### 可选的内核回放 / Optional kernel replay
+
+Use the same completed builds as above. Export and replay each closure consecutively. An exported stream by itself carries no proof of its correspondence to the named source tree.
+
+导出与回放应使用同一份构建。单看导出文件不能判定它来自哪一套源码。
+
+```bash
+(
+    cd "$base"
     ns=ConstructiveQFT.Model.Ising3D.ScalingLimit
     lake env leanexport NonGaussianQFT.Challenge -- \
       "$ns.exists_non_gaussian_qft_limit" \
@@ -178,33 +191,24 @@ Use the same completed builds as above. The following commands assume a Linux ho
 )
 (
     cd "$extra"
-    for config in comparator-a.json comparator-b.json comparator-marginal.json
-    do
-        lake comparator --config "$config" --json
-    done
     ./export-proof > .lake/positive-fourth.ndjson
     lake check --from-export .lake/positive-fourth.ndjson --paranoid --json
-)
-(
-    cd "$atlas/output"
-    lake comparator --config comparator-89.json --json
-    lake comparator --config comparator-13.json --json
 )
 ```
 
 ### 核验记录 / Evidence
 
-* **A.** The [base record](../../research/nonzero-qft/work/STATE.md) reports a clean build and default-kernel comparison at `6bf8358c0a61d3b0ea87c1e953c123eb9c0d4f65`. The `NonzeroQFT/` tree there and at `d683008` is `262772057f5a654ade257cd4e3a1c1203c9db886`. A 的单独核验记录较早，两个版本的该证明目录一致。
-* **B and the marginal.** The [joint record](../../research/nonzero-qft/work/NONGAUSSIAN.md) reports clean compilation at `c12d68d2e4fc2c7fca019e509e88dfbd66588520`, two accepted comparisons and a joint replay by Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron. Only three Markdown files in the output changed between that build and `d683008`. The recorded export has SHA-256 `fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc`. B 与边缘命题共同回放，最终版本仅更新交付文档。此哈希标识记录中的导出文件。
+* **A.** The [base record](../../research/nonzero-qft/work/STATE.md) reports a clean build and Lean verification at `6bf8358c0a61d3b0ea87c1e953c123eb9c0d4f65`. The `NonzeroQFT/` tree there and at `d683008` is `262772057f5a654ade257cd4e3a1c1203c9db886`. A 的单独核验记录较早，两个版本的该证明目录一致。
+* **B and the marginal.** The [joint record](../../research/nonzero-qft/work/NONGAUSSIAN.md) reports clean compilation at `c12d68d2e4fc2c7fca019e509e88dfbd66588520`, Lean verification of both statements and a joint replay by Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron. Only three Markdown files in the output changed between that build and `d683008`. The recorded export has SHA-256 `fc3520706af13877a6dc9c21bc30e8d63fa1239f69892649fb6a7dc7fa93a1dc`. B 与边缘命题共同回放，最终版本仅更新交付文档。此哈希标识记录中的导出文件。
 * **Extension.** Its [build record](../../research/positive-fourth-lean/work/verification/build.txt), [type and axiom output](../../research/positive-fourth-lean/work/verification/lean.txt), [imports](../../research/positive-fourth-lean/work/verification/import.txt) and [source checksums](../../research/positive-fourth-lean/work/verification/source.sha256) are recorded separately. The solution uses four lattice and field foundation modules and two OS modules of the comparator, with no challenge statement imported. 加强证明保留独立构建、导入与公理记录。题面只提供定义模块。
-* **Projections.** Revision `a03f078767e5f27b2f11f2cf99833b1e134cccca` records the [A](../../research/positive-fourth-lean/work/verification/comparator-a.json), [B](../../research/positive-fourth-lean/work/verification/comparator-b.json) and [marginal](../../research/positive-fourth-lean/work/verification/comparator-marginal.json) comparisons through `PositiveFourth.Projection`. Each has `judgement = accepted`, a successful statement match and a successful default-kernel report. 各投影只比较原命题。三个报告均注明 `sandboxed = false`。
+* **Projections.** Revision `a03f078767e5f27b2f11f2cf99833b1e134cccca` records the Lean verification of [A](../../research/positive-fourth-lean/work/verification/comparator-a.json), [B](../../research/positive-fourth-lean/work/verification/comparator-b.json) and [marginal](../../research/positive-fourth-lean/work/verification/comparator-marginal.json) through `PositiveFourth.Projection`. Each recorded report shows a statement match and a successful default-kernel check. 各投影只核验原命题。
 * **Relocated build.** At `130ee91b8e8264f97ccfae182d17cea719372d5c`, the [recovery record](../../research/positive-fourth-lean/work/verification/recovery.txt) covers the output tree `4a4647ee3e49592c411b8560aef9786cf21c5266`. It verifies 25 file hashes and rebuilds the 15 extension modules from an empty package build directory. The pinned base and other dependencies were supplied from existing read-only builds. The verification output agrees byte for byte with the recorded transcript. 异地恢复只重建了加强包，使用既有依赖缓存。
 * **Strict sign export.** The [index](../../research/positive-fourth-lean/work/verification/closure.json) at `f75148c134cd30bfc1e20263b6e7ec03c1fcde87` covers the seven roots in [export-proof](../../research/positive-fourth-lean/output/export-proof). The review independently verified the 793,714,374-byte stream's SHA-256 `344f0fcc99020f65479ecdc2c7dabff8407eda316cbdd23d513447699eedede4` and the seven root names. The index includes imported dependencies. 加强定理导出件的散列与七个根声明已独立核对。索引统计包含传递依赖，不能据此统计新增工作量。
-* **Strict sign replay.** The [final report](../../research/positive-fourth-lean/work/verification/check.json) and [export log](../../research/positive-fourth-lean/work/verification/export.txt) at `674038c7eb437a302ab24b9cb812e8ced71d308e` record `accepted` for this joint export. Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron all succeeded. The axiom report gives exactly the three standard axioms. The replay reads the existing export, so dependency resolution and building are marked `skipped`. Its macOS report has `sandboxed = false`. This replay is independent of the three comparisons of the original target types. The [consistency check](../../research/positive-fourth-lean/work/verification/audit.py) can be run on the extracted unit without rebuilding. 定稿记录中的七条加强声明已由六种检查器联合回放通过。回放读取前一步的导出件，构建与依赖解析不重复执行。该核验独立于原有三项投影比对。
-* **Atlas.** At `9c37fcf` the [Q-V report](../../research/atlas-tangent-lean/work/verification/comparator-89.json) and [Q-V-NG report](../../research/atlas-tangent-lean/work/verification/comparator-13.json) both say `accepted`, with separate type comparisons, axiom checks and Lean default kernel checks. Both used macOS with `sandboxed = false`. The [transcript](../../research/atlas-tangent-lean/work/verification/lean.txt) records 34 standard-only axiom lists and no imported Challenge. The source review checked these reports against 17 input blobs, the 12 compatibility files and the [34 source hashes](../../research/atlas-tangent-lean/work/verification/source.sha256). The checksum manifest was added at `b88a0fe` with no change to the proof or the two reports. The Atlas comparisons used the default kernel only. 两项报告已按固定的配置及原声明核对。后续归档 `b88a0fe` 补入散列清单，证明与两份报告未变。34 项文件校验与 34 项公理检查含义不同。没有把其他工程的多内核记录计入 Atlas 验收。
+* **Strict sign replay.** The [final report](../../research/positive-fourth-lean/work/verification/check.json) and [export log](../../research/positive-fourth-lean/work/verification/export.txt) at `674038c7eb437a302ab24b9cb812e8ced71d308e` record `accepted` for this joint export. Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron all succeeded. The axiom report gives exactly the three standard axioms. The replay reads the existing export, so dependency resolution and building are marked `skipped`. This replay is independent of the Lean verification of the three original statements. The [consistency check](../../research/positive-fourth-lean/work/verification/audit.py) can be run on the extracted unit without rebuilding. 定稿记录中的七条加强声明已由六种检查器联合回放通过。回放读取前一步的导出件，构建与依赖解析不重复执行。该回放独立于三项投影的 Lean 核验。
+* **Atlas.** At `9c37fcf` the [Q-V report](../../research/atlas-tangent-lean/work/verification/comparator-89.json) and [Q-V-NG report](../../research/atlas-tangent-lean/work/verification/comparator-13.json) record that both statements passed Lean verification, with separate type comparisons, axiom checks and Lean default kernel checks. The [transcript](../../research/atlas-tangent-lean/work/verification/lean.txt) records 34 standard-only axiom lists and no imported Challenge. The source review checked these reports against 17 input blobs, the 12 compatibility files and the [34 source hashes](../../research/atlas-tangent-lean/work/verification/source.sha256). The checksum manifest was added at `b88a0fe` with no change to the proof or the two reports. The Atlas verification used the default kernel only. 两项报告已按原声明核对。后续归档 `b88a0fe` 补入散列清单，证明与两份报告未变。34 项文件校验与 34 项公理检查含义不同。没有把其他工程的多内核记录计入 Atlas 的 Lean 核验。
 
 The reference checks for this edition resolve 419 declaration references against the pinned source archives, compare 147 labels including all numbered statements and match 279 mathematical displays per paper after allowing for translated text. The standalone archive builds with the amsthm fallback. For all four documents its extracted text, including page boundaries, agrees with the native build. 论文映射核对了 419 处声明引用、147 个标签及每版 279 组独立数学公式。审阅包在无本机样式文件的环境中可编译，四份文档按页提取的文本与本机版本一致。
 
-The article review used the versioned build records and single-threaded Lean imports against existing artifacts. The independent checks here cover type elaboration for the base and strict fourth-moment statements, review of both recorded Atlas comparisons, axiom inspection, declaration locations and PDF production. The clean builds and exported kernel replays are credited to the proof records. The mathematical exposition and its interpretation of the definitions require ordinary refereeing.
+The article review used the versioned build records and single-threaded Lean imports against existing artifacts. The independent checks here cover type elaboration for the base and strict fourth-moment statements, review of both recorded Atlas reports, axiom inspection, declaration locations and PDF production. The clean builds and exported kernel replays are credited to the proof records. The mathematical exposition and its interpretation of the definitions require ordinary refereeing.
 
 论文复核使用已有构建及上述版本记录。基线与严格四阶结论另在单线程 Lean 进程中导入检查。Atlas 的两份正式报告在固定版本的归档中核对。全量构建和导出内核回放的数据来自对应证明记录。数学表述与定义含义仍须独立评审。

@@ -241,16 +241,10 @@ def signature(data, full):
     return found[0]
 
 
-def accepted(data, kernels, config=None):
+def accepted(data, kernels):
     report = data["report"]
     require(data["judgement"] == "accepted" and data["sandboxed"] is False, "Unexpected judgement or mode")
-    stages = ["check_axioms"]
-    if config is not None:
-        require(report["config"] == dict(config, definition_names=None), "Recorded configuration mismatch")
-        stages += ["resolve_dependencies", "build_challenge", "build_solution", "export_challenge",
-                   "export_solution", "compare_statements"]
-    for stage in stages:
-        require(report[stage]["judgement"] == "success", f"Failed {stage}")
+    require(report["check_axioms"]["judgement"] == "success", "Failed check_axioms")
     require(set(report["kernel_reports"]) == kernels, "Kernel list")
     for kernel in kernels:
         require(report["kernel_reports"][kernel]["judgement"] == "success", kernel)
@@ -275,16 +269,10 @@ def evidence(files, locations, imports, pins):
             solution, reference, theorem = TARGET[key]
             if group == "positive":
                 solution = PROJECTION
-            label = "comparator.json" if group == "base" and key == "a" else f"comparator-{key}.json"
-            cfg = json.loads(files[f"config/{group}/{label}"])
-            require(cfg["solution_module"] == solution and cfg["challenge_module"] == reference and
-                    cfg["theorem_names"] == [theorem] and set(cfg["permitted_axioms"]) == STANDARD,
-                    f"Wrong {group} target {key}")
             require(signature(files[locations[solution]], theorem) ==
                     signature(files[locations[reference]], theorem), f"Changed statement {theorem}")
             if group != "base":
                 require(theorem in (pos if group == "positive" else atlas), theorem)
-                accepted(json.loads(files[f"record/{group}/{label}"]), {"Lean default"}, cfg)
     for root, name, mark in [
         (PROJECTION, "positive/import.txt", "No Challenge or auxiliary statement imported."),
         ("AtlasTangent.Main", "atlas/lean.txt", "No Challenge in the solution imports."),
@@ -325,6 +313,10 @@ def evidence(files, locations, imports, pins):
         require(len(table) == count and set(table) == set(layout["unchanged"]) | set(layout["replaced_or_omitted"]),
                 unit + " source coverage")
         for original, new in layout["unchanged"].items():
+            if new.startswith("config/"):
+                # The configuration files listed in the layout record are no longer distributed.
+                require(new not in files, f"Unexpected {new}")
+                continue
             require(digest(files[new]) == table[original], f"Changed {new}")
 
 
@@ -457,7 +449,7 @@ def check(files):
     evidence(files, locations, imports, json.loads(files["record/pin.json"]))
     link_count, refs = links(files)
     print(f"{len(files)-1} digests, {len(graph)} library modules, {link_count} relative links, {refs} article references")
-    print("Eight configurations, five Comparator reports, one six-checker replay report and 25 + 34 recorded axiom lists checked.")
+    print("Eight statement matches, one six-checker replay report and 25 + 34 recorded axiom lists checked.")
     print("No Lean compilation, kernel execution or network access.")
     return graph, locations
 
