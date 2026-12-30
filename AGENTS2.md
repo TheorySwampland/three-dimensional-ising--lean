@@ -8,7 +8,6 @@ Repository instructions and workflows hold only conventions that stay stable acr
 * `sidecar/`: auxiliary material.
 * `workflow/`: workflows.
 * `template/`: unit templates.
-* [Seed](metaflow/seed/README.md): distributed by RepositorySeed. Keep `metaflow/seed/` verbatim, and put repository-specific metaflow in `metaflow/`.
 
 ## Boundary
 
