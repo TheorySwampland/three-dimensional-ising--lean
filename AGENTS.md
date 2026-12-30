@@ -6,9 +6,12 @@
 
 内部调度留在私有工作区。公开 Lean 开发在 `TheorySwampland`，选定成果进入 `TheoryLandscape`。公开仓库不写入私有账号、会话信息或本机绝对路径。发布到 `TheoryLandscape` 须经 Owner 授权。
 
-## Task
+## Workflow
 
 * 编写或修改任何文档，读 [Document Writing](metaflow/seed/document-writing.md)。
+
+* 设计或演化任何流程，读 [Meta Workflow](metaflow/README.md)。
+
 * 证明指定命题，读 [Lean Formalization](workflow/lean-formalization.md)。
 * 新建 Lean 单元，读 [Lean Formalization Initialization](workflow/lean-formalization-initialization.md)。
 * 维护仓库，读 [Repository Maintenance](AGENTS2.md)。
