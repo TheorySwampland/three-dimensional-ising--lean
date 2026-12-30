@@ -14,6 +14,12 @@
 
 ## Convention
 
-* Lean 用 `elan` 管理工具链，通过 Lake overrides 共享大型本地依赖。
-* Python 用 `uv` 管理依赖，执行用 `uv run <command>`。
-* LaTeX 优先用 `latexmk`，Wolfram 优先用 `WolframKernel -script <file.wl>`。
+* LaTeX
+    * Prefer `latexmk` for its default configuration.
+
+* Python
+    * Use `uv` for dependencies and `uv run <command>` for execution.
+
+* Lean
+    * Manage toolchains with `elan`.
+    * Share large local dependencies via `lake` overrides to save space.
