@@ -18,7 +18,7 @@ $μ$ 中心化。每个归一化探针可换一次正场单位，更换被测试
 
 * [statement.tex 第 16–25 行](paper/statement.tex#L16-L25)的 `thm:field` 以给定非负非零 Schwartz 探针的标准差定标，要求二幂子列、全部非负非零测试和四个非负分离测试的严格性。定理后另叙二幂指标的正下密度。Owner 本项不要求二幂半径、下密度或 `thm:power` 的全距离逐点下界。
 * [field.tex](paper/field.tex) 的 `eq:detect`、`eq:witness` 与第 37 行的小窗论证对应逐测试严格性。第 39–45 行另证分离见证。[fourth.tex](paper/fourth.tex) 的 `eq:finite` 允许任意访问权，现有 Lean 证明给出本项所需的有限支撑不除法形式。
-* 评估来自本机 `research-discussion/zoo/lean/review/`，`partial-lattice.md` SHA-256 为 `625ab332e6bffaf7dab3f93eb21e7a29e31ace886c1b5ba4f5a0963f41456186`，`upstream.md` 为 `61e75796d244eafd68ecc8ffda6acd00d3699314961c2f0b0cac18743d912866`。评估提供方案，实际核验以 Lean 为准。
+* 评估来自 research-task 的 [task/research-swarm/lean/review/](https://github.com/ACACIA0047/research-task/tree/main/task/research-swarm/lean/review)，读取时 [partial-lattice.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/partial-lattice.md) 的 SHA-256 为 `625ab332e6bffaf7dab3f93eb21e7a29e31ace886c1b5ba4f5a0963f41456186`，[upstream.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/upstream.md) 为 `61e75796d244eafd68ecc8ffda6acd00d3699314961c2f0b0cac18743d912866`。评估提供方案，实际核验以 Lean 为准。
 
 ## 固定输入
 

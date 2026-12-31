@@ -42,6 +42,6 @@ Owner 允许自主安排 GPT-6.3-Astra 子代理，不另开 hc。使用 `LEAN_N
 * 输入中的手稿与前序成果可直接作为出发点，无需投入大量资源复核。
 * 证明受阻时，可以调整中间步骤与辅助陈述。
 
-## 旧路径
+## 全机锁
 
-`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。记录中的全机锁（`ising.lock`、`analysis.lock`、`proof.lock`）是 2026-12-12 的临时安排，已撤销，编译与核验不再加全机锁。
+记录中的全机锁（`ising.lock`、`analysis.lock`、`proof.lock`）是 2026-12-12 的临时安排，已撤销，编译与核验不再加全机锁。

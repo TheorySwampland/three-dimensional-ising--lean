@@ -1,13 +1,13 @@
 # 复用与检索范围
 
-2026-12-12 UTC。检索对象是三维最近邻临界自由态、固定高斯方差单位、同列 OS 矩和非高斯边缘的 Lean 证明。先核对本机 `research-discussion/zoo/lean/` 的四份只读评估，再查本机公开源码索引、各项目公开分支及所列源码。没有在这些检索结果中发现可整项直接替代的同声明证明。检索不覆盖未公开或未编索引的工作，不据此判断首创。
+2026-12-12 UTC。检索对象是三维最近邻临界自由态、固定高斯方差单位、同列 OS 矩和非高斯边缘的 Lean 证明。先核对 research-task 的 [task/research-swarm/lean/](https://github.com/ACACIA0047/research-task/tree/main/task/research-swarm/lean) 中四份只读评估，再查本机公开源码索引、各项目公开分支及所列源码。没有在这些检索结果中发现可整项直接替代的同声明证明。检索不覆盖未公开或未编索引的工作，不据此判断首创。
 
-| 本机评估 | SHA-256 |
+| 本机评估 | 读取时 SHA-256 |
 | --- | --- |
-| `review/partial-lattice.md` | `625ab332e6bffaf7dab3f93eb21e7a29e31ace886c1b5ba4f5a0963f41456186` |
-| `review/upstream.md` | `61e75796d244eafd68ecc8ffda6acd00d3699314961c2f0b0cac18743d912866` |
-| `screen/upstream.md` | `0e6577c52de2f997ecb5f0f08befe58751c44301457fb4d0ccdabbfb7bbc90b4` |
-| `screen/lattice.md` | `9d02d83324c3eabb87f26bd5c5d3d008352cf360c011890b6dfd77342739068e` |
+| [review/partial-lattice.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/partial-lattice.md) | `625ab332e6bffaf7dab3f93eb21e7a29e31ace886c1b5ba4f5a0963f41456186` |
+| [review/upstream.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/upstream.md) | `61e75796d244eafd68ecc8ffda6acd00d3699314961c2f0b0cac18743d912866` |
+| [screen/upstream.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/screen/upstream.md) | `0e6577c52de2f997ecb5f0f08befe58751c44301457fb4d0ccdabbfb7bbc90b4` |
+| [screen/lattice.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/screen/lattice.md) | `9d02d83324c3eabb87f26bd5c5d3d008352cf360c011890b6dfd77342739068e` |
 
 ## 实际依赖
 
