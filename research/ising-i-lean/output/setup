@@ -16,7 +16,7 @@ OS = LEAN / "osterwalder-schrader-reconstruction--lean"
 LOCAL = HERE / ".lake" / "local"
 MATHLIB = Path(os.environ.get("MATHLIB_DIR", Path.home() / ".local/share/lean/mathlib/v4.37.0-rc1")).resolve()
 SOURCES = {
-    "constructive_qft_comparator": LEAN / "constructive-qft-comparator",
+    "constructive_qft_comparator": LEAN.parent / "constructive-qft--comparator",
     "OSReconstruction": OS,
     "GaussianField": OS / ".lake/packages/GaussianField",
 }

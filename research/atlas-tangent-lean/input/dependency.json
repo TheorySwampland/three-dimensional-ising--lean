@@ -137,7 +137,7 @@
     },
     {
       "name": "constructive_qft_comparator",
-      "repository": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "repository": "https://github.com/ACACIA0047/constructive-qft--comparator.git",
       "revision": "e5a34e26ae0366de23e08877285e1eeea9ee1fdf",
       "subdirectory": "lean",
       "tree": "3ea4ba84abfe42fa1953b8c611b8bbe9706ae272",
@@ -145,7 +145,7 @@
     },
     {
       "name": "constructive_qft_comparator",
-      "repository": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "repository": "https://github.com/ACACIA0047/constructive-qft--comparator.git",
       "revision": "3cb1ac6f220125060ea5463d13f57245c1469758",
       "subdirectory": "lean",
       "tree": "1de50846d030d5a7857ac382bbdd354ced9e0c80",

@@ -18,7 +18,7 @@ MATHLIB = Path(os.environ.get("MATHLIB_DIR", Path.home() / ".local/share/lean/ma
 ISING = HERE.parents[1] / "ising-i-lean" / "output"
 SOURCES = {
     "ising_i": ISING,
-    "constructive_qft_comparator": LEAN / "constructive-qft-comparator",
+    "constructive_qft_comparator": LEAN.parent / "constructive-qft--comparator",
     "OSReconstruction": OS,
     "GaussianField": OS / ".lake/packages/GaussianField",
 }

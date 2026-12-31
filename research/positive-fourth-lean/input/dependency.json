@@ -9,7 +9,7 @@
     },
     {
       "package": "constructive_qft_comparator",
-      "repository": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "repository": "https://github.com/ACACIA0047/constructive-qft--comparator.git",
       "revision": "3cb1ac6f220125060ea5463d13f57245c1469758",
       "subdirectory": "lean",
       "license": null

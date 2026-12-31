@@ -8,7 +8,7 @@ path = "../../../../osterwalder-schrader-reconstruction--lean"
 
 [[require]]
 name = "constructive_qft_comparator"
-path = "../../../../constructive-qft-comparator"
+path = "../../../../../constructive-qft--comparator"
 
 # Build the earlier Ising libraries from this checkout. GaussianField,
 # supplied by OSReconstruction, is the single provider of Hermite analysis.

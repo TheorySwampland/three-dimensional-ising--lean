@@ -8,7 +8,7 @@ public import Mathlib.Order.Filter.AtTopBot.Tendsto
 Selection of susceptibility scales by records of the normalized growth.
 
 The critical Ising susceptibility satisfies the unboundedness hypothesis by equation (8) of
-[Euclidean tangent field](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit/work/euclidean-tangent-field.md#L74-L86)
+[Euclidean tangent field](https://github.com/TheorySwampland/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit/work/euclidean-tangent-field.md#L74-L86)
 at exponent one.
 -/
 

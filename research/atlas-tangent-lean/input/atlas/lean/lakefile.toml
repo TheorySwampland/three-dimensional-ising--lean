@@ -10,7 +10,7 @@ rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 
 [[require]]
 name = "constructive_qft_comparator"
-git = "https://github.com/ACACIA0047/constructive-qft-comparator.git"
+git = "https://github.com/ACACIA0047/constructive-qft--comparator.git"
 rev = "e5a34e26ae0366de23e08877285e1eeea9ee1fdf"
 subDir = "lean"
 

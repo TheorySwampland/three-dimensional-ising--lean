@@ -31,7 +31,7 @@
 ```sh
 cd /Users/Reiko/Project/Research/Lean/three-dimensional-ising--lean/research/unique-cft-lean/output
 shasum -a 256 -c -s ../work/check/stop.sha256
-(cd ../../../../constructive-qft-comparator && shasum -a 256 -c -s "$OLDPWD/../input/comparator.sha256")
+(cd ../../../../../constructive-qft--comparator && shasum -a 256 -c -s "$OLDPWD/../input/comparator.sha256")
 ./layer
 ./check UniqueCFT/Conformal/Spectrum/RailParity.lean -DwarningAsError=true
 ./check UniqueCFT/Geometry/Polygon/Symmetry.lean -DwarningAsError=true
@@ -39,6 +39,8 @@ shasum -a 256 -c -s ../work/check/stop.sha256
 ./check UniqueCFT.lean -DwarningAsError=true
 ./check Verify.lean -DwarningAsError=true
 ```
+
+[题面清单](../input/comparator.sha256)对应题面仓提交 `c6da02e`。题面仓已更新时，在该提交的独立检出中核对。
 
 单文件命令使用有并发上限的 `./check`，不会重建所有依赖。新代码先看 `./layer --frontier` 和实际声明。中期用 `LEAN_NUM_THREADS=2 ./verify --snapshot --checked --label resume` 做独立冻结核验，最终写者全停时用 `./verify`。本机内存有限，避免与内核重放或其他全量 Lake 构建同时执行。联合环境要检查命名冲突和未更新的上游。组内命令只按各自覆盖范围理解。
 

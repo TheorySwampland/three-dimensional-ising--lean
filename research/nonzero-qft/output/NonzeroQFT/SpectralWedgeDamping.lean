@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 Gaussian domination for the individually shifted logarithmic Fourier branches, equations
-(A9)–(A10) of the [rotation audit](https://github.com/ACACIA0047/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md).
+(A9)–(A10) of the [rotation audit](https://github.com/TheorySwampland/ising-model/blob/36e3c9e22d37d20ee714ba5ce6797b92056a3e5d/research/critical-3d-ising-conformal-limit-gpt-6-astra-pro-3.3.4/work/rotation-audit.md).
 -/
 
 @[expose] public section

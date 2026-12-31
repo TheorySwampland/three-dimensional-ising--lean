@@ -12,7 +12,7 @@ A、B 内部移植的全部源码、修改说明和许可随固定的基础包�
 
 ## 本机共享构建
 
-已有 `.lake/package-overrides.json` 时直接检查缓存。迁址后的本机配置使用 `d683008e` 的独立基础包和 `3cb1ac6f` 的题面，见[迁移说明](../../../MIGRATION.md#constructive-qft)。
+已有 `.lake/package-overrides.json` 时直接检查缓存。本机覆盖项使用 `d683008e` 的独立基础包和题面仓 `3cb1ac6f` 的 `lean/` 目录。
 
 ```sh
 export LEAN_NUM_THREADS=1

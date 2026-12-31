@@ -11,7 +11,7 @@
 
 ## 保留范围
 
-保留整个本单元，包括隐藏的 `output/.lake`、所有在用缓存和快照、`work/check`、`work/handoff`、`draft`、`input` 及未提交源码。上游 Ising I、constructive-qft-comparator、OSReconstruction、GaussianField、mathlib 的工作树和缓存也须保留。不要只从 Git HEAD 恢复。所有重启所需文件均在持久目录。
+保留整个本单元，包括隐藏的 `output/.lake`、所有在用缓存和快照、`work/check`、`work/handoff`、`draft`、`input` 及未提交源码。上游 Ising I、constructive-qft--comparator、OSReconstruction、GaussianField、mathlib 的工作树和缓存也须保留。不要只从 Git HEAD 恢复。所有重启所需文件均在持久目录。
 
 * 主证明冻结根由 `output/.lake/freeze-unique-source` 指向 `output/.lake/snapshot/unique-source-5xkczdtb`。旧清单为 [unique-source.sha256](check/unique-source.sha256)，用于旧目录。新工作树清单为 [stop.sha256](check/t1gx/stop.sha256)，从本单元根目录校验。
 * 共形单题导出为 `output/.lake/resume-conformal.export` 及 `output/.lake/interrupted/conformal.export`，摘要见 [conformal-export.sha256](check/conformal-export.sha256)。不要用它们核验主定理。
@@ -29,8 +29,10 @@ df -h .
 log="$PWD/../work/check"
 base="$(cat .lake/freeze-unique-source)"
 (cd "$base" && shasum -a 256 -c -s "$log/unique-source.sha256")
-(cd ../../../../constructive-qft-comparator && shasum -a 256 -c -s "$log/../../input/comparator.sha256")
+(cd ../../../../../constructive-qft--comparator && shasum -a 256 -c -s "$log/../../input/comparator.sha256")
 ```
+
+[题面清单](../input/comparator.sha256)对应题面仓提交 `c6da02e`。题面仓已更新时，在该提交的独立检出中核对。
 
 用主证明检查点的缓存派生优化版。现有 `work/freeze` 使用 APFS 克隆，避免物理复制整个缓存。第一次生成后重试时直接用指针中的目录，不再生成。不要先把旧版另跑到底。
 

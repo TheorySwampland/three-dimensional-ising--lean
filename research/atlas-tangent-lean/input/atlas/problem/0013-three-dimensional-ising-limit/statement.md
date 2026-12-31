@@ -2,7 +2,7 @@
 
 [Source](source/entry.md) · [Lean](https://github.com/ACACIA0047/research-atlas-comparator/blob/main/lean/ResearchAtlas/Atlas0013ThreeDimensionalIsingLimit/Challenge.lean) · [Review](review.toml)
 
-The mesh filter, normalization and limiting law distinguish the statements below. The Ising state, lattice field and reconstruction conditions come from constructive-qft-comparator. The unstrengthened variance-normalized subsequential statement has its own entry under problem 89. [Existence audit](source/13-ising-qft-existence-audit-2026-10-17.md) · [Problem 89](../0089-ising-subsequential-qft-existence/statement.md)
+The mesh filter, normalization and limiting law distinguish the statements below. The Ising state, lattice field and reconstruction conditions come from constructive-qft--comparator. The unstrengthened variance-normalized subsequential statement has its own entry under problem 89. [Existence audit](source/13-ising-qft-existence-audit-2026-10-17.md) · [Problem 89](../0089-ising-subsequential-qft-existence/statement.md)
 
 ## Main
 

@@ -8,7 +8,7 @@
 
 ## 本地原件
 
-[Atlas 快照](atlas/)按 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` 保存两题的原文、题意说明、当时的复核和状态、两份原始 Challenge、共用 Definition、Lake 配置与版本锁。[对象表](atlas.tree)列出上述 17 个文件的 blob。除 #89 的 `status.toml` 改用本仓现名外，均与该提交的 `git ls-tree -r` 输出相同。题面中的 `sorry` 原封保存，只有 Comparator 在题面侧单独读取。解答工程位于 [output](../output/)，其中没有导入 Challenge。快照的 `status.toml` 反映题面登记时的状态，本次核验在[本单元记录](../work/STATE.md)。
+[Atlas 快照](atlas/)按 `72201c4d1bb22ac9b06ba920b9ca0e5daf6e3c9b` 保存两题的原文、题意说明、当时的复核和状态、两份原始 Challenge、共用 Definition、Lake 配置与版本锁。[对象表](atlas.tree)列出上述 17 个文件现存副本的 blob。三份 Lean 源码、`lean-toolchain` 和两份 `review.toml` 与该提交的 `git ls-tree -r` 输出相同，其余 11 份只把仓库名、地址和链接改为现址。题面中的 `sorry` 原封保存，只有 Comparator 在题面侧单独读取。解答工程位于 [output](../output/)，其中没有导入 Challenge。快照的 `status.toml` 反映题面登记时的状态，本次核验在[本单元记录](../work/STATE.md)。
 
 | 题目 | 题面原文 | 目标类型 | 解答 |
 | --- | --- | --- | --- |

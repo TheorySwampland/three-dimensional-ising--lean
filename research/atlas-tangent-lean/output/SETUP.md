@@ -19,8 +19,7 @@ mkdir -p .lake
 cp source/package-overrides.json .lake/package-overrides.json
 ```
 
-**只取原工程。** 有私有仓读取权限时，也可直接导出本仓的 `research/atlas-tangent-lean/output/` 受版本控制文件，不必运行恢复脚本。Lake 按锁文件分别读取 `research_atlas_comparator@72201c4`、`nonzero_qft@d683008` 和 `positive_fourth@90bf29f` 的 Git 子目录。此种方式不用上段的相对路径覆盖。`lakefile.toml` 与 `lake-manifest.json` 由校验清单固定，仍写着本仓的旧地址 `ACACIA0047/ising-3d-scaling-limit-lean`，现为 `TheorySwampland/three-dimensional-ising--lean`；旧地址失效时，先运行 `git config --global url."https://github.com/TheorySwampland/three-dimensional-ising--lean".insteadOf "https://github.com/ACACIA0047/ising-3d-scaling-limit-lean"`。
-
+**只取原工程。** 有私有仓读取权限时，也可直接导出本仓的 `research/atlas-tangent-lean/output/` 受版本控制文件，不必运行恢复脚本。Lake 按锁文件分别读取 `research_atlas_comparator@72201c4`、`nonzero_qft@d683008` 和 `positive_fourth@90bf29f` 的 Git 子目录。此种方式不用上段的相对路径覆盖。
 ## 共享缓存
 
 本次实际构建沿用当前单元的私有依赖缓存和同版本 mathlib 的本机 Lake 路径覆盖。若已有公共依赖缓存，可按下例将其覆盖项合入导出的私有路径清单。命令在导出的 `output/` 运行，`<public-overrides>` 需给出已核对版本且目录为绝对路径的 mathlib 和八个传递依赖。

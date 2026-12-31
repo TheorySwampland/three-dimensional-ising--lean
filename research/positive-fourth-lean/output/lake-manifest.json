@@ -3,7 +3,7 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "url": "https://github.com/ACACIA0047/three-dimensional-ising--lean.git",
+      "url": "https://github.com/TheorySwampland/three-dimensional-ising--lean.git",
       "type": "git",
       "subDir": "research/nonzero-qft/output",
       "scope": "",
@@ -15,7 +15,7 @@
       "configFile": "lakefile.toml"
     },
     {
-      "url": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "url": "https://github.com/ACACIA0047/constructive-qft--comparator.git",
       "type": "git",
       "subDir": "lean",
       "scope": "",

@@ -14,4 +14,4 @@ do
 done < BLOB
 ```
 
-`./check-source` 同时检查文件清单与总数，空清单无法通过。以含两个提交的原仓为参数，还会核对两版 OS 与 Lake 文件的差异和全部十二个上游对象。仅显式执行 `./check-source --write /path/to/constructive-qft-comparator` 才在核对成功后替换清单。
+`./check-source` 同时检查文件清单与总数，空清单无法通过。以含两个提交的原仓为参数，还会核对两版 OS 与 Lake 文件的差异和全部十二个上游对象。仅显式执行 `./check-source --write /path/to/constructive-qft--comparator` 才在核对成功后替换清单。
