@@ -1,6 +1,6 @@
 # 上游核对
 
-2026-12-12 UTC 核对本机评估 [research-task 的 task/research-swarm/lean/review/upstream.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/upstream.md)、公开源码索引与固定版本的实际定理。下述三个公开项目的提交与当时本机索引一致。核对范围内未找到可直接提供同一三维 OS 极限律上全体非负非零实 Schwartz 测试严格性的 Lean 声明。该查重不主张首创。
+2026-12-12 UTC 核对本机评估 [research-task 的 task/research-swarm/lean/review/upstream.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/archive/lean/review/upstream.md)、公开源码索引与固定版本的实际定理。下述三个公开项目的提交与当时本机索引一致。核对范围内未找到可直接提供同一三维 OS 极限律上全体非负非零实 Schwartz 测试严格性的 Lean 声明。该查重不主张首创。
 
 ## 直接复用
 
